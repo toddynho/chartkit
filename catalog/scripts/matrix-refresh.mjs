@@ -1,6 +1,12 @@
 /**
  * Publish catalog/data/matrix/matrix.json as features.json and per-feature Markdown.
  * Spec snippets are included only after validate() and render() succeed.
+ *
+ * --rivals-only republishes the matrix cells, versions and check dates of the 20 other
+ * libraries and leaves the rest exactly as it is in the committed files: each feature's
+ * ChartKit cell, badge and spec snippet, the ChartKit library entry, chartkitCommit and
+ * chartkitRechecked, every library's bundleGzip, and the part of each Markdown file above
+ * "## Other libraries". Use it when only rival matrix data changed.
  */
 import { execSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -698,7 +704,9 @@ function probeTokens(probe) {
 
 const chartkitCommit = execSync("git rev-parse --short=12 HEAD", { cwd: join(docsRoot, "..") }).toString().trim();
 
-function markdown(feature, libraries) {
+const rivalsChecked = JSON.parse(readFileSync(matrixPath, "utf8")).dateChecked;
+
+function markdown(feature, libraries, commit = chartkitCommit) {
   const lines = [`# ${feature.label}`, "", `ChartKit: **${feature.badge}**`, "", feature.desc, ""];
   const cell = feature.cells.chartkit;
   lines.push(`Matrix status: \`${cell.status}\`. Verification: \`${cell.verified}\` (${cell.strength}).`);
@@ -728,7 +736,7 @@ function markdown(feature, libraries) {
     const note = other.note ? ` ${other.note.replaceAll("|", "\\|")}` : "";
     lines.push(`| ${library.name} | ${other.status}${other.tier ? ` (${other.tier})` : ""} | ${option} | ${other.verified} (${other.strength}) | ${source}${note} |`);
   }
-  lines.push("", `Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against ${chartkitCommit}.`, "", "https://chartkit.dev/features.json", "");
+  lines.push("", `Other libraries were checked on ${rivalsChecked} against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against ${commit}.`, "", "https://chartkit.dev/features.json", "");
   return lines.join("\n");
 }
 
@@ -775,7 +783,7 @@ function main() {
   const synonymObject = Object.fromEntries([...synonyms.entries()].sort(([a], [b]) => a.localeCompare(b)));
   const payload = {
     schemaVersion: "1.0.0",
-    generated: "2026-10-19",
+    generated: matrix.dateChecked,
     methodology: "https://chartkit.dev/features#method",
     chartkitCommit,
     chartkitRechecked: "2026-10-19",
@@ -804,6 +812,33 @@ function main() {
     },
   };
 
+  const rivalsOnly = process.argv.includes("--rivals-only");
+  const kept = new Map();
+  if (rivalsOnly) {
+    const previous = JSON.parse(readFileSync(join(publicDir, "features.json"), "utf8"));
+    const before = new Map(previous.features.map((feature) => [feature.id, feature]));
+    for (const feature of features) {
+      const old = before.get(feature.id);
+      if (!old) throw new Error(`--rivals-only: ${feature.id} is not in the published features.json`);
+      feature.badge = old.badge;
+      feature.spec = old.spec;
+      feature.cells.chartkit = old.cells.chartkit;
+      const path = join(featureDir, `${feature.id}.md`);
+      const text = readFileSync(path, "utf8");
+      const cut = text.indexOf("\n## Other libraries\n");
+      if (cut < 0) throw new Error(`--rivals-only: ${path} has no "## Other libraries" section`);
+      kept.set(feature.id, text.slice(0, cut));
+    }
+    payload.chartkitCommit = previous.chartkitCommit;
+    payload.chartkitRechecked = previous.chartkitRechecked;
+    payload.libraries = payload.libraries.map((library) => {
+      const old = previous.libraries.find((item) => item.id === library.id);
+      if (!old) throw new Error(`--rivals-only: ${library.id} is not in the published features.json`);
+      // Bundle bytes come from measured-sizes.json, not from the matrix. They are not republished here.
+      return library.id === "chartkit" ? old : { ...library, bundleGzip: old.bundleGzip };
+    });
+  }
+
   mkdirSync(featureDir, { recursive: true });
   for (const file of readdirSync(featureDir)) {
     if (file.endsWith(".md")) rmSync(join(featureDir, file));
@@ -811,7 +846,9 @@ function main() {
   const json = `${JSON.stringify(payload)}\n`;
   writeFileSync(join(publicDir, "features.json"), json);
   for (const feature of features) {
-    writeFileSync(join(featureDir, `${feature.id}.md`), markdown(feature, matrix.libraries));
+    const text = markdown(feature, matrix.libraries, rivalsOnly ? payload.chartkitCommit : chartkitCommit);
+    const head = kept.get(feature.id);
+    writeFileSync(join(featureDir, `${feature.id}.md`), head === undefined ? text : head + text.slice(text.indexOf("\n## Other libraries\n")));
   }
 
   const withSpec = features.filter((feature) => feature.spec).length;
@@ -829,6 +866,10 @@ function main() {
   }
   const chartkitLib = payload.libraries.find((library) => library.id === "chartkit");
   const measured = JSON.parse(readFileSync(measuredPath, "utf8"));
+  if (rivalsOnly) {
+    console.log(`features.json ${json.length} bytes, ${features.length} features, rivals only: ChartKit cells, badges, specs and library entry kept as published`);
+    return;
+  }
   if (chartkitLib?.bundleGzip?.minimalLine !== measured.sizeScript.measured.line) {
     throw new Error("features.json ChartKit line gzip was not taken from the size measurement");
   }

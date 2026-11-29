@@ -417,6 +417,37 @@ function unchangedPackage(file) {
   return !pkg.startsWith("@types/") || pkg === "@types/google.visualization";
 }
 
+const literalIndex = new Map();
+
+/** Lines of the form `prop: "literal"` or `prop?: 'literal'`, alone on the line, across the library's types. */
+function literalDeclarations(corpus, libId, prop, literal) {
+  let index = literalIndex.get(libId);
+  if (!index) {
+    index = new Map();
+    const shape = /^\s*['"]?([\w$]+)['"]?\??:\s*['"]([^'"]+)['"]\s*[;,]?\s*$/;
+    for (const file of corpus.dts(libId)) {
+      const lines = corpus.lines(file);
+      for (let i = 0; i < lines.length; i += 1) {
+        const match = shape.exec(lines[i]);
+        if (!match) continue;
+        const key = `${match[1]}\n${match[2]}`;
+        const list = index.get(key) || [];
+        list.push({ file, line: i + 1 });
+        index.set(key, list);
+      }
+    }
+    literalIndex.set(libId, index);
+  }
+  const hits = index.get(`${prop}\n${literal}`) || [];
+  // A package may ship each declaration file twice (name.d.ts and name.src.d.ts). Count it once.
+  const files = new Set(hits.map((hit) => hit.file));
+  // Only a file named after the literal counts (options/networkgraph.d.ts, rangeBarOptions.d.ts):
+  // a generic property such as mark: "line" also turns up in unrelated internals.
+  const plain = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const named = (file) => plain(file.split("/").pop().replace(/\.d\.[cm]?ts$/, "").replace(/\.src$/, "").replace(/(Options|Series)$/, "")) === plain(literal);
+  return hits.filter((hit) => named(hit.file) && !(hit.file.includes(".src.") && files.has(hit.file.replace(".src.", "."))));
+}
+
 const aliasCache = new Map();
 
 /** The local name behind an exported alias ("Local as Name"), "default", or null. */
@@ -457,6 +488,13 @@ export function relocatePath(corpus, libId, file, line, needle, snippet, trust =
     else needle = { ...needle, local: needle.text };
   }
   const shows = (n) => n && needle.regex.test(at(n)) && !isComment(at(n)) && (!KEYWORDS.has(needle.text) || DECLARES(needle.text).test(at(n)));
+  if (needle.literal && !(shows(line) && at(line).includes(needle.literal))) {
+    // "series.type=networkgraph": the extractor cited the first member of the type union, which
+    // names another series. If exactly one line in the library declares this property with
+    // this literal, that line shows the claim and is the better pointer.
+    const hits = literalDeclarations(corpus, libId, needle.text, needle.literal);
+    if (hits.length === 1) return { outcome: hits[0].file === file && hits[0].line === line ? "ok" : "moved", file: hits[0].file, line: hits[0].line };
+  }
   if (trust && shows(line)) return { outcome: "ok", file, line };
   const cited = line;
   if (snippet && snippet.length >= 8 && !at(line).trim().startsWith(snippet)) {
@@ -676,6 +714,7 @@ async function main() {
 
   const counts = { cells: 0, pointers: 0, mappedByDiff: 0, changedByDiff: 0, ok: 0, moved: 0, fileOnly: 0, alreadyFileOnly: 0, gone: 0, fileMissing: 0, schemaOk: 0, schemaGone: 0, noneChecked: 0, noneHit: 0, noneReviewed: 0, grepChecked: 0, grepBadLine: 0, unknown: 0 };
   const edits = [];
+  const unknownCells = [];
   const npmNames = new Map();
   const docUrls = new Map();
 
@@ -708,7 +747,11 @@ async function main() {
       const lib = LIBS[libId];
       if (!lib) continue;
       counts.cells += 1;
-      if (cell.status === "unknown") counts.unknown += 1;
+      if (cell.status === "unknown") {
+        counts.unknown += 1;
+        const hit = cell.verified === "conflict" && feature.probe ? probeHits(corpus, libId, feature.probe, 1) : null;
+        unknownCells.push({ feature: feature.id, library: libId, assessed: cell.assessed ?? null, verified: cell.verified, probeHits: hit?.count ?? null, firstHit: hit?.hits[0]?.replace(/^(\S+?:\d+): .*$/, "$1") ?? null });
+      }
 
       for (const evidence of cell.evidence || []) {
         if (evidence.kind === "npm") {
@@ -812,6 +855,7 @@ async function main() {
         counts.noneChecked += 1;
         const { count, hits } = probeHits(corpus, libId, feature.probe);
         if (cell.verified === "probe-review") {
+          // A reviewed "none": flag it again only when the number of probe hits has changed.
           const reviewed = (cell.evidence || []).find((item) => item.kind === "probe-review");
           if (reviewed && reviewed.hits === count) counts.noneReviewed += 1;
           else flag("none-probe-changed", feature.id, libId, { probe: feature.probe, reviewedHits: reviewed?.hits ?? null, count, hits });
@@ -861,6 +905,7 @@ async function main() {
     findingsByKind: byKind,
     npm: registry,
     docUrls: urls,
+    unknownCells,
     findings,
   };
 
