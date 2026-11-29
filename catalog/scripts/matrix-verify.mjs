@@ -79,7 +79,7 @@ export const LIBS = {
   lightweight: { version: "lightweight-charts", install: ["lightweight-charts"], roots: ["lightweight-charts"], single: "lightweight-charts/dist/typings.d.ts" },
   muix: { version: "@mui/x-charts", install: ["@mui/x-charts", "@mui/x-charts-pro", "@mui/x-charts-premium"], roots: ["@mui/x-charts", "@mui/x-charts-pro", "@mui/x-charts-premium"] },
   mermaid: { version: "mermaid", install: ["mermaid"], roots: ["mermaid"] },
-  g2: { version: "@antv/g2", install: ["@antv/g2"], roots: ["@antv/g2"] },
+  g2: { version: "@antv/g2", install: ["@antv/g2"], roots: ["@antv/g2"], extra: ["@antv/scale", "@antv/g-lite"] },
 };
 
 /** The original extractor's absence probe: the row regex, limited to identifier and literal contexts. */

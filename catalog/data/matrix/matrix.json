@@ -4597,16 +4597,20 @@
           "strength": "weak"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:horizontal)['\"`]|(?:^|[\\s{,;])\\w*(?:horizontal)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:horizontal)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "horizontal",
+              "hits": 3,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the crosshair horizontalPosition parameter and comments about the time scale. Bars are always vertical.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "native",
@@ -5735,16 +5739,20 @@
           "strength": "weak"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:percent)['\"`]|(?:^|[\\s{,;])\\w*(?:percent)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:percent)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "percent",
+              "hits": 6,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are percentage price formatters and the percentage price-scale mode, which shows percent change. No stacking.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "native",
@@ -10949,16 +10957,20 @@
           "strength": "strong"
         },
         "uplot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:startAngle)['\"`]|(?:^|[\\s{,;])\\w*(?:startAngle)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:startAngle)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "startAngle",
+              "hits": 2,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Both hits are arc path-builder callback types. No pie chart.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "lightweight": {
           "status": "none",
@@ -12975,16 +12987,20 @@
           "strength": "weak"
         },
         "highcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:kpi)['\"`]|(?:^|[\\s{,;])\\w*(?:kpi)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:kpi)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "kpi",
+              "hits": 14,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are substrings (tickPixelInterval). Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "plotly": {
           "status": "native",
@@ -13148,16 +13164,20 @@
           "strength": "absence"
         },
         "amcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:kpi)['\"`]|(?:^|[\\s{,;])\\w*(?:kpi)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:kpi)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "kpi",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is a substring (_markPixelsDirty).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "googlecharts": {
           "status": "none",
@@ -14861,16 +14881,20 @@
           "strength": "strong"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:heat.?map)['\"`]|(?:^|[\\s{,;])\\w*(?:heat.?map)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:heat.?map)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "heat.?map",
+              "hits": 4,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the colour scale named heatmap. No heatmap component.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "visx": {
           "status": "native",
@@ -19087,16 +19111,20 @@
           "strength": "weak"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:tree)['\"`]|(?:^|[\\s{,;])\\w*(?:tree)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:tree)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "tree",
+              "hits": 7,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "All hits are Treemap types. No node-link tree component.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "echarts": {
           "status": "native",
@@ -20410,16 +20438,20 @@
           "strength": "weak"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:histogram)['\"`]|(?:^|[\\s{,;])\\w*(?:histogram)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:histogram)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "histogram",
+              "hits": 9,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "HistogramSeries draws one bar per time point (used for volume). It does not bin values.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "manual",
@@ -21437,16 +21469,20 @@
           "strength": "absence"
         },
         "amcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:density)['\"`]|(?:^|[\\s{,;])\\w*(?:density)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:density)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "density",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is the grain pattern density setting.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "googlecharts": {
           "status": "none",
@@ -21481,16 +21517,20 @@
           "strength": "absence"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:density)['\"`]|(?:^|[\\s{,;])\\w*(?:density)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:density)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "density",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is tickMarkDensity on the time scale.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "none",
@@ -24579,16 +24619,20 @@
           "strength": "absence"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:quadrant)['\"`]|(?:^|[\\s{,;])\\w*(?:quadrant)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:quadrant)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "quadrant",
+              "hits": 3,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are singleQuadrantDomainPadding on the axis.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "visx": {
           "status": "manual",
@@ -25563,16 +25607,20 @@
           "strength": "weak"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:geo)['\"`]|(?:^|[\\s{,;])\\w*(?:geo)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:geo)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "geo",
+              "hits": 7,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are text and polar geometry helpers (substring geo).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "echarts": {
           "status": "native",
@@ -25815,16 +25863,20 @@
           "strength": "absence"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:geo)['\"`]|(?:^|[\\s{,;])\\w*(?:geo)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:geo)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "geo",
+              "hits": 3,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are substrings (RangeOnResize, RangeOnNewBar).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "manual",
@@ -25985,16 +26037,20 @@
           "strength": "strong"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:tile)['\"`]|(?:^|[\\s{,;])\\w*(?:tile)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:tile)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "tile",
+              "hits": 17,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are box-plot quantiles (substring tile). @nivo/geo draws GeoJSON features only. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
           "status": "none",
@@ -26013,16 +26069,20 @@
           "strength": "absence"
         },
         "visx": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:tile)['\"`]|(?:^|[\\s{,;])\\w*(?:tile)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:tile)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "tile",
+              "hits": 16,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are treemap tiling methods. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "apexcharts": {
           "status": "none",
@@ -26056,16 +26116,20 @@
           "strength": "absence"
         },
         "plot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:tile)['\"`]|(?:^|[\\s{,;])\\w*(?:tile)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:tile)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "tile",
+              "hits": 3,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are percentile and quantile (substring tile).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "vegalite": {
           "status": "none",
@@ -26198,16 +26262,20 @@
           "strength": "absence"
         },
         "g2": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:tile)['\"`]|(?:^|[\\s{,;])\\w*(?:tile)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:tile)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "tile",
+              "hits": 10,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the quantile scale (substring tile).",
+          "verified": "probe-review",
+          "strength": "absence"
         }
       }
     },
@@ -26335,16 +26403,20 @@
           "strength": "weak"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:parallel)['\"`]|(?:^|[\\s{,;])\\w*(?:parallel)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:parallel)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "parallel",
+              "hits": 2,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Both hits are label orientation values.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "visx": {
           "status": "manual",
@@ -26446,16 +26518,20 @@
           "strength": "absence"
         },
         "amcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:parallel)['\"`]|(?:^|[\\s{,;])\\w*(?:parallel)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:parallel)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "parallel",
+              "hits": 4,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the stock-chart parallel channel drawing tool.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "googlecharts": {
           "status": "none",
@@ -27422,16 +27498,20 @@
           "strength": "absence"
         },
         "visx": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
           "apiPaths": [
             "~['\"`](?:vector)['\"`]|(?:^|[\\s{,;])\\w*(?:vector)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:vector)"
           ],
-          "evidence": [],
+          "evidence": [
+            {
+              "kind": "dts-absence",
+              "path": "['\"`](?:vector)['\"`]|(?:^|[\\s{,;])\\w*(?:vector)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:vector)"
+            }
+          ],
           "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "verified": "dts-absence",
+          "strength": "absence"
         },
         "apexcharts": {
           "status": "none",
@@ -28034,16 +28114,20 @@
           "strength": "absence"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:3d)['\"`]|(?:^|[\\s{,;])\\w*(?:3d)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:3d)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "3d",
+              "hits": 5,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the tooltip useTranslate3d CSS option.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "echarts": {
           "status": "plugin",
@@ -28419,16 +28503,20 @@
           "strength": "absence"
         },
         "highcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:\\btable)['\"`]|(?:^|[\\s{,;])\\w*(?:\\btable)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:\\btable)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "\\btable",
+              "hits": 8,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the data module's HTML table input and the export-data table view, which is scored as an accessible data table. No table series type.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "plotly": {
           "status": "native",
@@ -28449,16 +28537,20 @@
           "strength": "strong"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:\\btable)['\"`]|(?:^|[\\s{,;])\\w*(?:\\btable)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:\\btable)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "\\btable",
+              "hits": 7,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the tableau10 colour scheme and a theme key for tooltip tables.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
           "status": "none",
@@ -28542,16 +28634,20 @@
           "strength": "absence"
         },
         "vegalite": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:\\btable)['\"`]|(?:^|[\\s{,;])\\w*(?:\\btable)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:\\btable)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "\\btable",
+              "hits": 2,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Both hits are documentation text about the scale type table.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "agcharts": {
           "status": "none",
@@ -28570,16 +28666,20 @@
           "strength": "absence"
         },
         "amcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:\\btable)['\"`]|(?:^|[\\s{,;])\\w*(?:\\btable)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:\\btable)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "\\btable",
+              "hits": 8,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the bundled xlsx export types.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "googlecharts": {
           "status": "native",
@@ -29346,16 +29446,20 @@
           "strength": "strong"
         },
         "uplot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:data)['\"`]|(?:^|[\\s{,;])\\w*(?:data)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:data)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "data",
+              "hits": 14,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "column arrays only",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "All hits are AlignedData (column arrays) and related fields. Records must be pivoted first.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "lightweight": {
           "status": "partial",
@@ -29563,16 +29667,20 @@
           "strength": "strong"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:columns)['\"`]|(?:^|[\\s{,;])\\w*(?:columns)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:columns)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "columns",
+              "hits": 6,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "rows only",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are grid column counts for waffle and calendar layouts. Data props take arrays of records.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
           "status": "none",
@@ -29591,16 +29699,20 @@
           "strength": "absence"
         },
         "visx": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:columns)['\"`]|(?:^|[\\s{,;])\\w*(?:columns)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:columns)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "columns",
+              "hits": 7,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "accessors over any array",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are GridColumns components. Shapes take an array with accessor functions.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "apexcharts": {
           "status": "native",
@@ -29659,16 +29771,20 @@
           "strength": "weak"
         },
         "vegalite": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:columns)['\"`]|(?:^|[\\s{,;])\\w*(?:columns)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:columns)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "columns",
+              "hits": 30,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are facet and legend column counts. Inline data is an array of records. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "agcharts": {
           "status": "none",
@@ -29687,16 +29803,20 @@
           "strength": "absence"
         },
         "amcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:columns)['\"`]|(?:^|[\\s{,;])\\w*(?:columns)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:columns)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "columns",
+              "hits": 49,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the bundled xlsx types and column series. Data is an array of row objects. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "googlecharts": {
           "status": "partial",
@@ -29789,16 +29909,20 @@
           "strength": "strong"
         },
         "g2": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:columns)['\"`]|(?:^|[\\s{,;])\\w*(?:columns)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:columns)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "columns",
+              "hits": 4,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are an internal helper and a comment. Data is an array of records.",
+          "verified": "probe-review",
+          "strength": "absence"
         }
       }
     },
@@ -29840,7 +29964,7 @@
               "path": "TypedArray|Float32Array"
             }
           ],
-          "note": "",
+          "note": "Not decided: no TypedArray identifier in the chart.js 4.6.2 types, and the data-structures docs page (fetched 2026-11-28) does not mention typed arrays. Whether the parser accepts them was not tested.",
           "verified": "unverified",
           "strength": "unknown"
         },
@@ -30191,28 +30315,36 @@
           "strength": "absence"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:url)['\"`]|(?:^|[\\s{,;])\\w*(?:url)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:url)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "url",
+              "hits": 2,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Both hits build clip-path and fill url(#id) references.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "echarts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:url)['\"`]|(?:^|[\\s{,;])\\w*(?:url)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:url)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "url",
+              "hits": 10,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are image export methods (getDataURL, getSvgDataURL) and image URL helpers; nothing loads data.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "highcharts": {
           "status": "native",
@@ -30250,40 +30382,52 @@
           "strength": "weak"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
           "apiPaths": [
             "~['\"`](?:url)['\"`]|(?:^|[\\s{,;])\\w*(?:url)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:url)"
           ],
-          "evidence": [],
+          "evidence": [
+            {
+              "kind": "dts-absence",
+              "path": "['\"`](?:url)['\"`]|(?:^|[\\s{,;])\\w*(?:url)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:url)"
+            }
+          ],
           "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "verified": "dts-absence",
+          "strength": "absence"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
           "apiPaths": [
             "~['\"`](?:url)['\"`]|(?:^|[\\s{,;])\\w*(?:url)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:url)"
           ],
-          "evidence": [],
+          "evidence": [
+            {
+              "kind": "dts-absence",
+              "path": "['\"`](?:url)['\"`]|(?:^|[\\s{,;])\\w*(?:url)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:url)"
+            }
+          ],
           "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "verified": "dts-absence",
+          "strength": "absence"
         },
         "visx": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:url)['\"`]|(?:^|[\\s{,;])\\w*(?:url)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:url)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "url",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is a colour-string helper (colorHasUrl).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "apexcharts": {
           "status": "none",
@@ -30317,16 +30461,20 @@
           "strength": "absence"
         },
         "plot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:url)['\"`]|(?:^|[\\s{,;])\\w*(?:url)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:url)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "url",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is the image mark's URL channel.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "vegalite": {
           "status": "native",
@@ -30412,16 +30560,20 @@
           "strength": "absence"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:url)['\"`]|(?:^|[\\s{,;])\\w*(?:url)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:url)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "url",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is the image watermark URL.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "none",
@@ -30868,16 +31020,20 @@
           "strength": "strong"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:transform)['\"`]|(?:^|[\\s{,;])\\w*(?:transform)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:transform)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "transform",
+              "hits": 7,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are CSS and SVG transform helpers.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "echarts": {
           "status": "native",
@@ -30914,57 +31070,69 @@
           "strength": "weak"
         },
         "plotly": {
-          "status": "unknown",
-          "assessed": "partial",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~transforms"
+            "trace.histfunc"
           ],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "transforms"
+              "kind": "schema-path",
+              "path": "trace.histfunc",
+              "loc": "plot-schema.json#traces.histogram.attributes.histfunc"
             }
           ],
-          "note": "transforms removed in v3; aggregation by histogram/histfunc",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "Only histogram binning and aggregation (histfunc, histnorm). The transforms attribute is no longer in the 4.3.1 schema.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:transform)['\"`]|(?:^|[\\s{,;])\\w*(?:transform)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:transform)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "transform",
+              "hits": 17,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are CSS and SVG transform strings. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:transform)['\"`]|(?:^|[\\s{,;])\\w*(?:transform)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:transform)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "transform",
+              "hits": 7,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are SVG transform props.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "visx": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:transform)['\"`]|(?:^|[\\s{,;])\\w*(?:transform)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:transform)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "transform",
+              "hits": 23,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are SVG transform props and label transform helpers. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "apexcharts": {
           "status": "none",
@@ -32293,21 +32461,21 @@
           "strength": "absence"
         },
         "g2": {
-          "status": "unknown",
-          "assessed": "native",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
             "~utc"
           ],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "utc"
+              "kind": "dts-grep",
+              "path": "utc",
+              "loc": "@antv/scale/lib/types.d.ts:151"
             }
           ],
-          "note": "",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "A utc flag on the time scale, declared in the @antv/scale dependency. No named time zones.",
+          "verified": "dts-grep",
+          "strength": "weak"
         }
       }
     },
@@ -32802,13 +32970,21 @@
           "strength": "absence"
         },
         "victory": {
-          "status": "unknown",
+          "status": "partial",
           "tier": null,
-          "apiPaths": [],
-          "evidence": [],
-          "note": "",
-          "verified": "unverified",
-          "strength": "unknown"
+          "apiPaths": [
+            "VictoryZoomContainer.downsample"
+          ],
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "VictoryZoomContainer.downsample",
+              "loc": "victory-zoom-container/dist/victory-zoom-container.d.cts:13"
+            }
+          ],
+          "note": "Only inside VictoryZoomContainer (downsample caps the points drawn while zoomed).",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "visx": {
           "status": "none",
@@ -33418,28 +33594,37 @@
           "strength": "strong"
         },
         "chartjs": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:sort)['\"`]|(?:^|[\\s{,;])\\w*(?:sort)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:sort)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "sort",
+              "hits": 6,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are internal dataset-meta ordering.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:sort)['\"`]|(?:^|[\\s{,;])\\w*(?:sort)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:sort)"
+            "Sankey.sort"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "Sankey.sort",
+              "loc": "recharts/types/chart/Sankey.d.ts:228"
+            }
+          ],
+          "note": "Sankey node sorting only. Cartesian charts draw data in the order given.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "echarts": {
           "status": "native",
@@ -33494,16 +33679,21 @@
           "strength": "strong"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:sort)['\"`]|(?:^|[\\s{,;])\\w*(?:sort)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:sort)"
+            "Pie.sortByValue"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "Pie.sortByValue",
+              "loc": "@nivo/pie/dist/types/types.d.ts:56"
+            }
+          ],
+          "note": "Pie sortByValue and node sorting on icicle, sunburst and treemap. No sort option on Bar.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "victory": {
           "status": "native",
@@ -33529,16 +33719,21 @@
           "strength": "strong"
         },
         "visx": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:sort)['\"`]|(?:^|[\\s{,;])\\w*(?:sort)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:sort)"
+            "Sankey.nodeSort"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "Sankey.nodeSort",
+              "loc": "@visx/sankey/lib/Sankey.d.ts:37"
+            }
+          ],
+          "note": "Sankey node and link order only; Pie has pieSort. No category sort for bar shapes.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "apexcharts": {
           "status": "partial",
@@ -33625,21 +33820,21 @@
           "strength": "absence"
         },
         "amcharts": {
-          "status": "unknown",
-          "assessed": "native",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~sortBy|sortAsc"
+            "Chord.sort"
           ],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "sortBy|sortAsc"
+              "kind": "dts-path",
+              "path": "Chord.sort",
+              "loc": "@amcharts/amcharts5/.internal/charts/flow/Chord.d.ts:54"
             }
           ],
-          "note": "categoryAxis sorting via data.sort",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "Chord and Sankey node order only. No sort setting on CategoryAxis or series; the assessed sortBy and sortAsc do not exist in 5.24.1.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "googlecharts": {
           "status": "native",
@@ -33659,16 +33854,20 @@
           "strength": "weak"
         },
         "uplot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:sort)['\"`]|(?:^|[\\s{,;])\\w*(?:sort)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:sort)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "sort",
+              "hits": 3,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the Sorted hint that says whether a series' data is already ordered.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "lightweight": {
           "status": "none",
@@ -33900,16 +34099,20 @@
           "strength": "strong"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:children)['\"`]|(?:^|[\\s{,;])\\w*(?:children)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:children)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "children",
+              "hits": 78,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are React children helpers. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "visx": {
           "status": "native",
@@ -34161,16 +34364,20 @@
           "strength": "strong"
         },
         "chartjs": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:links)['\"`]|(?:^|[\\s{,;])\\w*(?:links)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:links)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "links",
+              "hits": 2,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Both hits are linkScales(). Graph charts come from the chartjs-chart-graph plugin, scored under the chart types.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "recharts": {
           "status": "native",
@@ -35727,21 +35934,21 @@
           "strength": "weak"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "partial",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~defs"
+            "~RechartsFill"
           ],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "defs"
+              "kind": "dts-grep",
+              "path": "RechartsFill",
+              "loc": "recharts/types/fill/RechartsFill.d.ts:57"
             }
           ],
-          "note": "SVG <defs> linearGradient manually",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "fill accepts a RechartsFill whose definition component renders an SVG linearGradient (3.11). You write the gradient; there is no preset.",
+          "verified": "dts-grep",
+          "strength": "weak"
         },
         "echarts": {
           "status": "native",
@@ -36104,21 +36311,21 @@
           "strength": "weak"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "partial",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~defs"
+            "~RechartsFill"
           ],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "defs"
+              "kind": "dts-grep",
+              "path": "RechartsFill",
+              "loc": "recharts/types/fill/RechartsFill.d.ts:57"
             }
           ],
-          "note": "manual SVG patterns",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "fill accepts a RechartsFill whose definition component renders an SVG pattern (3.11). You write the pattern; there is no preset.",
+          "verified": "dts-grep",
+          "strength": "weak"
         },
         "echarts": {
           "status": "native",
@@ -36427,7 +36634,7 @@
               "path": "pattern"
             }
           ],
-          "note": "",
+          "note": "Not decided: no pattern identifier in the @antv/g2 5.4.8 types or lib. Pattern fills would come from the @antv/g renderer, which was not verified.",
           "verified": "unverified",
           "strength": "unknown"
         }
@@ -39975,16 +40182,20 @@
           "strength": "strong"
         },
         "plotly": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:shadow)['\"`]|(?:^|[\\s{,;])\\w*(?:shadow)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:shadow)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "shadow",
+              "hits": 267,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The shadow hits are font.shadow (a text shadow) repeated across traces. No shadow or glow on series marks. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "nivo": {
           "status": "none",
@@ -41691,21 +41902,20 @@
           "strength": "absence"
         },
         "g2": {
-          "status": "unknown",
-          "assessed": "native",
+          "status": "none",
           "tier": null,
           "apiPaths": [
-            "~symlog|Symlog"
+            "~['\"`](?:symlog)['\"`]|(?:^|[\\s{,;])\\w*(?:symlog)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:symlog)"
           ],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "symlog|Symlog"
+              "kind": "dts-absence",
+              "path": "['\"`](?:symlog)['\"`]|(?:^|[\\s{,;])\\w*(?:symlog)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:symlog)"
             }
           ],
-          "note": "",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "No symlog identifier in the @antv/g2 5.4.8 types or lib; the assessed native had no match.",
+          "verified": "dts-absence",
+          "strength": "absence"
         }
       }
     },
@@ -41816,16 +42026,20 @@
           "strength": "absence"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
           "apiPaths": [
             "~['\"`](?:sqrt)['\"`]|(?:^|[\\s{,;])\\w*(?:sqrt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:sqrt)"
           ],
-          "evidence": [],
+          "evidence": [
+            {
+              "kind": "dts-absence",
+              "path": "['\"`](?:sqrt)['\"`]|(?:^|[\\s{,;])\\w*(?:sqrt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:sqrt)"
+            }
+          ],
           "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "verified": "dts-absence",
+          "strength": "absence"
         },
         "victory": {
           "status": "native",
@@ -42939,16 +43153,20 @@
           "strength": "weak"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:point)['\"`]|(?:^|[\\s{,;])\\w*(?:point)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:point)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "point",
+              "hits": 36,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are brush, voronoi and point primitives; the scale prop takes linear, time, log or sqrt. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "visx": {
           "status": "native",
@@ -43084,28 +43302,36 @@
           "strength": "absence"
         },
         "uplot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:point)['\"`]|(?:^|[\\s{,;])\\w*(?:point)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:point)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "point",
+              "hits": 6,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are point marker and cursor point options.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:point)['\"`]|(?:^|[\\s{,;])\\w*(?:point)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:point)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "point",
+              "hits": 14,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are point marker options and Point types. The horizontal scale is time or a custom behaviour; no point scale. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "native",
@@ -43203,16 +43429,21 @@
           "strength": "absence"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "native",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:quantize)['\"`]|(?:^|[\\s{,;])\\w*(?:quantize)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:quantize)"
+            "XAxis.scale=quantize"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "XAxis.scale=quantize",
+              "loc": "recharts/types/util/types.d.ts:143"
+            }
+          ],
+          "note": "RechartsScaleType includes quantile, quantize and threshold.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "echarts": {
           "status": "native",
@@ -44417,16 +44648,21 @@
           "strength": "weak"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:zero)['\"`]|(?:^|[\\s{,;])\\w*(?:zero)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:zero)"
+            "VictoryChart.minDomain"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "VictoryChart.minDomain",
+              "loc": "victory-core/dist/victory-util/common-props.d.cts:33"
+            }
+          ],
+          "note": "By setting minDomain (or domain) to 0, as the other libraries' min-only cells are scored. The zero hits are internal helpers.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "visx": {
           "status": "native",
@@ -45177,16 +45413,21 @@
           "strength": "strong"
         },
         "visx": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "native",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:reverse)['\"`]|(?:^|[\\s{,;])\\w*(?:reverse)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:reverse)"
+            "ScaleConfig.reverse"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "ScaleConfig.reverse",
+              "loc": "@visx/scale/lib/types/BaseScaleConfig.d.ts:87"
+            }
+          ],
+          "note": "reverse on the scale config (applyReverse operator).",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "apexcharts": {
           "status": "native",
@@ -45494,16 +45735,21 @@
           "strength": "strong"
         },
         "plotly": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:padding)['\"`]|(?:^|[\\s{,;])\\w*(?:padding)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:padding)"
+            "layout.yaxis.autorangeoptions.clipmax"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "schema-path",
+              "path": "layout.yaxis.autorangeoptions.clipmax",
+              "loc": "plot-schema.json#layout.layoutAttributes.yaxis.autorangeoptions.clipmax"
+            }
+          ],
+          "note": "autorangeoptions clipmin, clipmax and include clamp or extend the automatic range. No padding fraction. The padding hits are text and slider padding. Hits not read one by one.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "nivo": {
           "status": "native",
@@ -45674,16 +45920,21 @@
           "strength": "strong"
         },
         "uplot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "native",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:padding)['\"`]|(?:^|[\\s{,;])\\w*(?:padding)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:padding)"
+            "Scale.Range.Limit.pad"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "Scale.Range.Limit.pad",
+              "loc": "uplot/dist/uPlot.d.ts:248"
+            }
+          ],
+          "note": "Range limit config has pad, soft and mode for space beyond the data extent. The padding hits themselves are plot padding.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "lightweight": {
           "status": "native",
@@ -45974,16 +46225,20 @@
           "strength": "absence"
         },
         "plot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:secondary)['\"`]|(?:^|[\\s{,;])\\w*(?:secondary)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:secondary)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "secondary",
+              "hits": 8,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "one y scale per plot (facets instead)",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits describe the x2 and y2 position channels. A plot has one y scale.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "vegalite": {
           "status": "native",
@@ -46178,28 +46433,36 @@
           "strength": "strong"
         },
         "chartjs": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:interpolat)['\"`]|(?:^|[\\s{,;])\\w*(?:interpolat)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:interpolat)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "interpolat",
+              "hits": 6,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are point and line interpolation helpers.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:interpolat)['\"`]|(?:^|[\\s{,;])\\w*(?:interpolat)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:interpolat)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "interpolat",
+              "hits": 27,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are animation interpolators. The sequential entry in RechartsScaleType is an axis scale; there is no colour scale. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "echarts": {
           "status": "native",
@@ -46271,16 +46534,20 @@
           "strength": "weak"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:interpolat)['\"`]|(?:^|[\\s{,;])\\w*(?:interpolat)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:interpolat)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "interpolat",
+              "hits": 7,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the line interpolation prop.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "visx": {
           "status": "native",
@@ -47564,16 +47831,20 @@
           "strength": "strong"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:title)['\"`]|(?:^|[\\s{,;])\\w*(?:title)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:title)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "title",
+              "hits": 4,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "no axis titles",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The title hits are price-line and series titles in doc comments. Price and time scales have no title option.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "native",
@@ -50313,21 +50584,21 @@
           "strength": "absence"
         },
         "g2": {
-          "status": "unknown",
-          "assessed": "native",
+          "status": "native",
           "tier": null,
           "apiPaths": [
             "~labelAutoHide|labelAutoRotate"
           ],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "labelAutoHide|labelAutoRotate"
+              "kind": "dts-grep",
+              "path": "labelAutoHide|labelAutoRotate",
+              "loc": "@antv/g2/lib/component/axis.js:162"
             }
           ],
-          "note": "",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "Axis style options labelAutoHide and labelAutoRotate, read in lib/component/axis.js (not declared in the types).",
+          "verified": "dts-grep",
+          "strength": "weak"
         }
       }
     },
@@ -50638,16 +50909,20 @@
           "strength": "absence"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:wrap)['\"`]|(?:^|[\\s{,;])\\w*(?:wrap)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:wrap)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "wrap",
+              "hits": 2,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Both hits are primitive wrapper interfaces.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "native",
@@ -50684,21 +50959,21 @@
           "strength": "absence"
         },
         "g2": {
-          "status": "unknown",
-          "assessed": "native",
+          "status": "native",
           "tier": null,
           "apiPaths": [
             "~labelAutoEllipsis|labelAutoWrap"
           ],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "labelAutoEllipsis|labelAutoWrap"
+              "kind": "dts-grep",
+              "path": "labelAutoEllipsis|labelAutoWrap",
+              "loc": "@antv/g2/lib/component/axis.js:162"
             }
           ],
-          "note": "",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "Axis style options labelAutoEllipsis and labelAutoWrap, read in lib/component/axis.js (not declared in the types).",
+          "verified": "dts-grep",
+          "strength": "weak"
         }
       }
     },
@@ -51130,21 +51405,20 @@
           "strength": "strong"
         },
         "chartjs": {
-          "status": "unknown",
-          "assessed": "native",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~minor"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "minor"
+              "kind": "probe-review",
+              "probe": "minor",
+              "hits": 1,
+              "reviewed": "all"
             }
           ],
-          "note": "ticks.minor (Chart.js 4)",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "The one hit is a comment in the time scale. Tick options have major only; the assessed ticks.minor is not in 4.6.2.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "recharts": {
           "status": "none",
@@ -51243,28 +51517,36 @@
           "strength": "absence"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:minor)['\"`]|(?:^|[\\s{,;])\\w*(?:minor)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:minor)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "minor",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is a box-plot whisker prop.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "visx": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:minor)['\"`]|(?:^|[\\s{,;])\\w*(?:minor)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:minor)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "minor",
+              "hits": 2,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Both hits are Graticule minor-line options for maps.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "apexcharts": {
           "status": "none",
@@ -53187,16 +53469,20 @@
           "strength": "absence"
         },
         "plot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:breaks)['\"`]|(?:^|[\\s{,;])\\w*(?:breaks)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:breaks)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "breaks",
+              "hits": 2,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Both hits are about line breaks in text marks.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "vegalite": {
           "status": "none",
@@ -53231,13 +53517,21 @@
           "strength": "absence"
         },
         "amcharts": {
-          "status": "unknown",
+          "status": "native",
           "tier": null,
-          "apiPaths": [],
-          "evidence": [],
-          "note": "",
-          "verified": "unverified",
-          "strength": "unknown"
+          "apiPaths": [
+            "GaplessDateAxis"
+          ],
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "GaplessDateAxis",
+              "loc": "@amcharts/amcharts5/.internal/charts/xy/axes/GaplessDateAxis.d.ts:25"
+            }
+          ],
+          "note": "GaplessDateAxis removes empty dates such as weekends, scored like the Lightweight Charts business-day scale. No break ranges on value axes.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "googlecharts": {
           "status": "none",
@@ -54029,28 +54323,36 @@
           "strength": "strong"
         },
         "uplot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:offset)['\"`]|(?:^|[\\s{,;])\\w*(?:offset)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:offset)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "offset",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is a parameter of the ValToPos callback type.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:offset)['\"`]|(?:^|[\\s{,;])\\w*(?:offset)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:offset)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "offset",
+              "hits": 2,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Both hits are the time-scale rightOffset margin.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "native",
@@ -54825,16 +55127,20 @@
           "strength": "strong"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:position)['\"`]|(?:^|[\\s{,;])\\w*(?:position)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:position)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "position",
+              "hits": 11,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "No legend. Hits are marker positions and crosshair positions.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "native",
@@ -55285,16 +55591,20 @@
           "strength": "strong"
         },
         "chartjs": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:live)['\"`]|(?:^|[\\s{,;])\\w*(?:live)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:live)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "live",
+              "hits": 2,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Both hits are the word lives in a comment.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "recharts": {
           "status": "partial",
@@ -57233,20 +57543,21 @@
           "strength": "strong"
         },
         "plotly": {
-          "status": "unknown",
-          "assessed": "native",
+          "status": "native",
           "tier": null,
           "apiPaths": [
             "layout.hovermode=x unified"
           ],
           "evidence": [
             {
-              "kind": "api"
+              "kind": "schema-path",
+              "path": "layout.hovermode=x unified",
+              "loc": "plot-schema.json#layout.layoutAttributes.hovermode"
             }
           ],
-          "note": "",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "hovermode x unified or y unified against closest.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "nivo": {
           "status": "native",
@@ -58506,16 +58817,18 @@
           "strength": "weak"
         },
         "vegalite": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "plugin",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:content)['\"`]|(?:^|[\\s{,;])\\w*(?:content)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:content)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "npm",
+              "path": "vega-tooltip"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Custom HTML through a vega-tooltip handler (formatTooltip), which vega-embed installs. The spec itself only chooses tooltip content (encoding or data).",
+          "verified": "npm",
+          "strength": "weak"
         },
         "agcharts": {
           "status": "native",
@@ -58771,28 +59084,37 @@
           "strength": "strong"
         },
         "plotly": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:position)['\"`]|(?:^|[\\s{,;])\\w*(?:position)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:position)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "position",
+              "hits": 16,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are image, legend and colour-bar position attributes. Hover labels follow the point; no placement option.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:position)['\"`]|(?:^|[\\s{,;])\\w*(?:position)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:position)"
+            "Tree.nodeTooltipPosition"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "Tree.nodeTooltipPosition",
+              "loc": "@nivo/tree/dist/types/types.d.ts:8"
+            }
+          ],
+          "note": "Tree only (fixed or cursor, with an anchor). Other charts follow the cursor with no option. Hits not read one by one.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "victory": {
           "status": "native",
@@ -58891,16 +59213,18 @@
           "strength": "weak"
         },
         "vegalite": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "plugin",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:position)['\"`]|(?:^|[\\s{,;])\\w*(?:position)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:position)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "npm",
+              "path": "vega-tooltip"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "vega-tooltip options: offsetX, offsetY, anchor (cursor or mark) and position (vega-tooltip 1.1.0 types read from unpkg on 2026-11-28). Nothing in the spec.",
+          "verified": "npm",
+          "strength": "weak"
         },
         "agcharts": {
           "status": "native",
@@ -58954,28 +59278,36 @@
           "strength": "weak"
         },
         "uplot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:position)['\"`]|(?:^|[\\s{,;])\\w*(?:position)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:position)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "position",
+              "hits": 4,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "No built-in tooltip. Hits are cursor position comments and methods.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:position)['\"`]|(?:^|[\\s{,;])\\w*(?:position)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:position)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "position",
+              "hits": 11,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "No built-in tooltip. Hits are marker positions and crosshair positions.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "native",
@@ -59383,7 +59715,7 @@
               "path": "touch"
             }
           ],
-          "note": "",
+          "note": "Not decided: touch appears only in a slider comment in @antv/g2 5.4.8. Pointer handling is in the @antv/g renderer and was not verified.",
           "verified": "unverified",
           "strength": "unknown"
         }
@@ -61752,16 +62084,21 @@
           "strength": "weak"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "native",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:labelPosition)['\"`]|(?:^|[\\s{,;])\\w*(?:labelPosition)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:labelPosition)"
+            "AnnotationSpec.noteX"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "AnnotationSpec.noteX",
+              "loc": "@nivo/annotations/dist/types/types.d.ts:40"
+            }
+          ],
+          "note": "noteX, noteY and noteTextOffset place an annotation's note. The labelPosition hits are bar and sankey data labels.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "victory": {
           "status": "manual",
@@ -62275,16 +62612,20 @@
           "strength": "strong"
         },
         "uplot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:dash)['\"`]|(?:^|[\\s{,;])\\w*(?:dash)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:dash)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "dash",
+              "hits": 5,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "No annotations. Hits are series and legend dash options.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "lightweight": {
           "status": "native",
@@ -62409,16 +62750,21 @@
           "strength": "absence"
         },
         "echarts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:draggable)['\"`]|(?:^|[\\s{,;])\\w*(?:draggable)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:draggable)"
+            "~draggable"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-grep",
+              "path": "draggable",
+              "loc": "echarts/types/dist/echarts.d.ts:1274"
+            }
+          ],
+          "note": "Elements of the graphic component can be made draggable. markLine and markPoint cannot, and there are no drawing tools. Hits not read one by one.",
+          "verified": "dts-grep",
+          "strength": "weak"
         },
         "highcharts": {
           "status": "native",
@@ -62816,28 +63162,36 @@
           "strength": "absence"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:average)['\"`]|(?:^|[\\s{,;])\\w*(?:average)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:average)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "average",
+              "hits": 2,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are a bullet helper and a sample data set.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
           "apiPaths": [
             "~['\"`](?:average)['\"`]|(?:^|[\\s{,;])\\w*(?:average)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:average)"
           ],
-          "evidence": [],
+          "evidence": [
+            {
+              "kind": "dts-absence",
+              "path": "['\"`](?:average)['\"`]|(?:^|[\\s{,;])\\w*(?:average)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:average)"
+            }
+          ],
           "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "verified": "dts-absence",
+          "strength": "absence"
         },
         "visx": {
           "status": "none",
@@ -63726,28 +64080,36 @@
           "strength": "strong"
         },
         "uplot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:position)['\"`]|(?:^|[\\s{,;])\\w*(?:position)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:position)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "position",
+              "hits": 4,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "No data labels. Hits are cursor position comments and methods.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:position)['\"`]|(?:^|[\\s{,;])\\w*(?:position)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:position)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "position",
+              "hits": 11,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are series-marker positions (aboveBar, belowBar, inBar), which are scored as annotations, and crosshair positions.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "native",
@@ -64093,28 +64455,36 @@
           "strength": "weak"
         },
         "uplot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:formatter)['\"`]|(?:^|[\\s{,;])\\w*(?:formatter)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:formatter)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "formatter",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "No data labels. The one hit is the date formatter factory for axes.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:formatter)['\"`]|(?:^|[\\s{,;])\\w*(?:formatter)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:formatter)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "formatter",
+              "hits": 18,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are price and time formatters for the scales and crosshair; there are no data labels. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "native",
@@ -64305,16 +64675,20 @@
           "strength": "strong"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:overlap)['\"`]|(?:^|[\\s{,;])\\w*(?:overlap)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:overlap)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "overlap",
+              "hits": 5,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are VictoryAxis fixLabelOverlap, which thins axis tick labels and is scored there. Data labels have no overlap handling.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "visx": {
           "status": "none",
@@ -66092,16 +66466,20 @@
           "strength": "absence"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:select)['\"`]|(?:^|[\\s{,;])\\w*(?:select)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:select)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "select",
+              "hits": 237,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are Redux state selectors. No selection state on points or series. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "echarts": {
           "status": "native",
@@ -66162,16 +66540,20 @@
           "strength": "strong"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:select)['\"`]|(?:^|[\\s{,;])\\w*(?:select)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:select)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "select",
+              "hits": 4,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are chord hover-state hooks (useChordSelection); nothing persists a selection.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
           "status": "native",
@@ -66525,16 +66907,21 @@
           "strength": "strong"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:zoom)['\"`]|(?:^|[\\s{,;])\\w*(?:zoom)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:zoom)"
+            "CirclePacking.zoomedId"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "CirclePacking.zoomedId",
+              "loc": "@nivo/circle-packing/dist/types/types.d.ts:60"
+            }
+          ],
+          "note": "Zoom into a node on circle packing and icicle only. No axis zoom on cartesian charts.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "victory": {
           "status": "native",
@@ -66819,16 +67206,20 @@
           "strength": "weak"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:pan)['\"`]|(?:^|[\\s{,;])\\w*(?:pan)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:pan)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "pan",
+              "hits": 82,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are substrings (colorPanel, Panorama, the Brush preview). No pan gesture. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "echarts": {
           "status": "native",
@@ -66883,16 +67274,20 @@
           "strength": "strong"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:pan)['\"`]|(?:^|[\\s{,;])\\w*(?:pan)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:pan)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "pan",
+              "hits": 33,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are substrings (skipAngle, span). Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
           "status": "native",
@@ -68736,21 +69131,21 @@
           "strength": "strong"
         },
         "visx": {
-          "status": "unknown",
-          "assessed": "native",
+          "status": "native",
           "tier": null,
           "apiPaths": [
-            "~onTransform"
+            "Brush.onChange"
           ],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "onTransform"
+              "kind": "dts-path",
+              "path": "Brush.onChange",
+              "loc": "@visx/brush/lib/Brush.d.ts:19"
             }
           ],
-          "note": "",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "Brush onChange and onBrushEnd report the selected bounds. The assessed onTransform does not exist in 4.0.0.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "apexcharts": {
           "status": "native",
@@ -69976,16 +70371,21 @@
           "strength": "absence"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:animation)['\"`]|(?:^|[\\s{,;])\\w*(?:animation)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:animation)"
+            "LineStyleOptions.lastPriceAnimation"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "LineStyleOptions.lastPriceAnimation",
+              "loc": "lightweight-charts/dist/typings.d.ts:531"
+            }
+          ],
+          "note": "Only the last-price marker animation can be switched (LastPriceAnimationMode). Series do not animate.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "muix": {
           "status": "native",
@@ -70279,16 +70679,21 @@
           "strength": "absence"
         },
         "vegalite": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:duration)['\"`]|(?:^|[\\s{,;])\\w*(?:duration)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:duration)"
+            "Scale.animationDuration"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "Scale.animationDuration",
+              "loc": "vega-lite/build/scale.d.ts:287"
+            }
+          ],
+          "note": "Duration of time-encoding animation only. No easing option.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "agcharts": {
           "status": "native",
@@ -70358,16 +70763,20 @@
           "strength": "absence"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:duration)['\"`]|(?:^|[\\s{,;])\\w*(?:duration)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:duration)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "duration",
+              "hits": 3,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are updateVisibilityDuration for up/down markers.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "none",
@@ -70698,28 +71107,36 @@
           "strength": "weak"
         },
         "uplot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:update)['\"`]|(?:^|[\\s{,;])\\w*(?:update)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:update)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "update",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is a comment on a cursor hook. uPlot does not animate.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:update)['\"`]|(?:^|[\\s{,;])\\w*(?:update)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:update)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "update",
+              "hits": 19,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are update() methods and update markers; data updates are not animated. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "partial",
@@ -70814,16 +71231,21 @@
           "strength": "absence"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "native",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:reduced)['\"`]|(?:^|[\\s{,;])\\w*(?:reduced)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:reduced)"
+            "Line.isAnimationActive=auto"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "Line.isAnimationActive=auto",
+              "loc": "recharts/types/cartesian/Line.d.ts:170"
+            }
+          ],
+          "note": "isAnimationActive: auto follows prefers-reduced-motion (doc comment in Line.d.ts).",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "echarts": {
           "status": "none",
@@ -70875,21 +71297,20 @@
           "strength": "absence"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "native",
+          "status": "none",
           "tier": null,
           "apiPaths": [
-            "~reduceMotion|reducedMotion"
+            "~['\"`](?:reduced)['\"`]|(?:^|[\\s{,;])\\w*(?:reduced)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:reduced)"
           ],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "reduceMotion|reducedMotion"
+              "kind": "dts-absence",
+              "path": "['\"`](?:reduced)['\"`]|(?:^|[\\s{,;])\\w*(?:reduced)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:reduced)"
             }
           ],
-          "note": "",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "No reduced-motion identifier in any @nivo/* 0.99.0 types or bundles; the animate prop is set by hand.",
+          "verified": "dts-absence",
+          "strength": "absence"
         },
         "victory": {
           "status": "none",
@@ -71193,21 +71614,20 @@
           "strength": "strong"
         },
         "highcharts": {
-          "status": "unknown",
-          "assessed": "native",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~motion"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "motion"
+              "kind": "probe-review",
+              "probe": "frames",
+              "hits": 2,
+              "reviewed": "all"
             }
           ],
-          "note": "motion module (plotOptions.series.sonification separate)",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "Both hits are 3D frame options. The assessed Motion plugin is not in highcharts 13.1.1 and highcharts-motion is not on npm (checked 2026-11-28).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "plotly": {
           "status": "native",
@@ -71904,16 +72324,20 @@
           "strength": "strong"
         },
         "echarts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:aspectRatio)['\"`]|(?:^|[\\s{,;])\\w*(?:aspectRatio)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:aspectRatio)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "aspectRatio",
+              "hits": 6,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are minAspectRatio and maxAspectRatio in media queries, which are scored as breakpoints; no aspect-ratio sizing.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "highcharts": {
           "status": "partial",
@@ -71933,16 +72357,20 @@
           "strength": "strong"
         },
         "plotly": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:aspectRatio)['\"`]|(?:^|[\\s{,;])\\w*(?:aspectRatio)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:aspectRatio)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "aspectRatio",
+              "hits": 2,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Both hits are the 3D scene aspectratio. No chart-level aspect-ratio sizing.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "nivo": {
           "status": "none",
@@ -72297,16 +72725,20 @@
           "strength": "absence"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
           "apiPaths": [
             "~['\"`](?:rules)['\"`]|(?:^|[\\s{,;])\\w*(?:rules)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:rules)"
           ],
-          "evidence": [],
+          "evidence": [
+            {
+              "kind": "dts-absence",
+              "path": "['\"`](?:rules)['\"`]|(?:^|[\\s{,;])\\w*(?:rules)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:rules)"
+            }
+          ],
           "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "verified": "dts-absence",
+          "strength": "absence"
         },
         "victory": {
           "status": "none",
@@ -72374,16 +72806,20 @@
           "strength": "absence"
         },
         "plot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:rules)['\"`]|(?:^|[\\s{,;])\\w*(?:rules)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:rules)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "rules",
+              "hits": 3,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are crosshair rule styles.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "vegalite": {
           "status": "none",
@@ -72850,16 +73286,20 @@
           "strength": "strong"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:margin)['\"`]|(?:^|[\\s{,;])\\w*(?:margin)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:margin)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "margin",
+              "hits": 6,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are autoscale and price-scale margins, which pad the value range inside the pane, not the layout around it.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "native",
@@ -72963,16 +73403,20 @@
           "strength": "weak"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:title)['\"`]|(?:^|[\\s{,;])\\w*(?:title)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:title)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "title",
+              "hits": 5,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "render your own heading",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "title on Surface and Sankey is the SVG accessible title, not visible title text.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "echarts": {
           "status": "native",
@@ -73046,16 +73490,20 @@
           "strength": "strong"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:title)['\"`]|(?:^|[\\s{,;])\\w*(?:title)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:title)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "title",
+              "hits": 33,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are legend and axis titles. No chart title prop. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
           "status": "partial",
@@ -73075,16 +73523,20 @@
           "strength": "strong"
         },
         "visx": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:title)['\"`]|(?:^|[\\s{,;])\\w*(?:title)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:title)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "title",
+              "hits": 9,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are annotation Label title and subtitle. No chart title component. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "apexcharts": {
           "status": "native",
@@ -73234,16 +73686,20 @@
           "strength": "strong"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:title)['\"`]|(?:^|[\\s{,;])\\w*(?:title)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:title)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "title",
+              "hits": 4,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The title hits are price-line and series titles in doc comments. No chart title option.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "none",
@@ -74142,16 +74598,20 @@
           "strength": "absence"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:concat)['\"`]|(?:^|[\\s{,;])\\w*(?:concat)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:concat)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "concat",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is a method in the bundled Immutable.js types.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "visx": {
           "status": "none",
@@ -74497,16 +74957,20 @@
           "strength": "strong"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:coordinate)['\"`]|(?:^|[\\s{,;])\\w*(?:coordinate)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:coordinate)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "coordinate",
+              "hits": 7,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are geometry coordinates in calendar and geo types.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
           "status": "native",
@@ -74680,16 +75144,20 @@
           "strength": "absence"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:coordinate)['\"`]|(?:^|[\\s{,;])\\w*(?:coordinate)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:coordinate)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "coordinate",
+              "hits": 13,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are price and time coordinate conversion methods.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "native",
@@ -75137,16 +75605,21 @@
           "strength": "absence"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "native",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:theme)['\"`]|(?:^|[\\s{,;])\\w*(?:theme)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:theme)"
+            "lightTheme"
           ],
-          "evidence": [],
-          "note": "style via props/CSS",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "lightTheme",
+              "loc": "recharts/types/theme/lightTheme.d.ts:40"
+            }
+          ],
+          "note": "lightTheme, darkTheme, autoTheme and emptyTheme through RechartsThemeProvider (3.11).",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "echarts": {
           "status": "native",
@@ -75503,21 +75976,21 @@
           "strength": "weak"
         },
         "recharts": {
-          "status": "manual",
+          "status": "native",
           "tier": null,
           "apiPaths": [
-            "Customized"
+            "darkTheme"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Customized",
-              "loc": "recharts/types/component/Customized.d.ts:30"
+              "path": "darkTheme",
+              "loc": "recharts/types/theme/darkTheme.d.ts:38"
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
-          "strength": "weak"
+          "note": "darkTheme through RechartsThemeProvider (3.11).",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "echarts": {
           "status": "native",
@@ -75865,21 +76338,21 @@
           "strength": "absence"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "partial",
+          "status": "native",
           "tier": null,
           "apiPaths": [
-            "~currentColor"
+            "autoTheme"
           ],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "currentColor"
+              "kind": "dts-path",
+              "path": "autoTheme",
+              "loc": "recharts/types/theme/autoTheme.d.ts:48"
             }
           ],
-          "note": "CSS-styled SVG can follow page",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "autoTheme uses CSS light-dark() values and follows color-scheme with no re-render (3.11).",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "echarts": {
           "status": "none",
@@ -77351,16 +77824,21 @@
           "strength": "weak"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:background)['\"`]|(?:^|[\\s{,;])\\w*(?:background)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:background)"
+            "CartesianGrid.fill"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "CartesianGrid.fill",
+              "loc": "recharts/types/cartesian/CartesianGrid.d.ts:99"
+            }
+          ],
+          "note": "The plot area through CartesianGrid fill. The built-in themes do not paint a chart background. Hits not read one by one.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "echarts": {
           "status": "native",
@@ -78470,16 +78948,20 @@
           "strength": "absence"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:aria.label)['\"`]|(?:^|[\\s{,;])\\w*(?:aria.label)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:aria.label)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "aria.label",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is the list of SVG attribute names.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "echarts": {
           "status": "native",
@@ -78532,28 +79014,36 @@
           "strength": "absence"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:aria.label)['\"`]|(?:^|[\\s{,;])\\w*(?:aria.label)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:aria.label)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "aria.label",
+              "hits": 25,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are ariaLabel props that the caller fills in; nothing generates a description. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:aria.label)['\"`]|(?:^|[\\s{,;])\\w*(?:aria.label)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:aria.label)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "aria.label",
+              "hits": 3,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are aria-label props that the caller fills in.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "visx": {
           "status": "none",
@@ -78653,16 +79143,20 @@
           "strength": "weak"
         },
         "amcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:aria.label)['\"`]|(?:^|[\\s{,;])\\w*(?:aria.label)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:aria.label)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "aria.label",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is a comment on Label; aria labels are templates the caller writes.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "googlecharts": {
           "status": "none",
@@ -79821,7 +80315,7 @@
               "path": "pattern"
             }
           ],
-          "note": "",
+          "note": "Not decided: no pattern identifier in the @antv/g2 5.4.8 types or lib. Pattern fills would come from the @antv/g renderer, which was not verified.",
           "verified": "unverified",
           "strength": "unknown"
         }
@@ -79934,13 +80428,20 @@
           "strength": "absence"
         },
         "nivo": {
-          "status": "unknown",
+          "status": "none",
           "tier": null,
-          "apiPaths": [],
-          "evidence": [],
-          "note": "",
-          "verified": "unverified",
-          "strength": "unknown"
+          "apiPaths": [
+            "~['\"`](?:highContrast)['\"`]|(?:^|[\\s{,;])\\w*(?:highContrast)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:highContrast)"
+          ],
+          "evidence": [
+            {
+              "kind": "dts-absence",
+              "path": "['\"`](?:highContrast)['\"`]|(?:^|[\\s{,;])\\w*(?:highContrast)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:highContrast)"
+            }
+          ],
+          "note": "Colour schemes are the d3 sets; none is labelled accessible or high-contrast.",
+          "verified": "dts-absence",
+          "strength": "absence"
         },
         "victory": {
           "status": "none",
@@ -81120,16 +81621,20 @@
           "strength": "absence"
         },
         "amcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:svg)['\"`]|(?:^|[\\s{,;])\\w*(?:svg)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:svg)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "svg",
+              "hits": 78,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "canvas",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Canvas renderer. Hits are SVG path strings used as shapes and the SVG export format. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "googlecharts": {
           "status": "native",
@@ -81271,16 +81776,20 @@
           "strength": "weak"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:canvas)['\"`]|(?:^|[\\s{,;])\\w*(?:canvas)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:canvas)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "canvas",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is a comment. SVG only.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "echarts": {
           "status": "native",
@@ -81356,28 +81865,37 @@
           "strength": "strong"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:canvas)['\"`]|(?:^|[\\s{,;])\\w*(?:canvas)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:canvas)"
+            "CanvasGroup"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "CanvasGroup",
+              "loc": "victory-canvas/dist/canvas-group.d.cts:10"
+            }
+          ],
+          "note": "victory-canvas primitives (CanvasGroup with CanvasBar, CanvasCurve, CanvasPoint) for bar, line and scatter only. SVG is the default.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "visx": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:canvas)['\"`]|(?:^|[\\s{,;])\\w*(?:canvas)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:canvas)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "canvas",
+              "hits": 5,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are comments in EditableAnnotation. SVG components only.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "apexcharts": {
           "status": "native",
@@ -81812,16 +82330,20 @@
           "strength": "absence"
         },
         "amcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:webgl)['\"`]|(?:^|[\\s{,;])\\w*(?:webgl)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:webgl)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "webgl",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is an internal flag: MapRasterSeries reprojects raster images with WebGL2 where available. There is no WebGL renderer option.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "googlecharts": {
           "status": "none",
@@ -81946,20 +82468,18 @@
           "strength": "weak"
         },
         "chartjs": {
-          "status": "unknown",
-          "assessed": "partial",
+          "status": "plugin",
           "tier": null,
-          "apiPaths": [
-            "x:pkg:chartjs-node-canvas"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "api"
+              "kind": "npm",
+              "path": "chartjs-node-canvas"
             }
           ],
-          "note": "needs node-canvas",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "Community package that renders through node-canvas. Chart.js itself needs a canvas.",
+          "verified": "npm",
+          "strength": "weak"
         },
         "recharts": {
           "status": "partial",
@@ -82156,16 +82676,20 @@
           "strength": "weak"
         },
         "amcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:ssr)['\"`]|(?:^|[\\s{,;])\\w*(?:ssr)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:ssr)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "ssr",
+              "hits": 4,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are substrings (progressRectangle).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "googlecharts": {
           "status": "none",
@@ -82320,21 +82844,21 @@
           "strength": "strong"
         },
         "echarts": {
-          "status": "unknown",
-          "assessed": "native",
+          "status": "native",
           "tier": null,
           "apiPaths": [
-            "~hydrate"
+            "hydrate"
           ],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "hydrate"
+              "kind": "dts-path",
+              "path": "hydrate",
+              "loc": "echarts/ssr/client/types/index.d.ts:17"
             }
           ],
-          "note": "SSR + lightweight client runtime (echarts 5.5+)",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "hydrate() from echarts/ssr/client adds interaction to a server-rendered SVG.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "highcharts": {
           "status": "none",
@@ -83256,21 +83780,21 @@
           "strength": "weak"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "native",
+          "status": "native",
           "tier": null,
           "apiPaths": [
-            "~devicePixelRatio"
+            "~fancy-canvas"
           ],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "devicePixelRatio"
+              "kind": "dts-grep",
+              "path": "fancy-canvas",
+              "loc": "lightweight-charts/package.json:51"
             }
           ],
-          "note": "",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "The canvas is sized for the device pixel ratio by the fancy-canvas dependency. No option to set; the types do not mention it.",
+          "verified": "dts-grep",
+          "strength": "weak"
         },
         "muix": {
           "status": "partial",
@@ -83319,7 +83843,7 @@
               "path": "devicePixelRatio"
             }
           ],
-          "note": "",
+          "note": "Not decided: devicePixelRatio does not appear in @antv/g2 5.4.8. The canvas is created by @antv/g-canvas, which was not verified.",
           "verified": "unverified",
           "strength": "unknown"
         }
@@ -84450,16 +84974,20 @@
           "strength": "weak"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
           "apiPaths": [
             "~['\"`](?:angular)['\"`]|(?:^|[\\s{,;])\\w*(?:angular)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:angular)"
           ],
-          "evidence": [],
+          "evidence": [
+            {
+              "kind": "dts-absence",
+              "path": "['\"`](?:angular)['\"`]|(?:^|[\\s{,;])\\w*(?:angular)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:angular)"
+            }
+          ],
           "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "verified": "dts-absence",
+          "strength": "absence"
         },
         "victory": {
           "status": "none",
@@ -84478,16 +85006,20 @@
           "strength": "absence"
         },
         "visx": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
           "apiPaths": [
             "~['\"`](?:angular)['\"`]|(?:^|[\\s{,;])\\w*(?:angular)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:angular)"
           ],
-          "evidence": [],
+          "evidence": [
+            {
+              "kind": "dts-absence",
+              "path": "['\"`](?:angular)['\"`]|(?:^|[\\s{,;])\\w*(?:angular)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:angular)"
+            }
+          ],
           "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "verified": "dts-absence",
+          "strength": "absence"
         },
         "apexcharts": {
           "status": "plugin",
@@ -85460,19 +85992,18 @@
           "strength": "weak"
         },
         "highcharts": {
-          "status": "unknown",
-          "assessed": "plugin",
+          "status": "plugin",
           "tier": null,
           "apiPaths": [],
           "evidence": [
             {
-              "kind": "npm-miss",
-              "path": "@highcharts/react-native"
+              "kind": "npm",
+              "path": "@highcharts/highcharts-react-native"
             }
           ],
-          "note": "",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "Official wrapper, marked deprecated on npm (\"no longer actively maintained\"); last publish 2021-04. The assessed @highcharts/react-native does not exist.",
+          "verified": "npm",
+          "strength": "weak"
         },
         "plotly": {
           "status": "none",
@@ -85940,7 +86471,7 @@
               "path": "mcp-vegalite-server"
             }
           ],
-          "note": "community",
+          "note": "Not decided: the assessed mcp-vegalite-server is not on npm, an npm search for vega-lite mcp returned no MCP server, and three likely PyPI names returned 404 (2026-11-28). A GitHub-only community server may exist.",
           "verified": "unverified",
           "strength": "unknown"
         },
@@ -87539,21 +88070,20 @@
           "strength": "absence"
         },
         "g2": {
-          "status": "unknown",
-          "assessed": "native",
+          "status": "none",
           "tier": null,
           "apiPaths": [
-            "~locale"
+            "~['\"`](?:locale)['\"`]|(?:^|[\\s{,;])\\w*(?:locale)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:locale)"
           ],
           "evidence": [
             {
-              "kind": "grep-miss",
-              "path": "locale"
+              "kind": "dts-absence",
+              "path": "['\"`](?:locale)['\"`]|(?:^|[\\s{,;])\\w*(?:locale)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:locale)"
             }
           ],
-          "note": "",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "No locale identifier in the @antv/g2 5.4.8 types; lib uses only localeCompare for sorting. The assessed native had no match.",
+          "verified": "dts-absence",
+          "strength": "absence"
         }
       }
     },
@@ -87617,16 +88147,20 @@
           "strength": "weak"
         },
         "echarts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:rtl)['\"`]|(?:^|[\\s{,;])\\w*(?:rtl)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:rtl)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "rtl",
+              "hits": 5,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are substrings (_startLoop, startLocator).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "highcharts": {
           "status": "native",
@@ -87662,28 +88196,36 @@
           "strength": "absence"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:rtl)['\"`]|(?:^|[\\s{,;])\\w*(?:rtl)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:rtl)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "rtl",
+              "hits": 10,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are substrings (startLabel).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:rtl)['\"`]|(?:^|[\\s{,;])\\w*(?:rtl)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:rtl)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "rtl",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is a substring (convertLengthToPixels).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "visx": {
           "status": "none",
@@ -87750,16 +88292,20 @@
           "strength": "absence"
         },
         "vegalite": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:rtl)['\"`]|(?:^|[\\s{,;])\\w*(?:rtl)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:rtl)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "rtl",
+              "hits": 3,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are substrings (supportLegend, partLayerMixins).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "agcharts": {
           "status": "none",
@@ -87828,16 +88374,20 @@
           "strength": "absence"
         },
         "lightweight": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:rtl)['\"`]|(?:^|[\\s{,;])\\w*(?:rtl)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:rtl)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "rtl",
+              "hits": 3,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are substrings (vertLine, vertLines).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "muix": {
           "status": "native",
@@ -88583,7 +89133,7 @@
               "path": "toDataURL|downloadImage"
             }
           ],
-          "note": "",
+          "note": "Not decided: no export method in @antv/g2 5.4.8 (toDataURL appears only inside the heatmap shape). A PNG can be read from the underlying canvas, which was not scored.",
           "verified": "unverified",
           "strength": "unknown"
         }
@@ -88665,20 +89215,21 @@
           "strength": "weak"
         },
         "highcharts": {
-          "status": "unknown",
-          "assessed": "native",
+          "status": "plugin",
           "tier": null,
           "apiPaths": [
-            "exporting.type=image/svg+xml"
+            "~ExportingMimeTypeValue"
           ],
           "evidence": [
             {
-              "kind": "api"
+              "kind": "dts-grep",
+              "path": "ExportingMimeTypeValue",
+              "loc": "highcharts/highcharts.d.ts:549"
             }
           ],
-          "note": "exporting module",
-          "verified": "unverified",
-          "strength": "unknown"
+          "note": "exporting module (type image/svg+xml, getSVG), scored like Highcharts PNG and PDF export.",
+          "verified": "dts-grep",
+          "strength": "weak"
         },
         "plotly": {
           "status": "native",
@@ -88829,13 +89380,21 @@
           "strength": "absence"
         },
         "amcharts": {
-          "status": "unknown",
+          "status": "plugin",
           "tier": null,
-          "apiPaths": [],
-          "evidence": [],
-          "note": "",
-          "verified": "unverified",
-          "strength": "unknown"
+          "apiPaths": [
+            "~ExportingFormats"
+          ],
+          "evidence": [
+            {
+              "kind": "dts-grep",
+              "path": "ExportingFormats",
+              "loc": "@amcharts/amcharts5/.internal/plugins/exporting/Exporting.d.ts:18"
+            }
+          ],
+          "note": "ExportingFormats includes svg, in the bundled exporting plugin, scored like amCharts PNG and PDF export.",
+          "verified": "dts-grep",
+          "strength": "weak"
         },
         "googlecharts": {
           "status": "none",
@@ -89143,16 +89702,20 @@
           "strength": "absence"
         },
         "vegalite": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:csv)['\"`]|(?:^|[\\s{,;])\\w*(?:csv)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:csv)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "csv",
+              "hits": 6,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are input data formats (csv, tsv, dsv).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "agcharts": {
           "status": "none",
@@ -89269,16 +89832,20 @@
           "strength": "absence"
         },
         "g2": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:csv)['\"`]|(?:^|[\\s{,;])\\w*(?:csv)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:csv)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "csv",
+              "hits": 2,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Both hits are the fetch data format (json or csv), which is input, not export.",
+          "verified": "probe-review",
+          "strength": "absence"
         }
       }
     },
@@ -90453,16 +91020,20 @@
           "strength": "weak"
         },
         "plotly": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
           "apiPaths": [
             "~['\"`](?:custom)['\"`]|(?:^|[\\s{,;])\\w*(?:custom)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:custom)"
           ],
-          "evidence": [],
+          "evidence": [
+            {
+              "kind": "dts-absence",
+              "path": "['\"`](?:custom)['\"`]|(?:^|[\\s{,;])\\w*(?:custom)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:custom)"
+            }
+          ],
           "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "verified": "dts-absence",
+          "strength": "absence"
         },
         "nivo": {
           "status": "native",
@@ -91222,16 +91793,21 @@
           "strength": "strong"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "native",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:ctx)['\"`]|(?:^|[\\s{,;])\\w*(?:ctx)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:ctx)"
+            "VictoryCommonProps.dataComponent"
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "evidence": [
+            {
+              "kind": "dts-path",
+              "path": "VictoryCommonProps.dataComponent",
+              "loc": "victory-core/dist/victory-util/common-props.d.cts:9"
+            }
+          ],
+          "note": "A custom dataComponent receives the scale and position props, scored like Nivo layers. The types show the prop only.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "visx": {
           "status": "native",
@@ -91495,16 +92071,20 @@
           "strength": "strong"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:json)['\"`]|(?:^|[\\s{,;])\\w*(?:json)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:json)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "json",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "JSX components",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is a Redux devtools helper. Charts are JSX components.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "echarts": {
           "status": "partial",
@@ -91575,16 +92155,20 @@
           "strength": "absence"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
           "apiPaths": [
             "~['\"`](?:json)['\"`]|(?:^|[\\s{,;])\\w*(?:json)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:json)"
           ],
-          "evidence": [],
+          "evidence": [
+            {
+              "kind": "dts-absence",
+              "path": "['\"`](?:json)['\"`]|(?:^|[\\s{,;])\\w*(?:json)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:json)"
+            }
+          ],
           "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "verified": "dts-absence",
+          "strength": "absence"
         },
         "visx": {
           "status": "none",
@@ -91857,16 +92441,20 @@
           "strength": "absence"
         },
         "echarts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:schema)['\"`]|(?:^|[\\s{,;])\\w*(?:schema)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:schema)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "schema",
+              "hits": 15,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the internal SeriesDataSchema classes. No JSON Schema for the option object ships in the package.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "highcharts": {
           "status": "none",
@@ -91903,16 +92491,20 @@
           "strength": "strong"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:schema)['\"`]|(?:^|[\\s{,;])\\w*(?:schema)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:schema)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "schema",
+              "hits": 24,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are Joi validation schemas inside @nivo/static, the server rendering API; no JSON Schema is published. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
           "status": "none",
@@ -92182,16 +92774,20 @@
           "strength": "strong"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:new)['\"`]|(?:^|[\\s{,;])\\w*(?:new)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:new)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "new",
+              "hits": 4,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are a comment and animateNewValues. React components only.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "echarts": {
           "status": "native",
@@ -92245,40 +92841,52 @@
           "strength": "weak"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:new)['\"`]|(?:^|[\\s{,;])\\w*(?:new)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:new)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "new",
+              "hits": 19,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are substrings (lineWidth). React components only. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:new)['\"`]|(?:^|[\\s{,;])\\w*(?:new)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:new)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "new",
+              "hits": 17,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are component constructor signatures. React components only. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "visx": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:new)['\"`]|(?:^|[\\s{,;])\\w*(?:new)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:new)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "new",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is a ResizeObserver constructor type.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "apexcharts": {
           "status": "native",
@@ -92876,28 +93484,36 @@
           "strength": "absence"
         },
         "echarts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:dsl)['\"`]|(?:^|[\\s{,;])\\w*(?:dsl)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:dsl)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "dsl",
+              "hits": 3,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are a substring (axisExpandSlideTriggerArea).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "highcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:dsl)['\"`]|(?:^|[\\s{,;])\\w*(?:dsl)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:dsl)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "dsl",
+              "hits": 14,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are substrings (PlotBandsLabelOptions). Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "plotly": {
           "status": "none",
@@ -92916,16 +93532,20 @@
           "strength": "absence"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:dsl)['\"`]|(?:^|[\\s{,;])\\w*(?:dsl)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:dsl)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "dsl",
+              "hits": 3,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are substrings (NonMemoizedSlices).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
           "status": "none",
@@ -93040,16 +93660,20 @@
           "strength": "absence"
         },
         "amcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:dsl)['\"`]|(?:^|[\\s{,;])\\w*(?:dsl)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:dsl)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "dsl",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is a substring (backgroundSlice).",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "googlecharts": {
           "status": "none",
@@ -93133,16 +93757,20 @@
           "strength": "weak"
         },
         "g2": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:dsl)['\"`]|(?:^|[\\s{,;])\\w*(?:dsl)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:dsl)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "dsl",
+              "hits": 2,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are a venn layout helper (substring).",
+          "verified": "probe-review",
+          "strength": "absence"
         }
       }
     },
@@ -93551,28 +94179,36 @@
           "strength": "absence"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:validate)['\"`]|(?:^|[\\s{,;])\\w*(?:validate)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:validate)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "validate",
+              "hits": 8,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are an internal list of valid tooltip event types.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "echarts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:validate)['\"`]|(?:^|[\\s{,;])\\w*(?:validate)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:validate)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "validate",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "console warnings in dev builds",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is an internal task-range check. Development builds log warnings; there is no validation API.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "highcharts": {
           "status": "native",
@@ -93736,16 +94372,20 @@
           "strength": "weak"
         },
         "amcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:validate)['\"`]|(?:^|[\\s{,;])\\w*(?:validate)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:validate)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "validate",
+              "hits": 12,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are internal _invalidate methods.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "googlecharts": {
           "status": "none",
@@ -94250,16 +94890,20 @@
           "strength": "absence"
         },
         "echarts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:code)['\"`]|(?:^|[\\s{,;])\\w*(?:code)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:code)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "code",
+              "hits": 97,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are encode options and HTML encoding helpers. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "highcharts": {
           "status": "native",
@@ -94279,40 +94923,52 @@
           "strength": "weak"
         },
         "plotly": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
           "apiPaths": [
             "~['\"`](?:code)['\"`]|(?:^|[\\s{,;])\\w*(?:code)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:code)"
           ],
-          "evidence": [],
+          "evidence": [
+            {
+              "kind": "dts-absence",
+              "path": "['\"`](?:code)['\"`]|(?:^|[\\s{,;])\\w*(?:code)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:code)"
+            }
+          ],
           "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "verified": "dts-absence",
+          "strength": "absence"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:code)['\"`]|(?:^|[\\s{,;])\\w*(?:code)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:code)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "code",
+              "hits": 2,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Both hits are country-code sample data in @nivo/generators.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:code)['\"`]|(?:^|[\\s{,;])\\w*(?:code)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:code)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "code",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is hashCode() in the bundled Immutable.js types.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "visx": {
           "status": "none",
@@ -94410,16 +95066,20 @@
           "strength": "absence"
         },
         "amcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:code)['\"`]|(?:^|[\\s{,;])\\w*(?:code)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:code)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "code",
+              "hits": 16,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are encode and decode in the bundled xlsx types. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "googlecharts": {
           "status": "none",
@@ -94500,16 +95160,20 @@
           "strength": "absence"
         },
         "g2": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:code)['\"`]|(?:^|[\\s{,;])\\w*(?:code)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:code)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "code",
+              "hits": 68,
+              "reviewed": "sample"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are encode specs. Hits not read one by one.",
+          "verified": "probe-review",
+          "strength": "absence"
         }
       }
     },
@@ -94555,40 +95219,52 @@
           "strength": "absence"
         },
         "recharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:unknown)['\"`]|(?:^|[\\s{,;])\\w*(?:unknown)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:unknown)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "unknown",
+              "hits": 4,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are helpers that read SVG props from an unknown value.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "echarts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:unknown)['\"`]|(?:^|[\\s{,;])\\w*(?:unknown)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:unknown)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "unknown",
+              "hits": 8,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are TypeScript unknown types and a comment about unknown data dimensions.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "highcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:unknown)['\"`]|(?:^|[\\s{,;])\\w*(?:unknown)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:unknown)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "unknown",
+              "hits": 6,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the UnknownSeriesOptions types for custom series.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "plotly": {
           "status": "native",
@@ -94608,16 +95284,20 @@
           "strength": "weak"
         },
         "nivo": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:unknown)['\"`]|(?:^|[\\s{,;])\\w*(?:unknown)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:unknown)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "unknown",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is the geo unknownColor option.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "victory": {
           "status": "none",
@@ -94636,16 +95316,20 @@
           "strength": "absence"
         },
         "visx": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:unknown)['\"`]|(?:^|[\\s{,;])\\w*(?:unknown)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:unknown)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "unknown",
+              "hits": 5,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the scale unknown operator, which sets the output for undefined input.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "apexcharts": {
           "status": "none",
@@ -94680,16 +95364,20 @@
           "strength": "absence"
         },
         "plot": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:unknown)['\"`]|(?:^|[\\s{,;])\\w*(?:unknown)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:unknown)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "unknown",
+              "hits": 1,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "The one hit is the scale unknown option.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "vegalite": {
           "status": "native",
@@ -94726,16 +95414,20 @@
           "strength": "weak"
         },
         "amcharts": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:unknown)['\"`]|(?:^|[\\s{,;])\\w*(?:unknown)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:unknown)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "unknown",
+              "hits": 4,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the flow-node unknown field.",
+          "verified": "probe-review",
+          "strength": "absence"
         },
         "googlecharts": {
           "status": "none",
@@ -94817,16 +95509,20 @@
           "strength": "absence"
         },
         "g2": {
-          "status": "unknown",
-          "assessed": "none",
+          "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:unknown)['\"`]|(?:^|[\\s{,;])\\w*(?:unknown)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:unknown)"
+          "apiPaths": [],
+          "evidence": [
+            {
+              "kind": "probe-review",
+              "probe": "unknown",
+              "hits": 4,
+              "reviewed": "all"
+            }
           ],
-          "evidence": [],
-          "note": "",
-          "verified": "conflict",
-          "strength": "unknown"
+          "note": "Hits are the unknown value option of scales and data transforms.",
+          "verified": "probe-review",
+          "strength": "absence"
         }
       }
     },
