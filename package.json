@@ -34,6 +34,7 @@
     "visual:pack": "node --experimental-strip-types catalog/visual/pack.mjs",
     "qa:visual": "node scripts/visual-qa/run.mjs",
     "matrix:refresh": "node catalog/scripts/matrix-refresh.mjs",
+    "matrix:verify": "node catalog/scripts/matrix-verify.mjs",
     "start": "npm run preview --workspace=chartkit-web",
     "clean": "rm -rf packages/*/dist apps/web/dist apps/web/.astro node_modules"
   },
