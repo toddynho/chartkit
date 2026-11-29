@@ -72,7 +72,7 @@ export const LIBS = {
   tremor: { version: "@tremor/react", install: ["@tremor/react"], roots: ["@tremor/react"] },
   plot: { version: "@observablehq/plot", install: ["@observablehq/plot"], roots: ["@observablehq/plot"] },
   vegalite: { version: "vega-lite", install: ["vega-lite"], roots: ["vega-lite"], single: "vega-lite/build/vega-lite-schema.json", json: ["vega-lite/build/vega-lite-schema.json"] },
-  agcharts: { version: "ag-charts-community", install: ["ag-charts-community", "ag-charts-enterprise", "ag-charts-types"], roots: ["ag-charts-community", "ag-charts-enterprise", "ag-charts-types"] },
+  agcharts: { version: "ag-charts-community", install: ["ag-charts-community", "ag-charts-enterprise", "ag-charts-types"], roots: ["ag-charts-community", "ag-charts-enterprise", "ag-charts-types"], extra: ["ag-charts-core"] },
   amcharts: { version: "@amcharts/amcharts5", install: ["@amcharts/amcharts5"], roots: ["@amcharts/amcharts5"] },
   googlecharts: { version: "@types/google.visualization", install: ["@types/google.visualization"], roots: ["@types/google.visualization"] },
   uplot: { version: "uplot", install: ["uplot"], roots: ["uplot"], single: "uplot/dist/uPlot.d.ts" },
@@ -606,7 +606,7 @@ function resolveSchema(schema, path) {
   return undefined;
 }
 
-function probeHits(corpus, libId, probe, limit = 6) {
+export function probeHits(corpus, libId, probe, limit = 6) {
   const lib = LIBS[libId];
   const source = absenceRegex(probe);
   const hits = [];
