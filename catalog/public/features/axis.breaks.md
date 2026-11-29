@@ -66,17 +66,17 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | none | — | dts-absence (absence) | — |
 | ApexCharts | none | — | dts-absence (absence) | — |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | unknown | — | conflict (unknown) | — |
+| Observable Plot | none | — | probe-review (absence) | — Both hits are about line breaks in text marks. |
 | Vega-Lite | none | — | dts-absence (absence) | — |
 | AG Charts | none | — | dts-absence (absence) | — |
-| amCharts 5 | unknown | — | unverified (unknown) | — |
+| amCharts 5 | native | GaplessDateAxis | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/axes/GaplessDateAxis.d.ts:25 GaplessDateAxis removes empty dates such as weekends, scored like the Lightweight Charts business-day scale. No break ranges on value axes. |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
-| TradingView Lightweight Charts | native | ~ignoreWhitespaceIndices\|business | dts-grep (weak) | 391: * Check if a time value is a business day object. business-day time scale skips gaps |
+| TradingView Lightweight Charts | native | ~ignoreWhitespaceIndices\|business | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:1497 business-day time scale skips gaps |
 | MUI X Charts | none | — | dts-absence (absence) | — |
-| Mermaid (chart-ish diagrams only) | unknown | — | conflict (unknown) | — |
+| Mermaid (chart-ish diagrams only) | partial | ~setExcludes | dts-grep (weak) | mermaid/dist/diagrams/gantt/ganttDb.d.ts:19 Gantt only: excludes weekends or dates removes days from the time axis. No break option on xychart. The breaks hits themselves are line-break helpers. |
 | AntV G2 | native | ~breaks | dts-grep (weak) | @antv/g2/lib/runtime/constant.d.ts:10 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

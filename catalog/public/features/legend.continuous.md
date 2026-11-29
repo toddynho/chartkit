@@ -64,8 +64,8 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | LegendLinear, LegendThreshold | dts-path (strong) | @visx/legend/lib/legends/Linear.d.ts:9, @visx/legend/lib/legends/Threshold.d.ts:21 |
 | ApexCharts | none | — | dts-absence (absence) | — |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~ramp | dts-grep (weak) | @observablehq/plot/src/scales.d.ts:539 legend type ramp |
-| Vega-Lite | native | ~gradient | dts-grep (weak) | 251:              "$ref" legend type gradient |
+| Observable Plot | native | ~ramp | dts-grep (weak) | @observablehq/plot/src/scales.d.ts legend type ramp |
+| Vega-Lite | native | ~gradient | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:270 legend type gradient |
 | AG Charts | native | ~gradientLegend | dts-grep (weak) | ag-charts-types/dist/types/src/main.d.ts:26 |
 | amCharts 5 | native | HeatLegend | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/HeatLegend.d.ts:77 |
 | Google Charts | native | ~colorAxis | dts-grep (weak) | @types/google.visualization/index.d.ts:373 |
@@ -75,6 +75,6 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
 | AntV G2 | native | ~legendContinuous | dts-grep (weak) | @antv/g2/lib/index.d.ts:113 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

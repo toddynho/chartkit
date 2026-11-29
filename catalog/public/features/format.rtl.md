@@ -50,27 +50,27 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~rtl\|textDirection | dts-grep (weak) | chart.js/dist/types/index.d.ts:2500 |
-| Recharts | native | ~direction\|rtl | dts-grep (weak) | recharts/types/index.d.ts:137 |
-| Apache ECharts | unknown | — | conflict (unknown) | — |
-| Highcharts | native | ~rtl\|useHTML | dts-grep (weak) | highcharts/highcharts.src.d.ts:288 |
+| Chart.js | native | ~rtl\|textDirection | dts-grep (weak) | chart.js/dist/types/index.d.ts:2551 |
+| Recharts | native | ~direction\|rtl | dts-grep (weak) | recharts/types/index.d.ts |
+| Apache ECharts | none | — | probe-review (absence) | — Hits are substrings (_startLoop, startLocator). |
+| Highcharts | native | ~rtl\|useHTML | dts-grep (weak) | highcharts/highcharts.src.d.ts |
 | Plotly.js | none | — | dts-absence (absence) | — |
-| Nivo | unknown | — | conflict (unknown) | — |
-| Victory | unknown | — | conflict (unknown) | — |
+| Nivo | none | — | probe-review (absence) | — Hits are substrings (startLabel). |
+| Victory | none | — | probe-review (absence) | — The one hit is a substring (convertLengthToPixels). |
 | visx | none | — | dts-absence (absence) | — |
 | ApexCharts | none | — | dts-absence (absence) | — |
-| Tremor (npm) | unknown | — | conflict (unknown) | — |
+| Tremor (npm) | none | — | probe-review (absence) | — The one hit is a substring in the ChartLegend signature. |
 | Observable Plot | none | — | dts-absence (absence) | — |
-| Vega-Lite | unknown | — | conflict (unknown) | — |
-| AG Charts | unknown | — | conflict (unknown) | — |
-| amCharts 5 | native | ~rtl | dts-grep (weak) | @amcharts/amcharts5/examples/xy-stacked-and-clustered-column/config.json:69 |
-| Google Charts | unknown | — | conflict (unknown) | — |
+| Vega-Lite | none | — | probe-review (absence) | — Hits are substrings (supportLegend, partLayerMixins). |
+| AG Charts | none | — | probe-review (absence) | — Hits are substrings (chartLayout). Hits not read one by one. |
+| amCharts 5 | native | Label.direction=rtl | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Label.d.ts:88 Label direction and a root-level direction setting (Root.d.ts). The earlier pointer was the bundled xlsx types. |
+| Google Charts | partial | TableOptions.rtlTable | dts-path (strong) | @types/google.visualization/index.d.ts:1185 Table chart only. The rtl probe hits are substrings. |
 | uPlot | none | — | dts-absence (absence) | — |
-| TradingView Lightweight Charts | unknown | — | conflict (unknown) | — |
-| MUI X Charts | native | ~rtl\|direction | dts-grep (weak) | @mui/x-charts/locales/svSE.d.ts:68 MUI theme direction |
-| Mermaid (chart-ish diagrams only) | unknown | — | conflict (unknown) | — |
+| TradingView Lightweight Charts | none | — | probe-review (absence) | — Hits are substrings (vertLine, vertLines). |
+| MUI X Charts | native | ~rtl\|direction | dts-grep (weak) | @mui/x-charts/locales/svSE.d.ts:69 MUI theme direction |
+| Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — Hits are substrings (startLoc, startLine). Hits not read one by one. |
 | AntV G2 | none | — | dts-absence (absence) | — |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

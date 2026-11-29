@@ -47,12 +47,12 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
 | Chart.js | plugin | — | npm (weak) | — |
-| Recharts | native | ErrorBar | dts-path (strong) | recharts/types/cartesian/ErrorBar.d.ts:121 |
-| Apache ECharts | manual | series.type=custom | dts-mechanism (weak) | echarts/types/dist/shared.d.ts:11176 custom series example |
-| Highcharts | native | series.type=errorbar | dts-path (strong) | highcharts/options/abands.d.ts:1386 |
+| Recharts | native | ErrorBar | dts-path (strong) | recharts/types/cartesian/ErrorBar.d.ts:122 |
+| Apache ECharts | manual | series.type=custom | dts-mechanism (weak) | echarts/types/src/chart/custom/CustomSeries.d.ts:208 custom series example |
+| Highcharts | native | series.type=errorbar | dts-path (strong) | highcharts/options/errorbar.d.ts:1432 |
 | Plotly.js | native | trace.error_y | dts-path (strong) | plot-schema.json#traces.{bar,histogram,scatter,scatter3d,scattergl}.attributes.error_y |
 | Nivo | none | — | dts-absence (absence) | — |
-| Victory | native | VictoryErrorBar | dts-path (strong) | victory-errorbar/lib/victory-errorbar.d.ts:27 |
+| Victory | native | VictoryErrorBar | dts-path (strong) | victory-errorbar/dist/victory-errorbar.d.cts:26 |
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
 | ApexCharts | none | — | dts-absence (absence) | — no native error bars (boxPlot/rangeBar workarounds) |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
@@ -67,6 +67,6 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
 | AntV G2 | manual | ~register | dts-mechanism (weak) | @antv/g2/lib/exports.d.ts:2 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

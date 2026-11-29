@@ -47,20 +47,20 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ChartTypeRegistry.bubble | dts-path (strong) | chart.js/dist/types/index.d.ts:3731 |
-| Recharts | native | ZAxis.range | dts-path (strong) | recharts/types/cartesian/ZAxis.d.ts:31 |
+| Chart.js | native | ChartTypeRegistry.bubble | dts-path (strong) | chart.js/dist/types/index.d.ts:3786 |
+| Recharts | native | ZAxis.range | dts-path (strong) | recharts/types/cartesian/ZAxis.d.ts:34 |
 | Apache ECharts | native | series.symbolSize | dts-path (strong) | echarts/types/dist/shared.d.ts:7758 callback |
-| Highcharts | native | series.type=bubble | dts-path (strong) | highcharts/options/abands.d.ts:1386 |
+| Highcharts | native | series.type=bubble | dts-path (strong) | highcharts/options/bubble.d.ts:1604 |
 | Plotly.js | native | trace.marker.size | dts-path (strong) | plot-schema.json#traces.{box,scatter,scatter3d,scattercarpet,scattergeo,scattergl,…}.attributes.marker.size |
 | Nivo | native | ScatterPlot.nodeSize | dts-path (strong) | @nivo/scatterplot/dist/types/types.d.ts:97 |
-| Victory | native | VictoryScatter.bubbleProperty | dts-path (strong) | victory-scatter/lib/victory-scatter.d.ts:5 |
+| Victory | native | VictoryScatter.bubbleProperty | dts-path (strong) | victory-scatter/dist/victory-scatter.d.cts:5 |
 | visx | native | GlyphSeries | dts-path (strong) | @visx/xychart/lib/components/series/GlyphSeries.d.ts:5 size accessor |
-| ApexCharts | native | chart.type=bubble | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1767 |
+| ApexCharts | native | chart.type=bubble | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1984 |
 | Tremor (npm) | native | ScatterChart.size | dts-path (strong) | @tremor/react/dist/index.d.ts:142 |
-| Observable Plot | native | dot, ~r | dts-path (strong) | @observablehq/plot/src/marks/dot.d.ts:112, @observablehq/plot/src/symbol.d.ts:1 r channel |
-| Vega-Lite | native | ~size | dts-grep (weak) | 232:          "description" |
-| AG Charts | native | series.type=bubble | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86 |
-| amCharts 5 | native | ~heatRules | dts-grep (weak) | @amcharts/amcharts5/examples/xy-bubble/config.json:549 bullet radius via heatRules |
+| Observable Plot | native | dot, ~r | dts-path (strong) | @observablehq/plot/src/marks/dot.d.ts:112, @observablehq/plot/src/symbol.d.ts r channel |
+| Vega-Lite | native | ~size | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:251 |
+| AG Charts | native | series.type=bubble | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/bubbleOptions.d.ts:116 |
+| amCharts 5 | native | ~heatRules | dts-grep (weak) | @amcharts/amcharts5/examples/xy-bubble/config.json:551 bullet radius via heatRules |
 | Google Charts | native | BubbleChart | dts-path (strong) | @types/google.visualization/index.d.ts:1081 |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 demo with custom points path |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
@@ -68,6 +68,6 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
 | AntV G2 | native | ~size | dts-grep (weak) | @antv/g2/lib/api/utils.d.ts:14 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

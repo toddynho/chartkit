@@ -51,27 +51,27 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~display | dts-grep (weak) | chart.js/dist/types/index.d.ts:1103 scales.x.display |
-| Recharts | native | XAxis.hide | dts-path (strong) | recharts/types/util/types.d.ts:744 |
+| Chart.js | native | ~display | dts-grep (weak) | chart.js/dist/types/index.d.ts scales.x.display |
+| Recharts | native | XAxis.hide | dts-path (strong) | recharts/types/util/types.d.ts:762 |
 | Apache ECharts | native | xAxis.show | dts-path (strong) | echarts/types/dist/shared.d.ts:2573 |
 | Highcharts | native | xAxis.visible | dts-path (strong) | highcharts/highcharts.d.ts:108812 |
 | Plotly.js | native | layout.xaxis.visible | dts-path (strong) | plot-schema.json#layout.layoutAttributes.xaxis.visible |
 | Nivo | native | Line.axisBottom | dts-path (strong) | @nivo/line/dist/types/types.d.ts:178 null hides |
-| Victory | native | VictoryAxis | dts-path (strong) | victory-axis/lib/victory-axis.d.ts:239 omit or style |
+| Victory | native | VictoryAxis | dts-path (strong) | victory-axis/dist/victory-axis.d.cts:238 omit or style |
 | visx | native | AxisBottom | dts-path (strong) | @visx/axis/lib/axis/AxisBottom.d.ts:9 compose or omit |
-| ApexCharts | native | xaxis.labels.show, yaxis.show | dts-path (strong) | apexcharts/types/apexcharts.d.ts:4908, apexcharts/types/apexcharts.d.ts:5032 |
+| ApexCharts | native | xaxis.labels.show, yaxis.show | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5293, apexcharts/types/apexcharts.d.ts:5424 |
 | Tremor (npm) | native | LineChart.showXAxis, LineChart.showYAxis | dts-path (strong) | @tremor/react/dist/index.d.ts:62, @tremor/react/dist/index.d.ts:63 |
 | Observable Plot | native | ~axis | dts-grep (weak) | @observablehq/plot/src/scales.d.ts:4 axis: null |
-| Vega-Lite | native | ~axis | dts-grep (weak) | 1047:    "Axis" axis: null |
-| AG Charts | unknown | — | unverified (unknown) | — |
-| amCharts 5 | native | ~visible | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/exporting/Annotator.d.ts:97 |
+| Vega-Lite | native | ~axis | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:1066 axis: null |
+| AG Charts | unknown | — | unverified (unknown) | — Not decided: axis title, line, label and gridLine each have enabled, but no option hiding a whole axis was found in ag-charts-types 14.3.0 axisOptions.d.ts; the docs were not checked. |
+| amCharts 5 | native | ~visible | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/exporting/Annotator.d.ts |
 | Google Charts | native | ~textPosition | dts-grep (weak) | @types/google.visualization/index.d.ts:533 hAxis.textPosition:'none' |
 | uPlot | native | Options.axes.show | dts-path (strong) | uplot/dist/uPlot.d.ts:1060 |
-| TradingView Lightweight Charts | native | ~visible | dts-grep (weak) | 138:	 * Use the last visible data of the chart viewport. priceScale/timeScale visible |
-| MUI X Charts | native | LineChart.xAxis, ~disableLine\|position | dts-path (strong) | @mui/x-charts/internals/plugins/featurePlugins/useChartCartesianAxis/useChartCartesianAxis.types.d.mts:25, @mui/x-charts/ChartsDataProvider/ChartsDataProvider.d.ts:27 position:'none' |
-| Mermaid (chart-ish diagrams only) | native | ~showAxisLine\|xAxis | dts-grep (weak) | mermaid/dist/themes/theme-redux.d.ts:149 xyChart.xAxis.showLabel etc. |
+| TradingView Lightweight Charts | native | ~visible | dts-grep (weak) | lightweight-charts/dist/typings.d.ts priceScale/timeScale visible |
+| MUI X Charts | native | LineChart.xAxis, ~disableLine\|position | dts-path (strong) | @mui/x-charts/internals/plugins/featurePlugins/useChartCartesianAxis/useChartCartesianAxis.types.d.mts:25, @mui/x-charts/ChartsDataProvider/ChartsDataProvider.d.ts position:'none' |
+| Mermaid (chart-ish diagrams only) | native | ~showAxisLine\|xAxis | dts-grep (weak) | mermaid/dist/themes/theme-redux.d.ts xyChart.xAxis.showLabel etc. |
 | AntV G2 | native | ~axis | dts-grep (weak) | @antv/g2/lib/index.d.ts:110 axis: false |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

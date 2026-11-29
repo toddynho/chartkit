@@ -51,27 +51,27 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | manual | Plugin.afterDatasetsDraw | dts-mechanism (weak) | chart.js/dist/types/index.d.ts:1051 |
-| Recharts | manual | Customized | dts-mechanism (weak) | recharts/types/component/Customized.d.ts:26 |
-| Apache ECharts | manual | series.type=custom | dts-mechanism (weak) | echarts/types/dist/shared.d.ts:11176 |
+| Chart.js | manual | Plugin.afterDatasetsDraw | dts-mechanism (weak) | chart.js/dist/types/index.d.ts:1086 |
+| Recharts | manual | Customized | dts-mechanism (weak) | recharts/types/component/Customized.d.ts:30 |
+| Apache ECharts | manual | series.type=custom | dts-mechanism (weak) | echarts/types/src/chart/custom/CustomSeries.d.ts:208 |
 | Highcharts | native | lang.numericSymbols | dts-path (strong) | highcharts/highcharts.d.ts:12888 |
 | Plotly.js | native | layout.yaxis.exponentformat=SI | dts-path (strong) | plot-schema.json#layout.layoutAttributes.yaxis.exponentformat |
 | Nivo | native | ~format | dts-grep (weak) | @nivo/legends/dist/types/types.d.ts:3 '.2s' |
-| Victory | manual | VictoryBarProps.dataComponent | dts-mechanism (weak) | victory-core/lib/victory-util/common-props.d.ts:9 |
+| Victory | manual | VictoryBarProps.dataComponent | dts-mechanism (weak) | victory-core/dist/victory-util/common-props.d.cts:9 |
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
-| ApexCharts | unknown | — | unverified (unknown) | — |
-| Tremor (npm) | unknown | — | unverified (unknown) | — |
-| Observable Plot | native | ~tickFormat | dts-grep (weak) | @observablehq/plot/src/scales.d.ts:591 '~s' |
-| Vega-Lite | native | ~format | dts-grep (weak) | 84:          "description" '.2s' |
+| ApexCharts | manual | yaxis.labels.formatter | dts-mechanism (weak) | apexcharts/types/apexcharts.d.ts:5463 Formatter callback; no built-in abbreviation option. |
+| Tremor (npm) | manual | LineChart.valueFormatter | dts-mechanism (weak) | @tremor/react/dist/index.d.ts:60 valueFormatter callback; no built-in abbreviation. |
+| Observable Plot | native | ~tickFormat | dts-grep (weak) | @observablehq/plot/src/scales.d.ts:592 '~s' |
+| Vega-Lite | native | ~format | dts-grep (weak) | vega-lite/build/vega-lite-schema.json '.2s' |
 | AG Charts | native | ~format | dts-grep (weak) | ag-charts-types/dist/types/src/serverSideRenderingOptions.d.ts:3 '~s' |
-| amCharts 5 | native | ~bigNumberPrefixes\|numberFormat | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Classes.d.ts:159 |
-| Google Charts | native | ~compact\|short | dts-grep (weak) | @types/google.visualization/index.d.ts:1577 NumberFormat pattern 'short' |
+| amCharts 5 | native | ~bigNumberPrefixes\|numberFormat | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Classes.d.ts |
+| Google Charts | native | ~compact\|short | dts-grep (weak) | @types/google.visualization/index.d.ts NumberFormat pattern 'short' |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 |
-| TradingView Lightweight Charts | manual | ~ICustomSeriesPaneView | dts-mechanism (weak) | 1629:	addCustomSeries<TData extends CustomData<HorzScaleItem>, TOptions extends CustomSeriesOptions, TPartialOptions extends SeriesPartialOptions<TOptions> = SeriesPartialOptions<TOptions>>(customPaneView |
+| TradingView Lightweight Charts | manual | ~ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1629 |
 | MUI X Charts | manual | ChartsContainer | dts-mechanism (weak) | @mui/x-charts/ChartsContainer/ChartsContainer.d.mts:34 |
-| Mermaid (chart-ish diagrams only) | unknown | — | conflict (unknown) | — |
+| Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — Hits are gantt displayMode compact and compact layout modes, not number abbreviation. |
 | AntV G2 | native | ~labelFormatter | dts-grep (weak) | @antv/g2/lib/component/legendCategory.d.ts:5 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

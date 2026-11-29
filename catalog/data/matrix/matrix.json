@@ -27,8 +27,9 @@
       "dts-grep": "Identifier regex matched in the library's types/sources (weak: shows the name exists, not semantics)",
       "dts-mechanism": "\"manual\" claim \u2014 only the escape hatch was verified to exist (weak)",
       "npm": "Plugin package exists on npm (weak: not tested)",
-      "doc-cited": "Cited from docs URL, not machine-checked (weak)",
+      "doc-cited": "Cited from a docs or site URL fetched on the check date, not machine-checked beyond the URL answering (weak)",
       "dts-absence": "\"none\" claim; the row probe regex matched no identifier/literal in the library corpus (moderate)",
+      "probe-review": "\"none\" claim whose absence probe matches something in the current release (or a row with no probe); a person read the hits, or the declaration cited in evidence, and found no support. evidence[].hits is the hit count that was reviewed and evidence[].reviewed says whether every hit was read (all) or the claim rests on the cited declaration plus a sample (sample). matrix:verify flags the cell again when the count changes (moderate)",
       "unverified": "No machine check passed; status forced to unknown",
       "conflict": "\"none\" claim but the absence probe matched; forced to unknown pending review (see conflicts.md)"
     },
@@ -38,7 +39,7 @@
       "assessed": "author claim when status=unknown",
       "tier": "paid tier",
       "apiPaths": "normalized option paths (Root.prop.sub, =literal, ~regex)",
-      "evidence": "[{kind,path,loc(file:line),url}]",
+      "evidence": "[{kind,path,loc,url}]. loc is file:line, or a file path with no line when no single line shows the identifier (file-only pointer). A probe-review entry also has probe, hits and reviewed",
       "note": "free text",
       "verified": "verification kind",
       "strength": "strong|weak|absence|unknown"
@@ -310,7 +311,7 @@
       "version": "8.9.2",
       "dateChecked": "2026-11-28",
       "docs": "https://apexcharts.com/docs/options/",
-      "escapeHatch": "none found in types",
+      "escapeHatch": "ApexCharts.registerPlugin (plugin draw hook with scales, since 8.x)",
       "license": "Dual: Community (free under $2M revenue) / Commercial",
       "licenseNote": "LICENSE.md: free only for orgs under $2M annual revenue/funding; disallows use in competing charting products; OEM licence needed for embedding in platforms used by others.",
       "licenseField": "SEE LICENSE IN LICENSE.md",
@@ -923,7 +924,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=line",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/line/LineSeries.d.ts:40"
             }
           ],
           "note": "",
@@ -940,7 +941,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=line",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/line.d.ts:1637"
             }
           ],
           "note": "",
@@ -1107,7 +1108,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=line",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/cartesian/lineOptions.d.ts:92"
             }
           ],
           "note": "",
@@ -1713,7 +1714,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=spline",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/spline.d.ts:1533"
             }
           ],
           "note": "",
@@ -2086,7 +2087,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=area",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/area.d.ts:1603"
             }
           ],
           "note": "",
@@ -2834,7 +2835,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "pre-normalise data",
@@ -3213,7 +3214,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "stacked transparent base series",
@@ -3230,7 +3231,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=arearange",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/arearange.d.ts:1294"
             }
           ],
           "note": "",
@@ -3407,7 +3408,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=range-area",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/cartesian/rangeAreaOptions.d.ts:127"
             }
           ],
           "note": "",
@@ -3607,7 +3608,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=themeRiver",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/themeRiver/ThemeRiverSeries.d.ts:20"
             }
           ],
           "note": "",
@@ -3624,7 +3625,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=streamgraph",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/streamgraph.d.ts:1583"
             }
           ],
           "note": "",
@@ -3992,7 +3993,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=column",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/column.d.ts:1605"
             }
           ],
           "note": "",
@@ -4152,7 +4153,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=bar",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/cartesian/barOptions.d.ts:104"
             }
           ],
           "note": "",
@@ -4372,7 +4373,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=bar",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/bar.d.ts:1506"
             }
           ],
           "note": "",
@@ -4751,7 +4752,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=column",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/column.d.ts:1605"
             }
           ],
           "note": "multiple series",
@@ -5498,7 +5499,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -5876,7 +5877,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "stacked transparent series or custom",
@@ -5893,7 +5894,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=columnrange",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/columnrange.d.ts:1246"
             }
           ],
           "note": "",
@@ -6064,7 +6065,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=range-bar",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/cartesian/rangeBarOptions.d.ts:90"
             }
           ],
           "note": "",
@@ -6265,7 +6266,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "documented stacked-bar recipe",
@@ -6282,7 +6283,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=waterfall",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/waterfall.d.ts:1475"
             }
           ],
           "note": "",
@@ -6401,7 +6402,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "barY with cumulative transform (documented example)",
@@ -6435,7 +6436,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=waterfall",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/cartesian/waterfallOptions.d.ts:95"
             }
           ],
           "note": "",
@@ -6647,7 +6648,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=line",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/line.d.ts:1637"
             }
           ],
           "note": "mix series types freely",
@@ -6800,7 +6801,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=line",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/cartesian/lineOptions.d.ts:92"
             }
           ],
           "note": "mix series in one cartesian chart",
@@ -7014,7 +7015,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=scatter",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/scatter/ScatterSeries.d.ts:19"
             }
           ],
           "note": "",
@@ -7031,7 +7032,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=scatter",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/scatter.d.ts:3490"
             }
           ],
           "note": "",
@@ -7191,7 +7192,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=scatter",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/cartesian/scatterOptions.d.ts:79"
             }
           ],
           "note": "",
@@ -7410,7 +7411,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=bubble",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/bubble.d.ts:1604"
             }
           ],
           "note": "",
@@ -7570,7 +7571,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=bubble",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/cartesian/bubbleOptions.d.ts:116"
             }
           ],
           "note": "",
@@ -7764,7 +7765,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -7781,7 +7782,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=dumbbell",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/dumbbell.d.ts:1251"
             }
           ],
           "note": "",
@@ -8125,7 +8126,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -8142,7 +8143,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=lollipop",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/lollipop.d.ts:1244"
             }
           ],
           "note": "",
@@ -8492,7 +8493,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=pictorialBar",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/bar/PictorialBarSeries.d.ts:65"
             }
           ],
           "note": "",
@@ -8509,7 +8510,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=pictorial",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/pictorial.d.ts:1358"
             }
           ],
           "note": "",
@@ -8625,7 +8626,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -8850,7 +8851,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -8991,7 +8992,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "line with reversed rank scale (documented example)",
@@ -9218,7 +9219,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=line",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/line/LineSeries.d.ts:40"
             }
           ],
           "note": "",
@@ -9235,7 +9236,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=line",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/line.d.ts:1637"
             }
           ],
           "note": "",
@@ -9389,7 +9390,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=line",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/cartesian/lineOptions.d.ts:92"
             }
           ],
           "note": "",
@@ -9582,7 +9583,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -9599,7 +9600,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=variwide",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/variwide.d.ts:1422"
             }
           ],
           "note": "",
@@ -9717,7 +9718,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "rect with stacked x intervals (documented)",
@@ -9948,7 +9949,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=pie",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/pie/PieSeries.d.ts:47"
             }
           ],
           "note": "",
@@ -9965,7 +9966,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=pie",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/pie.d.ts:938"
             }
           ],
           "note": "",
@@ -10091,7 +10092,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "no arc mark; documented workaround with geo/custom",
@@ -10125,7 +10126,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=pie",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/polar/pieOptions.d.ts:101"
             }
           ],
           "note": "",
@@ -10457,7 +10458,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -10491,7 +10492,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=donut",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/polar/donutOptions.d.ts:127"
             }
           ],
           "note": "",
@@ -10940,7 +10941,7 @@
           "strength": "strong"
         },
         "googlecharts": {
-          "status": "native",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
             "PieChartOptions.pieStartAngle"
@@ -10952,7 +10953,7 @@
               "loc": "@types/google.visualization/index.d.ts:1065"
             }
           ],
-          "note": "start angle only",
+          "note": "Start angle only: the pie can be rotated but not limited to a partial arc. A half pie needs an invisible slice. Downgraded from native in the 2026-11-28 sample audit, in line with Plotly's rotation-only cell.",
           "verified": "dts-path",
           "strength": "strong"
         },
@@ -11264,7 +11265,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -11298,7 +11299,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=radial-bar",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/polar/radialBarOptions.d.ts:7"
             }
           ],
           "note": "",
@@ -11627,7 +11628,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -11667,7 +11668,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=nightingale",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/polar/nightingaleOptions.d.ts:8"
             }
           ],
           "note": "",
@@ -11866,7 +11867,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=radar",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/radar/RadarSeries.d.ts:19"
             }
           ],
           "note": "",
@@ -12002,7 +12003,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "documented radar example built from line + projection",
@@ -12036,7 +12037,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=radar-line",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/polar/radarLineOptions.d.ts:15"
             }
           ],
           "note": "",
@@ -12236,7 +12237,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=gauge",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/gauge/GaugeSeries.d.ts:79"
             }
           ],
           "note": "",
@@ -12254,12 +12255,12 @@
             {
               "kind": "dts-path",
               "path": "series.type=solidgauge",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/solidgauge.d.ts:1164"
             },
             {
               "kind": "dts-path",
               "path": "series.type=gauge",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/gauge.d.ts:1235"
             }
           ],
           "note": "",
@@ -12611,7 +12612,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -12628,7 +12629,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=bullet",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/bullet.d.ts:1537"
             }
           ],
           "note": "",
@@ -12753,7 +12754,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -12979,7 +12980,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -13353,7 +13354,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -13502,7 +13503,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -13729,7 +13730,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -13746,7 +13747,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=bullet",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/bullet.d.ts:1537"
             }
           ],
           "note": "",
@@ -13871,7 +13872,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -14098,7 +14099,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -14115,7 +14116,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=solidgauge",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/solidgauge.d.ts:1164"
             }
           ],
           "note": "",
@@ -14458,7 +14459,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -14475,7 +14476,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=item",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/item.d.ts:904"
             }
           ],
           "note": "item chart",
@@ -14821,7 +14822,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=heatmap",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/heatmap/HeatmapSeries.d.ts:23"
             }
           ],
           "note": "",
@@ -14838,7 +14839,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=heatmap",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/heatmap.d.ts:1291"
             }
           ],
           "note": "heatmap module",
@@ -14996,7 +14997,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=heatmap",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/cartesian/heatmapOptions.d.ts:78"
             }
           ],
           "note": "",
@@ -15215,7 +15216,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=heatmap",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/heatmap.d.ts:1291"
             }
           ],
           "note": "documented calendar heatmap demo",
@@ -15570,7 +15571,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=treemap",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/treemap/TreemapSeries.d.ts:80"
             }
           ],
           "note": "",
@@ -15587,7 +15588,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=treemap",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/treemap.d.ts:2175"
             }
           ],
           "note": "",
@@ -15705,7 +15706,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "d3 hierarchy + rect (documented)",
@@ -15739,7 +15740,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=treemap",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/standalone/treemapOptions.d.ts:160"
             }
           ],
           "note": "",
@@ -15932,7 +15933,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=sunburst",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/sunburst/SunburstSeries.d.ts:62"
             }
           ],
           "note": "",
@@ -15949,7 +15950,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=sunburst",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/sunburst.d.ts:1245"
             }
           ],
           "note": "",
@@ -16067,7 +16068,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -16290,7 +16291,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -16317,17 +16318,19 @@
         "plotly": {
           "status": "native",
           "tier": null,
-          "apiPaths": [],
+          "apiPaths": [
+            "trace.type=icicle"
+          ],
           "evidence": [
             {
-              "kind": "doc",
-              "path": "https://plotly.com/javascript/icicle-charts/",
-              "url": "https://plotly.com/javascript/icicle-charts/"
+              "kind": "schema-path",
+              "path": "trace.type=icicle",
+              "loc": "plot-schema.json#traces.icicle"
             }
           ],
-          "note": "trace type 'icicle' (missing from @types/plotly.js)",
-          "verified": "doc-cited",
-          "strength": "weak"
+          "note": "The icicle trace is in the 4.3.1 plot-schema; the docs page cited before (plotly.com/javascript/icicle-charts/) now returns 404.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "nivo": {
           "status": "native",
@@ -16422,7 +16425,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -16644,7 +16647,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "custom series example",
@@ -16661,7 +16664,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=packedbubble",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/packedbubble.d.ts:1301"
             }
           ],
           "note": "",
@@ -16776,7 +16779,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -16998,7 +17001,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=sankey",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/sankey/SankeySeries.d.ts:42"
             }
           ],
           "note": "",
@@ -17015,7 +17018,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=sankey",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/sankey.d.ts:1072"
             }
           ],
           "note": "",
@@ -17130,7 +17133,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -17164,7 +17167,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=sankey",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/standalone/sankeyOptions.d.ts:9"
             }
           ],
           "note": "",
@@ -17356,7 +17359,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=chord",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/chord/ChordSeries.d.ts:55"
             }
           ],
           "note": "",
@@ -17373,7 +17376,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=dependencywheel",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/dependencywheel.d.ts:1012"
             }
           ],
           "note": "",
@@ -17488,7 +17491,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -17522,7 +17525,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=chord",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/standalone/chordOptions.d.ts:9"
             }
           ],
           "note": "",
@@ -17727,7 +17730,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=arcdiagram",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/arcdiagram.d.ts:1065"
             }
           ],
           "note": "",
@@ -17841,7 +17844,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -18068,7 +18071,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=funnel",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/funnel/FunnelSeries.d.ts:26"
             }
           ],
           "note": "",
@@ -18085,7 +18088,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=funnel",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/funnel.d.ts:2371"
             }
           ],
           "note": "",
@@ -18204,7 +18207,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -18238,7 +18241,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=funnel",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/cartesian/funnelOptions.d.ts:80"
             }
           ],
           "note": "",
@@ -18446,7 +18449,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=pyramid",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/pyramid.d.ts:2353"
             }
           ],
           "note": "",
@@ -18563,7 +18566,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -18597,7 +18600,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=pyramid",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/standalone/pyramidOptions.d.ts:72"
             }
           ],
           "note": "",
@@ -18802,7 +18805,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=networkgraph",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/networkgraph.d.ts:1114"
             }
           ],
           "note": "",
@@ -18917,7 +18920,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "d3-force + dot/link (documented)",
@@ -19154,7 +19157,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=organization",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/organization.d.ts:1118"
             },
             {
               "kind": "dts-path",
@@ -19317,7 +19320,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=organization",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/standalone/organizationOptions.d.ts:10"
             }
           ],
           "note": "",
@@ -19518,7 +19521,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=venn",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/venn.d.ts:1690"
             }
           ],
           "note": "",
@@ -19634,7 +19637,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -19868,7 +19871,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=wordcloud",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/wordcloud.d.ts:892"
             }
           ],
           "note": "",
@@ -19982,7 +19985,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -20220,7 +20223,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=histogram",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/histogram.d.ts:1387"
             }
           ],
           "note": "",
@@ -20379,7 +20382,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=histogram",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/cartesian/histogramOptions.d.ts:125"
             }
           ],
           "note": "",
@@ -20572,7 +20575,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=boxplot",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/boxplot/BoxplotSeries.d.ts:21"
             }
           ],
           "note": "",
@@ -20589,7 +20592,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=boxplot",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/boxplot.d.ts:1479"
             }
           ],
           "note": "",
@@ -20748,7 +20751,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=box-plot",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/cartesian/boxPlotOptions.d.ts:92"
             }
           ],
           "note": "",
@@ -20943,7 +20946,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -21077,7 +21080,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "areaX with density transform (documented)",
@@ -21312,7 +21315,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=bellcurve",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/bellcurve.d.ts:1385"
             }
           ],
           "note": "normal fit, not KDE",
@@ -21649,7 +21652,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "custom series example",
@@ -21666,7 +21669,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=errorbar",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/errorbar.d.ts:1432"
             }
           ],
           "note": "",
@@ -22028,7 +22031,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=linearregression",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/linearregression.d.ts:1402"
             }
           ],
           "note": "stock indicators module; or trendline",
@@ -22371,7 +22374,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=candlestick",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/candlestick/CandlestickSeries.d.ts:29"
             }
           ],
           "note": "",
@@ -22388,7 +22391,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=candlestick",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/candlestick.d.ts:1527"
             }
           ],
           "note": "Highcharts Stock",
@@ -22546,7 +22549,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=candlestick",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/cartesian/candlestickOptions.d.ts:41"
             }
           ],
           "note": "",
@@ -22753,7 +22756,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=ohlc",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/ohlc.d.ts:1509"
             }
           ],
           "note": "",
@@ -22869,7 +22872,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -22903,7 +22906,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=ohlc",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/cartesian/ohlcOptions.d.ts:35"
             }
           ],
           "note": "",
@@ -23112,17 +23115,17 @@
             {
               "kind": "dts-path",
               "path": "series.type=sma",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/sma.d.ts:1372"
             },
             {
               "kind": "dts-path",
               "path": "series.type=macd",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/macd.d.ts:1454"
             },
             {
               "kind": "dts-path",
               "path": "series.type=rsi",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/rsi.d.ts:1378"
             }
           ],
           "note": "",
@@ -23831,7 +23834,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "custom series example",
@@ -23848,7 +23851,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=gantt",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/gantt.d.ts:1179"
             }
           ],
           "note": "Highcharts Gantt (separate license)",
@@ -23962,7 +23965,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "barX with x1/x2",
@@ -24193,7 +24196,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -24211,12 +24214,12 @@
             {
               "kind": "dts-path",
               "path": "series.type=timeline",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/timeline.d.ts:904"
             },
             {
               "kind": "dts-path",
               "path": "series.type=xrange",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/xrange.d.ts:1418"
             }
           ],
           "note": "",
@@ -24333,7 +24336,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -24560,7 +24563,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -24694,7 +24697,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -25267,7 +25270,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=map",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/map/MapSeries.d.ts:27"
             }
           ],
           "note": "",
@@ -25284,7 +25287,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=map",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/map.d.ts:1221"
             }
           ],
           "note": "Highcharts Maps",
@@ -25441,7 +25444,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=map-shape",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/topology/mapShapeOptions.d.ts:54"
             }
           ],
           "note": "",
@@ -25650,12 +25653,12 @@
             {
               "kind": "dts-path",
               "path": "series.type=mappoint",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/mappoint.d.ts:1772"
             },
             {
               "kind": "dts-path",
               "path": "series.type=mapbubble",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/mapbubble.d.ts:1225"
             }
           ],
           "note": "",
@@ -25805,7 +25808,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=map-marker",
-              "loc": "ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86"
+              "loc": "ag-charts-types/dist/types/src/series/topology/mapMarkerOptions.d.ts:96"
             }
           ],
           "note": "",
@@ -26004,7 +26007,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=tiledwebmap",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/tiledwebmap.d.ts:359"
             }
           ],
           "note": "",
@@ -26343,7 +26346,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=parallel",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/parallel/ParallelSeries.d.ts:19"
             }
           ],
           "note": "",
@@ -26477,7 +26480,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -26713,7 +26716,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=contour",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/contour.d.ts:1344"
             }
           ],
           "note": "",
@@ -27077,7 +27080,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=tilemap",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/tilemap.d.ts:1214"
             }
           ],
           "note": "tilemap with hexagon tileShape (pre-binned)",
@@ -27417,7 +27420,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -27435,12 +27438,12 @@
             {
               "kind": "dts-path",
               "path": "series.type=vector",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/vector.d.ts:1906"
             },
             {
               "kind": "dts-path",
               "path": "series.type=windbarb",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/windbarb.d.ts:1523"
             }
           ],
           "note": "",
@@ -36485,7 +36488,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -40290,7 +40293,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -44404,18 +44407,18 @@
           "status": "native",
           "tier": null,
           "apiPaths": [
-            "~min\\?:"
+            "ValueAxis.min"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "min\\?:",
-              "loc": "@amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:35"
+              "kind": "dts-path",
+              "path": "ValueAxis.min",
+              "loc": "@amcharts/amcharts5/.internal/charts/xy/axes/ValueAxis.d.ts:13"
             }
           ],
-          "note": "",
-          "verified": "dts-grep",
-          "strength": "weak"
+          "note": "min and max are separate ValueAxis settings.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "googlecharts": {
           "status": "native",
@@ -44770,18 +44773,18 @@
           "status": "partial",
           "tier": null,
           "apiPaths": [
-            "~min\\?:"
+            "ValueAxis.min"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "min\\?:",
-              "loc": "@amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:35"
+              "kind": "dts-path",
+              "path": "ValueAxis.min",
+              "loc": "@amcharts/amcharts5/.internal/charts/xy/axes/ValueAxis.d.ts:13"
             }
           ],
-          "note": "",
-          "verified": "dts-grep",
-          "strength": "weak"
+          "note": "By setting min to 0; no include-zero option.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "googlecharts": {
           "status": "partial",
@@ -58809,7 +58812,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "custom render",
@@ -59112,7 +59115,7 @@
               "loc": "@nivo/tree/dist/types/types.d.ts:211"
             }
           ],
-          "note": "Tree only (fixed or cursor, with an anchor). Other charts follow the cursor with no option. Hits not read one by one.",
+          "note": "Tree (fixed or cursor, with an anchor) and the voronoi Mesh layer only. Other charts follow the cursor with no option. Hits not read one by one.",
           "verified": "dts-path",
           "strength": "strong"
         },
@@ -63138,7 +63141,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=trendline",
-              "loc": "highcharts/options/abands.d.ts:1386"
+              "loc": "highcharts/options/trendline.d.ts:1374"
             }
           ],
           "note": "",
@@ -65347,7 +65350,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -65483,7 +65486,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "text on groupX sum",
@@ -66256,7 +66259,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "attach listeners to the SVG",
@@ -66633,7 +66636,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -72103,7 +72106,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "fixed width; re-render on resize",
@@ -73815,7 +73818,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "graphic text",
@@ -76140,7 +76143,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "CSS currentColor",
@@ -77207,19 +77210,19 @@
           "strength": "weak"
         },
         "apexcharts": {
-          "status": "partial",
+          "status": "native",
           "tier": null,
           "apiPaths": [
-            "~className"
+            "~refreshTokens"
           ],
           "evidence": [
             {
               "kind": "dts-grep",
-              "path": "className",
-              "loc": "apexcharts/types/apexcharts.d.ts:664"
+              "path": "refreshTokens",
+              "loc": "apexcharts/types/apexcharts.d.ts:355"
             }
           ],
-          "note": "apexcharts-* classes on SVG",
+          "note": "8.9.2 reads --apx-* design tokens from the CSS cascade (refreshTokens re-reads them). Upgraded from partial in the 2026-11-28 sample audit; the earlier evidence was an unrelated className option.",
           "verified": "dts-grep",
           "strength": "weak"
         },
@@ -80165,7 +80168,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -84041,7 +84044,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "call plot() in an effect",
@@ -84377,7 +84380,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -84718,7 +84721,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -85060,7 +85063,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -86662,7 +86665,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "formatter callback / template",
@@ -87400,7 +87403,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "",
@@ -88319,18 +88322,18 @@
           "status": "native",
           "tier": null,
           "apiPaths": [
-            "~rtl"
+            "Label.direction=rtl"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "rtl",
-              "loc": "@amcharts/amcharts5/.internal/bundled/xlsx/types/index.d.ts:391"
+              "kind": "dts-path",
+              "path": "Label.direction=rtl",
+              "loc": "@amcharts/amcharts5/.internal/core/render/Label.d.ts:88"
             }
           ],
-          "note": "",
-          "verified": "dts-grep",
-          "strength": "weak"
+          "note": "Label direction and a root-level direction setting (Root.d.ts). The earlier pointer was the bundled xlsx types.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "googlecharts": {
           "status": "partial",
@@ -89556,7 +89559,7 @@
             {
               "kind": "dts-path",
               "path": "series.type=custom",
-              "loc": "echarts/types/dist/shared.d.ts:11176"
+              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
             }
           ],
           "note": "dataView",
@@ -91119,7 +91122,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "custom render function on any mark",
@@ -91859,7 +91862,7 @@
             {
               "kind": "dts-grep",
               "path": "render",
-              "loc": "@observablehq/plot/src/scales.d.ts"
+              "loc": "@observablehq/plot/src/mark.d.ts:139"
             }
           ],
           "note": "",
@@ -97548,250 +97551,252 @@
   ],
   "coverage": {
     "cells": 5523,
-    "strong": 1917,
-    "weak": 1730,
-    "absence": 1433,
-    "unknown": 443,
+    "strong": 2002,
+    "weak": 1776,
+    "absence": 1726,
+    "unknown": 16,
     "byStatus": {
-      "native": 2759,
-      "unknown": 443,
-      "manual": 425,
-      "none": 1476,
-      "partial": 282,
-      "plugin": 138
+      "native": 2813,
+      "partial": 334,
+      "none": 1770,
+      "manual": 439,
+      "plugin": 151,
+      "unknown": 16
     },
     "perLibrary": {
       "chartkit": {
-        "strong": 202,
+        "strong": 198,
         "weak": 31,
-        "absence": 28,
-        "unknown": 4,
+        "absence": 29,
+        "unknown": 2,
         "native": 212,
         "partial": 11,
         "plugin": 0,
         "manual": 0,
-        "none": 38
+        "none": 38,
+        "undefined": null
       },
       "chartjs": {
         "strong": 44,
-        "weak": 142,
-        "absence": 70,
-        "unknown": 14,
+        "weak": 143,
+        "absence": 75,
+        "unknown": 1,
         "native": 96,
         "partial": 11,
-        "plugin": 50,
+        "plugin": 51,
         "manual": 27,
-        "none": 72
+        "none": 77
       },
       "recharts": {
-        "strong": 135,
-        "weak": 35,
-        "absence": 70,
-        "unknown": 46,
-        "native": 116,
-        "partial": 29,
+        "strong": 142,
+        "weak": 36,
+        "absence": 85,
+        "unknown": 0,
+        "native": 121,
+        "partial": 33,
         "plugin": 0,
-        "manual": 23,
-        "none": 72
+        "manual": 22,
+        "none": 87
       },
       "echarts": {
-        "strong": 155,
-        "weak": 74,
-        "absence": 24,
-        "unknown": 20,
-        "native": 180,
-        "partial": 6,
+        "strong": 156,
+        "weak": 75,
+        "absence": 32,
+        "unknown": 0,
+        "native": 181,
+        "partial": 7,
         "plugin": 13,
         "manual": 28,
-        "none": 26
+        "none": 34
       },
       "highcharts": {
         "strong": 188,
-        "weak": 55,
-        "absence": 13,
-        "unknown": 14,
+        "weak": 57,
+        "absence": 18,
+        "unknown": 0,
         "native": 207,
         "partial": 13,
-        "plugin": 14,
+        "plugin": 16,
         "manual": 7,
-        "none": 15
+        "none": 20
       },
       "plotly": {
-        "strong": 159,
+        "strong": 163,
         "weak": 43,
-        "absence": 53,
-        "unknown": 16,
-        "native": 158,
-        "partial": 20,
+        "absence": 57,
+        "unknown": 0,
+        "native": 159,
+        "partial": 23,
         "plugin": 4,
         "manual": 18,
-        "none": 55
+        "none": 59
       },
       "nivo": {
-        "strong": 114,
+        "strong": 118,
         "weak": 58,
-        "absence": 65,
-        "unknown": 52,
-        "native": 131,
-        "partial": 19,
+        "absence": 87,
+        "unknown": 0,
+        "native": 132,
+        "partial": 22,
         "plugin": 2,
         "manual": 18,
-        "none": 67
+        "none": 89
       },
       "victory": {
-        "strong": 119,
+        "strong": 123,
         "weak": 45,
-        "absence": 78,
-        "unknown": 42,
-        "native": 100,
-        "partial": 28,
+        "absence": 95,
+        "unknown": 0,
+        "native": 101,
+        "partial": 31,
         "plugin": 1,
         "manual": 33,
-        "none": 80
+        "none": 97
       },
       "visx": {
-        "strong": 94,
+        "strong": 97,
         "weak": 99,
-        "absence": 56,
-        "unknown": 28,
-        "native": 110,
-        "partial": 15,
+        "absence": 67,
+        "unknown": 0,
+        "native": 112,
+        "partial": 16,
         "plugin": 0,
         "manual": 66,
-        "none": 58
+        "none": 69
       },
       "apexcharts": {
-        "strong": 147,
-        "weak": 23,
-        "absence": 55,
-        "unknown": 76,
-        "native": 150,
-        "partial": 11,
-        "plugin": 8,
-        "manual": 0,
-        "none": 56
+        "strong": 169,
+        "weak": 31,
+        "absence": 62,
+        "unknown": 1,
+        "native": 168,
+        "partial": 16,
+        "plugin": 9,
+        "manual": 6,
+        "none": 63
       },
       "tremor": {
-        "strong": 68,
-        "weak": 5,
-        "absence": 156,
-        "unknown": 68,
-        "native": 53,
-        "partial": 18,
+        "strong": 75,
+        "weak": 9,
+        "absence": 179,
+        "unknown": 0,
+        "native": 57,
+        "partial": 23,
         "plugin": 0,
-        "manual": 0,
-        "none": 158
+        "manual": 2,
+        "none": 181
       },
       "plot": {
         "strong": 55,
         "weak": 140,
-        "absence": 62,
-        "unknown": 12,
+        "absence": 67,
+        "unknown": 1,
         "native": 142,
         "partial": 9,
         "plugin": 0,
         "manual": 42,
-        "none": 64
+        "none": 69
       },
       "vegalite": {
-        "strong": 31,
-        "weak": 169,
-        "absence": 55,
-        "unknown": 16,
-        "native": 137,
-        "partial": 8,
-        "plugin": 17,
+        "strong": 33,
+        "weak": 171,
+        "absence": 58,
+        "unknown": 1,
+        "native": 138,
+        "partial": 9,
+        "plugin": 19,
         "manual": 36,
-        "none": 57
+        "none": 60
       },
       "agcharts": {
-        "strong": 67,
+        "strong": 68,
         "weak": 121,
-        "absence": 42,
-        "unknown": 66,
+        "absence": 73,
+        "unknown": 1,
         "native": 173,
         "partial": 10,
         "plugin": 4,
-        "manual": 0,
-        "none": 43
+        "manual": 1,
+        "none": 74
       },
       "amcharts": {
-        "strong": 53,
+        "strong": 59,
         "weak": 165,
-        "absence": 29,
-        "unknown": 32,
-        "native": 177,
-        "partial": 9,
-        "plugin": 7,
+        "absence": 39,
+        "unknown": 0,
+        "native": 180,
+        "partial": 10,
+        "plugin": 9,
         "manual": 24,
-        "none": 30
+        "none": 40
       },
       "googlecharts": {
-        "strong": 51,
-        "weak": 82,
-        "absence": 95,
-        "unknown": 70,
-        "native": 113,
-        "partial": 15,
-        "plugin": 5,
-        "manual": 0,
-        "none": 95
+        "strong": 63,
+        "weak": 93,
+        "absence": 106,
+        "unknown": 1,
+        "native": 118,
+        "partial": 27,
+        "plugin": 6,
+        "manual": 3,
+        "none": 108
       },
       "uplot": {
-        "strong": 62,
+        "strong": 63,
         "weak": 66,
-        "absence": 124,
-        "unknown": 22,
-        "native": 67,
+        "absence": 134,
+        "unknown": 0,
+        "native": 68,
         "partial": 23,
         "plugin": 3,
         "manual": 33,
-        "none": 126
+        "none": 136
       },
       "lightweight": {
-        "strong": 19,
-        "weak": 78,
-        "absence": 144,
-        "unknown": 44,
-        "native": 72,
-        "partial": 8,
+        "strong": 20,
+        "weak": 80,
+        "absence": 163,
+        "unknown": 0,
+        "native": 74,
+        "partial": 9,
         "plugin": 3,
         "manual": 13,
-        "none": 145
+        "none": 164
       },
       "muix": {
-        "strong": 89,
-        "weak": 90,
-        "absence": 54,
-        "unknown": 60,
-        "native": 140,
-        "partial": 14,
-        "plugin": 0,
+        "strong": 94,
+        "weak": 91,
+        "absence": 76,
+        "unknown": 2,
+        "native": 143,
+        "partial": 16,
+        "plugin": 1,
         "manual": 24,
-        "none": 55
+        "none": 77
       },
       "mermaid": {
-        "strong": 32,
-        "weak": 33,
-        "absence": 122,
-        "unknown": 152,
-        "native": 59,
-        "partial": 2,
-        "plugin": 2,
-        "manual": 0,
-        "none": 124
+        "strong": 41,
+        "weak": 42,
+        "absence": 179,
+        "unknown": 1,
+        "native": 62,
+        "partial": 11,
+        "plugin": 4,
+        "manual": 4,
+        "none": 181
       },
       "g2": {
         "strong": 33,
-        "weak": 176,
-        "absence": 38,
-        "unknown": 32,
-        "native": 166,
-        "partial": 3,
-        "plugin": 5,
-        "manual": 33,
-        "none": 40
+        "weak": 180,
+        "absence": 45,
+        "unknown": 5,
+        "native": 169,
+        "partial": 4,
+        "plugin": 6,
+        "manual": 32,
+        "none": 47
       }
-    }
+    },
+    "undefined": null
   }
 }

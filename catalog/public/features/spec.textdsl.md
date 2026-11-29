@@ -18,25 +18,25 @@ No spec snippet. This row is not a single option that `validate()` can show.
 |---|---|---|---|---|
 | Chart.js | none | — | dts-absence (absence) | — |
 | Recharts | none | — | dts-absence (absence) | — |
-| Apache ECharts | unknown | — | conflict (unknown) | — |
-| Highcharts | unknown | — | conflict (unknown) | — |
+| Apache ECharts | none | — | probe-review (absence) | — Hits are a substring (axisExpandSlideTriggerArea). |
+| Highcharts | none | — | probe-review (absence) | — Hits are substrings (PlotBandsLabelOptions). Hits not read one by one. |
 | Plotly.js | none | — | dts-absence (absence) | — |
-| Nivo | unknown | — | conflict (unknown) | — |
+| Nivo | none | — | probe-review (absence) | — Hits are substrings (NonMemoizedSlices). |
 | Victory | none | — | dts-absence (absence) | — |
 | visx | none | — | dts-absence (absence) | — |
 | ApexCharts | none | — | dts-absence (absence) | — |
-| Tremor (npm) | unknown | — | conflict (unknown) | — |
+| Tremor (npm) | none | — | probe-review (absence) | — Hits are substrings (enableLegendSlider). |
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | none | — | dts-absence (absence) | — |
-| AG Charts | unknown | — | conflict (unknown) | — |
-| amCharts 5 | unknown | — | conflict (unknown) | — |
+| AG Charts | none | — | probe-review (absence) | — Hits are substrings (prependsList, appendsList). |
+| amCharts 5 | none | — | probe-review (absence) | — The one hit is a substring (backgroundSlice). |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | unknown | — | conflict (unknown) | — |
-| Mermaid (chart-ish diagrams only) | native | ~parse\|render | dts-grep (weak) | mermaid/dist/utils.d.ts:232 |
-| AntV G2 | unknown | — | conflict (unknown) | — |
+| MUI X Charts | none | — | probe-review (absence) | — Hits are substrings (ChartsLegendSlots). |
+| Mermaid (chart-ish diagrams only) | native | ~parse\|render | dts-grep (weak) | mermaid/dist/utils.d.ts |
+| AntV G2 | none | — | probe-review (absence) | — Hits are a venn layout helper (substring). |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

@@ -1,0 +1,891 @@
+{
+ "tool": "catalog/scripts/matrix-verify.mjs",
+ "date": "2026-11-28",
+ "matrixDateChecked": "2026-11-28",
+ "limits": "Text checks against shipped .d.ts files, plot-schema.json and the vega-lite JSON schema. Nothing is rendered, executed or type-checked. Probe hits are candidates for review, not proof of support.",
+ "versions": {
+  "chartjs": {
+   "package": "chart.js",
+   "recorded": "4.6.2",
+   "checked": "4.6.2",
+   "same": true,
+   "licenseField": "MIT",
+   "packages": {
+    "chart.js": "4.6.2"
+   }
+  },
+  "recharts": {
+   "package": "recharts",
+   "recorded": "3.11.2",
+   "checked": "3.11.2",
+   "same": true,
+   "licenseField": "MIT",
+   "packages": {
+    "recharts": "3.11.2",
+    "@types/react": "19.3.3"
+   }
+  },
+  "echarts": {
+   "package": "echarts",
+   "recorded": "6.1.0",
+   "checked": "6.1.0",
+   "same": true,
+   "licenseField": "Apache-2.0",
+   "packages": {
+    "echarts": "6.1.0"
+   }
+  },
+  "highcharts": {
+   "package": "highcharts",
+   "recorded": "13.1.1",
+   "checked": "13.1.1",
+   "same": true,
+   "licenseField": "https://www.highcharts.com/license",
+   "packages": {
+    "highcharts": "13.1.1"
+   }
+  },
+  "plotly": {
+   "package": "plotly.js-dist-min",
+   "recorded": "4.3.1",
+   "checked": "4.3.1",
+   "same": true,
+   "licenseField": "MIT",
+   "packages": {
+    "@types/plotly.js": "3.0.15"
+   }
+  },
+  "nivo": {
+   "package": "@nivo/core",
+   "recorded": "0.99.0",
+   "checked": "0.99.0",
+   "same": true,
+   "licenseField": "MIT",
+   "packages": {
+    "@nivo/annotations": "0.99.0",
+    "@nivo/arcs": "0.99.0",
+    "@nivo/axes": "0.99.0",
+    "@nivo/bar": "0.99.0",
+    "@nivo/boxplot": "0.99.0",
+    "@nivo/bullet": "0.99.0",
+    "@nivo/bump": "0.99.0",
+    "@nivo/calendar": "0.99.0",
+    "@nivo/canvas": "0.99.0",
+    "@nivo/chord": "0.99.0",
+    "@nivo/circle-packing": "0.99.0",
+    "@nivo/colors": "0.99.0",
+    "@nivo/core": "0.99.0",
+    "@nivo/funnel": "0.99.0",
+    "@nivo/generators": "0.99.0",
+    "@nivo/geo": "0.99.0",
+    "@nivo/grid": "0.99.0",
+    "@nivo/heatmap": "0.99.0",
+    "@nivo/icicle": "0.99.0",
+    "@nivo/legends": "0.99.0",
+    "@nivo/line": "0.99.0",
+    "@nivo/marimekko": "0.99.0",
+    "@nivo/network": "0.99.0",
+    "@nivo/parallel-coordinates": "0.99.0",
+    "@nivo/pie": "0.99.0",
+    "@nivo/polar-axes": "0.99.0",
+    "@nivo/polar-bar": "0.99.0",
+    "@nivo/radar": "0.99.0",
+    "@nivo/radial-bar": "0.99.0",
+    "@nivo/rects": "0.99.0",
+    "@nivo/sankey": "0.99.0",
+    "@nivo/scales": "0.99.0",
+    "@nivo/scatterplot": "0.99.0",
+    "@nivo/static": "0.99.0",
+    "@nivo/stream": "0.99.0",
+    "@nivo/sunburst": "0.99.0",
+    "@nivo/swarmplot": "0.99.0",
+    "@nivo/text": "0.99.0",
+    "@nivo/theming": "0.99.0",
+    "@nivo/tooltip": "0.99.0",
+    "@nivo/tree": "0.99.0",
+    "@nivo/treemap": "0.99.0",
+    "@nivo/voronoi": "0.99.0",
+    "@nivo/waffle": "0.99.0"
+   }
+  },
+  "victory": {
+   "package": "victory",
+   "recorded": "38.1.1",
+   "checked": "38.1.1",
+   "same": true,
+   "licenseField": "MIT",
+   "packages": {
+    "victory": "38.1.1",
+    "victory-area": "38.1.1",
+    "victory-axis": "38.1.1",
+    "victory-bar": "38.1.1",
+    "victory-box-plot": "38.1.1",
+    "victory-brush-container": "38.1.1",
+    "victory-brush-line": "38.1.1",
+    "victory-candlestick": "38.1.1",
+    "victory-canvas": "38.1.1",
+    "victory-chart": "38.1.1",
+    "victory-core": "38.1.1",
+    "victory-create-container": "38.1.1",
+    "victory-cursor-container": "38.1.1",
+    "victory-errorbar": "38.1.1",
+    "victory-group": "38.1.1",
+    "victory-histogram": "38.1.1",
+    "victory-legend": "38.1.1",
+    "victory-line": "38.1.1",
+    "victory-pie": "38.1.1",
+    "victory-polar-axis": "38.1.1",
+    "victory-scatter": "38.1.1",
+    "victory-selection-container": "38.1.1",
+    "victory-shared-events": "38.1.1",
+    "victory-stack": "38.1.1",
+    "victory-tooltip": "38.1.1",
+    "victory-vendor": "38.1.1",
+    "victory-voronoi": "38.1.1",
+    "victory-voronoi-container": "38.1.1",
+    "victory-zoom-container": "38.1.1"
+   }
+  },
+  "visx": {
+   "package": "@visx/visx",
+   "recorded": "4.0.0",
+   "checked": "4.0.0",
+   "same": true,
+   "licenseField": "MIT",
+   "packages": {
+    "@visx/annotation": "4.0.0",
+    "@visx/axis": "4.0.0",
+    "@visx/bounds": "4.0.0",
+    "@visx/brush": "4.0.0",
+    "@visx/clip-path": "4.0.0",
+    "@visx/curve": "4.0.0",
+    "@visx/delaunay": "4.0.0",
+    "@visx/drag": "4.0.0",
+    "@visx/event": "4.0.0",
+    "@visx/geo": "4.0.0",
+    "@visx/glyph": "4.0.0",
+    "@visx/gradient": "4.0.0",
+    "@visx/grid": "4.0.0",
+    "@visx/group": "4.0.0",
+    "@visx/heatmap": "4.0.0",
+    "@visx/hierarchy": "4.0.0",
+    "@visx/legend": "4.0.0",
+    "@visx/marker": "4.0.0",
+    "@visx/mock-data": "4.0.0",
+    "@visx/network": "4.0.0",
+    "@visx/pattern": "4.0.0",
+    "@visx/point": "4.0.0",
+    "@visx/react-spring": "4.0.0",
+    "@visx/responsive": "4.0.0",
+    "@visx/sankey": "4.0.0",
+    "@visx/scale": "4.0.0",
+    "@visx/shape": "4.0.0",
+    "@visx/stats": "4.0.0",
+    "@visx/text": "4.0.0",
+    "@visx/threshold": "4.0.0",
+    "@visx/tooltip": "4.0.0",
+    "@visx/vendor": "4.0.0",
+    "@visx/visx": "4.0.0",
+    "@visx/voronoi": "4.0.0",
+    "@visx/wordcloud": "4.0.0",
+    "@visx/xychart": "4.0.0",
+    "@visx/zoom": "4.0.0",
+    "@types/react": "19.3.3"
+   }
+  },
+  "apexcharts": {
+   "package": "apexcharts",
+   "recorded": "8.9.2",
+   "checked": "8.9.2",
+   "same": true,
+   "licenseField": "SEE LICENSE IN LICENSE.md",
+   "packages": {
+    "apexcharts": "8.9.2"
+   }
+  },
+  "tremor": {
+   "package": "@tremor/react",
+   "recorded": "3.18.7",
+   "checked": "3.18.7",
+   "same": true,
+   "licenseField": "Apache 2.0",
+   "packages": {
+    "@tremor/react": "3.18.7"
+   }
+  },
+  "plot": {
+   "package": "@observablehq/plot",
+   "recorded": "0.6.19",
+   "checked": "0.6.19",
+   "same": true,
+   "licenseField": "ISC",
+   "packages": {
+    "@observablehq/plot": "0.6.19"
+   }
+  },
+  "vegalite": {
+   "package": "vega-lite",
+   "recorded": "6.5.0",
+   "checked": "6.5.0",
+   "same": true,
+   "licenseField": "BSD-3-Clause",
+   "packages": {
+    "vega-lite": "6.5.0"
+   }
+  },
+  "agcharts": {
+   "package": "ag-charts-community",
+   "recorded": "14.3.0",
+   "checked": "14.3.0",
+   "same": true,
+   "licenseField": "MIT",
+   "packages": {
+    "ag-charts-community": "14.3.0",
+    "ag-charts-enterprise": "14.3.0",
+    "ag-charts-types": "14.3.0",
+    "ag-charts-core": "14.3.0"
+   }
+  },
+  "amcharts": {
+   "package": "@amcharts/amcharts5",
+   "recorded": "5.24.1",
+   "checked": "5.24.1",
+   "same": true,
+   "licenseField": "SEE LICENSE IN LICENSE",
+   "packages": {
+    "@amcharts/amcharts5": "5.24.1"
+   }
+  },
+  "googlecharts": {
+   "package": "@types/google.visualization",
+   "recorded": "0.0.75",
+   "checked": "0.0.75",
+   "same": true,
+   "licenseField": "MIT",
+   "packages": {
+    "@types/google.visualization": "0.0.75"
+   }
+  },
+  "uplot": {
+   "package": "uplot",
+   "recorded": "1.6.32",
+   "checked": "1.6.32",
+   "same": true,
+   "licenseField": "MIT",
+   "packages": {
+    "uplot": "1.6.32"
+   }
+  },
+  "lightweight": {
+   "package": "lightweight-charts",
+   "recorded": "5.3.0",
+   "checked": "5.3.0",
+   "same": true,
+   "licenseField": "Apache-2.0",
+   "packages": {
+    "lightweight-charts": "5.3.0"
+   }
+  },
+  "muix": {
+   "package": "@mui/x-charts",
+   "recorded": "9.18.1",
+   "checked": "9.18.1",
+   "same": true,
+   "licenseField": "MIT",
+   "packages": {
+    "@mui/x-charts": "9.18.1",
+    "@mui/x-charts-premium": "9.18.1",
+    "@mui/x-charts-pro": "9.18.1"
+   }
+  },
+  "mermaid": {
+   "package": "mermaid",
+   "recorded": "12.4.0",
+   "checked": "12.4.0",
+   "same": true,
+   "licenseField": "MIT",
+   "packages": {
+    "mermaid": "12.4.0"
+   }
+  },
+  "g2": {
+   "package": "@antv/g2",
+   "recorded": "5.4.8",
+   "checked": "5.4.8",
+   "same": true,
+   "licenseField": "MIT",
+   "packages": {
+    "@antv/g2": "5.4.8",
+    "@antv/scale": "0.5.2",
+    "@antv/g-lite": "2.7.2"
+   }
+  }
+ },
+ "counts": {
+  "cells": 5260,
+  "pointers": 3518,
+  "mappedByDiff": 0,
+  "changedByDiff": 0,
+  "ok": 3175,
+  "moved": 0,
+  "fileOnly": 0,
+  "alreadyFileOnly": 343,
+  "gone": 0,
+  "fileMissing": 0,
+  "schemaOk": 213,
+  "schemaGone": 0,
+  "noneChecked": 1696,
+  "noneHit": 0,
+  "noneReviewed": 311,
+  "grepChecked": 1307,
+  "grepBadLine": 0,
+  "unknown": 14
+ },
+ "findingsByKind": {},
+ "npm": {
+  "chartjs-chart-matrix": {
+   "status": 200,
+   "version": "3.1.0",
+   "deprecated": null
+  },
+  "chartjs-chart-treemap": {
+   "status": 200,
+   "version": "5.0.2",
+   "deprecated": null
+  },
+  "chartjs-chart-sankey": {
+   "status": 200,
+   "version": "0.24.1",
+   "deprecated": null
+  },
+  "apexsankey": {
+   "status": 200,
+   "version": "1.15.0",
+   "deprecated": null
+  },
+  "chartjs-chart-funnel": {
+   "status": 200,
+   "version": "4.2.5",
+   "deprecated": null
+  },
+  "chartjs-chart-graph": {
+   "status": 200,
+   "version": "4.3.5",
+   "deprecated": null
+  },
+  "apextree": {
+   "status": 200,
+   "version": "2.3.1",
+   "deprecated": null
+  },
+  "chartjs-chart-venn": {
+   "status": 200,
+   "version": "4.3.7",
+   "deprecated": null
+  },
+  "chartjs-chart-wordcloud": {
+   "status": 200,
+   "version": "4.4.5",
+   "deprecated": null
+  },
+  "echarts-wordcloud": {
+   "status": 200,
+   "version": "2.1.0",
+   "deprecated": null
+  },
+  "echarts-stat": {
+   "status": 200,
+   "version": "1.2.0",
+   "deprecated": null
+  },
+  "@sgratzl/chartjs-chart-boxplot": {
+   "status": 200,
+   "version": "4.4.5",
+   "deprecated": null
+  },
+  "chartjs-chart-error-bars": {
+   "status": 200,
+   "version": "4.4.5",
+   "deprecated": null
+  },
+  "chartjs-plugin-trendline": {
+   "status": 200,
+   "version": "3.3.2",
+   "deprecated": null
+  },
+  "chartjs-chart-financial": {
+   "status": 200,
+   "version": "0.2.1",
+   "deprecated": null
+  },
+  "apexgantt": {
+   "status": 200,
+   "version": "3.24.0",
+   "deprecated": null
+  },
+  "chartjs-chart-geo": {
+   "status": 200,
+   "version": "4.3.6",
+   "deprecated": null
+  },
+  "echarts-extension-amap": {
+   "status": 200,
+   "version": "1.12.0",
+   "deprecated": null
+  },
+  "chartjs-chart-pcp": {
+   "status": 200,
+   "version": "4.3.5",
+   "deprecated": null
+  },
+  "echarts-gl": {
+   "status": 200,
+   "version": "2.1.0",
+   "deprecated": null
+  },
+  "@antv/g2-extension-3d": {
+   "status": 200,
+   "version": "1.0.0",
+   "deprecated": null
+  },
+  "chartjs-adapter-date-fns": {
+   "status": 200,
+   "version": "3.0.0",
+   "deprecated": null
+  },
+  "chartjs-adapter-luxon": {
+   "status": 200,
+   "version": "1.3.1",
+   "deprecated": null
+  },
+  "chartjs-plugin-streaming": {
+   "status": 200,
+   "version": "2.0.0",
+   "deprecated": null
+  },
+  "vega-embed": {
+   "status": 200,
+   "version": "7.4.0",
+   "deprecated": null
+  },
+  "patternomaly": {
+   "status": 200,
+   "version": "1.3.2",
+   "deprecated": null
+  },
+  "chartjs-plugin-annotation": {
+   "status": 200,
+   "version": "3.1.0",
+   "deprecated": null
+  },
+  "chartjs-plugin-crosshair": {
+   "status": 200,
+   "version": "2.0.0",
+   "deprecated": null
+  },
+  "vega-tooltip": {
+   "status": 200,
+   "version": "1.1.0",
+   "deprecated": null
+  },
+  "chartjs-plugin-dragdata": {
+   "status": 200,
+   "version": "2.3.1",
+   "deprecated": null
+  },
+  "chartjs-plugin-datalabels": {
+   "status": 200,
+   "version": "2.2.0",
+   "deprecated": null
+  },
+  "chartjs-plugin-zoom": {
+   "status": 200,
+   "version": "3.0.2",
+   "deprecated": null
+  },
+  "vega-themes": {
+   "status": 200,
+   "version": "3.0.0",
+   "deprecated": null
+  },
+  "vega": {
+   "status": 200,
+   "version": "6.4.0",
+   "deprecated": null
+  },
+  "@antv/g-svg": {
+   "status": 200,
+   "version": "2.1.3",
+   "deprecated": null
+  },
+  "@antv/g-webgl": {
+   "status": 200,
+   "version": "2.1.3",
+   "deprecated": null
+  },
+  "chartjs-node-canvas": {
+   "status": 200,
+   "version": "5.0.0",
+   "deprecated": null
+  },
+  "highcharts-export-server": {
+   "status": 200,
+   "version": "6.0.0",
+   "deprecated": null
+  },
+  "@nivo/static": {
+   "status": 200,
+   "version": "0.99.0",
+   "deprecated": null
+  },
+  "@mermaid-js/mermaid-cli": {
+   "status": 200,
+   "version": "12.2.0",
+   "deprecated": null
+  },
+  "@antv/g2-ssr": {
+   "status": 200,
+   "version": "0.2.0",
+   "deprecated": null
+  },
+  "react-chartjs-2": {
+   "status": 200,
+   "version": "5.3.1",
+   "deprecated": null
+  },
+  "echarts-for-react": {
+   "status": 200,
+   "version": "3.1.0",
+   "deprecated": null
+  },
+  "highcharts-react-official": {
+   "status": 200,
+   "version": "3.2.3",
+   "deprecated": null
+  },
+  "react-plotly.js": {
+   "status": 200,
+   "version": "4.1.0",
+   "deprecated": null
+  },
+  "react-apexcharts": {
+   "status": 200,
+   "version": "2.2.1",
+   "deprecated": null
+  },
+  "react-vega": {
+   "status": 200,
+   "version": "8.0.0",
+   "deprecated": null
+  },
+  "ag-charts-react": {
+   "status": 200,
+   "version": "14.3.0",
+   "deprecated": null
+  },
+  "react-google-charts": {
+   "status": 200,
+   "version": "5.2.1",
+   "deprecated": null
+  },
+  "uplot-react": {
+   "status": 200,
+   "version": "1.2.4",
+   "deprecated": null
+  },
+  "@ant-design/plots": {
+   "status": 200,
+   "version": "2.6.8",
+   "deprecated": null
+  },
+  "vue-chartjs": {
+   "status": 200,
+   "version": "5.3.7",
+   "deprecated": null
+  },
+  "vue-echarts": {
+   "status": 200,
+   "version": "8.3.2",
+   "deprecated": null
+  },
+  "highcharts-vue": {
+   "status": 200,
+   "version": "2.0.2",
+   "deprecated": null
+  },
+  "vue3-apexcharts": {
+   "status": 200,
+   "version": "1.11.3",
+   "deprecated": null
+  },
+  "ag-charts-vue3": {
+   "status": 200,
+   "version": "14.3.0",
+   "deprecated": null
+  },
+  "vue-google-charts": {
+   "status": 200,
+   "version": "1.1.1",
+   "deprecated": null
+  },
+  "uplot-vue": {
+   "status": 200,
+   "version": "1.2.4",
+   "deprecated": null
+  },
+  "svelte-chartjs": {
+   "status": 200,
+   "version": "4.0.1",
+   "deprecated": null
+  },
+  "svelte-echarts": {
+   "status": 200,
+   "version": "1.0.0",
+   "deprecated": null
+  },
+  "@highcharts/svelte": {
+   "status": 200,
+   "version": "1.1.1",
+   "deprecated": null
+  },
+  "svelte-apexcharts": {
+   "status": 200,
+   "version": "1.0.2",
+   "deprecated": null
+  },
+  "svelte-vega": {
+   "status": 200,
+   "version": "4.1.0",
+   "deprecated": null
+  },
+  "ng2-charts": {
+   "status": 200,
+   "version": "11.0.0",
+   "deprecated": null
+  },
+  "ngx-echarts": {
+   "status": 200,
+   "version": "22.0.0",
+   "deprecated": null
+  },
+  "highcharts-angular": {
+   "status": 200,
+   "version": "5.4.1",
+   "deprecated": null
+  },
+  "angular-plotly.js": {
+   "status": 200,
+   "version": "22.0.1",
+   "deprecated": null
+  },
+  "ng-apexcharts": {
+   "status": 200,
+   "version": "3.2.0",
+   "deprecated": null
+  },
+  "ag-charts-angular": {
+   "status": 200,
+   "version": "14.3.0",
+   "deprecated": null
+  },
+  "angular-google-charts": {
+   "status": 200,
+   "version": "16.1.0",
+   "deprecated": null
+  },
+  "@google-web-components/google-chart": {
+   "status": 200,
+   "version": "5.1.0",
+   "deprecated": null
+  },
+  "@wuba/react-native-echarts": {
+   "status": 200,
+   "version": "3.1.1",
+   "deprecated": null
+  },
+  "@highcharts/highcharts-react-native": {
+   "status": 200,
+   "version": "3.1.7",
+   "deprecated": "This project is no longer actively maintained."
+  },
+  "victory-native": {
+   "status": 200,
+   "version": "43.1.1",
+   "deprecated": null
+  },
+  "mcp-echarts": {
+   "status": 200,
+   "version": "0.7.1",
+   "deprecated": null
+  },
+  "apexcharts-mcp": {
+   "status": 200,
+   "version": "0.14.1",
+   "deprecated": null
+  },
+  "@mui/mcp": {
+   "status": 200,
+   "version": "0.1.10",
+   "deprecated": null
+  },
+  "mermaid-mcp-server": {
+   "status": 200,
+   "version": "1.0.8",
+   "deprecated": null
+  },
+  "@antv/mcp-server-chart": {
+   "status": 200,
+   "version": "0.9.10",
+   "deprecated": null
+  },
+  "@amcharts/amcharts5": {
+   "status": 200,
+   "version": "5.24.1",
+   "deprecated": null
+  },
+  "vega-lite": {
+   "status": 200,
+   "version": "6.5.0",
+   "deprecated": null
+  },
+  "@types/plotly.js": {
+   "status": 200,
+   "version": "3.0.15",
+   "deprecated": null
+  },
+  "@types/google.visualization": {
+   "status": 200,
+   "version": "0.0.75",
+   "deprecated": null
+  }
+ },
+ "docUrls": {
+  "https://developers.google.com/chart/interactive/docs/gallery/controls": 200,
+  "https://developers.google.com/chart/interactive/docs": 200,
+  "https://www.amcharts.com/llms.txt": 200,
+  "https://vega.github.io/schema/vega-lite/v6.json": 200,
+  "https://plotly.com/llms.txt": 200,
+  "https://apexcharts.com/llms.txt": 200,
+  "https://www.ag-grid.com/charts/llms.txt": 200,
+  "https://tradingview.github.io/lightweight-charts/llms.txt": 200,
+  "https://mui.com/x/llms.txt": 200,
+  "https://g2.antv.antgroup.com/llms.txt": 200,
+  "https://developers.google.com/chart/interactive/faq": 200,
+  "https://developers.google.com/chart": 200
+ },
+ "unknownCells": [
+  {
+   "feature": "type.tree",
+   "library": "mermaid",
+   "assessed": "none",
+   "verified": "conflict",
+   "probeHits": 30,
+   "firstHit": "mermaid/dist/config.type.d.ts:373"
+  },
+  {
+   "feature": "type.3d",
+   "library": "apexcharts",
+   "assessed": "none",
+   "verified": "conflict",
+   "probeHits": 1,
+   "firstHit": "apexcharts/types/apexcharts.d.ts:3412"
+  },
+  {
+   "feature": "data.typedarrays",
+   "library": "chartjs",
+   "assessed": "native",
+   "verified": "unverified",
+   "probeHits": null,
+   "firstHit": null
+  },
+  {
+   "feature": "mark.pattern",
+   "library": "g2",
+   "assessed": "native",
+   "verified": "unverified",
+   "probeHits": null,
+   "firstHit": null
+  },
+  {
+   "feature": "axis.show",
+   "library": "agcharts",
+   "assessed": null,
+   "verified": "unverified",
+   "probeHits": null,
+   "firstHit": null
+  },
+  {
+   "feature": "tooltip.touch",
+   "library": "g2",
+   "assessed": "native",
+   "verified": "unverified",
+   "probeHits": null,
+   "firstHit": null
+  },
+  {
+   "feature": "theme.presets",
+   "library": "muix",
+   "assessed": "native",
+   "verified": "unverified",
+   "probeHits": null,
+   "firstHit": null
+  },
+  {
+   "feature": "theme.auto.scheme",
+   "library": "muix",
+   "assessed": "partial",
+   "verified": "unverified",
+   "probeHits": null,
+   "firstHit": null
+  },
+  {
+   "feature": "a11y.patterns",
+   "library": "g2",
+   "assessed": "native",
+   "verified": "unverified",
+   "probeHits": null,
+   "firstHit": null
+  },
+  {
+   "feature": "render.pixelratio",
+   "library": "g2",
+   "assessed": "native",
+   "verified": "unverified",
+   "probeHits": null,
+   "firstHit": null
+  },
+  {
+   "feature": "framework.mcp",
+   "library": "vegalite",
+   "assessed": "plugin",
+   "verified": "unverified",
+   "probeHits": null,
+   "firstHit": null
+  },
+  {
+   "feature": "export.png",
+   "library": "g2",
+   "assessed": "native",
+   "verified": "unverified",
+   "probeHits": null,
+   "firstHit": null
+  },
+  {
+   "feature": "validate.agentdocs",
+   "library": "plot",
+   "assessed": "none",
+   "verified": "unverified",
+   "probeHits": null,
+   "firstHit": null
+  },
+  {
+   "feature": "meta.license.attrib",
+   "library": "googlecharts",
+   "assessed": null,
+   "verified": "unverified",
+   "probeHits": null,
+   "firstHit": null
+  }
+ ],
+ "findings": []
+}

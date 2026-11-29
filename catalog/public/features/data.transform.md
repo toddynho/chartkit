@@ -70,26 +70,26 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
 | Chart.js | partial | ChartConfiguration.options.parsing | dts-path (strong) | chart.js/dist/types/index.d.ts:54 |
-| Recharts | unknown | — | conflict (unknown) | — |
+| Recharts | none | — | probe-review (absence) | — Hits are CSS and SVG transform helpers. |
 | Apache ECharts | native | dataset.transform | dts-path (strong) | echarts/types/dist/shared.d.ts:5304 filter, sort, + registerTransform (ecStat) |
 | Highcharts | partial | ~dataGrouping | dts-grep (weak) | highcharts/highcharts.src.d.ts:394 Stock dataGrouping only |
-| Plotly.js | unknown | ~transforms | unverified (unknown) | — transforms removed in v3; aggregation by histogram/histfunc |
-| Nivo | unknown | — | conflict (unknown) | — |
-| Victory | unknown | — | conflict (unknown) | — |
-| visx | unknown | — | conflict (unknown) | — |
-| ApexCharts | none | — | dts-absence (absence) | — |
+| Plotly.js | partial | trace.histfunc | dts-path (strong) | plot-schema.json#traces.histogram.attributes.histfunc Only histogram binning and aggregation (histfunc, histnorm). The transforms attribute is no longer in the 4.3.1 schema. |
+| Nivo | none | — | probe-review (absence) | — Hits are CSS and SVG transform strings. Hits not read one by one. |
+| Victory | none | — | probe-review (absence) | — Hits are SVG transform props. |
+| visx | none | — | probe-review (absence) | — Hits are SVG transform props and label transform helpers. Hits not read one by one. |
+| ApexCharts | none | — | probe-review (absence) | — Hits are comments about internal series transforms for waterfall, dumbbell and streamgraph. |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | binX, groupX | dts-path (strong) | @observablehq/plot/src/transforms/bin.d.ts:201, @observablehq/plot/src/transforms/group.d.ts:122 rich transform library |
 | Vega-Lite | native | TopLevelSpec.transform | dts-path (strong) | vega-lite/build/spec/base.d.ts:34 |
-| AG Charts | unknown | — | conflict (unknown) | — |
+| AG Charts | none | — | probe-review (absence) | — Hits are internal data-processing types; no transform option in ag-charts-types. |
 | amCharts 5 | native | ~DataProcessor | dts-grep (weak) | @amcharts/amcharts5/index.d.ts:68 data processor for dates/numbers only |
 | Google Charts | native | ~data.group\|DataView | dts-grep (weak) | @types/google.visualization/index.d.ts:35 google.visualization.data.group / DataView |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | unknown | — | conflict (unknown) | — |
-| Mermaid (chart-ish diagrams only) | unknown | — | conflict (unknown) | — |
+| MUI X Charts | none | — | probe-review (absence) | — Hits are SVG transform attributes and label transform helpers. Hits not read one by one. |
+| Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | mermaid/dist/mermaidAPI.d.ts:82 No data transforms. Hits are layout and label transform helpers. |
 | AntV G2 | native | ~transform | dts-grep (weak) | @antv/g2/lib/index.d.ts:27 sortX, groupX, binX, stackY, normalizeY... |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

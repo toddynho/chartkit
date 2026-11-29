@@ -55,21 +55,21 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Highcharts | native | plotOptions.series.dataLabels.allowOverlap | dts-path (strong) | highcharts/options/series.d.ts:143 |
 | Plotly.js | native | layout.uniformtext | dts-path (strong) | plot-schema.json#layout.layoutAttributes.uniformtext |
 | Nivo | native | Bar.labelSkipWidth, Bar.labelSkipHeight | dts-path (strong) | @nivo/bar/dist/types/types.d.ts:159, @nivo/bar/dist/types/types.d.ts:160 |
-| Victory | unknown | — | conflict (unknown) | — |
+| Victory | none | — | probe-review (absence) | — Hits are VictoryAxis fixLabelOverlap, which thins axis tick labels and is scored there. Data labels have no overlap handling. |
 | visx | none | — | dts-absence (absence) | — |
-| ApexCharts | unknown | — | conflict (unknown) | — |
+| ApexCharts | native | dataLabels.avoidOverlap | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5082 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | ~dodge\|textOverflow | dts-grep (weak) | @observablehq/plot/src/index.d.ts:51 |
-| Vega-Lite | none | — | dts-absence (absence) | — |
-| AG Charts | native | ~avoidCollisions | dts-grep (weak) | ag-charts-types/dist/types/src/presets/gauge/linearGaugeOptions.d.ts:70 |
-| amCharts 5 | native | ~oversizedBehavior | dts-grep (weak) | @amcharts/amcharts5/.internal/core/render/scene/SceneNode.d.ts:186 |
-| Google Charts | unknown | — | conflict (unknown) | — |
+| Vega-Lite | none | — | probe-review (absence) | — Hits are axis and legend labelOverlap, which thins guide labels and is scored there. Text marks have no overlap handling. |
+| AG Charts | native | ~avoidCollisions | dts-grep (weak) | ag-charts-types/dist/types/src/presets/gauge/linearGaugeOptions.d.ts:76 |
+| amCharts 5 | native | ~oversizedBehavior | dts-grep (weak) | @amcharts/amcharts5/.internal/core/render/scene/SceneNode.d.ts:244 |
+| Google Charts | none | — | probe-review (absence) | — The one hit is the timeline avoidOverlappingGridLines option. |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | dts-absence (absence) | — |
-| Mermaid (chart-ish diagrams only) | unknown | — | conflict (unknown) | — |
+| Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | mermaid/dist/config.type.d.ts:1444 showDataLabel has no overlap handling option. Hits are sequence and layout overlap helpers. |
 | AntV G2 | native | ~overlapHide\|overlapDodgeY | dts-grep (weak) | @antv/g2/lib/index.d.ts:165 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

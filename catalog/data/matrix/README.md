@@ -18,13 +18,39 @@ Refresh monthly, or when a scored library ships a release you want reflected:
 3. Run `npm run matrix:refresh`. A spec snippet is published only when `validate()` (or `validatePhase4()` for gantt, timeline, quadrant, venn, and journey) returns ok and `render()` does not emit `ck-chart-error`. Warnings with code CK3012 drop the snippet.
 4. Commit this directory and the generated `catalog/public/features.json` and `catalog/public/features/*.md`.
 
-Other libraries were checked on 2026-10-18 against shipped types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against main `116d0af`. The extract pipeline below is how a new matrix is produced; this repo stores the result, not the option-tree dumps.
+Other libraries were first checked on 2026-10-18 and re-checked on 2026-11-28 against the latest npm release of each (versions are in `libraries[].version`), from shipped types, schemas and bundles, npm, and docs pages fetched that day. Nothing was rendered. ChartKit was rechecked on 2026-10-19 against main `116d0af`. The extract pipeline below is how the matrix was first produced; this repo stores the result, not the option-tree dumps.
+
+## Re-checking the other libraries
+
+Three scripts keep the rival data honest without the original extractor. From the repo root:
+
+```bash
+npm run matrix:verify              # install the latest releases outside the repo, write verify-report.json
+npm run matrix:verify -- --check   # the same, and exit 1 if matrix.json disagrees with what it finds
+npm run matrix:verify -- --fix     # also rewrite versions, check dates and file:line pointers
+npm run matrix:derive              # rebuild coverage, matrix.csv, features.md and conflicts.md from matrix.json
+npm run matrix:refresh:rivals      # republish features.json and the per-feature Markdown for the other libraries only
+```
+
+`matrix:verify` installs every scored library at `@latest` with `--ignore-scripts` into a temporary directory and reads the packages as text. It runs no package code. When a library has moved on from the version in `matrix.json` it installs the recorded version too and diffs each cited file, so a pointer on an unchanged line follows the diff exactly. It checks:
+
+- the version checked against the version recorded, per library
+- every file:line pointer: the file exists and the cited name is on the cited line. A moved name gets its new line. A name that several lines declare, with nothing to single one out, becomes a file-only pointer. A name that is gone is flagged.
+- every `dts-grep` pointer: the line shows the identifier as a name, not inside a comment and not as a fragment of a longer name
+- every `none` cell: the row's absence probe is run again over the shipped declaration files (case-insensitive, identifier and literal contexts, as the extractor did). A hit is a candidate for a person to read, never an automatic upgrade.
+- every `plot-schema.json` path, every plugin package on npm, and every cited docs URL
+
+What it cannot establish: that an option does what the feature says (nothing is rendered or type-checked), that a probe hit is real support, or anything about features that live outside the package, such as llms.txt, MCP servers and wrappers. Those were checked by hand on 2026-11-28 and need checking by hand again.
+
+`--fix` changes versions, dates and pointers only. It never changes a status. Statuses are edited in `matrix.json` by hand, with evidence, and the 2026-11-28 edits are listed in `resolutions.md`.
+
+`matrix:refresh:rivals` exists because `npm run matrix:refresh` on main no longer reproduces the committed `features.json`: it would rewrite 133 ChartKit spec snippets, the verification fields of 5 ChartKit cells, `chartkitRechecked`, and the bundle bytes of 19 libraries. The rivals-only mode republishes the other libraries' cells, versions and check dates and leaves all of that as published.
 
 # Charting library feature matrix
 
 This is a normalized, source-verified map of what can be configured in 21 charting libraries: ChartKit plus 20 others. It was built for ChartKit roadmap planning and for agents that need to answer "which library can do X, and what is the option path?"
 
-Checked 2026-10-18. ChartKit cells re-checked 2026-10-19 against main 116d0af (v0.5.0, PR #17 merged). The column arrived reflecting main 1b9b869 (PR #16). Notes for axis options that now draw on `createRenderer([line])`, and for `mark.labels` on line, area, and scatter, are updated in `chartkit-recheck.md`. Statuses were not upgraded.
+Other libraries checked 2026-11-28 (first extract 2026-10-18). ChartKit cells re-checked 2026-10-19 against main 116d0af (v0.5.0, PR #17 merged). The column arrived reflecting main 1b9b869 (PR #16). Notes for axis options that now draw on `createRenderer([line])`, and for `mark.labels` on line, area, and scatter, are updated in `chartkit-recheck.md`. Statuses were not upgraded.
 
 ## Files
 
@@ -33,7 +59,9 @@ Checked 2026-10-18. ChartKit cells re-checked 2026-10-19 against main 116d0af (v
 | `matrix.json` | Main deliverable. Contains `schema` (statuses, verification kinds, cell fields), `libraries` (version, licence, npm downloads, GitHub stars, bundle size, escape hatch, docs URL), `notScored`, `taxonomy` (23 categories), `features` (263 rows with stable dotted ids), and `coverage`. |
 | `matrix.csv` | One row per feature × library (5,523 data rows, plus a header). Columns: id, category, label, relevance, library, version, status, assessed, tier, api_paths, source (d.ts file:line or URL), verified, strength, note. |
 | `features.md` | Human-readable grid by category, plus the library table (versions, licences, popularity, bundle sizes). The gzip columns in that table are the 2026-10-18 extract. Current bundle figures are `libraries[].bundleGzip` in `catalog/public/features.json`, from `catalog/data/measured-sizes.json`. |
-| `conflicts.md` | "None" claims whose absence probe matched something. These are unknown until someone reviews them. |
+| `conflicts.md` | The cells that are still unknown, each with a note saying what was checked. Written by `matrix:derive`. |
+| `resolutions.md` | Every rival cell changed by hand on 2026-11-28: old status, new status, evidence and note. |
+| `verify-report.json` | The last `matrix:verify` run: versions checked, counts, npm and URL results, and any disagreements. |
 | `chartkit-recheck.md` | ChartKit cells rechecked on 2026-10-19 against main `116d0af`. |
 | `popularity.json` | npm weekly downloads and GitHub stars. `fetched` is 2026-10-19. The download window in `features.md` is 2026-10-10..16. |
 
@@ -84,13 +112,16 @@ Checked 2026-10-18. ChartKit cells re-checked 2026-10-19 against main 116d0af (v
 | `runtime-probe`, `source-review` | strong | ChartKit only: rendered and diffed, or read in source. |
 | `pkg-license` | strong | Licence read from package.json or LICENSE. |
 | `dts-absence` | moderate | A `none` where no identifier or literal matched the row probe in the library's types and sources. |
+| `probe-review` | moderate | A `none` where the row probe matches something in the current release, or a row with no probe. A person read the hits, or the declaration cited in the evidence, and found no support. `evidence[].hits` is the count that was reviewed; `evidence[].reviewed` is `all` when every hit was read and `sample` when the claim rests on the cited declaration plus a sample of the hits. `matrix:verify` flags the cell again when the count changes. |
 | `dts-grep` | weak | The identifier exists. Semantics were not checked. |
 | `dts-mechanism` | weak | A `manual` claim where only the escape hatch was verified to exist. |
 | `npm` | weak | The plugin package exists. It was not tested. |
-| `doc-cited` | weak | Taken from docs, not machine-checked. |
+| `doc-cited` | weak | Taken from a docs or site URL fetched on the check date. Only the URL answering is machine-checked. |
 | `conflict`, `unverified` | none | Forced to `unknown`. |
 
-**Coverage of 5,523 cells** (`coverage` in `matrix.json`, generated 2026-10-19): 34.7% strong (1,917), 31.3% weak (1,730), 25.9% absence-verified none (1,433), 8.0% unknown (443). `coverage.perLibrary` has the per-library numbers.
+A source in `evidence[].loc` is `file:line`. When no single line shows the identifier, it is the file path alone (a file-only pointer): the status and the file stand, and the page should link to the file. 343 of the 3,518 type-file pointers in the other libraries are file-only, nearly all of them on `dts-grep` cells.
+
+**Coverage of 5,523 cells** (`coverage` in `matrix.json`, recomputed 2026-11-28 by `matrix:derive`): 36.2% strong (2,002), 32.2% weak (1,776), 31.3% absence or review-verified none (1,726), 0.3% unknown (16: 14 in the other libraries, listed in `conflicts.md`). `coverage.perLibrary` has the per-library numbers.
 
 ## How to update
 
@@ -119,15 +150,16 @@ A cell is `[n|p|x|m|e|-|?] evidence[, evidence] [{ent|pro|premium}] [# note]`. T
 
 **Adding a library.** Add an entry to `extract/libs.mjs` (modules plus default root prefixes), a code in `verify.mjs`, metadata in `build/build.mjs`, then a cell on every row.
 
-**Working down `conflicts.md`.** Open the `loc`. If the hit is incidental, tighten the row probe. If it is real support, change the claim and give it evidence.
+**Working down `conflicts.md`.** Read the note and open the probe hit in the release named in `libraries[].version`. If the hits are incidental, set the cell to `none` with a `probe-review` evidence entry (the probe, the hit count, and a note naming what the hits are). If it is real support, set the status and cite the declaration. Then run `matrix:verify -- --check` and `matrix:derive`.
 
 ## Caveats
 
 - Cells are verified against **types and schemas, not rendering**, except ChartKit's. A typed option can be partly implemented, which favours the other libraries in comparisons.
-- Grep evidence (`dts-grep`) shows the name exists. 31% of cells rest on it or on similarly weak evidence. The libraries with the most grep-based cells are G2, Vega-Lite, amCharts, Chart.js, Plot and AG.
+- Grep evidence (`dts-grep`) shows the name exists. 32% of cells rest on it or on similarly weak evidence. The libraries with the most grep-based cells are G2, Vega-Lite, amCharts, Chart.js, Plot and AG. The 2026-11-28 re-check repaired where these cells point, not what they claim: a grep cell whose line now shows a declaration of the name can still be the wrong declaration for the feature.
 - Absence probes look only at identifiers and literals. They can miss support that has an unusual name; those cells are recorded as `none` with strength `absence`.
 - Doc URLs are library-level bases in `libraries[].docs`. Plotly cells link to reference anchors. Individual doc pages were not fetched per cell; the `.d.ts` file:line is the per-cell source.
 - Nivo `@nivo/parallel-coordinates` ships no types, so its parallel row is unknown.
-- Mermaid is scored only on chart-like diagrams (pie, xychart, sankey, quadrant, gantt, timeline, venn, journey). It has many conflicts, because its internal sources match generic probes.
+- Mermaid is scored only on chart-like diagrams (pie, xychart, sankey, quadrant, gantt, timeline, venn, journey). Its internal sources match generic probes, so most of its `none` cells are `probe-review` rather than `dts-absence`.
+- A `none` is true for the release named in `libraries[].version` and no longer. Between 2026-10-18 and 2026-11-28, 12 of the 20 libraries shipped a release, and ApexCharts, Recharts and Mermaid each added options that turned earlier `none` cells into real support.
 - The bundle sizes come from esbuild tree-shaking with one documented entry per library. Mermaid's figure is an upper bound because its CDN build lazy-loads diagram code. Google Charts is CDN-only and was not measured.
 - GitHub stars for MUI X cover the whole mui-x monorepo.

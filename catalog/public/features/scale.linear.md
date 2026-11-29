@@ -49,27 +49,27 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~LinearScale | dts-grep (weak) | chart.js/dist/types/index.d.ts:3307 |
-| Recharts | native | YAxis.scale=linear | dts-path (strong) | recharts/types/cartesian/YAxis.d.ts:69 |
+| Chart.js | native | ~LinearScale | dts-grep (weak) | chart.js/dist/types/index.d.ts:3362 |
+| Recharts | native | YAxis.scale=linear | dts-path (strong) | recharts/types/cartesian/YAxis.d.ts:75 |
 | Apache ECharts | native | yAxis.type=value | dts-path (strong) | echarts/types/dist/shared.d.ts:2729 |
 | Highcharts | native | yAxis.type=linear | dts-path (strong) | highcharts/highcharts.d.ts:110754 |
 | Plotly.js | native | layout.yaxis.type=linear | dts-path (strong) | plot-schema.json#layout.layoutAttributes.yaxis.type |
 | Nivo | native | Line.yScale, ~linear | dts-path (strong) | @nivo/line/dist/types/types.d.ts:132, @nivo/tree/dist/types/types.d.ts:12 |
-| Victory | native | VictoryChart.scale, ~linear | dts-path (strong) | victory-core/lib/victory-util/common-props.d.ts:42, victory-core/lib/victory-animation/victory-animation.d.ts:13 |
+| Victory | native | VictoryChart.scale, ~linear | dts-path (strong) | victory-core/dist/victory-util/common-props.d.cts:42, victory-core/dist/victory-animation/victory-animation.d.cts:13 |
 | visx | native | ~scaleLinear | dts-grep (weak) | @visx/scale/lib/index.d.ts:3 |
-| ApexCharts | native | yaxis | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1497 numeric by default |
-| Tremor (npm) | unknown | — | conflict (unknown) | — automatic only |
-| Observable Plot | native | ~linear | dts-grep (weak) | @observablehq/plot/src/scales.d.ts:9 |
-| Vega-Lite | native | ~linear | dts-grep (weak) | 508:              "description" |
+| ApexCharts | native | yaxis | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1710 numeric by default |
+| Tremor (npm) | native | ScatterChart.minXValue | dts-path (strong) | @tremor/react/dist/index.d.ts:156 The value axes are linear and not configurable beyond min, max and autoMinValue. The linear probe hits are the curveType literal. |
+| Observable Plot | native | ~linear | dts-grep (weak) | @observablehq/plot/src/scales.d.ts:209 |
+| Vega-Lite | native | ~linear | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:527 |
 | AG Charts | native | ~number | dts-grep (weak) | ag-charts-types/dist/types/src/serverSideRenderingOptions.d.ts:7 axis type 'number' |
-| amCharts 5 | native | ValueAxis | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/axes/ValueAxis.d.ts:264 |
+| amCharts 5 | native | ValueAxis | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/axes/ValueAxis.d.ts:278 |
 | Google Charts | native | ~logScale | dts-grep (weak) | @types/google.visualization/index.d.ts:532 numeric by default |
 | uPlot | native | Options.scales | dts-path (strong) | uplot/dist/uPlot.d.ts:379 |
-| TradingView Lightweight Charts | native | ~PriceScaleMode | dts-grep (weak) | 145:export declare enum PriceScaleMode { normal mode |
-| MUI X Charts | native | LineChart.yAxis.scaleType=linear | dts-path (strong) | @mui/x-charts/models/axis.d.mts:365 |
-| Mermaid (chart-ish diagrams only) | native | MermaidConfig.xyChart | dts-path (strong) | mermaid/dist/config.type.d.ts:225 y-axis min --> max |
+| TradingView Lightweight Charts | native | ~PriceScaleMode | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:145 normal mode |
+| MUI X Charts | native | LineChart.yAxis.scaleType=linear | dts-path (strong) | @mui/x-charts/models/axis.d.mts:380 |
+| Mermaid (chart-ish diagrams only) | native | MermaidConfig.xyChart | dts-path (strong) | mermaid/dist/config.type.d.ts:361 y-axis min --> max |
 | AntV G2 | native | ~linear | dts-grep (weak) | @antv/g2/lib/index.d.ts:91 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

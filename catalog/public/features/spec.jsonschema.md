@@ -18,10 +18,10 @@ No spec snippet. This row is not a single option that `validate()` can show.
 |---|---|---|---|---|
 | Chart.js | none | — | dts-absence (absence) | — |
 | Recharts | none | — | dts-absence (absence) | — |
-| Apache ECharts | unknown | — | conflict (unknown) | — |
+| Apache ECharts | none | — | probe-review (absence) | — Hits are the internal SeriesDataSchema classes. No JSON Schema for the option object ships in the package. |
 | Highcharts | none | — | dts-absence (absence) | — TS d.ts + API docs (tree JSON on api.highcharts.com) |
 | Plotly.js | native | config | dts-path (strong) | plot-schema.json#config. plot-schema.json via Plotly.PlotSchema.get() |
-| Nivo | unknown | — | conflict (unknown) | — |
+| Nivo | none | — | probe-review (absence) | — Hits are Joi validation schemas inside @nivo/static, the server rendering API; no JSON Schema is published. Hits not read one by one. |
 | Victory | none | — | dts-absence (absence) | — |
 | visx | none | — | dts-absence (absence) | — |
 | ApexCharts | none | — | dts-absence (absence) | — |
@@ -34,9 +34,9 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | dts-absence (absence) | — |
-| Mermaid (chart-ish diagrams only) | native | ~config.schema\|json schema | dts-grep (weak) | mermaid/dist/defaultConfig.d.ts:6 config schema (config.schema.yaml) for MermaidConfig |
+| Mermaid (chart-ish diagrams only) | native | ~config.schema\|json schema | dts-grep (weak) | mermaid/dist/defaultConfig.d.ts config schema (config.schema.yaml) for MermaidConfig |
 | AntV G2 | none | — | dts-absence (absence) | — |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

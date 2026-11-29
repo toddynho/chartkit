@@ -16,27 +16,27 @@ No spec snippet. This row is not a single option that `validate()` can show.
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~transitions | dts-grep (weak) | chart.js/dist/types/index.d.ts:1758 transitions.active / resize / show / hide |
-| Recharts | native | Line.animateNewValues | dts-path (strong) | recharts/types/cartesian/Line.d.ts:47 |
-| Apache ECharts | native | ~universalTransition | dts-grep (weak) | echarts/types/dist/shared.d.ts:4627 |
-| Highcharts | native | ~update\|redraw | dts-grep (weak) | highcharts/highcharts.src.d.ts:126 series.setData animates |
-| Plotly.js | native | ~animate | dts-grep (weak) | @types/plotly.js/index.d.ts:433 Plotly.animate |
+| Chart.js | native | ~transitions | dts-grep (weak) | chart.js/dist/types/index.d.ts:1814 transitions.active / resize / show / hide |
+| Recharts | native | Line.animateNewValues | dts-path (strong) | recharts/types/cartesian/Line.d.ts:65 |
+| Apache ECharts | native | ~universalTransition | dts-grep (weak) | echarts/types/dist/shared.d.ts:8372 |
+| Highcharts | native | ~update\|redraw | dts-grep (weak) | highcharts/highcharts.src.d.ts series.setData animates |
+| Plotly.js | native | ~animate | dts-grep (weak) | @types/plotly.js/index.d.ts:545 Plotly.animate |
 | Nivo | native | Line.motionConfig | dts-path (strong) | @nivo/line/dist/types/types.d.ts:189 |
-| Victory | native | VictoryChart.animate | dts-path (strong) | victory-core/lib/victory-util/common-props.d.ts:20 onLoad / onExit / onEnter |
-| visx | native | ~animat | dts-grep (weak) | @visx/sankey/node_modules/@types/d3-shape/index.d.ts:275 |
-| ApexCharts | native | chart.animations.dynamicAnimation | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2347 |
+| Victory | native | VictoryChart.animate | dts-path (strong) | victory-core/dist/victory-util/common-props.d.cts:20 onLoad / onExit / onEnter |
+| visx | native | ~animat | dts-grep (weak) | @visx/sankey/node_modules/@types/d3-shape/index.d.ts |
+| ApexCharts | native | chart.animations.dynamicAnimation | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2571 |
 | Tremor (npm) | partial | LineChart.showAnimation | dts-path (strong) | @tremor/react/dist/index.d.ts:38 |
 | Observable Plot | none | — | dts-absence (absence) | — |
-| Vega-Lite | none | — | dts-absence (absence) | — |
-| AG Charts | native | ~animation | dts-grep (weak) | ag-charts-community/dist/types/src/module-support.d.ts:3 |
-| amCharts 5 | native | ~interpolationDuration\|animate | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Serializer.d.ts:147 |
-| Google Charts | native | ~animation | dts-grep (weak) | @types/google.visualization/index.d.ts:518 |
-| uPlot | unknown | — | conflict (unknown) | — |
-| TradingView Lightweight Charts | unknown | — | conflict (unknown) | — |
+| Vega-Lite | none | — | probe-review (absence) | — The one hit is an encode block in the Vega output types. |
+| AG Charts | native | ~animation | dts-grep (weak) | ag-charts-community/dist/types/src/module-support.d.ts |
+| amCharts 5 | native | ~interpolationDuration\|animate | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Serializer.d.ts |
+| Google Charts | native | ~animation | dts-grep (weak) | @types/google.visualization/index.d.ts |
+| uPlot | none | — | probe-review (absence) | — The one hit is a comment on a cursor hook. uPlot does not animate. |
+| TradingView Lightweight Charts | none | — | probe-review (absence) | — Hits are update() methods and update markers; data updates are not animated. Hits not read one by one. |
 | MUI X Charts | partial | LineChart.skipAnimation | dts-path (strong) | @mui/x-charts/LineChart/LineChart.d.mts:71 |
-| Mermaid (chart-ish diagrams only) | unknown | — | conflict (unknown) | — |
+| Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — A chart is re-rendered from text; no transition. Hits are config and database update functions. Hits not read one by one. |
 | AntV G2 | native | ~update | dts-grep (weak) | @antv/g2/lib/api/utils.d.ts:20 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

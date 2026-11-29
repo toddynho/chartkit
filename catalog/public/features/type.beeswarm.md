@@ -23,10 +23,10 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | Nivo | native | SwarmPlot | dts-path (strong) | @nivo/swarmplot/dist/types/SwarmPlot.d.ts:4 |
 | Victory | none | — | dts-absence (absence) | — |
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
-| ApexCharts | native | ~beeswarm | dts-grep (weak) | apexcharts/types/apexcharts.d.ts:3759 unit chart (apexcharts/unit) beeswarm layout |
+| ApexCharts | native | ~beeswarm | dts-grep (weak) | apexcharts/types/apexcharts.d.ts unit chart (apexcharts/unit) beeswarm layout |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | dodgeY, dodgeX | dts-path (strong) | @observablehq/plot/src/transforms/dodge.d.ts:74, @observablehq/plot/src/transforms/dodge.d.ts:62 |
-| Vega-Lite | partial | ~xOffset | dts-grep (weak) | 5161:        "xOffset" random offset recipe |
+| Vega-Lite | partial | ~xOffset | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:5180 random offset recipe |
 | AG Charts | none | — | dts-absence (absence) | — |
 | amCharts 5 | none | — | dts-absence (absence) | — |
 | Google Charts | none | — | dts-absence (absence) | — |
@@ -36,6 +36,6 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
 | AntV G2 | native | ~beeswarm | dts-grep (weak) | @antv/g2/lib/index.d.ts:88 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json
