@@ -14360,17 +14360,17 @@
         "mermaid": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:progress)['\"`]|(?:^|[\\s{,;])\\w*(?:progress)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:progress)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:progress)['\"`]|(?:^|[\\s{,;])\\w*(?:progress)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:progress)"
+              "kind": "probe-review",
+              "probe": "progress",
+              "hits": 1,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "The one hit is a layout-router counter.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "g2": {
@@ -18673,12 +18673,12 @@
           "status": "native",
           "tier": "pro",
           "apiPaths": [
-            "FunnelChart.series.curve=pyramid"
+            "FunnelCurveType=pyramid"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "FunnelChart.series.curve=pyramid",
+              "path": "FunnelCurveType=pyramid",
               "loc": "@mui/x-charts-pro/FunnelChart/curves/curve.types.d.ts:43"
             }
           ],
@@ -19294,17 +19294,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:tree)['\"`]|(?:^|[\\s{,;])\\w*(?:tree)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:tree)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:tree)['\"`]|(?:^|[\\s{,;])\\w*(?:tree)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:tree)"
+              "kind": "probe-review",
+              "probe": "tree",
+              "hits": 1,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "The one hit is a dataflow optimizer class.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -19644,17 +19644,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:venn)['\"`]|(?:^|[\\s{,;])\\w*(?:venn)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:venn)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:venn)['\"`]|(?:^|[\\s{,;])\\w*(?:venn)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:venn)"
+              "kind": "probe-review",
+              "probe": "venn",
+              "hits": 6,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are a substring (parentGivenName).",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -25967,17 +25967,17 @@
         "recharts": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:tile)['\"`]|(?:^|[\\s{,;])\\w*(?:tile)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:tile)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:tile)['\"`]|(?:^|[\\s{,;])\\w*(?:tile)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:tile)"
+              "kind": "probe-review",
+              "probe": "tile",
+              "hits": 1,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "The one hit is a Treemap comment.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "echarts": {
@@ -26134,17 +26134,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:tile)['\"`]|(?:^|[\\s{,;])\\w*(?:tile)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:tile)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:tile)['\"`]|(?:^|[\\s{,;])\\w*(?:tile)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:tile)"
+              "kind": "probe-review",
+              "probe": "tile",
+              "hits": 6,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are quantile transforms and scales (substring tile).",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -28749,17 +28749,17 @@
         "mermaid": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:\\btable)['\"`]|(?:^|[\\s{,;])\\w*(?:\\btable)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:\\btable)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:\\btable)['\"`]|(?:^|[\\s{,;])\\w*(?:\\btable)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:\\btable)"
+              "kind": "probe-review",
+              "probe": "\\btable",
+              "hits": 2,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Both hits are comments.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "g2": {
@@ -31137,17 +31137,17 @@
         "apexcharts": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:transform)['\"`]|(?:^|[\\s{,;])\\w*(?:transform)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:transform)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:transform)['\"`]|(?:^|[\\s{,;])\\w*(?:transform)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:transform)"
+              "kind": "probe-review",
+              "probe": "transform",
+              "hits": 5,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are comments about internal series transforms for waterfall, dumbbell and streamgraph.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "tremor": {
@@ -34184,17 +34184,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:children)['\"`]|(?:^|[\\s{,;])\\w*(?:children)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:children)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:children)['\"`]|(?:^|[\\s{,;])\\w*(?:children)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:children)"
+              "kind": "probe-review",
+              "probe": "children",
+              "hits": 10,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are the compiler's model and dataflow tree. No nested data input.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -34580,17 +34580,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:links)['\"`]|(?:^|[\\s{,;])\\w*(?:links)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:links)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:links)['\"`]|(?:^|[\\s{,;])\\w*(?:links)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:links)"
+              "kind": "probe-review",
+              "probe": "links",
+              "hits": 1,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "The one hit is a dataflow consistency check.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -36251,7 +36251,7 @@
             {
               "kind": "dts-path",
               "path": "MermaidConfig.sankey.linkColor=gradient",
-              "loc": "mermaid/dist/config.type.d.ts:36"
+              "loc": "mermaid/dist/config.type.d.ts:2111"
             }
           ],
           "note": "Sankey links only (linkColor: gradient). No gradient fill on xychart bars or pie.",
@@ -38113,17 +38113,17 @@
         "mermaid": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:symbol)['\"`]|(?:^|[\\s{,;])\\w*(?:symbol)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:symbol)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:symbol)['\"`]|(?:^|[\\s{,;])\\w*(?:symbol)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:symbol)"
+              "kind": "probe-review",
+              "probe": "symbol",
+              "hits": 3,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are use-case diagram symbol kinds, not chart markers.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "g2": {
@@ -41947,17 +41947,17 @@
         "chartjs": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:sqrt)['\"`]|(?:^|[\\s{,;])\\w*(?:sqrt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:sqrt)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:sqrt)['\"`]|(?:^|[\\s{,;])\\w*(?:sqrt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:sqrt)"
+              "kind": "probe-review",
+              "probe": "sqrt",
+              "hits": 1,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "The one hit is a comment in a math helper.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "recharts": {
@@ -42012,17 +42012,17 @@
         "plotly": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:sqrt)['\"`]|(?:^|[\\s{,;])\\w*(?:sqrt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:sqrt)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:sqrt)['\"`]|(?:^|[\\s{,;])\\w*(?:sqrt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:sqrt)"
+              "kind": "probe-review",
+              "probe": "sqrt",
+              "hits": 13,
+              "reviewed": "sample"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are the sqrt error-bar type and a notch description, not a scale type. Hits not read one by one.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "nivo": {
@@ -43432,12 +43432,12 @@
           "status": "native",
           "tier": null,
           "apiPaths": [
-            "XAxis.scale=quantize"
+            "RechartsScaleType=quantize"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "XAxis.scale=quantize",
+              "path": "RechartsScaleType=quantize",
               "loc": "recharts/types/util/types.d.ts:143"
             }
           ],
@@ -51598,17 +51598,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:minor)['\"`]|(?:^|[\\s{,;])\\w*(?:minor)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:minor)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:minor)['\"`]|(?:^|[\\s{,;])\\w*(?:minor)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:minor)"
+              "kind": "probe-review",
+              "probe": "minor",
+              "hits": 4,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are a compiler helper (substring) and the graticule extentMinor option.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -59109,7 +59109,7 @@
             {
               "kind": "dts-path",
               "path": "Tree.nodeTooltipPosition",
-              "loc": "@nivo/tree/dist/types/types.d.ts:8"
+              "loc": "@nivo/tree/dist/types/types.d.ts:211"
             }
           ],
           "note": "Tree only (fixed or cursor, with an anchor). Other charts follow the cursor with no option. Hits not read one by one.",
@@ -59524,17 +59524,17 @@
         "apexcharts": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:touch)['\"`]|(?:^|[\\s{,;])\\w*(?:touch)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:touch)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:touch)['\"`]|(?:^|[\\s{,;])\\w*(?:touch)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:touch)"
+              "kind": "probe-review",
+              "probe": "touch",
+              "hits": 2,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Both hits are an internal isTouchDevice flag; there is no touch option for the tooltip.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "tremor": {
@@ -59689,17 +59689,17 @@
         "mermaid": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:touch)['\"`]|(?:^|[\\s{,;])\\w*(?:touch)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:touch)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:touch)['\"`]|(?:^|[\\s{,;])\\w*(?:touch)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:touch)"
+              "kind": "probe-review",
+              "probe": "touch",
+              "hits": 4,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are layout-router names (routeTouches). Charts have no tooltip.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "g2": {
@@ -64759,17 +64759,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:overlap)['\"`]|(?:^|[\\s{,;])\\w*(?:overlap)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:overlap)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:overlap)['\"`]|(?:^|[\\s{,;])\\w*(?:overlap)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:overlap)"
+              "kind": "probe-review",
+              "probe": "overlap",
+              "hits": 5,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are axis and legend labelOverlap, which thins guide labels and is scored there. Text marks have no overlap handling.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -65127,17 +65127,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:labelLine)['\"`]|(?:^|[\\s{,;])\\w*(?:labelLine)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:labelLine)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:labelLine)['\"`]|(?:^|[\\s{,;])\\w*(?:labelLine)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:labelLine)"
+              "kind": "probe-review",
+              "probe": "labelLine",
+              "hits": 3,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are labelLineHeight on axes and headers.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -66834,17 +66834,17 @@
         "recharts": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:zoom)['\"`]|(?:^|[\\s{,;])\\w*(?:zoom)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:zoom)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:zoom)['\"`]|(?:^|[\\s{,;])\\w*(?:zoom)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:zoom)"
+              "kind": "probe-review",
+              "probe": "zoom",
+              "hits": 52,
+              "reviewed": "sample"
             }
           ],
-          "note": "Brush only",
-          "verified": "dts-absence",
+          "note": "The hits are internal zoom state selectors under types/state. Nothing zoom-related is exported from index.d.ts in 3.11.2. Hits not read one by one.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "echarts": {
@@ -70290,17 +70290,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:animation)['\"`]|(?:^|[\\s{,;])\\w*(?:animation)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:animation)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:animation)['\"`]|(?:^|[\\s{,;])\\w*(?:animation)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:animation)"
+              "kind": "probe-review",
+              "probe": "animation",
+              "hits": 3,
+              "reviewed": "all"
             }
           ],
-          "note": "no transitions",
-          "verified": "dts-absence",
+          "note": "Hits are messages and scale options for time-encoding animation, which is scored as frame animation. No on/off switch for transitions.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -71042,17 +71042,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:update)['\"`]|(?:^|[\\s{,;])\\w*(?:update)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:update)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:update)['\"`]|(?:^|[\\s{,;])\\w*(?:update)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:update)"
+              "kind": "probe-review",
+              "probe": "update",
+              "hits": 1,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "The one hit is an encode block in the Vega output types.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -71396,17 +71396,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:reduced)['\"`]|(?:^|[\\s{,;])\\w*(?:reduced)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:reduced)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:reduced)['\"`]|(?:^|[\\s{,;])\\w*(?:reduced)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:reduced)"
+              "kind": "probe-review",
+              "probe": "reduced",
+              "hits": 1,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "The one hit is DEFAULT_REDUCED_OPACITY.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -71743,20 +71743,21 @@
           "strength": "absence"
         },
         "vegalite": {
-          "status": "none",
+          "status": "native",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:frames)['\"`]|(?:^|[\\s{,;])\\w*(?:frames)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:frames)"
+            "Scale.framesPerSecond"
           ],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:frames)['\"`]|(?:^|[\\s{,;])\\w*(?:frames)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:frames)"
+              "kind": "dts-path",
+              "path": "Scale.framesPerSecond",
+              "loc": "vega-lite/build/scale.d.ts:280"
             }
           ],
-          "note": "vega-lite has no animation (research forks only)",
-          "verified": "dts-absence",
-          "strength": "absence"
+          "note": "The time encoding channel animates through a field's values; the scale sets framesPerSecond and animationDuration.",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "agcharts": {
           "status": "none",
@@ -71858,17 +71859,17 @@
         "mermaid": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:frames)['\"`]|(?:^|[\\s{,;])\\w*(?:frames)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:frames)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:frames)['\"`]|(?:^|[\\s{,;])\\w*(?:frames)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:frames)"
+              "kind": "probe-review",
+              "probe": "frames",
+              "hits": 2,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Both hits are layout helpers (group frames).",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "g2": {
@@ -72661,17 +72662,17 @@
         "recharts": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:rules)['\"`]|(?:^|[\\s{,;])\\w*(?:rules)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:rules)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:rules)['\"`]|(?:^|[\\s{,;])\\w*(?:rules)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:rules)"
+              "kind": "probe-review",
+              "probe": "rules",
+              "hits": 1,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "The one hit is a comment in the theme types.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "echarts": {
@@ -72824,17 +72825,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:rules)['\"`]|(?:^|[\\s{,;])\\w*(?:rules)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:rules)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:rules)['\"`]|(?:^|[\\s{,;])\\w*(?:rules)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:rules)"
+              "kind": "probe-review",
+              "probe": "rules",
+              "hits": 6,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are internal axis and legend rule tables.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -79112,17 +79113,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:aria.label)['\"`]|(?:^|[\\s{,;])\\w*(?:aria.label)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:aria.label)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:aria.label)['\"`]|(?:^|[\\s{,;])\\w*(?:aria.label)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:aria.label)"
+              "kind": "probe-review",
+              "probe": "aria.label",
+              "hits": 1,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "The one hit documents the description channel, which the author fills in.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -79493,20 +79494,21 @@
           "strength": "absence"
         },
         "amcharts": {
-          "status": "none",
+          "status": "native",
           "tier": null,
           "apiPaths": [
-            "~['\"`](?:dataTable)['\"`]|(?:^|[\\s{,;])\\w*(?:dataTable)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:dataTable)"
+            "SerialChart.ariaDataTable"
           ],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:dataTable)['\"`]|(?:^|[\\s{,;])\\w*(?:dataTable)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:dataTable)"
+              "kind": "dts-path",
+              "path": "SerialChart.ariaDataTable",
+              "loc": "@amcharts/amcharts5/.internal/core/render/SerialChart.d.ts:47"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
-          "strength": "absence"
+          "note": "A hidden data table for screen readers (since 5.24.0).",
+          "verified": "dts-path",
+          "strength": "strong"
         },
         "googlecharts": {
           "status": "native",
@@ -81115,17 +81117,17 @@
         "plotly": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:role)['\"`]|(?:^|[\\s{,;])\\w*(?:role)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:role)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:role)['\"`]|(?:^|[\\s{,;])\\w*(?:role)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:role)"
+              "kind": "probe-review",
+              "probe": "role",
+              "hits": 1010,
+              "reviewed": "sample"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are the schema's own role metadata on every attribute. Hits not read one by one.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "nivo": {
@@ -84171,20 +84173,17 @@
           "strength": "weak"
         },
         "g2": {
-          "status": "manual",
+          "status": "plugin",
           "tier": null,
-          "apiPaths": [
-            "~register"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "register",
-              "loc": "@antv/g2/lib/exports.d.ts:2"
+              "kind": "npm",
+              "path": "@ant-design/plots"
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Ant Design Charts React components, which depend on @antv/g2 (checked on npm 2026-11-28).",
+          "verified": "npm",
           "strength": "weak"
         }
       }
@@ -85824,20 +85823,18 @@
           "strength": "absence"
         },
         "googlecharts": {
-          "status": "none",
+          "status": "plugin",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:customElements)['\"`]|(?:^|[\\s{,;])\\w*(?:customElements)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:customElements)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:customElements)['\"`]|(?:^|[\\s{,;])\\w*(?:customElements)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:customElements)"
+              "kind": "npm",
+              "path": "@google-web-components/google-chart"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
-          "strength": "absence"
+          "note": "Official <google-chart> custom element from the GoogleWebComponents organisation.",
+          "verified": "npm",
+          "strength": "weak"
         },
         "uplot": {
           "status": "none",
@@ -86360,7 +86357,7 @@
               "path": "['\"`](?:mcp)['\"`]|(?:^|[\\s{,;])\\w*(?:mcp)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:mcp)"
             }
           ],
-          "note": "",
+          "note": "Plotly's MCP server is for Plotly Cloud and the Dash docs (plotly.com/llms.txt, fetched 2026-11-28), not for plotly.js charts.",
           "verified": "dts-absence",
           "strength": "absence"
         },
@@ -86413,20 +86410,18 @@
           "strength": "absence"
         },
         "apexcharts": {
-          "status": "none",
+          "status": "plugin",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:mcp)['\"`]|(?:^|[\\s{,;])\\w*(?:mcp)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:mcp)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:mcp)['\"`]|(?:^|[\\s{,;])\\w*(?:mcp)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:mcp)"
+              "kind": "npm",
+              "path": "apexcharts-mcp"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
-          "strength": "absence"
+          "note": "Official MCP server (github.com/apexcharts/apexcharts-mcp), also hosted; listed in apexcharts.com/llms.txt (fetched 2026-11-28).",
+          "verified": "npm",
+          "strength": "weak"
         },
         "tremor": {
           "status": "none",
@@ -86487,25 +86482,24 @@
               "path": "['\"`](?:mcp)['\"`]|(?:^|[\\s{,;])\\w*(?:mcp)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:mcp)"
             }
           ],
-          "note": "",
+          "note": "AG Grid documents an ag-mcp server for the data grid; the AG Charts llms.txt lists no MCP server (fetched 2026-11-28).",
           "verified": "dts-absence",
           "strength": "absence"
         },
         "amcharts": {
-          "status": "none",
+          "status": "plugin",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:mcp)['\"`]|(?:^|[\\s{,;])\\w*(?:mcp)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:mcp)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:mcp)['\"`]|(?:^|[\\s{,;])\\w*(?:mcp)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:mcp)"
+              "kind": "doc",
+              "path": "https://www.amcharts.com/llms.txt",
+              "url": "https://www.amcharts.com/llms.txt"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
-          "strength": "absence"
+          "note": "amCharts documents an official MCP server for the v5 docs and API (docs.amcharts.com/v5/ai/mcp), listed in llms.txt (fetched 2026-11-28).",
+          "verified": "doc-cited",
+          "strength": "weak"
         },
         "googlecharts": {
           "status": "none",
@@ -86556,20 +86550,18 @@
           "strength": "absence"
         },
         "muix": {
-          "status": "none",
+          "status": "plugin",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:mcp)['\"`]|(?:^|[\\s{,;])\\w*(?:mcp)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:mcp)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:mcp)['\"`]|(?:^|[\\s{,;])\\w*(?:mcp)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:mcp)"
+              "kind": "npm",
+              "path": "@mui/mcp"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
-          "strength": "absence"
+          "note": "Official MUI MCP server, published from the mui/mui-x repository.",
+          "verified": "npm",
+          "strength": "weak"
         },
         "mermaid": {
           "status": "plugin",
@@ -88756,17 +88748,17 @@
         "mermaid": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:bytes)['\"`]|(?:^|[\\s{,;])\\w*(?:bytes)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:bytes)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:bytes)['\"`]|(?:^|[\\s{,;])\\w*(?:bytes)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:bytes)"
+              "kind": "probe-review",
+              "probe": "bytes",
+              "hits": 11,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are router memory counters (estimatedBytes).",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "g2": {
@@ -90165,20 +90157,18 @@
           "strength": "weak"
         },
         "mermaid": {
-          "status": "none",
+          "status": "plugin",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:pdf)['\"`]|(?:^|[\\s{,;])\\w*(?:pdf)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:pdf)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:pdf)['\"`]|(?:^|[\\s{,;])\\w*(?:pdf)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:pdf)"
+              "kind": "npm",
+              "path": "@mermaid-js/mermaid-cli"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
-          "strength": "absence"
+          "note": "The official CLI (mmdc) writes PDF as well as PNG and SVG. Scored like Highcharts, whose PDF export is also outside the core.",
+          "verified": "npm",
+          "strength": "weak"
         },
         "g2": {
           "status": "none",
@@ -91139,17 +91129,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:custom)['\"`]|(?:^|[\\s{,;])\\w*(?:custom)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:custom)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:custom)['\"`]|(?:^|[\\s{,;])\\w*(?:custom)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:custom)"
+              "kind": "probe-review",
+              "probe": "custom",
+              "hits": 8,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are custom sort and custom format types. No custom mark API.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -91996,17 +91986,17 @@
         "mermaid": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:ctx)['\"`]|(?:^|[\\s{,;])\\w*(?:ctx)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:ctx)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:ctx)['\"`]|(?:^|[\\s{,;])\\w*(?:ctx)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:ctx)"
+              "kind": "probe-review",
+              "probe": "ctx",
+              "hits": 6,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are diagnostic context parameters.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "g2": {
@@ -92351,17 +92341,17 @@
         "mermaid": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:json)['\"`]|(?:^|[\\s{,;])\\w*(?:json)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:json)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:json)['\"`]|(?:^|[\\s{,;])\\w*(?:json)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:json)"
+              "kind": "probe-review",
+              "probe": "json",
+              "hits": 22,
+              "reviewed": "sample"
             }
           ],
-          "note": "text DSL",
-          "verified": "dts-absence",
+          "note": "Hits are JSON tokens of the use-case diagram grammar. Charts are written as text. Hits not read one by one.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "g2": {
@@ -92941,17 +92931,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:new)['\"`]|(?:^|[\\s{,;])\\w*(?:new)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:new)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:new)['\"`]|(?:^|[\\s{,;])\\w*(?:new)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:new)"
+              "kind": "probe-review",
+              "probe": "new",
+              "hits": 7,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are rename methods on the compiler model.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -94165,17 +94155,17 @@
         "chartjs": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:validate)['\"`]|(?:^|[\\s{,;])\\w*(?:validate)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:validate)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:validate)['\"`]|(?:^|[\\s{,;])\\w*(?:validate)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:validate)"
+              "kind": "probe-review",
+              "probe": "validate",
+              "hits": 1,
+              "reviewed": "all"
             }
           ],
-          "note": "console warnings only",
-          "verified": "dts-absence",
+          "note": "The one hit is a plugin-cache invalidate() method.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "recharts": {
@@ -94860,17 +94850,17 @@
         "chartjs": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:code)['\"`]|(?:^|[\\s{,;])\\w*(?:code)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:code)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:code)['\"`]|(?:^|[\\s{,;])\\w*(?:code)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:code)"
+              "kind": "probe-review",
+              "probe": "code",
+              "hits": 2,
+              "reviewed": "all"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are a comment and a fill decoder.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "recharts": {
@@ -95036,17 +95026,17 @@
         "vegalite": {
           "status": "none",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:code)['\"`]|(?:^|[\\s{,;])\\w*(?:code)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:code)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:code)['\"`]|(?:^|[\\s{,;])\\w*(?:code)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:code)"
+              "kind": "probe-review",
+              "probe": "code",
+              "hits": 29,
+              "reviewed": "sample"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
+          "note": "Hits are encode blocks in the Vega output types. Hits not read one by one.",
+          "verified": "probe-review",
           "strength": "absence"
         },
         "agcharts": {
@@ -95561,7 +95551,7 @@
               "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
             }
           ],
-          "note": "",
+          "note": "No llms.txt at chartjs.org or chartjs.org/docs/latest (HTTP 404, fetched 2026-11-28).",
           "verified": "dts-absence",
           "strength": "absence"
         },
@@ -95577,7 +95567,7 @@
               "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
             }
           ],
-          "note": "",
+          "note": "No llms.txt at recharts.github.io or recharts.org (HTTP 404, fetched 2026-11-28).",
           "verified": "dts-absence",
           "strength": "absence"
         },
@@ -95593,7 +95583,7 @@
               "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
             }
           ],
-          "note": "",
+          "note": "No llms.txt at echarts.apache.org (HTTP 404, fetched 2026-11-28).",
           "verified": "dts-absence",
           "strength": "absence"
         },
@@ -95609,25 +95599,24 @@
               "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
             }
           ],
-          "note": "",
+          "note": "No llms.txt at highcharts.com or api.highcharts.com (HTTP 404, fetched 2026-11-28).",
           "verified": "dts-absence",
           "strength": "absence"
         },
         "plotly": {
-          "status": "none",
+          "status": "partial",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
+              "kind": "doc",
+              "path": "https://plotly.com/llms.txt",
+              "url": "https://plotly.com/llms.txt"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
-          "strength": "absence"
+          "note": "A company-wide llms.txt that names plotly.js but says the plotly.js reference docs are HTML only (fetched 2026-11-28).",
+          "verified": "doc-cited",
+          "strength": "weak"
         },
         "nivo": {
           "status": "none",
@@ -95641,7 +95630,7 @@
               "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
             }
           ],
-          "note": "",
+          "note": "No llms.txt at nivo.rocks (HTTP 404, fetched 2026-11-28).",
           "verified": "dts-absence",
           "strength": "absence"
         },
@@ -95657,7 +95646,7 @@
               "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
             }
           ],
-          "note": "",
+          "note": "No llms.txt under the Victory docs path (HTTP 404, fetched 2026-11-28). nearform.com/llms.txt is a company file that only links to blog posts about Victory.",
           "verified": "dts-absence",
           "strength": "absence"
         },
@@ -95673,25 +95662,24 @@
               "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
             }
           ],
-          "note": "",
+          "note": "No llms.txt at visx.airbnb.tech (HTTP 404, fetched 2026-11-28).",
           "verified": "dts-absence",
           "strength": "absence"
         },
         "apexcharts": {
-          "status": "none",
+          "status": "native",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
+              "kind": "doc",
+              "path": "https://apexcharts.com/llms.txt",
+              "url": "https://apexcharts.com/llms.txt"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
-          "strength": "absence"
+          "note": "apexcharts.com publishes llms.txt (fetched 2026-11-28).",
+          "verified": "doc-cited",
+          "strength": "weak"
         },
         "tremor": {
           "status": "none",
@@ -95705,25 +95693,19 @@
               "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
             }
           ],
-          "note": "",
+          "note": "No llms.txt at npm.tremor.so or tremor.so (HTTP 404, fetched 2026-11-28).",
           "verified": "dts-absence",
           "strength": "absence"
         },
         "plot": {
-          "status": "none",
+          "status": "unknown",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
-          ],
-          "evidence": [
-            {
-              "kind": "dts-absence",
-              "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
-            }
-          ],
-          "note": "",
-          "verified": "dts-absence",
-          "strength": "absence"
+          "apiPaths": [],
+          "evidence": [],
+          "note": "Not decided: observablehq.com/plot/llms.txt answered HTTP 429 on 2026-11-28, so the earlier none could not be confirmed.",
+          "verified": "unverified",
+          "strength": "unknown",
+          "assessed": "none"
         },
         "vegalite": {
           "status": "none",
@@ -95737,41 +95719,39 @@
               "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
             }
           ],
-          "note": "",
+          "note": "No llms.txt at vega.github.io/vega-lite or vega.github.io (HTTP 404, fetched 2026-11-28).",
           "verified": "dts-absence",
           "strength": "absence"
         },
         "agcharts": {
-          "status": "none",
+          "status": "native",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
+              "kind": "doc",
+              "path": "https://www.ag-grid.com/charts/llms.txt",
+              "url": "https://www.ag-grid.com/charts/llms.txt"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
-          "strength": "absence"
+          "note": "ag-grid.com publishes an AG Charts llms.txt (fetched 2026-11-28).",
+          "verified": "doc-cited",
+          "strength": "weak"
         },
         "amcharts": {
-          "status": "none",
+          "status": "native",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
+              "kind": "doc",
+              "path": "https://www.amcharts.com/llms.txt",
+              "url": "https://www.amcharts.com/llms.txt"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
-          "strength": "absence"
+          "note": "amcharts.com publishes llms.txt and a Markdown docs index (fetched 2026-11-28).",
+          "verified": "doc-cited",
+          "strength": "weak"
         },
         "googlecharts": {
           "status": "none",
@@ -95785,7 +95765,7 @@
               "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
             }
           ],
-          "note": "",
+          "note": "No llms.txt at developers.google.com/chart (HTTP 404, fetched 2026-11-28).",
           "verified": "dts-absence",
           "strength": "absence"
         },
@@ -95801,25 +95781,24 @@
               "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
             }
           ],
-          "note": "",
+          "note": "uPlot has no docs site; leeoniya.github.io/uPlot/llms.txt is (HTTP 404, fetched 2026-11-28).",
           "verified": "dts-absence",
           "strength": "absence"
         },
         "lightweight": {
-          "status": "none",
+          "status": "native",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
+              "kind": "doc",
+              "path": "https://tradingview.github.io/lightweight-charts/llms.txt",
+              "url": "https://tradingview.github.io/lightweight-charts/llms.txt"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
-          "strength": "absence"
+          "note": "The docs site publishes llms.txt, with every page available as Markdown (fetched 2026-11-28).",
+          "verified": "doc-cited",
+          "strength": "weak"
         },
         "muix": {
           "status": "native",
@@ -95848,25 +95827,24 @@
               "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
             }
           ],
-          "note": "",
+          "note": "No llms.txt at mermaid.js.org (HTTP 404, fetched 2026-11-28).",
           "verified": "dts-absence",
           "strength": "absence"
         },
         "g2": {
-          "status": "none",
+          "status": "native",
           "tier": null,
-          "apiPaths": [
-            "~['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
-          ],
+          "apiPaths": [],
           "evidence": [
             {
-              "kind": "dts-absence",
-              "path": "['\"`](?:llms.txt)['\"`]|(?:^|[\\s{,;])\\w*(?:llms.txt)\\w*\\??\\s*[:(]|(?:class|interface|type|const|function|enum)\\s+\\w*(?:llms.txt)"
+              "kind": "doc",
+              "path": "https://g2.antv.antgroup.com/llms.txt",
+              "url": "https://g2.antv.antgroup.com/llms.txt"
             }
           ],
-          "note": "",
-          "verified": "dts-absence",
-          "strength": "absence"
+          "note": "g2.antv.antgroup.com publishes llms.txt, in Chinese (fetched 2026-11-28).",
+          "verified": "doc-cited",
+          "strength": "weak"
         }
       }
     },
