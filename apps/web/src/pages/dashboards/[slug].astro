@@ -49,7 +49,14 @@ const themeNote = `${colors} colors · ${theme.font ? "custom" : "inherited"} fo
     title={data.title}
     sub={data.sub}
     filters={data.filters}
-  />
+  >
+    <section class="dash-about" aria-label="About this dashboard">
+      <h2>{data.name}</h2>
+      <p>{data.blurb}</p>
+      <p>An example dashboard built with ChartKit, with every panel rendered from a ChartSpec.</p>
+      <p><a href="/dashboards">All example dashboards</a></p>
+    </section>
+  </DashboardFrame>
   <DashboardBar
     client:load
     items={items}
