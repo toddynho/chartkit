@@ -66,7 +66,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | none | — | dts-absence (absence) | — |
 | AG Charts | none | — | dts-absence (absence) | — |
-| amCharts 5 | native | ~DurationFormatter | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Classes.d.ts:83 |
+| amCharts 5 | native | DurationFormatter | dts-path (strong) | @amcharts/amcharts5/.internal/core/util/DurationFormatter.d.ts:46 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

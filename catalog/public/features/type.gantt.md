@@ -58,7 +58,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | ApexCharts | plugin | — | npm (weak) | — separate ApexGantt product; core has rangeBar timelines |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 barX with x1/x2 |
-| Vega-Lite | partial | mark=bar, ~x2 | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19, vega-lite/build/vega-lite-schema.json:960 bar with x/x2 |
+| Vega-Lite | partial | mark=bar, Encoding.x2 | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19, vega-lite/build/encoding.d.ts:33 bar with x/x2 |
 | AG Charts | none | — | dts-absence (absence) | — No gantt series type (range-bar draws task bars without dependencies) and no custom-draw hook in the types (formatters and itemStyler only), so the assessed manual has no mechanism. |
 | amCharts 5 | native | GanttSeries | dts-path (strong) | @amcharts/amcharts5/.internal/charts/gantt/GanttSeries.d.ts:155 |
 | Google Charts | native | Gantt | dts-path (strong) | @types/google.visualization/index.d.ts:1704 |
@@ -66,7 +66,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | dts-absence (absence) | — |
 | Mermaid (chart-ish diagrams only) | native | MermaidConfig.gantt | dts-path (strong) | mermaid/dist/config.type.d.ts:353 |
-| AntV G2 | manual | ~register | dts-mechanism (weak) | @antv/g2/lib/exports.d.ts:2 |
+| AntV G2 | manual | register | dts-mechanism (weak) | @antv/g2/lib/api/library.d.ts:4 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

@@ -55,13 +55,13 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 |
 | AG Charts | none | — | dts-absence (absence) | — |
-| amCharts 5 | native | ~SerpentineChart | dts-grep (weak) | @amcharts/amcharts5/timeline.d.ts:4 timeline package (curve/serpentine/spiral) |
+| amCharts 5 | native | SerpentineChart | dts-path (strong) | @amcharts/amcharts5/.internal/charts/timeline/SerpentineChart.d.ts:52 timeline package (curve/serpentine/spiral) |
 | Google Charts | native | Timeline | dts-path (strong) | @types/google.visualization/index.d.ts:1216 |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | dts-absence (absence) | — |
 | Mermaid (chart-ish diagrams only) | native | MermaidConfig.timeline | dts-path (strong) | mermaid/dist/config.type.d.ts:355 |
-| AntV G2 | manual | ~register | dts-mechanism (weak) | @antv/g2/lib/exports.d.ts:2 |
+| AntV G2 | manual | register | dts-mechanism (weak) | @antv/g2/lib/api/library.d.ts:4 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

@@ -51,9 +51,9 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
 | Chart.js | native | ~rtl\|textDirection | dts-grep (weak) | chart.js/dist/types/index.d.ts:2551 |
-| Recharts | native | ~direction\|rtl | dts-grep (weak) | recharts/types/index.d.ts |
+| Recharts | unknown | — | unverified (unknown) | — Not decided: no line in the 3.11.2 types and no docs page shows this (pointer review, 2026-12-03). Searched rtl, direction in recharts/types: only Text.d.ts comments saying textAnchor/verticalAnchor do not affect RTL, and Tooltip.reverseDirection (overflow flipping). recharts.github.io api and guide pages have no rtl or right-to-left text. XAxis.reversed mirrors an axis but is not declared as RTL support. |
 | Apache ECharts | none | — | probe-review (absence) | — Hits are substrings (_startLoop, startLocator). |
-| Highcharts | native | ~rtl\|useHTML | dts-grep (weak) | highcharts/highcharts.src.d.ts |
+| Highcharts | native | LegendOptions.rtl | dts-path (strong) | highcharts/highcharts.d.ts:13580 |
 | Plotly.js | none | — | dts-absence (absence) | — |
 | Nivo | none | — | probe-review (absence) | — Hits are substrings (startLabel). |
 | Victory | none | — | probe-review (absence) | — The one hit is a substring (convertLengthToPixels). |
@@ -67,7 +67,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Google Charts | partial | TableOptions.rtlTable | dts-path (strong) | @types/google.visualization/index.d.ts:1185 Table chart only. The rtl probe hits are substrings. |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | probe-review (absence) | — Hits are substrings (vertLine, vertLines). |
-| MUI X Charts | native | ~rtl\|direction | dts-grep (weak) | @mui/x-charts/locales/svSE.d.ts:69 MUI theme direction |
+| MUI X Charts | native | — | doc-cited (weak) | — Localization page, "Right-to-left support": charts follow the Material UI theme direction; the section links to the Material UI RTL guide |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — Hits are substrings (startLoc, startLine). Hits not read one by one. |
 | AntV G2 | none | — | dts-absence (absence) | — |
 

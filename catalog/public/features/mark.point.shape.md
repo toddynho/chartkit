@@ -59,16 +59,16 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | GlyphSquare, GlyphTriangle | dts-path (strong) | @visx/glyph/lib/glyphs/GlyphSquare.d.ts:17, @visx/glyph/lib/glyphs/GlyphTriangle.d.ts:17 |
 | ApexCharts | native | markers.shape | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5004 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~symbol | dts-grep (weak) | @observablehq/plot/src/symbol.d.ts:1 symbol channel |
-| Vega-Lite | native | ~shape | dts-grep (weak) | vega-lite/build/vega-lite-schema.json |
+| Observable Plot | native | DotOptions.symbol | dts-path (strong) | @observablehq/plot/src/marks/dot.d.ts:48 symbol channel |
+| Vega-Lite | native | Encoding.shape | dts-path (strong) | vega-lite/build/encoding.d.ts:156 |
 | AG Charts | native | series.marker.shape | dts-path (strong) | ag-charts-types/dist/types/src/series/markerOptions.d.ts:9 |
-| amCharts 5 | native | ~Star\|Triangle | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Serializer.d.ts bullets with any sprite |
+| amCharts 5 | native | Star | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Star.d.ts:25 bullets with any sprite |
 | Google Charts | native | LineChartOptions.pointShape | dts-path (strong) | @types/google.visualization/index.d.ts:807 |
 | uPlot | partial | Options.series.points | dts-path (strong) | uplot/dist/uPlot.d.ts:923 custom points path |
-| TradingView Lightweight Charts | native | ~SeriesMarkerShape | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:3989 series markers circle/square/arrowUp/arrowDown |
-| MUI X Charts | native | ~shape | dts-grep (weak) | @mui/x-charts/ChartsXAxis/useAxisTicksProps.d.ts:4128 scatter/line marker shape |
+| TradingView Lightweight Charts | native | SeriesMarkerShape | dts-path (strong) | lightweight-charts/dist/typings.d.ts:4954 series markers circle/square/arrowUp/arrowDown |
+| MUI X Charts | native | LineSeriesType.shape | dts-path (strong) | @mui/x-charts/models/seriesType/line.d.ts:77 scatter/line marker shape |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — Hits are use-case diagram symbol kinds, not chart markers. |
-| AntV G2 | native | ~shape | dts-grep (weak) | @antv/g2/lib/component/utils.d.ts:27 |
+| AntV G2 | native | ChannelTypes=shape | dts-path (strong) | @antv/g2/lib/spec/mark.d.ts:14 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

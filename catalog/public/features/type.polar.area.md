@@ -68,7 +68,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | ApexCharts | native | chart.type=polarArea | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1984 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 |
-| Vega-Lite | native | mark=arc, ~radius | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19, vega-lite/build/vega-lite-schema.json:278 |
+| Vega-Lite | native | mark=arc, Encoding.radius | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19, vega-lite/build/encoding.d.ts:69 |
 | AG Charts | native | series.type=nightingale | dts-path (strong) | ag-charts-types/dist/types/src/series/polar/nightingaleOptions.d.ts:8 |
 | amCharts 5 | native | RadarColumnSeries | dts-path (strong) | @amcharts/amcharts5/.internal/charts/radar/RadarColumnSeries.d.ts:43 |
 | Google Charts | none | — | dts-absence (absence) | — |

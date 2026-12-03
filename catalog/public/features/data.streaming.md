@@ -18,7 +18,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 |---|---|---|---|---|
 | Chart.js | plugin | — | npm (weak) | — |
 | Recharts | partial | LineChart.data | dts-path (strong) | recharts/types/util/types.d.ts:1294 re-render with new data |
-| Apache ECharts | native | ~appendData | dts-grep (weak) | echarts/types/src/data/SeriesData.d.ts:207 |
+| Apache ECharts | native | ECharts.appendData | dts-path (strong) | echarts/types/dist/echarts.d.ts:9224 |
 | Highcharts | native | Series.addPoint | dts-path (strong) | highcharts/highcharts.d.ts:115165 addPoint(point, redraw, shift) |
 | Plotly.js | native | ~extendTraces | dts-grep (weak) | @types/plotly.js/index.d.ts:523 |
 | Nivo | partial | Line.data | dts-path (strong) | @nivo/line/dist/types/types.d.ts:85 |
@@ -28,9 +28,9 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | Tremor (npm) | partial | LineChart.data | dts-path (strong) | @tremor/react/dist/index.d.ts:56 |
 | Observable Plot | none | — | dts-absence (absence) | — static render; re-render plot() |
 | Vega-Lite | plugin | — | npm (weak) | — vega View changeset streaming |
-| AG Charts | partial | ~update | dts-grep (weak) | ag-charts-community/dist/types/src/module-support.d.ts chart.update / updateDelta |
-| amCharts 5 | native | ~pushAll\|push | dts-grep (weak) | @amcharts/amcharts5/.internal/core/util/Array.d.ts:114 data.push |
-| Google Charts | partial | ~draw | dts-grep (weak) | @types/google.visualization/index.d.ts:61 redraw with new DataTable |
+| AG Charts | partial | AgTypedChartInstance.applyTransaction | dts-path (strong) | ag-charts-types/dist/types/src/chartBuilderOptions.d.ts:108 chart.update / updateDelta |
+| amCharts 5 | native | ListData.push | dts-path (strong) | @amcharts/amcharts5/.internal/core/util/List.d.ts:190 data.push |
+| Google Charts | partial | google.visualization.LineChart.draw | dts-path (strong) | @types/google.visualization/index.d.ts:751 redraw with new DataTable |
 | uPlot | native | ~setData | dts-grep (weak) | uplot/dist/uPlot.d.ts:74 |
 | TradingView Lightweight Charts | native | ISeriesApi.update | dts-path (strong) | lightweight-charts/dist/typings.d.ts:2466 update(bar) appends or replaces last bar |
 | MUI X Charts | partial | LineChart.series | dts-path (strong) | @mui/x-charts/LineChart/LineChart.d.mts:26 |

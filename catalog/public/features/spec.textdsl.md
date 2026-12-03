@@ -34,7 +34,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | probe-review (absence) | — Hits are substrings (ChartsLegendSlots). |
-| Mermaid (chart-ish diagrams only) | native | ~parse\|render | dts-grep (weak) | mermaid/dist/utils.d.ts |
+| Mermaid (chart-ish diagrams only) | native | Mermaid.render | dts-path (strong) | mermaid/dist/mermaid.d.ts:168 |
 | AntV G2 | none | — | probe-review (absence) | — Hits are a venn layout helper (substring). |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.

@@ -62,12 +62,12 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Nivo | manual | Line.layers | dts-mechanism (weak) | @nivo/line/dist/types/types.d.ts:171 |
 | Victory | manual | VictoryBarProps.dataComponent | dts-mechanism (weak) | victory-core/dist/victory-util/common-props.d.cts:9 |
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
-| ApexCharts | native | annotations.xaxis, ~fillColor | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2906, apexcharts/types/apexcharts.d.ts:1620 x2 / y2 make a band |
+| ApexCharts | native | annotations.xaxis, XAxisAnnotations.fillColor | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2906, apexcharts/types/apexcharts.d.ts:2966 x2 / y2 make a band |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | rectX, rectY | dts-path (strong) | @observablehq/plot/src/marks/rect.d.ts:257, @observablehq/plot/src/marks/rect.d.ts:270 |
 | Vega-Lite | native | mark=rect | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19 |
-| AG Charts | native | ~crossLines | dts-grep (weak) | ag-charts-enterprise/dist/types/src/main.d.ts type 'range' |
-| amCharts 5 | native | ~axisFill\|createAxisRange | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:920 |
+| AG Charts | native | AgRangeCrossLineOptions.type=range | dts-path (strong) | ag-charts-types/dist/types/src/chart/crossLineOptions.d.ts:39 type 'range' |
+| amCharts 5 | native | IAxisDataItem.axisFill | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/axes/Axis.d.ts:207 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | native | Options.bands | dts-path (strong) | uplot/dist/uPlot.d.ts:377 bands are between series; manual region via hooks |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

@@ -59,13 +59,13 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 |
 | Vega-Lite | none | — | probe-review (absence) | — Hits are a substring (parentGivenName). |
 | AG Charts | none | — | dts-absence (absence) | — |
-| amCharts 5 | native | ~Venn | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Classes.d.ts:252 |
+| amCharts 5 | native | Venn | dts-path (strong) | @amcharts/amcharts5/.internal/charts/venn/Venn.d.ts:82 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | dts-absence (absence) | — |
 | Mermaid (chart-ish diagrams only) | native | MermaidConfig.venn | dts-path (strong) | mermaid/dist/config.type.d.ts:376 |
-| AntV G2 | manual | ~register | dts-mechanism (weak) | @antv/g2/lib/exports.d.ts:2 |
+| AntV G2 | manual | register | dts-mechanism (weak) | @antv/g2/lib/api/library.d.ts:4 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

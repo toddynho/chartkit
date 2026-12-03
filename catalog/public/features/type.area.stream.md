@@ -25,8 +25,8 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | visx | native | AreaStack.offset | dts-path (strong) | @visx/shape/lib/types/D3ShapeConfig.d.ts:78 stackOffsetWiggle / silhouette |
 | ApexCharts | native | chart.type=streamgraph | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1984 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~wiggle | dts-grep (weak) | @observablehq/plot/src/transforms/stack.d.ts:22 stackY offset 'wiggle' |
-| Vega-Lite | native | ~center | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:115 stack: 'center' |
+| Observable Plot | native | AreaYOptions.offset=wiggle | dts-path (strong) | @observablehq/plot/src/transforms/stack.d.ts:85 stackY offset 'wiggle' |
+| Vega-Lite | native | PositionFieldDef.stack=center | dts-path (strong) | vega-lite/build/channeldef.d.ts:302 stack: 'center' |
 | AG Charts | none | — | dts-absence (absence) | — No stream series type and no custom-draw hook in the types (formatters and itemStyler only), so the assessed manual has no mechanism. |
 | amCharts 5 | manual | Graphics | dts-mechanism (weak) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162 |
 | Google Charts | none | — | dts-absence (absence) | — |
@@ -34,7 +34,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | native | LineChart.series.stackOffset=silhouette | dts-path (strong) | @mui/x-charts/models/seriesType/line.d.mts:105 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | ~stackY | dts-grep (weak) | @antv/g2/lib/index.d.ts:27 |
+| AntV G2 | native | ~symmetryY | dts-grep (weak) | @antv/g2/lib/index.d.ts:34 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

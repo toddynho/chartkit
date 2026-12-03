@@ -53,10 +53,10 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | amCharts 5 | manual | Graphics | dts-mechanism (weak) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 |
-| TradingView Lightweight Charts | manual | ~ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1629 |
+| TradingView Lightweight Charts | manual | ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1862 |
 | MUI X Charts | native | SparkLineChart | dts-path (strong) | @mui/x-charts/SparkLineChart/SparkLineChart.d.mts:133 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | manual | ~register | dts-mechanism (weak) | @antv/g2/lib/exports.d.ts:2 |
+| AntV G2 | manual | register | dts-mechanism (weak) | @antv/g2/lib/api/library.d.ts:4 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

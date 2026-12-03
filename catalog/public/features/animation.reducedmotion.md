@@ -17,7 +17,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | Chart.js | none | — | dts-absence (absence) | — |
 | Recharts | native | Line.isAnimationActive=auto | dts-path (strong) | recharts/types/cartesian/Line.d.ts:170 isAnimationActive: auto follows prefers-reduced-motion (doc comment in Line.d.ts). |
 | Apache ECharts | none | — | dts-absence (absence) | — |
-| Highcharts | native | ~prefers-reduced-motion\|reduced | dts-grep (weak) | highcharts/highcharts.src.d.ts |
+| Highcharts | unknown | — | unverified (unknown) | — Not decided: no line in the 13.1.1 types and no docs page shows this (pointer review, 2026-12-03). Nothing in the 13.1.1 package reads prefers-reduced-motion: no match for reduced-motion, prefers- or matchMedia in highcharts.d.ts, modules/*.d.ts, highcharts.src.js, es-modules or css, and the accessibility docs pages do not mention it. |
 | Plotly.js | none | — | dts-absence (absence) | — |
 | Nivo | none | — | dts-absence (absence) | — No reduced-motion identifier in any @nivo/* 0.99.0 types or bundles; the animate prop is set by hand. |
 | Victory | none | — | dts-absence (absence) | — |
@@ -31,7 +31,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | native | ~prefers-reduced-motion\|reduced | dts-grep (weak) | @mui/x-charts-premium/ScatterChartPremium/ScatterChartPremium.d.ts |
+| MUI X Charts | native | ChartsContainer.skipAnimation | dts-path (strong) | @mui/x-charts/internals/plugins/corePlugins/useChartAnimation/useChartAnimation.types.d.ts:8 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
 | AntV G2 | none | — | dts-absence (absence) | — |
 

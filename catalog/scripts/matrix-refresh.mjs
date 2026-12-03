@@ -654,6 +654,11 @@ function publishCell(cell) {
     strength: cell.strength,
     source: (cell.evidence || []).map((item) => item.loc).filter(Boolean),
   };
+  // A source with no line number is a pointer to the file as a whole. Say so, so a page can link to the file.
+  const fileOnly = (cell.evidence || []).filter((item) => item.fileOnly && item.loc).map((item) => item.loc);
+  if (fileOnly.length) out.fileOnly = fileOnly;
+  // An evidence entry with no citable line: the claim rests on the cell's other evidence.
+  if ((cell.evidence || []).some((item) => item.noSource)) out.noSource = (cell.evidence || []).filter((item) => item.noSource).map((item) => item.path);
   if (cell.note) out.note = cell.note;
   if (cell.assessed) out.assessed = cell.assessed;
   return out;

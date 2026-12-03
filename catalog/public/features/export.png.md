@@ -55,9 +55,9 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 |---|---|---|---|---|
 | Chart.js | native | Chart.toBase64Image | dts-path (strong) | chart.js/dist/types/index.d.ts:585 |
 | Recharts | none | — | dts-absence (absence) | — SVG; use a third-party rasteriser |
-| Apache ECharts | native | ~getDataURL | dts-grep (weak) | echarts/types/src/core/echarts.d.ts:249 |
-| Highcharts | plugin | ~exportChart | dts-grep (weak) | highcharts/highcharts.src.d.ts exporting module |
-| Plotly.js | native | ~toImage\|downloadImage | dts-grep (weak) | @types/plotly.js/index.d.ts |
+| Apache ECharts | native | ECharts.getDataURL | dts-path (strong) | echarts/types/dist/echarts.d.ts:9112 |
+| Highcharts | plugin | ExportingOptions.type=image/png | dts-path (strong) | highcharts/highcharts.d.ts:11341 exporting module |
+| Plotly.js | native | toImage | dts-path (strong) | @types/plotly.js/index.d.ts:534 |
 | Nivo | plugin | — | npm (weak) | — |
 | Victory | none | — | dts-absence (absence) | — |
 | visx | none | — | dts-absence (absence) | — |
@@ -66,11 +66,11 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | plugin | — | npm (weak) | — actions export PNG |
 | AG Charts | native | ~download | dts-grep (weak) | ag-charts-types/dist/types/src/chartBuilderOptions.d.ts:118 AgCharts download / getImageDataURL |
-| amCharts 5 | plugin | ~Exporting | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Classes.d.ts:8 |
+| amCharts 5 | plugin | ExportingFormats=png | dts-path (strong) | @amcharts/amcharts5/.internal/plugins/exporting/Exporting.d.ts:18 |
 | Google Charts | native | ~getImageURI | dts-grep (weak) | @types/google.visualization/index.d.ts:646 |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | native | ~takeScreenshot | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:1767 |
-| MUI X Charts | native (pro) | ~exportAsImage | dts-grep (weak) | @mui/x-charts-pro/internals/plugins/useChartProExport/useChartProExport.types.d.ts:95 |
+| MUI X Charts | native (pro) | UseChartProExportPublicApi.exportAsImage | dts-path (strong) | @mui/x-charts-pro/internals/plugins/useChartProExport/useChartProExport.types.d.ts:95 |
 | Mermaid (chart-ish diagrams only) | plugin | — | npm (weak) | — |
 | AntV G2 | unknown | ~toDataURL\|downloadImage | unverified (unknown) | — Not decided: no export method in @antv/g2 5.4.8 (toDataURL appears only inside the heatmap shape). A PNG can be read from the underlying canvas, which was not scored. |
 

@@ -33,7 +33,7 @@ No spec snippet from core `validate()`. `@chartkitdev/geo` renders this type. In
 | Google Charts | native | GeoChart | dts-path (strong) | @types/google.visualization/index.d.ts:366 |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | native (premium) | ~Map | dts-grep (weak) | @mui/x-charts-premium/index.d.ts |
+| MUI X Charts | native (premium) | MapShapeSeriesType.colorAxisId | dts-path (strong) | @mui/x-charts-premium/models/seriesType/mapShape.d.ts:47 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
 | AntV G2 | native | ~geoPath | dts-grep (weak) | @antv/g2/lib/index.d.ts:185 |
 

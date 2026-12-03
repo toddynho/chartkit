@@ -86,8 +86,8 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 |
-| AG Charts | native | ~drilldown\|navigat | dts-grep (weak) | ag-charts-types/dist/types/src/main.d.ts treemap/sunburst click to drill |
-| amCharts 5 | native | ~zoomable\|selectedDataItem | dts-grep (weak) | @amcharts/amcharts5/index.d.ts:17 hierarchy zoomable / drill |
+| AG Charts | unknown | — | unverified (unknown) | — Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No drilldown option or event is declared for treemap or sunburst (searched drill, navigat, zoomToNode, expand, collapse in ag-charts-types; only the navigator, keyboard navigation and the organization series expander match), and the treemap-series docs page describes only click listeners and highlighting. |
+| amCharts 5 | native | IHierarchySettings.selectedDataItem | dts-path (strong) | @amcharts/amcharts5/.internal/charts/hierarchy/Hierarchy.d.ts:189 hierarchy zoomable / drill |
 | Google Charts | native | ~maxDepth | dts-grep (weak) | @types/google.visualization/index.d.ts:1148 TreeMap drill by click |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

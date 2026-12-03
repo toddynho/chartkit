@@ -60,7 +60,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Vega-Lite | native | TopLevelSpec | dts-path (strong) | vega-lite/build/spec/index.d.ts:43 canonical JSON grammar |
 | AG Charts | partial | AgChartOptions | dts-path (strong) | ag-charts-types/dist/types/src/chartBuilderOptions.d.ts:55 |
 | amCharts 5 | plugin | — | npm (weak) | — JSON plugin (plugins/json) serialisation |
-| Google Charts | partial | ~options | dts-grep (weak) | @types/google.visualization/index.d.ts:3 JSON options + DataTable |
+| Google Charts | partial | google.visualization.ChartWrapper.toJSON | dts-path (strong) | @types/google.visualization/index.d.ts:62 JSON options + DataTable |
 | uPlot | none | — | dts-absence (absence) | — imperative options with functions |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | dts-absence (absence) | — |

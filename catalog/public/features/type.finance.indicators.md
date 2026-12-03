@@ -23,9 +23,9 @@ No spec snippet. ChartKit does not support this feature.
 | ApexCharts | none | — | dts-absence (absence) | — |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | bollingerY, windowY | dts-path (strong) | @observablehq/plot/src/marks/bollinger.d.ts:79, @observablehq/plot/src/transforms/window.d.ts:126 window transforms + bollinger mark |
-| Vega-Lite | partial | ~window | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:8791 window transform for moving averages |
-| AG Charts | native | ~ma | dts-grep (weak) | ag-charts-types/dist/types/src/serverSideRenderingOptions.d.ts financial charts toolbar with indicators (enterprise) |
-| amCharts 5 | native | ~MovingAverage | dts-grep (weak) | @amcharts/amcharts5/stock.d.ts:9 StockChart indicators |
+| Vega-Lite | partial | WindowTransform.window | dts-path (strong) | vega-lite/build/transform.d.ts:156 window transform for moving averages |
+| AG Charts | unknown | — | unverified (unknown) | — Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No technical indicator option (SMA, EMA, MACD, RSI, Bollinger, moving average, indicator) is declared in ag-charts-types, and the financial-charts-configuration docs page does not mention any; the financial toolbar offers chart type selection and drawing annotations only. |
+| amCharts 5 | native | MovingAverage | dts-path (strong) | @amcharts/amcharts5/.internal/charts/stock/indicators/MovingAverage.d.ts:35 StockChart indicators |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | plugin | ~ISeriesPrimitive | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:4806 plugins/primitives; indicators are user code |

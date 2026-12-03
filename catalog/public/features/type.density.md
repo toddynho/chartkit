@@ -26,7 +26,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | ApexCharts | partial | plotOptions.violin.kde | dts-path (strong) | apexcharts/types/apexcharts.d.ts:3557 KDE is computed for violin and raincloud charts, and histogram has normalize: density. No standalone density curve type. |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | density | dts-path (strong) | @observablehq/plot/src/marks/density.d.ts:51 2D contours; 1D via d3 / areaY |
-| Vega-Lite | native | ~density | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:8126 density transform |
+| Vega-Lite | native | DensityTransform.density | dts-path (strong) | vega-lite/build/transform.d.ts:363 density transform |
 | AG Charts | none | — | dts-absence (absence) | — |
 | amCharts 5 | none | — | probe-review (absence) | — The one hit is the grain pattern density setting. |
 | Google Charts | none | — | dts-absence (absence) | — |

@@ -59,16 +59,16 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | LinePath.curve | dts-path (strong) | @visx/shape/lib/types/D3ShapeConfig.d.ts:43 |
 | ApexCharts | native | stroke.curve=smooth | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2885 |
 | Tremor (npm) | native | LineChart.curveType=monotone | dts-path (strong) | @tremor/react/dist/index.d.ts:127 |
-| Observable Plot | native | ~catmull-rom | dts-grep (weak) | @observablehq/plot/src/curve.d.ts:17 curve option |
-| Vega-Lite | native | ~monotone | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:527 |
-| AG Charts | native | ~smooth | dts-grep (weak) | ag-charts-types/dist/types/src/series/interpolationOptions.d.ts |
+| Observable Plot | native | LineOptions.curve=catmull-rom | dts-path (strong) | @observablehq/plot/src/curve.d.ts:100 curve option |
+| Vega-Lite | native | ~monotone | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:12555 |
+| AG Charts | native | AgLineSmoothType.type=smooth | dts-path (strong) | ag-charts-types/dist/types/src/series/interpolationOptions.d.ts:9 |
 | amCharts 5 | native | SmoothedXLineSeries | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/SmoothedXLineSeries.d.ts:21 |
 | Google Charts | native | LineChartOptions.curveType | dts-path (strong) | @types/google.visualization/index.d.ts:788 |
-| uPlot | native | ~spline | dts-grep (weak) | uplot/dist/uPlot.d.ts:774 |
-| TradingView Lightweight Charts | native | ~LineType | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:98 LineType.Curved |
+| uPlot | native | uPlot.Series.PathBuilderFactories.spline | dts-path (strong) | uplot/dist/uPlot.d.ts:786 |
+| TradingView Lightweight Charts | native | LineType.Curved | dts-path (strong) | lightweight-charts/dist/typings.d.ts:110 LineType.Curved |
 | MUI X Charts | native | LineChart.series.curve=catmullRom | dts-path (strong) | @mui/x-charts/models/seriesType/line.d.mts:111 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | ~smooth | dts-grep (weak) | @antv/g2/lib/shape/index.d.ts:8 |
+| AntV G2 | native | — | doc-cited (weak) | — Line mark page lists shape 'smooth' (smooth curve) for the line mark; shapes are not declared in the types |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

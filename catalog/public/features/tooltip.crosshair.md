@@ -60,15 +60,15 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | ApexCharts | native | xaxis.crosshairs.show | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5385 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | crosshair, crosshairX | dts-path (strong) | @observablehq/plot/src/marks/crosshair.d.ts:65, @observablehq/plot/src/marks/crosshair.d.ts:74 |
-| Vega-Lite | partial | ~rule | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:183 rule + selection recipe |
-| AG Charts | native | ~crosshair | dts-grep (weak) | ag-charts-types/dist/types/src/main.d.ts:17 |
+| Vega-Lite | partial | Mark.rule | dts-path (strong) | vega-lite/build/mark.d.ts:17 rule + selection recipe |
+| AG Charts | native | AgBaseCartesianAxisOptions.crosshair | dts-path (strong) | ag-charts-types/dist/types/src/chart/cartesianOptions.d.ts:35 |
 | amCharts 5 | native | XYCursor | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/XYCursor.d.ts:166 |
-| Google Charts | native | ~crosshair | dts-grep (weak) | @types/google.visualization/index.d.ts:452 |
+| Google Charts | native | google.visualization.LineChartOptions.crosshair | dts-path (strong) | @types/google.visualization/index.d.ts:787 |
 | uPlot | native | Options.cursor | dts-path (strong) | uplot/dist/uPlot.d.ts:390 |
 | TradingView Lightweight Charts | native | ~crosshair | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:985 CrosshairMode |
 | MUI X Charts | native | ChartsAxisHighlight | dts-path (strong) | @mui/x-charts/ChartsAxisHighlight/ChartsAxisHighlight.d.mts:12 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | ~crosshairs | dts-grep (weak) | @antv/g2/lib/runtime/types/mark.d.ts:30 |
+| AntV G2 | native | TooltipInteraction.crosshairs | dts-path (strong) | @antv/g2/lib/spec/interaction.d.ts:136 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

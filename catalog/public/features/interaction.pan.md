@@ -58,13 +58,13 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | ApexCharts | native | chart.toolbar.tools.pan | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2411 |
 | Tremor (npm) | none | — | probe-review (absence) | — Hits are TabPanel and DialogPanel (substring pan). Hits not read one by one. |
 | Observable Plot | none | — | dts-absence (absence) | — |
-| Vega-Lite | native | ~bind\|scales | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:543 |
-| AG Charts | native (ent) | ~panKey\|enableDragging | dts-grep (weak) | ag-charts-community/dist/types/src/core/eventsHub.d.ts:239 |
-| amCharts 5 | native | ~panX | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/XYChart.d.ts:49 |
+| Vega-Lite | native | IntervalSelectionConfig.translate | dts-path (strong) | vega-lite/build/selection.d.ts:152 |
+| AG Charts | native (ent) | AgZoomOptions.enablePanning | dts-path (strong) | ag-charts-types/dist/types/src/chart/zoomOptions.d.ts:125 |
+| amCharts 5 | native | IXYChartSettings.panX | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/XYChart.d.ts:49 |
 | Google Charts | native | LineChartOptions.explorer | dts-path (strong) | @types/google.visualization/index.d.ts:791 explorer.actions includes dragToPan (action names are strings and are not in the types). |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 demos |
 | TradingView Lightweight Charts | native | ~handleScroll | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:993 |
-| MUI X Charts | native (pro) | ~zoom\|panning | dts-grep (weak) | @mui/x-charts/locales/svSE.d.ts:10 |
+| MUI X Charts | native (pro) | ZoomOptions.panning | dts-path (strong) | @mui/x-charts/internals/plugins/featurePlugins/useChartCartesianAxis/zoom.types.d.ts:61 |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — No pan. Hits are substrings (participants, tspan). Hits not read one by one. |
 | AntV G2 | native | ~scrollbar | dts-grep (weak) | @antv/g2/lib/index.d.ts:118 |
 

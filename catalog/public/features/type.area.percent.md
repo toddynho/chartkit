@@ -62,13 +62,13 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | AreaStack.offset | dts-path (strong) | @visx/shape/lib/types/D3ShapeConfig.d.ts:78 d3 stackOffsetExpand ('expand') |
 | ApexCharts | native | chart.stackType=100% | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2387 |
 | Tremor (npm) | native | AreaChart.stack, ~percent | dts-path (strong) | @tremor/react/dist/index.d.ts:92 stack + type="percent" |
-| Observable Plot | native | ~offset | dts-grep (weak) | @observablehq/plot/src/scales.d.ts stackY offset 'normalize' |
-| Vega-Lite | native | ~normalize | dts-grep (weak) | vega-lite/build/vega-lite-schema.json stack: 'normalize' |
+| Observable Plot | native | AreaYOptions.offset=normalize | dts-path (strong) | @observablehq/plot/src/transforms/stack.d.ts:85 stackY offset 'normalize' |
+| Vega-Lite | native | PositionFieldDef.stack=normalize | dts-path (strong) | vega-lite/build/channeldef.d.ts:302 stack: 'normalize' |
 | AG Charts | native | series.normalizedTo | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:88 |
-| amCharts 5 | native | ~valueYShow | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:261 valueYShow:'valueYTotalPercent' on stacked series |
-| Google Charts | native | AreaChartOptions.isStacked, ~percent | dts-path (strong) | @types/google.visualization/index.d.ts:936, @types/google.visualization/index.d.ts:731 isStacked:'percent' |
+| amCharts 5 | native | IXYSeriesSettings.valueYShow=valueYTotalPercent | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:261 valueYShow:'valueYTotalPercent' on stacked series |
+| Google Charts | native | AreaChartOptions.isStacked, google.visualization.AreaChartOptions.isStacked=percent | dts-path (strong) | @types/google.visualization/index.d.ts:936, @types/google.visualization/index.d.ts:936 isStacked:'percent' |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 |
-| TradingView Lightweight Charts | manual | ~ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1629 |
+| TradingView Lightweight Charts | manual | ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1862 |
 | MUI X Charts | native | LineChart.series.stackOffset=expand | dts-path (strong) | @mui/x-charts/models/seriesType/line.d.mts:105 |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | mermaid/dist/diagrams/xychart/chartBuilder/interfaces.d.ts:48 xychart plots are line or bar only. plotReservedSpacePercent is layout spacing, not normalisation. |
 | AntV G2 | native | ~normalizeY | dts-grep (weak) | @antv/g2/lib/index.d.ts:37 |

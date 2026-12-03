@@ -34,7 +34,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | dts-absence (absence) | — |
-| Mermaid (chart-ish diagrams only) | native | ~config.schema\|json schema | dts-grep (weak) | mermaid/dist/defaultConfig.d.ts config schema (config.schema.yaml) for MermaidConfig |
+| Mermaid (chart-ish diagrams only) | native | — | doc-cited (weak) | — The Mermaid Config Schema page documents the published JSON Schema at https://mermaid.js.org/schemas/config.schema.json; no .d.ts line declares it. |
 | AntV G2 | none | — | dts-absence (absence) | — |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.

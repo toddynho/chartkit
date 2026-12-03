@@ -16,7 +16,7 @@ No spec snippet. ChartKit does not support this feature.
 | Recharts | none | — | dts-absence (absence) | — |
 | Apache ECharts | native | timeline | dts-path (strong) | echarts/types/dist/shared.d.ts:12587 timeline component with play controls |
 | Highcharts | none | — | probe-review (absence) | — Both hits are 3D frame options. The assessed Motion plugin is not in highcharts 13.1.1 and highcharts-motion is not on npm (checked 2026-11-28). |
-| Plotly.js | native | ~frames\|updatemenus\|sliders | dts-grep (weak) | @types/plotly.js/index.d.ts |
+| Plotly.js | native | addFrames | dts-path (strong) | @types/plotly.js/index.d.ts:542 |
 | Nivo | none | — | dts-absence (absence) | — |
 | Victory | none | — | dts-absence (absence) | — |
 | visx | none | — | dts-absence (absence) | — |

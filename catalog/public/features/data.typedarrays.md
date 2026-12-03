@@ -16,15 +16,15 @@ No spec snippet. This row is not a single option that `validate()` can show.
 |---|---|---|---|---|
 | Chart.js | unknown | ~TypedArray\|Float32Array | unverified (unknown) | — Not decided: no TypedArray identifier in the chart.js 4.6.2 types, and the data-structures docs page (fetched 2026-11-28) does not mention typed arrays. Whether the parser accepts them was not tested. |
 | Recharts | none | — | dts-absence (absence) | — |
-| Apache ECharts | native | ~ArrayLike\|Float32Array\|TypedArray | dts-grep (weak) | echarts/types/src/model/Series.d.ts:95 |
-| Highcharts | native | ~TypedArray\|Float32Array | dts-grep (weak) | highcharts/highcharts.src.d.ts:443 boost module |
-| Plotly.js | native | ~TypedArray\|Float32Array | dts-grep (weak) | @types/plotly.js/index.d.ts |
+| Apache ECharts | native | OptionSourceDataTypedArray | dts-path (strong) | echarts/types/dist/echarts.d.ts:7495 |
+| Highcharts | native | DataTableColumn | dts-path (strong) | highcharts/highcharts.d.ts:443 boost module |
+| Plotly.js | native | PlotData.x | dts-path (strong) | @types/plotly.js/index.d.ts:1523 |
 | Nivo | none | — | dts-absence (absence) | — |
 | Victory | none | — | dts-absence (absence) | — |
 | visx | none | — | dts-absence (absence) | — |
 | ApexCharts | none | — | dts-absence (absence) | — |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~Float64Array\|TypedArray | dts-grep (weak) | @observablehq/plot/src/options.d.ts |
+| Observable Plot | native | Data | dts-path (strong) | @observablehq/plot/src/mark.d.ts:39 |
 | Vega-Lite | none | — | dts-absence (absence) | — |
 | AG Charts | none | — | dts-absence (absence) | — |
 | amCharts 5 | none | — | dts-absence (absence) | — |

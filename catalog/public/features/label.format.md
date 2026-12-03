@@ -59,16 +59,16 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
 | ApexCharts | native | dataLabels.formatter | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5167 |
 | Tremor (npm) | partial | DonutChart.valueFormatter | dts-path (strong) | @tremor/react/dist/index.d.ts:60 valueFormatter formats the donut centre label and BarList values. The cartesian charts draw no data labels. Hits not read one by one. |
-| Observable Plot | native | ~format\|text | dts-grep (weak) | @observablehq/plot/src/scales.d.ts |
-| Vega-Lite | native | ~format | dts-grep (weak) | vega-lite/build/vega-lite-schema.json |
-| AG Charts | native | ~formatter\|format | dts-grep (weak) | ag-charts-enterprise/dist/types/src/license/licenseManager.d.ts |
-| amCharts 5 | native | ~text\|numberFormat | dts-grep (weak) | @amcharts/amcharts5/index.d.ts:32 |
-| Google Charts | native | ~format | dts-grep (weak) | @types/google.visualization/index.d.ts |
+| Observable Plot | native | TextOptions.text | dts-path (strong) | @observablehq/plot/src/marks/text.d.ts:128 |
+| Vega-Lite | native | StringFieldDef.format | dts-path (strong) | vega-lite/build/channeldef.d.ts:257 |
+| AG Charts | native | AgChartLabelOptions.formatter | dts-path (strong) | ag-charts-types/dist/types/src/chart/labelOptions.d.ts:42 |
+| amCharts 5 | native | ILabelSettings.text | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Label.d.ts:15 |
+| Google Charts | native | google.visualization.NumberFormat | dts-path (strong) | @types/google.visualization/index.d.ts:1646 |
 | uPlot | none | — | probe-review (absence) | — No data labels. The one hit is the date formatter factory for axes. |
 | TradingView Lightweight Charts | none | — | probe-review (absence) | — Hits are price and time formatters for the scales and crosshair; there are no data labels. Hits not read one by one. |
 | MUI X Charts | native | BarChart.series.barLabel | dts-path (strong) | @mui/x-charts/models/seriesType/bar.d.mts:53 function |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | ~formatter | dts-grep (weak) | @antv/g2/lib/component/legendCategory.d.ts:5 |
+| AntV G2 | native | — | doc-cited (weak) | — Label page documents the formatter option (string or function); labels is untyped |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

@@ -55,20 +55,20 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Highcharts | native | series.type=columnrange | dts-path (strong) | highcharts/options/columnrange.d.ts:1246 |
 | Plotly.js | native | trace.base | dts-path (strong) | plot-schema.json#traces.{bar,barpolar,waterfall}.attributes.base |
 | Nivo | manual | Line.layers | dts-mechanism (weak) | @nivo/line/dist/types/types.d.ts:171 |
-| Victory | native | VictoryBar, ~y0 | dts-path (strong) | victory-bar/dist/victory-bar.d.cts:70, victory-histogram/dist/victory-histogram.d.cts:4 |
+| Victory | native | VictoryBar, VictoryBarProps.y0 | dts-path (strong) | victory-bar/dist/victory-bar.d.cts:70, victory-core/dist/victory-util/common-props.d.cts:17 |
 | visx | native | Bar | dts-path (strong) | @visx/shape/lib/shapes/Bar.d.ts:9 manual geometry |
 | ApexCharts | native | chart.type=rangeBar | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1984 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | barY, ~y1 | dts-path (strong) | @observablehq/plot/src/marks/bar.d.ts:203, @observablehq/plot/src/scales.d.ts barY({y1, y2}) |
-| Vega-Lite | native | mark=bar, ~y2 | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19, vega-lite/build/vega-lite-schema.json:990 |
+| Observable Plot | native | barY, BarYOptions.y1 | dts-path (strong) | @observablehq/plot/src/marks/bar.d.ts:203, @observablehq/plot/src/marks/bar.d.ts:101 barY({y1, y2}) |
+| Vega-Lite | native | mark=bar, Encoding.y2 | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19, vega-lite/build/encoding.d.ts:39 |
 | AG Charts | native | series.type=range-bar | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/rangeBarOptions.d.ts:90 |
-| amCharts 5 | native | ~openValueYField | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:292 |
-| Google Charts | partial | ~interval | dts-grep (weak) | @types/google.visualization/index.d.ts:46 interval roles or Timeline |
+| amCharts 5 | native | IXYSeriesSettings.openValueYField | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:292 |
+| Google Charts | partial | google.visualization.Timeline | dts-path (strong) | @types/google.visualization/index.d.ts:1216 interval roles or Timeline |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | manual | ChartsContainer | dts-mechanism (weak) | @mui/x-charts/ChartsContainer/ChartsContainer.d.mts:34 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | MarkTypes=interval, ~y1 | dts-path (strong) | @antv/g2/lib/spec/mark.d.ts:13, @antv/g2/lib/index.d.ts |
+| AntV G2 | native | MarkTypes=interval, ChannelTypes=y1 | dts-path (strong) | @antv/g2/lib/spec/mark.d.ts:13, @antv/g2/lib/spec/mark.d.ts:14 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

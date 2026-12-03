@@ -15,7 +15,7 @@ No spec snippet. ChartKit does not support this feature.
 | Chart.js | none | — | dts-absence (absence) | — |
 | Recharts | none | — | dts-absence (absence) | — |
 | Apache ECharts | none | — | dts-absence (absence) | — |
-| Highcharts | plugin | ~print\|pdf | dts-grep (weak) | highcharts/highcharts.src.d.ts exporting module print + offline PDF |
+| Highcharts | plugin | ExportingOptions.type=application/pdf | dts-path (strong) | highcharts/highcharts.d.ts:11341 exporting module print + offline PDF |
 | Plotly.js | none | — | dts-absence (absence) | — |
 | Nivo | none | — | dts-absence (absence) | — |
 | Victory | none | — | dts-absence (absence) | — |
@@ -25,11 +25,11 @@ No spec snippet. ChartKit does not support this feature.
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | none | — | dts-absence (absence) | — |
 | AG Charts | none | — | dts-absence (absence) | — |
-| amCharts 5 | plugin | ~pdf\|print | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/exporting/ExportingMenu.d.ts |
+| amCharts 5 | plugin | ExportingFormats=pdf | dts-path (strong) | @amcharts/amcharts5/.internal/plugins/exporting/Exporting.d.ts:18 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | native (pro) | ~print | dts-grep (weak) | @mui/x-charts-pro/index.d.ts |
+| MUI X Charts | native (pro) | UseChartProExportPublicApi.exportAsPrint | dts-path (strong) | @mui/x-charts-pro/internals/plugins/useChartProExport/useChartProExport.types.d.ts:87 |
 | Mermaid (chart-ish diagrams only) | plugin | — | npm (weak) | — The official CLI (mmdc) writes PDF as well as PNG and SVG. Scored like Highcharts, whose PDF export is also outside the core. |
 | AntV G2 | none | — | dts-absence (absence) | — |
 

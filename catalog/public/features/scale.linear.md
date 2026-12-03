@@ -49,23 +49,23 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~LinearScale | dts-grep (weak) | chart.js/dist/types/index.d.ts:3362 |
+| Chart.js | native | CartesianScaleTypeRegistry.linear | dts-path (strong) | chart.js/dist/types/index.d.ts:3701 |
 | Recharts | native | YAxis.scale=linear | dts-path (strong) | recharts/types/cartesian/YAxis.d.ts:75 |
 | Apache ECharts | native | yAxis.type=value | dts-path (strong) | echarts/types/dist/shared.d.ts:2729 |
 | Highcharts | native | yAxis.type=linear | dts-path (strong) | highcharts/highcharts.d.ts:110754 |
 | Plotly.js | native | layout.yaxis.type=linear | dts-path (strong) | plot-schema.json#layout.layoutAttributes.yaxis.type |
-| Nivo | native | Line.yScale, ~linear | dts-path (strong) | @nivo/line/dist/types/types.d.ts:132, @nivo/tree/dist/types/types.d.ts:12 |
-| Victory | native | VictoryChart.scale, ~linear | dts-path (strong) | victory-core/dist/victory-util/common-props.d.cts:42, victory-core/dist/victory-animation/victory-animation.d.cts:13 |
-| visx | native | ~scaleLinear | dts-grep (weak) | @visx/scale/lib/index.d.ts:3 |
+| Nivo | native | Line.yScale, ScaleLinearSpec.type=linear | dts-path (strong) | @nivo/line/dist/types/types.d.ts:132, @nivo/scales/dist/types/types.d.ts:34 |
+| Victory | native | VictoryChart.scale, ScaleName=linear | dts-path (strong) | victory-core/dist/victory-util/common-props.d.cts:42, victory-core/dist/types/prop-types.d.cts:95 |
+| visx | native | createLinearScale | dts-path (strong) | @visx/scale/lib/scales/linear.d.ts:4 |
 | ApexCharts | native | yaxis | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1710 numeric by default |
 | Tremor (npm) | native | ScatterChart.minXValue | dts-path (strong) | @tremor/react/dist/index.d.ts:156 The value axes are linear and not configurable beyond min, max and autoMinValue. The linear probe hits are the curveType literal. |
-| Observable Plot | native | ~linear | dts-grep (weak) | @observablehq/plot/src/scales.d.ts:209 |
-| Vega-Lite | native | ~linear | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:527 |
-| AG Charts | native | ~number | dts-grep (weak) | ag-charts-types/dist/types/src/serverSideRenderingOptions.d.ts:7 axis type 'number' |
+| Observable Plot | native | ScaleOptions.type=linear | dts-path (strong) | @observablehq/plot/src/scales.d.ts:370 |
+| Vega-Lite | native | Scale.type=linear | dts-path (strong) | vega-lite/build/scale.d.ts:334 |
+| AG Charts | native | AgNumberAxisOptions.type=number | dts-path (strong) | ag-charts-types/dist/types/src/chart/cartesianOptions.d.ts:358 axis type 'number' |
 | amCharts 5 | native | ValueAxis | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/axes/ValueAxis.d.ts:278 |
-| Google Charts | native | ~logScale | dts-grep (weak) | @types/google.visualization/index.d.ts:532 numeric by default |
+| Google Charts | native | — | doc-cited (weak) | — page explains continuous axes (number/date column types) and shows linear as the standard scale versus log; no type member declares linear (previous pointer was logScale) |
 | uPlot | native | Options.scales | dts-path (strong) | uplot/dist/uPlot.d.ts:379 |
-| TradingView Lightweight Charts | native | ~PriceScaleMode | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:145 normal mode |
+| TradingView Lightweight Charts | native | PriceScaleMode.Normal | dts-path (strong) | lightweight-charts/dist/typings.d.ts:149 normal mode |
 | MUI X Charts | native | LineChart.yAxis.scaleType=linear | dts-path (strong) | @mui/x-charts/models/axis.d.mts:380 |
 | Mermaid (chart-ish diagrams only) | native | MermaidConfig.xyChart | dts-path (strong) | mermaid/dist/config.type.d.ts:361 y-axis min --> max |
 | AntV G2 | native | ~linear | dts-grep (weak) | @antv/g2/lib/index.d.ts:91 |

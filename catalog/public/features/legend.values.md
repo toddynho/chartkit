@@ -62,13 +62,13 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | none | — | dts-absence (absence) | — |
 | AG Charts | none | — | probe-review (absence) | — Hits are animation internals (lastLive). No legend value option in ag-charts-types. |
-| amCharts 5 | native | ~valueText\|valueLabels | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:497 |
+| amCharts 5 | native | ISeriesSettings.legendValueText | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Series.d.ts:266 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | native | Options.legend.live | dts-path (strong) | uplot/dist/uPlot.d.ts:279 live values on hover |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | dts-absence (absence) | — |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | ~itemValue | dts-grep (weak) | @antv/g2/lib/spec/interaction.d.ts:5 |
+| AntV G2 | native | — | doc-cited (weak) | — Legend page documents itemValue / itemValueText for a value next to each category legend item; not in the public types |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

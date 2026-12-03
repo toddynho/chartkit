@@ -14,10 +14,10 @@ No spec snippet. ChartKit does not support this feature.
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~DatasetController | dts-grep (weak) | chart.js/dist/types/index.d.ts:161 custom controllers |
+| Chart.js | native | DatasetController | dts-path (strong) | chart.js/dist/types/index.d.ts:627 custom controllers |
 | Recharts | native | Bar.shape, Customized | dts-path (strong) | recharts/types/cartesian/Bar.d.ts:173, recharts/types/component/Customized.d.ts:30 |
-| Apache ECharts | native | ~renderItem | dts-grep (weak) | echarts/types/src/extension.d.ts:10 custom series |
-| Highcharts | native | ~seriesType | dts-grep (weak) | highcharts/highcharts-autoload.src.d.ts:1143 Highcharts.seriesType() |
+| Apache ECharts | native | CustomSeriesOption.renderItem | dts-path (strong) | echarts/types/dist/echarts.d.ts:3263 custom series |
+| Highcharts | native | seriesType | dts-path (strong) | highcharts/highcharts.d.ts:117323 Highcharts.seriesType() |
 | Plotly.js | none | — | dts-absence (absence) | — |
 | Nivo | native | Line.layers | dts-path (strong) | @nivo/line/dist/types/types.d.ts:171 |
 | Victory | native | VictoryBar.dataComponent | dts-path (strong) | victory-core/dist/victory-util/common-props.d.cts:9 |
@@ -30,10 +30,10 @@ No spec snippet. ChartKit does not support this feature.
 | amCharts 5 | native | Graphics | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | native | Options.series.paths | dts-path (strong) | uplot/dist/uPlot.d.ts:920 |
-| TradingView Lightweight Charts | native | ~ICustomSeriesPaneView\|addCustomSeries | dts-grep (weak) | lightweight-charts/dist/typings.d.ts |
+| TradingView Lightweight Charts | native | ICustomSeriesPaneView | dts-path (strong) | lightweight-charts/dist/typings.d.ts:1862 |
 | MUI X Charts | native | ChartsContainer | dts-path (strong) | @mui/x-charts/ChartsContainer/ChartsContainer.d.mts:34 compose primitives with hooks |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | mermaid/dist/diagrams/xychart/chartBuilder/interfaces.d.ts:48 No custom plot type for xychart. Hits are gitGraph and icon options. |
-| AntV G2 | native | ~register\|shape | dts-grep (weak) | @antv/g2/lib/index.d.ts:84 |
+| AntV G2 | native | register | dts-path (strong) | @antv/g2/lib/api/library.d.ts:4 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

@@ -25,9 +25,9 @@ No spec snippet. ChartKit does not support this feature.
 | ApexCharts | none | — | probe-review (absence) | — The one hit is the toolbar CSV export option (chart.toolbar.export.csv), which is export, not parsing. |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | none | — | dts-absence (absence) | — |
-| Vega-Lite | native | ~DsvDataFormat\|csv | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:7889 |
+| Vega-Lite | native | CsvDataFormat.type | dts-path (strong) | vega-lite/build/data.d.ts:27 |
 | AG Charts | none | — | dts-absence (absence) | — |
-| amCharts 5 | plugin | ~CSVParser | dts-grep (weak) | @amcharts/amcharts5/index.d.ts:67 |
+| amCharts 5 | plugin | CSVParser.parse | dts-path (strong) | @amcharts/amcharts5/.internal/core/util/DataParser.d.ts:71 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

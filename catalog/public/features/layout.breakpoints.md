@@ -61,7 +61,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 |---|---|---|---|---|
 | Chart.js | native | ~onResize | dts-grep (weak) | chart.js/dist/types/index.d.ts:1712 onResize callback only |
 | Recharts | none | — | probe-review (absence) | — The one hit is a comment in the theme types. |
-| Apache ECharts | native | ~media | dts-grep (weak) | echarts/types/src/model/OptionManager.d.ts baseOption + media queries |
+| Apache ECharts | native | EChartsOption.media | dts-path (strong) | echarts/types/dist/echarts.d.ts:7487 baseOption + media queries |
 | Highcharts | native | responsive.rules | dts-path (strong) | highcharts/highcharts.d.ts:98595 |
 | Plotly.js | none | — | dts-absence (absence) | — |
 | Nivo | none | — | dts-absence (absence) | — |
@@ -72,7 +72,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | none | — | probe-review (absence) | — Hits are crosshair rule styles. |
 | Vega-Lite | none | — | probe-review (absence) | — Hits are internal axis and legend rule tables. |
 | AG Charts | none | — | probe-review (absence) | — Both hits are context-menu rule types. |
-| amCharts 5 | native | ~ResponsiveTheme | dts-grep (weak) | @amcharts/amcharts5/.internal/themes/ResponsiveTheme.d.ts:10 |
+| amCharts 5 | native | ResponsiveTheme | dts-path (strong) | @amcharts/amcharts5/.internal/themes/ResponsiveTheme.d.ts:10 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

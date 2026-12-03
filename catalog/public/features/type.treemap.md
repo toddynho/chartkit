@@ -62,7 +62,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 d3 hierarchy + rect (documented) |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 vega (not vega-lite) has treemap |
 | AG Charts | native (ent) | series.type=treemap | dts-path (strong) | ag-charts-types/dist/types/src/series/standalone/treemapOptions.d.ts:160 |
-| amCharts 5 | native | ~Treemap | dts-grep (weak) | @amcharts/amcharts5/package.json:28 |
+| amCharts 5 | native | Treemap | dts-path (strong) | @amcharts/amcharts5/.internal/charts/hierarchy/Treemap.d.ts:93 |
 | Google Charts | native | TreeMap | dts-path (strong) | @types/google.visualization/index.d.ts:1131 |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

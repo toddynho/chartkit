@@ -56,24 +56,24 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 |---|---|---|---|---|
 | Chart.js | plugin | — | npm (weak) | — |
 | Recharts | native | ReferenceLine.label | dts-path (strong) | recharts/types/cartesian/ReferenceLine.d.ts:105 |
-| Apache ECharts | native | ~position | dts-grep (weak) | echarts/types/dist/shared.d.ts:63 markLine.label.position |
-| Highcharts | native | ~align\|verticalAlign | dts-grep (weak) | highcharts/highcharts.src.d.ts plotLines.label.align |
-| Plotly.js | native | ~xanchor\|yanchor | dts-grep (weak) | @types/plotly.js/index.d.ts |
+| Apache ECharts | native | MarkLineOption.label.position | dts-path (strong) | echarts/types/dist/echarts.d.ts:7932 markLine.label.position |
+| Highcharts | native | XAxisPlotLinesLabelOptions.align | dts-path (strong) | highcharts/highcharts.d.ts:109037 plotLines.label.align |
+| Plotly.js | native | Annotations.xanchor | dts-path (strong) | @types/plotly.js/index.d.ts:2788 |
 | Nivo | native | AnnotationSpec.noteX | dts-path (strong) | @nivo/annotations/dist/types/types.d.ts:40 noteX, noteY and noteTextOffset place an annotation's note. The labelPosition hits are bar and sankey data labels. |
 | Victory | manual | VictoryBarProps.dataComponent | dts-mechanism (weak) | victory-core/dist/victory-util/common-props.d.cts:9 |
 | visx | native | Label | dts-path (strong) | @visx/annotation/lib/components/Label.d.ts:59 |
-| ApexCharts | native | ~position\|offsetX | dts-grep (weak) | apexcharts/types/unit-shapes.d.ts:48 |
+| ApexCharts | native | AnnotationLabel.position | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2921 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~textAnchor\|frameAnchor | dts-grep (weak) | @observablehq/plot/src/mark.d.ts:18 |
-| Vega-Lite | native | ~align\|baseline | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:112 |
-| AG Charts | native | ~position | dts-grep (weak) | ag-charts-community/dist/types/src/module-support.d.ts |
-| amCharts 5 | native | ~centerX\|location | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:140 |
+| Observable Plot | native | TextOptions.textAnchor | dts-path (strong) | @observablehq/plot/src/marks/text.d.ts:16 |
+| Vega-Lite | native | MarkConfig.align | dts-path (strong) | vega-lite/build/mark.d.ts:198 |
+| AG Charts | native | AgCartesianCrossLineLabelOptions.position | dts-path (strong) | ag-charts-types/dist/types/src/chart/cartesianOptions.d.ts:461 |
+| amCharts 5 | native | IAxisLabelSettings.location | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/axes/AxisLabel.d.ts:47 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
-| TradingView Lightweight Charts | native | ~axisLabelVisible\|title | dts-grep (weak) | lightweight-charts/dist/typings.d.ts |
-| MUI X Charts | native | ~labelAlign\|labelStyle | dts-grep (weak) | @mui/x-charts/internals/useDefaultTickLabelStyle.d.ts:7 |
+| TradingView Lightweight Charts | native | SeriesMarkerBase.position | dts-path (strong) | lightweight-charts/dist/typings.d.ts:3985 |
+| MUI X Charts | native | ChartsReferenceLine.labelAlign | dts-path (strong) | @mui/x-charts/ChartsReferenceLine/common.d.ts:11 |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — No chart annotations. Hits are edge label helpers. |
-| AntV G2 | native | ~position | dts-grep (weak) | @antv/g2/lib/index.d.ts |
+| AntV G2 | native | — | doc-cited (weak) | — lineX page example sets labels: [{text, position: 'top-left'}] on an annotation line; labels is Record<string, any>[] in the types |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

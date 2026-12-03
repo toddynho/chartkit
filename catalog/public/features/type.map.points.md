@@ -27,7 +27,7 @@ No spec snippet from core `validate()`. `@chartkitdev/geo` renders this type. In
 | ApexCharts | none | — | probe-review (absence) | — Hits are radial geometry internals (substring geo). No map type in chart.type. |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | dot | dts-path (strong) | @observablehq/plot/src/marks/dot.d.ts:112 with projection |
-| Vega-Lite | native | ~longitude | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:5040 |
+| Vega-Lite | native | Encoding.longitude | dts-path (strong) | vega-lite/build/encoding.d.ts:43 |
 | AG Charts | native (ent) | series.type=map-marker | dts-path (strong) | ag-charts-types/dist/types/src/series/topology/mapMarkerOptions.d.ts:96 |
 | amCharts 5 | native | MapPointSeries | dts-path (strong) | @amcharts/amcharts5/.internal/charts/map/MapPointSeries.d.ts:194 |
 | Google Charts | native | GeoChart | dts-path (strong) | @types/google.visualization/index.d.ts:366 displayMode markers |

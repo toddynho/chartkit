@@ -60,13 +60,13 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | ApexCharts | native | chart.zoom.enabled | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2460 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | none | — | dts-absence (absence) | — |
-| Vega-Lite | native | ~bind\|scales | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:543 params interval bind: 'scales' |
-| AG Charts | native (ent) | ~zoom | dts-grep (weak) | ag-charts-types/dist/types/src/main.d.ts:43 |
-| amCharts 5 | native | ~zoomX\|wheelX | dts-grep (weak) | @amcharts/amcharts5/examples/xy-stacked-step/config.json:6 |
-| Google Charts | native | ~explorer | dts-grep (weak) | @types/google.visualization/index.d.ts:467 explorer: {actions: ['dragToZoom']} |
-| uPlot | native | Options.cursor.drag, ~setScale | dts-path (strong) | uplot/dist/uPlot.d.ts:589, uplot/dist/uPlot.d.ts |
+| Vega-Lite | native | IntervalSelectionConfig.zoom | dts-path (strong) | vega-lite/build/selection.d.ts:165 params interval bind: 'scales' |
+| AG Charts | native (ent) | AgBaseThemeableChartOptions.zoom | dts-path (strong) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:317 |
+| amCharts 5 | native | IXYChartSettings.wheelY=zoomX | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/XYChart.d.ts:70 |
+| Google Charts | native | google.visualization.LineChartOptions.explorer | dts-path (strong) | @types/google.visualization/index.d.ts:791 explorer: {actions: ['dragToZoom']} |
+| uPlot | native | Options.cursor.drag, uPlot.setScale | dts-path (strong) | uplot/dist/uPlot.d.ts:589, uplot/dist/uPlot.d.ts:77 |
 | TradingView Lightweight Charts | native | ~handleScale | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:997 |
-| MUI X Charts | native (pro) | ~zoom | dts-grep (weak) | @mui/x-charts-pro/index.d.ts LineChartPro zoom |
+| MUI X Charts | native (pro) | LineChartPro.xAxis.zoom | dts-path (strong) | @mui/x-charts-pro/typeOverloads/modules.d.ts:87 LineChartPro zoom |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
 | AntV G2 | native | ~sliderFilter\|scrollbarFilter\|brushXFilter | dts-grep (weak) | @antv/g2/lib/index.d.ts:150 |
 

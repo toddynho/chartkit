@@ -10,7 +10,14 @@
  * Options: --pkgs <dir> reuse an install, --keep keep the temp install,
  * --offline skip the npm registry and doc URL checks, --report <file>,
  * --date YYYY-MM-DD (the checked date written by --fix; default today),
- * --no-baseline skip installing the previously recorded releases.
+ * --no-baseline skip installing the previously recorded releases,
+ * --pinned install the versions matrix.json and verify-report.json record instead of @latest,
+ * --skip-web do not look up plugin packages on npm or request cited docs URLs (CI uses this,
+ * so that a docs site being down does not fail a build).
+ *
+ * --pinned --check answers "is the committed matrix true of the releases it names?" and
+ * does not change when a library ships a new release, so it is the mode to run in CI.
+ * Without --pinned the same check also reports every library that has moved on.
  *
  * When a library has a newer release than the one recorded in matrix.json, the
  * recorded release is installed as well (<pkgs>/baseline) and each cited file is
@@ -41,6 +48,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from "node:os";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { PASSING, gradePointer } from "./matrix-grep-grade.mjs";
+import { resolveTypePath } from "./matrix-resolve.mjs";
 
 const catalogRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const matrixPath = join(catalogRoot, "data/matrix/matrix.json");
@@ -93,7 +102,7 @@ export function serializeMatrix(matrix) {
 }
 
 function parseArgs(argv) {
-  const out = { check: false, fix: false, keep: false, offline: false, baseline: true, pkgs: null, report: join(catalogRoot, "data/matrix/verify-report.json"), date: new Date().toISOString().slice(0, 10) };
+  const out = { check: false, fix: false, keep: false, offline: false, pinned: false, baseline: true, pkgs: null, report: join(catalogRoot, "data/matrix/verify-report.json"), date: new Date().toISOString().slice(0, 10) };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--check") out.check = true;
@@ -101,6 +110,8 @@ function parseArgs(argv) {
     else if (arg === "--keep") out.keep = true;
     else if (arg === "--offline") out.offline = true;
     else if (arg === "--no-baseline") out.baseline = false;
+    else if (arg === "--pinned") out.pinned = true;
+    else if (arg === "--skip-web") out.skipWeb = true;
     else if (arg === "--pkgs") out.pkgs = argv[(i += 1)];
     else if (arg === "--report") out.report = argv[(i += 1)];
     else if (arg === "--date") out.date = argv[(i += 1)];
@@ -109,10 +120,27 @@ function parseArgs(argv) {
   return out;
 }
 
-function install(dir) {
+/**
+ * The exact packages the committed matrix was checked against: each library at
+ * libraries[].version, and every companion package at the version the last report recorded.
+ */
+export function pinnedPackages(matrix, report) {
+  const pins = new Map();
+  for (const library of matrix.libraries) {
+    const lib = LIBS[library.id];
+    if (!lib) continue;
+    pins.set(lib.version, library.version);
+    for (const [name, version] of Object.entries(report?.versions?.[library.id]?.packages ?? {})) if (version && !pins.has(name)) pins.set(name, version);
+    // Packages published together share the library's version (ag-charts-*, @mui/x-charts-*).
+    for (const name of lib.install) if (!pins.has(name) && !(lib.extra || []).includes(name)) pins.set(name, library.version);
+  }
+  return [...pins].map(([name, version]) => `${name}@${version}`);
+}
+
+function install(dir, pins = null) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "package.json"), `${JSON.stringify({ name: "matrix-verify-pkgs", private: true })}\n`);
-  const names = [...new Set(Object.values(LIBS).flatMap((lib) => lib.install))].map((name) => `${name}@latest`);
+  const names = pins ?? [...new Set(Object.values(LIBS).flatMap((lib) => lib.install))].map((name) => `${name}@latest`);
   execFileSync("npm", ["install", "--ignore-scripts", "--legacy-peer-deps", "--no-audit", "--no-fund", ...names], { cwd: dir, stdio: ["ignore", "ignore", "inherit"] });
 }
 
@@ -668,11 +696,16 @@ async function main() {
   const matrix = JSON.parse(readFileSync(matrixPath, "utf8"));
   let pkgsDir = args.pkgs;
   let temp = null;
-  if (!pkgsDir) {
-    temp = mkdtempSync(join(tmpdir(), "chartkit-matrix-verify-"));
-    pkgsDir = temp;
-    console.error(`installing ${Object.keys(LIBS).length} libraries into ${pkgsDir}`);
-    install(pkgsDir);
+  if (!pkgsDir || !existsSync(join(pkgsDir, "node_modules"))) {
+    // --pkgs names a directory to reuse. If nothing is installed there yet, install into it and keep it.
+    if (!pkgsDir) {
+      temp = mkdtempSync(join(tmpdir(), "chartkit-matrix-verify-"));
+      pkgsDir = temp;
+    }
+    const reportPath = join(catalogRoot, "data/matrix/verify-report.json");
+    const pins = args.pinned ? pinnedPackages(matrix, existsSync(reportPath) ? JSON.parse(readFileSync(reportPath, "utf8")) : null) : null;
+    console.error(`installing ${Object.keys(LIBS).length} libraries into ${pkgsDir}${pins ? " at the versions matrix.json records" : " at @latest"}`);
+    install(pkgsDir, pins);
   }
   const corpus = new Corpus(pkgsDir);
 
@@ -712,11 +745,37 @@ async function main() {
     }
   }
 
-  const counts = { cells: 0, pointers: 0, mappedByDiff: 0, changedByDiff: 0, ok: 0, moved: 0, fileOnly: 0, alreadyFileOnly: 0, gone: 0, fileMissing: 0, schemaOk: 0, schemaGone: 0, noneChecked: 0, noneHit: 0, noneReviewed: 0, grepChecked: 0, grepBadLine: 0, unknown: 0 };
+  const counts = { cells: 0, pointers: 0, typeChecked: 0, mappedByDiff: 0, changedByDiff: 0, ok: 0, moved: 0, fileOnly: 0, alreadyFileOnly: 0, gone: 0, fileMissing: 0, schemaOk: 0, schemaGone: 0, noneChecked: 0, noneHit: 0, noneReviewed: 0, grepChecked: 0, grepBadLine: 0, grepGraded: 0, grepFailing: 0, unknown: 0 };
   const edits = [];
   const unknownCells = [];
   const npmNames = new Map();
   const docUrls = new Map();
+
+  // Paths that were resolved with the TypeScript checker carry the file that was loaded
+  // (evidence.entry). Resolve them again the same way, one entry file at a time.
+  const typed = new Map();
+  const byEntry = new Map();
+  for (const feature of matrix.features) {
+    for (const [libId, cell] of Object.entries(feature.cells)) {
+      if (!LIBS[libId]) continue;
+      for (const evidence of cell.evidence || []) {
+        if (evidence.kind !== "dts-path" || !evidence.entry) continue;
+        if (!byEntry.has(evidence.entry)) byEntry.set(evidence.entry, []);
+        byEntry.get(evidence.entry).push(evidence);
+      }
+    }
+  }
+  for (const [entry, list] of byEntry) {
+    for (const evidence of list) {
+      let result;
+      try {
+        result = corpus.has(entry) ? resolveTypePath(corpus.nm, entry, evidence.path) : { error: `${entry} is not in this release` };
+      } catch (error) {
+        result = { error: String(error.message || error) };
+      }
+      typed.set(evidence, result);
+    }
+  }
 
   // Pass 1: names declared once in a file are anchors that show how far its lines moved.
   const anchors = new Map();
@@ -765,6 +824,21 @@ async function main() {
           docUrls.set(evidence.url, list);
         }
         if (!evidence.loc) continue;
+        if (typed.has(evidence)) {
+          // Type-checked: the checker's answer is the pointer. No text matching.
+          const resolved = typed.get(evidence);
+          counts.pointers += 1;
+          counts.typeChecked += 1;
+          if (resolved.error) {
+            counts.gone += 1;
+            flag("path-unresolved", feature.id, libId, { path: evidence.path, entry: evidence.entry, loc: evidence.loc, error: resolved.error });
+          } else if (`${resolved.file}:${resolved.line}` !== evidence.loc) {
+            counts.moved += 1;
+            flag("pointer-moved", feature.id, libId, { verified: cell.verified, path: evidence.path, loc: evidence.loc, now: `${resolved.file}:${resolved.line}` });
+            edits.push({ evidence, loc: `${resolved.file}:${resolved.line}` });
+          } else counts.ok += 1;
+          continue;
+        }
         const loc = parseLoc(evidence.loc, lib);
         if (loc.schema !== undefined) {
           if (!schema) continue;
@@ -835,9 +909,27 @@ async function main() {
         }
         if (loc.line === null && result.outcome === "file-only") {
           counts.alreadyFileOnly += 1;
+          if (!evidence.fileOnly) {
+            flag("file-only-unmarked", feature.id, libId, { path: evidence.path, loc: evidence.loc });
+            edits.push({ evidence, loc: evidence.loc, fileOnly: true });
+          }
           continue;
         }
         const next = result.line ? `${result.file}:${result.line}` : result.file;
+        // A name-matched pointer must cite a line that declares the name, and carry that line's text.
+        let lineText = null;
+        if (isGrep && result.line) {
+          const graded = gradePointer(libId, result.file, result.line, corpus.lines(result.file), regex);
+          lineText = (graded.text ?? "").trim().slice(0, 200);
+          counts.grepGraded += 1;
+          if (!PASSING.has(graded.grade)) {
+            counts.grepFailing += 1;
+            flag("grep-grade", feature.id, libId, { path: evidence.path, loc: next, grade: graded.grade, text: lineText.slice(0, 120) });
+          } else if (result.outcome === "ok" && evidence.text !== lineText) {
+            flag("grep-text", feature.id, libId, { path: evidence.path, loc: next, recorded: evidence.text ?? null, text: lineText.slice(0, 120) });
+            edits.push({ evidence, loc: next, text: lineText });
+          }
+        }
         if (result.outcome === "ok") {
           counts.ok += 1;
           if (loc.legacy) edits.push({ evidence, loc: next });
@@ -848,7 +940,10 @@ async function main() {
         else if (result.outcome === "gone") counts.gone += 1;
         else counts.fileMissing += 1;
         flag(`pointer-${result.outcome}`, feature.id, libId, { verified: cell.verified, path: evidence.path, loc: evidence.loc, now: result.outcome === "gone" || result.outcome === "file-missing" ? null : next });
-        if (result.outcome === "moved" || result.outcome === "file-only") edits.push({ evidence, loc: next });
+        if (result.outcome === "moved") edits.push({ evidence, loc: next, text: lineText });
+        // A pointer that loses its line is marked, never left looking like a line pointer. For a
+        // name-matched pointer the static test then fails until a person finds the line.
+        else if (result.outcome === "file-only") edits.push({ evidence, loc: next, fileOnly: true });
       }
 
       if (cell.status === "none" && feature.probe && (cell.verified === "dts-absence" || cell.verified === "probe-review")) {
@@ -869,7 +964,7 @@ async function main() {
 
   const registry = {};
   const urls = {};
-  if (!args.offline) {
+  if (!args.offline && !args.skipWeb) {
     for (const [name, cells] of npmNames) {
       const { status, text } = await fetchText(`https://registry.npmjs.org/${name.replace("/", "%2F")}/latest`);
       let info = null;
@@ -910,7 +1005,14 @@ async function main() {
   };
 
   if (args.fix) {
-    for (const edit of edits) edit.evidence.loc = edit.loc;
+    for (const edit of edits) {
+      edit.evidence.loc = edit.loc;
+      if (typeof edit.text === "string") edit.evidence.text = edit.text;
+      if (edit.fileOnly) {
+        edit.evidence.fileOnly = true;
+        delete edit.evidence.text;
+      } else delete edit.evidence.fileOnly;
+    }
     for (const library of matrix.libraries) {
       const info = versions[library.id];
       if (!info) continue;

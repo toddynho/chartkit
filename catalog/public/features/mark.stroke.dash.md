@@ -57,16 +57,16 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | LinePath.strokeDasharray | dts-path (strong) | @types/react/index.d.ts:3931 |
 | ApexCharts | native | stroke.dashArray | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2900 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~strokeDasharray | dts-grep (weak) | @observablehq/plot/src/mark.d.ts:364 |
-| Vega-Lite | native | ~strokeDash | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:755 |
+| Observable Plot | native | MarkOptions.strokeDasharray | dts-path (strong) | @observablehq/plot/src/mark.d.ts:364 |
+| Vega-Lite | native | ~strokeDash | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:17492 |
 | AG Charts | native | series.lineDash | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/commonOptions.d.ts:170 |
-| amCharts 5 | native | ~strokeDasharray | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/XYChart.d.ts |
+| amCharts 5 | native | IGraphicsSettings.strokeDasharray | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:51 |
 | Google Charts | partial | ~lineDashStyle | dts-grep (weak) | @types/google.visualization/index.d.ts:761 certainty role / series lineDashStyle |
 | uPlot | native | Options.series.dash | dts-path (strong) | uplot/dist/uPlot.d.ts:941 |
-| TradingView Lightweight Charts | native | ~lineStyle\|LineStyle | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:73 |
-| MUI X Charts | partial | ~strokeDasharray | dts-grep (weak) | @mui/x-charts/ChartsYAxis/useAxisTicksProps.d.ts:4065 via sx/slotProps |
+| TradingView Lightweight Charts | native | LineStyleOptions.lineStyle | dts-path (strong) | lightweight-charts/dist/typings.d.ts:3276 |
+| MUI X Charts | partial | LineChart.slotProps.line | dts-path (strong) | @mui/x-charts/LineChart/LineElement.d.ts:38 via sx/slotProps |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | mermaid/dist/diagrams/xychart/chartBuilder/interfaces.d.ts:28 LinePlotData has strokeFill and strokeWidth only. Hits are a use-case token and Wardley-map links. |
-| AntV G2 | native | ~lineDash | dts-grep (weak) | @antv/g2/lib/theme/create.d.ts:207 |
+| AntV G2 | native | — | doc-cited (weak) | — Line mark style table documents style.lineDash; style is untyped |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

@@ -65,15 +65,15 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | ApexCharts | none | — | dts-absence (absence) | — |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | linearRegressionY, linearRegressionX | dts-path (strong) | @observablehq/plot/src/marks/linearRegression.d.ts:111, @observablehq/plot/src/marks/linearRegression.d.ts:87 |
-| Vega-Lite | native | ~regression | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:21592 regression transform |
-| AG Charts | native | ~trendLine | dts-grep (weak) | ag-charts-enterprise/dist/types/src/features/annotations/scenes/fibonacciScene.d.ts:11 |
+| Vega-Lite | native | RegressionTransform.regression | dts-path (strong) | vega-lite/build/transform.d.ts:449 regression transform |
+| AG Charts | unknown | — | unverified (unknown) | — Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No trend or regression line option exists in the public types; the only hits are the user-drawn 'line' annotation and fibonacci-retracement-trend-based. Searched trend, regression, bestFit, trendline in ag-charts-types; no docs page for it was found. |
 | amCharts 5 | native | RegressionSeries | dts-path (strong) | @amcharts/amcharts5/.internal/charts/stock/drawing/RegressionSeries.d.ts:8 |
-| Google Charts | native | ~trendlines | dts-grep (weak) | @types/google.visualization/index.d.ts |
+| Google Charts | native | google.visualization.ScatterChartOptions.trendlines | dts-path (strong) | @types/google.visualization/index.d.ts:697 |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | dts-absence (absence) | — |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | manual | ~register | dts-mechanism (weak) | @antv/g2/lib/exports.d.ts:2 |
+| AntV G2 | manual | register | dts-mechanism (weak) | @antv/g2/lib/api/library.d.ts:4 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

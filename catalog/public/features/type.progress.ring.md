@@ -48,7 +48,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Tremor (npm) | native | ProgressCircle | dts-path (strong) | @tremor/react/dist/index.d.ts:693 |
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 |
-| AG Charts | native (ent) | ~radial-gauge | dts-grep (weak) | ag-charts-enterprise/dist/types/src/main.d.ts:48 |
+| AG Charts | native (ent) | AgRadialGaugePreset.type=radial-gauge | dts-path (strong) | ag-charts-types/dist/types/src/presets/gauge/radialGaugeOptions.d.ts:118 |
 | amCharts 5 | manual | Graphics | dts-mechanism (weak) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |

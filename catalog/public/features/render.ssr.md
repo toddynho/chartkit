@@ -18,7 +18,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 |---|---|---|---|---|
 | Chart.js | plugin | — | npm (weak) | — Community package that renders through node-canvas. Chart.js itself needs a canvas. |
 | Recharts | partial | LineChart | dts-path (strong) | recharts/types/chart/LineChart.d.ts:9 React SSR emits SVG when sized explicitly (ResponsiveContainer needs DOM) |
-| Apache ECharts | native | ~ssr\|renderToSVGString | dts-grep (weak) | echarts/types/src/model/Global.d.ts:59 init(null, null, {renderer:'svg', ssr:true}) |
+| Apache ECharts | native | EChartsInitOpts.ssr | dts-path (strong) | echarts/types/dist/echarts.d.ts:9022 init(null, null, {renderer:'svg', ssr:true}) |
 | Highcharts | plugin | — | npm (weak) | — headless export server |
 | Plotly.js | none | — | dts-absence (absence) | — needs a browser (Kaleido/Puppeteer) |
 | Nivo | plugin | — | npm (weak) | — server-side static images |
@@ -26,9 +26,9 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | visx | partial | LinePath | dts-path (strong) | @visx/shape/lib/shapes/LinePath.d.ts:18 React SSR SVG |
 | ApexCharts | native | ~renderToString\|ssr | dts-grep (weak) | apexcharts/types/apexcharts.d.ts:648 keyword match only; SSR helper semantics not reviewed |
 | Tremor (npm) | partial | LineChart | dts-path (strong) | @tremor/react/dist/index.d.ts:130 React SSR via Recharts |
-| Observable Plot | partial | ~document | dts-grep (weak) | @observablehq/plot/src/plot.d.ts:188 plot({document}) with jsdom/linkedom |
+| Observable Plot | partial | PlotOptions.document | dts-path (strong) | @observablehq/plot/src/plot.d.ts:188 plot({document}) with jsdom/linkedom |
 | Vega-Lite | plugin | — | npm (weak) | — vega View.toSVG() in Node |
-| AG Charts | native | ~serverSideRendering | dts-grep (weak) | ag-charts-types/dist/types/src/main.d.ts:107 serverSideRenderingOptions |
+| AG Charts | native | AgChartsServerSideApi.render | dts-path (strong) | ag-charts-types/dist/types/src/serverSideRenderingOptions.d.ts:42 serverSideRenderingOptions |
 | amCharts 5 | none | — | probe-review (absence) | — Hits are substrings (progressRectangle). |
 | Google Charts | none | — | probe-review (absence) | — The one hit is a substring (datalessRegionColor). The loader runs only in a browser. |
 | uPlot | none | — | dts-absence (absence) | — |

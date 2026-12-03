@@ -61,12 +61,12 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 |
-| AG Charts | native | ~navigator | dts-grep (weak) | ag-charts-types/dist/types/src/main.d.ts:31 |
-| amCharts 5 | native | ~Scrollbar\|XYChartScrollbar | dts-grep (weak) | @amcharts/amcharts5/xy.d.ts:2 |
-| Google Charts | native | ~ChartRangeFilter\|ControlWrapper | dts-grep (weak) | @types/google.visualization/index.d.ts:1355 dashboard ChartRangeFilter control |
+| AG Charts | native | AgBaseThemeableChartOptions.navigator | dts-path (strong) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:311 |
+| amCharts 5 | native | XYChartScrollbar | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/XYChartScrollbar.d.ts:15 |
+| Google Charts | native | google.visualization.ControlWrapperOptions.controlType | dts-path (strong) | @types/google.visualization/index.d.ts:1387 dashboard ChartRangeFilter control |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 demo |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | native (pro) | ~ChartsZoomSlider | dts-grep (weak) | @mui/x-charts-pro/index.d.ts:48 |
+| MUI X Charts | native (pro) | ZoomOptions.slider | dts-path (strong) | @mui/x-charts/internals/plugins/featurePlugins/useChartCartesianAxis/zoom.types.d.ts:75 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
 | AntV G2 | native | ~slider | dts-grep (weak) | @antv/g2/lib/index.d.ts:116 |
 

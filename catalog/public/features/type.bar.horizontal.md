@@ -56,13 +56,13 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Victory | native | VictoryBar.horizontal | dts-path (strong) | victory-core/dist/victory-util/common-props.d.cts:28 |
 | visx | native | BarGroupHorizontal, BarStackHorizontal | dts-path (strong) | @visx/shape/lib/shapes/BarGroupHorizontal.d.ts:20, @visx/shape/lib/shapes/BarStackHorizontal.d.ts:12 |
 | ApexCharts | native | plotOptions.bar.horizontal | dts-path (strong) | apexcharts/types/apexcharts.d.ts:3387 |
-| Tremor (npm) | native | BarChart.layout, ~vertical | dts-path (strong) | @tremor/react/dist/index.d.ts:100, @tremor/react/dist/index.d.ts:6 layout="vertical" |
+| Tremor (npm) | native | BarChart.layout, BarChart.layout=vertical | dts-path (strong) | @tremor/react/dist/index.d.ts:100, @tremor/react/dist/index.d.ts:100 layout="vertical" |
 | Observable Plot | native | barX | dts-path (strong) | @observablehq/plot/src/marks/bar.d.ts:162 |
 | Vega-Lite | native | mark=bar | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19 put the quantitative field on x |
 | AG Charts | native | series.direction=horizontal | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/barOptions.d.ts:60 |
 | amCharts 5 | native | ColumnSeries | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/ColumnSeries.d.ts:33 category axis on y |
 | Google Charts | native | BarChart | dts-path (strong) | @types/google.visualization/index.d.ts:858 |
-| uPlot | partial | ~bars\?: | dts-grep (weak) | uplot/dist/uPlot.d.ts:788 bars({ ori: 1 }) with rotated scales |
+| uPlot | partial | uPlot.Scale.ori | dts-path (strong) | uplot/dist/uPlot.d.ts:665 bars({ ori: 1 }) with rotated scales |
 | TradingView Lightweight Charts | none | — | probe-review (absence) | — Hits are the crosshair horizontalPosition parameter and comments about the time scale. Bars are always vertical. |
 | MUI X Charts | native | BarChart.layout=horizontal | dts-path (strong) | @mui/x-charts/BarChart/BarChart.d.mts:54 |
 | Mermaid (chart-ish diagrams only) | native | MermaidConfig.xyChart.chartOrientation=horizontal | dts-path (strong) | mermaid/dist/config.type.d.ts:1490 |

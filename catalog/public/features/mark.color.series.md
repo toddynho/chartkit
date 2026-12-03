@@ -24,16 +24,16 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | visx | native | LinePath.stroke | dts-path (strong) | @types/react/index.d.ts:3930 |
 | ApexCharts | native | colors | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1669 |
 | Tremor (npm) | native | LineChart.colors | dts-path (strong) | @tremor/react/dist/index.d.ts:59 |
-| Observable Plot | native | ~stroke\|fill | dts-grep (weak) | @observablehq/plot/src/symbol.d.ts channel or constant |
-| Vega-Lite | native | ~color | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:257 |
+| Observable Plot | native | MarkOptions.stroke | dts-path (strong) | @observablehq/plot/src/mark.d.ts:354 channel or constant |
+| Vega-Lite | native | MarkConfig.color | dts-path (strong) | vega-lite/build/mark.d.ts:64 |
 | AG Charts | native | series.stroke, series.fill | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/commonOptions.d.ts:148, ag-charts-types/dist/types/src/series/cartesian/commonOptions.d.ts:36 |
-| amCharts 5 | native | ~stroke\|fill | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/ChartSerializer.d.ts |
-| Google Charts | native | LineChartOptions.colors, ~series | dts-path (strong) | @types/google.visualization/index.d.ts:786, @types/google.visualization/index.d.ts |
+| amCharts 5 | native | ISeriesSettings.fill | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Series.d.ts:308 |
+| Google Charts | native | LineChartOptions.colors, google.visualization.ChartSeriesOptionsBase.color | dts-path (strong) | @types/google.visualization/index.d.ts:786, @types/google.visualization/index.d.ts:611 |
 | uPlot | native | Options.series.stroke | dts-path (strong) | uplot/dist/uPlot.d.ts:932 |
-| TradingView Lightweight Charts | native | ~LineStyleOptions\|color | dts-grep (weak) | lightweight-charts/dist/typings.d.ts |
+| TradingView Lightweight Charts | native | LineStyleOptions.color | dts-path (strong) | lightweight-charts/dist/typings.d.ts:3270 |
 | MUI X Charts | native | LineChart.series.color | dts-path (strong) | @mui/x-charts/models/seriesType/common.d.mts:26 |
 | Mermaid (chart-ish diagrams only) | native | ~plotColorPalette | dts-grep (weak) | mermaid/dist/diagrams/xychart/chartBuilder/interfaces.d.ts:20 xyChart themeVariables palette only |
-| AntV G2 | native | ~color | dts-grep (weak) | @antv/g2/lib/index.d.ts:43 |
+| AntV G2 | native | ChannelTypes=color | dts-path (strong) | @antv/g2/lib/spec/mark.d.ts:14 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

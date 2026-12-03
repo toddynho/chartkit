@@ -108,7 +108,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | ApexCharts | none | — | dts-absence (absence) | — |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | none | — | dts-absence (absence) | — |
-| Vega-Lite | native | ~hconcat\|vconcat | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:5251 |
+| Vega-Lite | native | GenericHConcatSpec.hconcat | dts-path (strong) | vega-lite/build/spec/concat.d.ts:45 |
 | AG Charts | none | — | probe-review (absence) | — The one hit is a comment about sorted concatenation in the data model. |
 | amCharts 5 | none | — | dts-absence (absence) | — |
 | Google Charts | native | Dashboard | dts-path (strong) | @types/google.visualization/index.d.ts:1352 |

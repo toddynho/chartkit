@@ -6,7 +6,7 @@ Checked 2026-11-28 (other libraries). 263 features in 23 categories × 21 librar
 
 Legend: ● native · ◐ partial · ⊕ plugin · ✎ manual (escape hatch only) · \· none · ? unknown/unverified. Suffix ᴱ = AG Enterprise, ᴾ = MUI Pro/Premium (paid).
 
-Coverage: 36.2% strong (type-checked path / schema / runtime probe / licence file), 32.2% weak (identifier grep, plugin on npm, escape-hatch only, docs), 31.3% absence-verified "none", 0.3% unknown. ChartKit `type.pie`, `label.pie`, `mark.color.point`, and `mark.color.conditional` were rechecked native on 2026-10-19, along with the axis finishing and marks and labels cells.
+Coverage: 51.8% strong (type-checked path / schema / runtime probe / licence file), 16.0% weak (identifier grep, plugin on npm, escape-hatch only, docs), 31.3% absence-verified "none", 0.9% unknown. ChartKit `type.pie`, `label.pie`, `mark.color.point`, and `mark.color.conditional` were rechecked native on 2026-10-19, along with the axis finishing and marks and labels cells.
 
 ## Libraries
 
@@ -70,7 +70,7 @@ Every chart type and major variant. Status native = a first-class type/series/ma
 | **Marimekko / variable-width bar** <br><sub>`type.marimekko`</sub> | · | · | · | ✎ | ● | ◐ | ● | ✎ | ✎ | · | · | ✎ | ✎ | · | ✎ | · | · | · | · | · | ✎ |
 | **Pie chart** <br><sub>`type.pie` ★</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ✎ | ● | ● | ● | ● | · | · | ● | ● | ● |
 | **Donut chart** <br><sub>`type.donut` ★</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ✎ | ● | ● | ● | ● | · | · | ● | ● | ● |
-| **Semi-circle / partial arc pie** <br><sub>`type.pie.semi`</sub> | ● | ● | ● | ● | ● | ◐ | ● | ● | ● | ● | · | · | ● | ● | ● | ◐ | · | · | ● | · | ● |
+| **Semi-circle / partial arc pie** <br><sub>`type.pie.semi`</sub> | ● | ● | ● | ● | ● | ◐ | ● | ● | ● | ● | · | · | ● | ◐ | ● | ◐ | · | · | ● | · | ● |
 | **Radial bar** <br><sub>`type.polar.radialbar`</sub> | ● | · | ● | ● | ● | ● | ● | ◐ | ✎ | ● | ◐ | ✎ | ◐ | ● | ● | · | · | · | ●ᴾ | · | ● |
 | **Polar area / rose / nightingale** <br><sub>`type.polar.area`</sub> | ● | ● | ◐ | ● | ● | ● | ● | ◐ | ✎ | ● | · | ✎ | ● | ● | ● | · | · | · | ✎ | · | ● |
 | **Radar / spider chart** <br><sub>`type.radar` ★</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ✎ | ● | · | ✎ | ✎ | ● | ● | · | · | · | ● | ● | ● |
@@ -92,7 +92,7 @@ Every chart type and major variant. Status native = a first-class type/series/ma
 | **Arc diagram** <br><sub>`type.arc-diagram`</sub> | · | · | · | ◐ | ● | · | · | · | ✎ | · | · | ✎ | · | · | ● | · | · | · | · | · | ✎ |
 | **Funnel** <br><sub>`type.funnel` ★</sub> | ● | ⊕ | ● | ● | ● | ● | ● | · | ✎ | ● | ● | ✎ | ✎ | ●ᴱ | ● | · | · | · | ●ᴾ | · | ✎ |
 | **Pyramid** <br><sub>`type.pyramid`</sub> | ◐ | · | · | ◐ | ● | ◐ | · | · | ✎ | ● | · | ✎ | ✎ | ●ᴱ | ● | · | · | · | ●ᴾ | · | ✎ |
-| **Network / force graph** <br><sub>`type.network`</sub> | · | ⊕ | · | ● | ● | · | ● | · | ● | · | · | ✎ | · | ● | ● | · | · | · | · | · | ● |
+| **Network / force graph** <br><sub>`type.network`</sub> | · | ⊕ | · | ● | ● | · | ● | · | ● | · | · | ✎ | · | ? | ● | · | · | · | · | · | ● |
 | **Tree / org chart / dendrogram** <br><sub>`type.tree`</sub> | ● | ⊕ | · | ● | ● | · | ● | · | ● | ⊕ | · | ● | · | ●ᴱ | ● | ● | · | · | · | ? | ● |
 | **Venn / Euler diagram** <br><sub>`type.venn`</sub> | ● | ⊕ | · | · | ● | ✎ | · | · | ✎ | · | · | ✎ | · | · | ● | · | · | · | · | ● | ✎ |
 | **Word cloud** <br><sub>`type.wordcloud`</sub> | · | ⊕ | · | ⊕ | ● | · | · | · | ● | · | · | ✎ | · | · | ● | · | · | · | · | · | ● |
@@ -101,10 +101,10 @@ Every chart type and major variant. Status native = a first-class type/series/ma
 | **Violin plot** <br><sub>`type.violin`</sub> | · | ⊕ | · | ✎ | ✎ | ● | · | · | ● | ● | · | ✎ | ✎ | · | · | · | · | · | · | · | ✎ |
 | **Density (KDE)** <br><sub>`type.density`</sub> | ● | · | · | · | ◐ | ◐ | · | · | · | ◐ | · | ● | ● | · | · | · | · | · | · | · | ● |
 | **Error bars** <br><sub>`type.errorbar` ★</sub> | · | ⊕ | ● | ✎ | ● | ● | · | ● | ✎ | · | · | ● | ● | ●ᴱ | ✎ | ◐ | ◐ | · | · | · | ✎ |
-| **Trend / regression line** <br><sub>`type.regression` ★</sub> | ● | ⊕ | ◐ | ⊕ | ● | · | · | · | · | · | · | ● | ● | ● | ● | ● | · | · | · | · | ✎ |
+| **Trend / regression line** <br><sub>`type.regression` ★</sub> | ● | ⊕ | ◐ | ⊕ | ● | · | · | · | · | · | · | ● | ● | ? | ● | ● | · | · | · | · | ✎ |
 | **Candlestick** <br><sub>`type.candlestick` ★</sub> | ● | ⊕ | ✎ | ● | ● | ● | · | ● | ✎ | ● | · | ● | ✎ | ●ᴱ | ● | ● | ✎ | ● | ●ᴾ | · | ✎ |
 | **OHLC bars** <br><sub>`type.ohlc`</sub> | · | ⊕ | · | · | ● | ● | · | · | ✎ | · | · | ✎ | ✎ | ●ᴱ | ● | · | ✎ | ● | · | · | ✎ |
-| **Technical indicators** <br><sub>`type.finance.indicators`</sub> | · | · | · | · | ● | · | · | · | · | · | · | ● | ◐ | ● | ● | · | · | ⊕ | · | · | · |
+| **Technical indicators** <br><sub>`type.finance.indicators`</sub> | · | · | · | · | ● | · | · | · | · | · | · | ● | ◐ | ? | ● | · | · | ⊕ | · | · | · |
 | **Volume pane / multiple panes** <br><sub>`type.finance.volume`</sub> | ◐ | ✎ | ✎ | ● | ● | ● | · | ✎ | ✎ | ✎ | · | ● | ● | ●ᴱ | ● | · | ✎ | ● | ✎ | · | ✎ |
 | **Gantt** <br><sub>`type.gantt`</sub> | ● | ✎ | ✎ | ✎ | ● | ✎ | · | · | ✎ | ⊕ | · | ✎ | ◐ | · | ● | ● | · | · | · | ● | ✎ |
 | **Timeline / event chart** <br><sub>`type.timeline`</sub> | ● | · | · | ✎ | ● | ✎ | · | · | ✎ | ◐ | · | ✎ | ✎ | · | ● | ● | · | · | · | ● | ✎ |
@@ -136,7 +136,7 @@ How data is supplied, shaped, streamed and cleaned
 | **Built-in data transforms** <br><sub>`data.transform` ★</sub> | ◐ | ◐ | · | ● | ◐ | ◐ | · | · | · | · | · | ● | ● | · | ● | ● | · | · | · | · | ● |
 | **Missing values / gaps** <br><sub>`data.missing` ★</sub> | ● | ● | ● | ● | ● | ● | ● | ◐ | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | · | ● |
 | **Time values (Date/ISO/epoch)** <br><sub>`data.time` ★</sub> | ● | ⊕ | ◐ | ● | ● | ● | ● | ● | ● | ● | · | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
-| **Time zone handling** <br><sub>`data.timezone` ★</sub> | · | ⊕ | · | ● | ● | · | ◐ | · | ● | ● | · | ● | ● | ● | ● | ◐ | ● | ● | · | · | ◐ |
+| **Time zone handling** <br><sub>`data.timezone` ★</sub> | · | ⊕ | · | ● | ● | · | ◐ | · | ● | ● | · | ● | ● | ● | ● | ◐ | ● | · | · | · | ◐ |
 | **Streaming / realtime append** <br><sub>`data.streaming` ★</sub> | ◐ | ⊕ | ◐ | ● | ● | ● | ◐ | ◐ | ◐ | ● | ◐ | · | ⊕ | ◐ | ● | ◐ | ● | ● | ◐ | · | ◐ |
 | **Downsampling / decimation** <br><sub>`data.decimation`</sub> | ● | ● | · | ● | ● | · | · | ◐ | · | · | · | · | · | · | ● | · | · | ● | · | · | · |
 | **Large dataset mode (100k+ points)** <br><sub>`data.large` ★</sub> | ◐ | ◐ | · | ● | ⊕ | ◐ | ◐ | · | · | ● | · | · | · | ◐ | · | · | ● | ● | ● | · | · |
@@ -164,8 +164,8 @@ Per-series visual properties
 | **Rounded bar corners** <br><sub>`mark.bar.radius`</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | · | ● | ● | ● | ● | · | · | · | ● | · | ● |
 | **Bar width / gap / padding** <br><sub>`mark.bar.width`</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ◐ | · | ● | · | ● |
 | **Line caps / joins** <br><sub>`mark.line.cap`</sub> | ● | ● | ● | ● | ● | · | · | ● | ● | ● | · | ● | ● | · | ● | · | ● | · | ◐ | · | ● |
-| **Glow / shadow effects** <br><sub>`mark.glow`</sub> | ● | ✎ | ◐ | ● | ● | · | · | ◐ | ✎ | ● | · | ✎ | · | ● | ● | ◐ | · | · | · | · | ● |
-| **Draw order / z-index** <br><sub>`mark.zindex`</sub> | · | ● | ● | ● | ● | ◐ | ● | ◐ | ◐ | ● | · | ◐ | ◐ | ◐ | ● | · | ◐ | ● | ◐ | · | ● |
+| **Glow / shadow effects** <br><sub>`mark.glow`</sub> | ● | ✎ | ? | ● | ● | · | · | ◐ | ✎ | ● | · | ✎ | · | ● | ● | ◐ | · | · | · | · | ● |
+| **Draw order / z-index** <br><sub>`mark.zindex`</sub> | · | ● | ● | ● | ● | ◐ | ● | ◐ | ◐ | ● | · | ◐ | ◐ | ? | ● | · | ◐ | ● | ◐ | · | ● |
 
 ## Scales (`scale`)
 
@@ -199,14 +199,14 @@ Axis lines, ticks, labels, titles and grids
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | **Show / hide axis** <br><sub>`axis.show` ★</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ? | ● | ● | ● | ● | ● | ● | ● |
 | **Axis title** <br><sub>`axis.title` ★</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | · | ● | ● | ● |
-| **Axis title position / alignment** <br><sub>`axis.title.position` ★</sub> | ● | ● | ◐ | ● | ● | ● | ● | ● | ● | ● | · | ● | ● | ● | ● | · | ● | · | ● | · | ● |
+| **Axis title position / alignment** <br><sub>`axis.title.position` ★</sub> | ● | ● | ◐ | ● | ● | ● | ● | ● | ● | ● | · | ● | ● | ? | ● | · | ● | · | ● | · | ● |
 | **Axis position (top/bottom/left/right)** <br><sub>`axis.position` ★</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | · | ● | ● | ● | ● | · | ● | ● | ● | ◐ | ● |
 | **Tick count / interval** <br><sub>`axis.ticks.count` ★</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | · | ● |
 | **Explicit tick values** <br><sub>`axis.ticks.values` ★</sub> | ● | ◐ | ● | ◐ | ● | ● | ● | ● | ● | ◐ | · | ● | ● | ● | ● | ● | ● | · | ● | · | ● |
 | **Tick label formatting** <br><sub>`axis.ticks.format` ★</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ◐ | ● |
 | **Tick label rotation** <br><sub>`axis.ticks.rotate` ★</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | · | ● | ● | ● |
 | **Tick label overlap avoidance** <br><sub>`axis.ticks.autoskip`</sub> | ● | ● | ● | ● | ● | ◐ | · | ● | · | ● | ● | ● | ● | ● | ● | ● | ◐ | ◐ | ● | · | ● |
-| **Tick label wrapping / truncation** <br><sub>`axis.ticks.wrap`</sub> | ● | ◐ | ◐ | ● | ● | · | ◐ | ◐ | ◐ | ● | · | ● | ● | ● | ● | ● | · | · | ● | · | ● |
+| **Tick label wrapping / truncation** <br><sub>`axis.ticks.wrap`</sub> | ● | ◐ | ◐ | ● | ● | · | ◐ | ◐ | ◐ | ● | · | ● | ● | ● | ● | ● | · | · | ◐ | · | ● |
 | **Tick marks size / visibility** <br><sub>`axis.ticks.marks`</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | · | ● | ● | ● | ● | · | ● | · | ● | ● | ● |
 | **Minor ticks / minor grid** <br><sub>`axis.ticks.minor`</sub> | · | · | · | ● | ● | ● | · | · | · | · | · | · | · | · | ● | ● | · | · | · | · | · |
 | **Axis line styling** <br><sub>`axis.line`</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | · | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
@@ -214,8 +214,8 @@ Axis lines, ticks, labels, titles and grids
 | **Grid line style (dash, colour, width)** <br><sub>`axis.grid.style` ★</sub> | ● | ● | ● | ● | ● | ● | ◐ | ● | ● | ● | · | ● | ● | ● | ● | ● | ● | ● | ● | · | ● |
 | **Alternating bands / plot bands** <br><sub>`axis.bands`</sub> | ● | ⊕ | ● | ● | ● | ● | ✎ | ✎ | ✎ | ● | · | ● | ✎ | ● | ● | · | ● | · | ● | · | ● |
 | **Axis breaks** <br><sub>`axis.breaks`</sub> | · | · | · | ● | ● | ● | · | · | · | · | · | · | · | · | ● | · | · | ● | · | ◐ | ● |
-| **Axis pointer label** <br><sub>`axis.crosshair.label`</sub> | ● | ⊕ | · | ● | ● | ● | · | ● | · | ● | · | ● | · | ● | ● | · | ● | ● | ● | · | ● |
-| **Axis offset / origin crossing** <br><sub>`axis.offset`</sub> | · | ● | ● | ● | ● | ● | ● | ● | ● | ● | · | ● | ● | ● | ◐ | ● | · | · | ● | · | ● |
+| **Axis pointer label** <br><sub>`axis.crosshair.label`</sub> | ● | ⊕ | · | ● | ● | ● | · | ● | · | ● | · | ● | · | ● | ● | · | ● | ● | ● | · | ? |
+| **Axis offset / origin crossing** <br><sub>`axis.offset`</sub> | · | ● | ● | ● | ● | ● | ? | ● | ● | ● | · | ● | ● | ● | ? | ● | · | · | ● | · | ? |
 
 ## Legends (`legend`)
 
@@ -242,8 +242,8 @@ Hover information
 | **Tooltip value formatting** <br><sub>`tooltip.format` ★</sub> | ◐ | ● | ● | ● | ● | ● | ● | ● | ✎ | ● | ● | ● | ● | ● | ● | ● | ✎ | · | ● | · | ● |
 | **Custom tooltip fields** <br><sub>`tooltip.fields` ★</sub> | ● | ● | ◐ | ● | ● | ● | ◐ | ◐ | ✎ | ● | ◐ | ● | ● | ● | ● | ● | ✎ | · | ● | · | ● |
 | **Custom HTML / component tooltip** <br><sub>`tooltip.custom` ★</sub> | · | ● | ● | ● | ● | · | ● | ● | ● | ● | ● | ● | ⊕ | ● | ● | ● | ✎ | ✎ | ● | · | ● |
-| **Tooltip positioning / follow cursor** <br><sub>`tooltip.position`</sub> | ● | ● | ● | ● | ● | · | ◐ | ● | ● | ● | · | ● | ⊕ | ● | ● | ● | · | · | ● | · | ● |
-| **Touch-friendly tooltip** <br><sub>`tooltip.touch`</sub> | ? | ● | ● | ● | ● | · | ● | ● | ● | · | · | ● | · | ● | ● | · | · | ● | ● | · | ? |
+| **Tooltip positioning / follow cursor** <br><sub>`tooltip.position`</sub> | ● | ● | ● | ● | ● | · | ◐ | ● | ● | ● | · | ● | ⊕ | ● | ● | ? | · | · | ● | · | ● |
+| **Touch-friendly tooltip** <br><sub>`tooltip.touch`</sub> | ? | ● | ? | ● | ● | · | ● | ● | ● | · | · | ● | · | ● | ● | · | · | ● | ? | · | ? |
 | **Crosshair / guide line** <br><sub>`tooltip.crosshair`</sub> | ● | ⊕ | ● | ● | ● | ● | ● | ● | ● | ● | · | ● | ◐ | ● | ● | ● | ● | ● | ● | · | ● |
 
 ## Annotations (`annotation`)
@@ -271,7 +271,7 @@ Values printed on marks
 | **Data labels on marks** <br><sub>`label.show` ★</sub> | ● | ⊕ | ● | ● | ● | ● | ● | ● | ✎ | ● | · | ● | ● | ● | ● | ● | · | ◐ | ● | ● | ● |
 | **Data label position** <br><sub>`label.position` ★</sub> | ● | ⊕ | ● | ● | ● | ● | ● | ● | ✎ | ● | · | ● | ● | ● | ● | ◐ | · | · | ● | ● | ● |
 | **Data label formatting** <br><sub>`label.format` ★</sub> | ● | ⊕ | ● | ● | ● | ● | ● | ● | ✎ | ● | ◐ | ● | ● | ● | ● | ● | · | · | ● | · | ● |
-| **Label collision avoidance** <br><sub>`label.collision`</sub> | ● | ⊕ | · | ● | ● | ● | ● | · | · | ● | · | ● | · | ● | ● | · | · | · | · | · | ● |
+| **Label collision avoidance** <br><sub>`label.collision`</sub> | ● | ⊕ | · | ● | ● | ● | ● | · | · | ● | · | ? | · | ● | ● | · | · | · | · | · | ● |
 | **Pie slice labels / leader lines** <br><sub>`label.pie` ★</sub> | ● | ⊕ | ● | ● | ● | ◐ | ● | ● | ✎ | · | · | · | · | ● | ● | ● | · | · | ● | · | ● |
 | **Stack totals** <br><sub>`label.total` ★</sub> | ● | ⊕ | ✎ | ✎ | ● | ✎ | ● | ✎ | ✎ | ● | · | ✎ | ✎ | · | ✎ | · | · | · | ✎ | · | ✎ |
 
@@ -282,17 +282,17 @@ Hover, zoom, pan, brush, selection, events, drilldown
 | Feature | CK | CJ | RC | EC | HC | PL | NV | VI | VX | AP | TR | OP | VL | AG | AM | GC | UP | LW | MU | MM | G2 |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | **Hover highlight** <br><sub>`interaction.hover.highlight` ★</sub> | ● | ● | ● | ● | ● | ◐ | ● | ● | ✎ | ● | ● | ● | ● | ● | ● | ● | ● | ◐ | ● | · | ● |
-| **Click events on marks** <br><sub>`interaction.click` ★</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ✎ | ● | ● | ✎ | ● | ● | ● | ● | ● | ● | ● | ● | ● |
+| **Click events on marks** <br><sub>`interaction.click` ★</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ✎ | ● | ● | ✎ | ? | ● | ● | ● | ● | ● | ● | ◐ | ● |
 | **Selection (point / multi / series)** <br><sub>`interaction.select` ★</sub> | ● | · | · | ● | ● | ● | · | ● | ✎ | ● | ◐ | ✎ | ● | ● | ● | ● | ● | · | ● | · | ● |
 | **Zoom (wheel / pinch / drag)** <br><sub>`interaction.zoom` ★</sub> | ● | ⊕ | · | ● | ● | ● | ◐ | ● | ● | ● | · | · | ● | ●ᴱ | ● | ● | ● | ● | ●ᴾ | · | ● |
 | **Pan** <br><sub>`interaction.pan`</sub> | ● | ⊕ | · | ● | ● | ● | · | ● | ● | ● | · | · | ● | ●ᴱ | ● | ● | ✎ | ● | ●ᴾ | · | ● |
 | **Brush / range selection** <br><sub>`interaction.brush`</sub> | ● | · | ● | ● | ● | ● | · | ● | ● | ● | · | · | ● | ● | ● | ● | ● | · | ● | · | ● |
 | **Overview navigator / range slider** <br><sub>`interaction.navigator`</sub> | · | · | ● | ● | ● | ● | · | ✎ | ✎ | ◐ | · | · | ✎ | ● | ● | ● | ✎ | · | ●ᴾ | · | ● |
-| **Drilldown** <br><sub>`interaction.drilldown`</sub> | · | ✎ | ✎ | ● | ● | ◐ | ✎ | ✎ | ✎ | ● | · | · | ✎ | ● | ● | ● | · | · | · | · | ● |
+| **Drilldown** <br><sub>`interaction.drilldown`</sub> | · | ✎ | ✎ | ● | ● | ◐ | ✎ | ✎ | ✎ | ● | · | · | ✎ | ? | ● | ● | · | · | · | · | ● |
 | **Keyboard navigation** <br><sub>`interaction.keyboard`</sub> | ● | · | ● | ● | ● | · | ● | ● | · | ● | · | · | · | ● | ● | · | · | · | ● | · | · |
-| **Range / zoom change events** <br><sub>`interaction.events.range`</sub> | ● | ⊕ | ● | ● | ● | ● | · | ● | ● | ● | · | · | ● | ● | ● | ◐ | ● | ● | ●ᴾ | · | ● |
+| **Range / zoom change events** <br><sub>`interaction.events.range`</sub> | ● | ⊕ | ● | ● | ● | ● | · | ● | ● | ● | · | · | ? | ● | ● | ◐ | ● | ● | ●ᴾ | · | ● |
 | **Synchronised charts** <br><sub>`interaction.sync`</sub> | · | ✎ | ● | ● | ✎ | ✎ | · | ✎ | ✎ | ● | · | · | ● | ● | ✎ | ◐ | ● | ✎ | ✎ | · | ✎ |
-| **Legend hover highlights series** <br><sub>`interaction.legend.hover`</sub> | ● | ● | ● | ● | ● | · | ● | ✎ | ✎ | ● | · | · | ● | ● | ● | · | · | · | ● | · | ● |
+| **Legend hover highlights series** <br><sub>`interaction.legend.hover`</sub> | ● | ● | ● | ● | ● | · | ● | ✎ | ✎ | ● | · | · | ● | ● | ● | · | · | · | ? | · | ● |
 
 ## Animation and transitions (`animation`)
 
@@ -303,7 +303,7 @@ Entry/update motion
 | **Animation on/off** <br><sub>`animation.enabled`</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | · | · | ● | ● | ● | · | ◐ | ● | · | ● |
 | **Duration and easing** <br><sub>`animation.duration`</sub> | ◐ | ● | ● | ● | ● | ● | ● | ● | ✎ | ● | ● | · | ◐ | ● | ● | ● | · | · | · | · | ● |
 | **Animated data updates** <br><sub>`animation.update`</sub> | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ◐ | · | · | ● | ● | ● | · | · | ◐ | · | ● |
-| **Respects prefers-reduced-motion** <br><sub>`animation.reducedmotion`</sub> | ● | · | ● | · | ● | · | · | · | · | ● | · | · | · | · | · | · | · | · | ● | · | · |
+| **Respects prefers-reduced-motion** <br><sub>`animation.reducedmotion`</sub> | ● | · | ● | · | ? | · | · | · | · | ● | · | · | · | · | · | · | · | · | ● | · | · |
 | **Keyframe / timeline animation** <br><sub>`animation.frames`</sub> | · | · | · | ● | · | ● | · | · | · | · | · | · | ● | · | ✎ | · | · | · | · | · | ● |
 
 ## Layout and responsiveness (`layout`)
@@ -329,13 +329,13 @@ Tokens, presets, dark mode, CSS variables
 
 | Feature | CK | CJ | RC | EC | HC | PL | NV | VI | VX | AP | TR | OP | VL | AG | AM | GC | UP | LW | MU | MM | G2 |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **Built-in themes** <br><sub>`theme.presets` ★</sub> | ● | · | ● | ● | ● | ● | ● | ● | ● | ● | · | · | ● | ● | ● | ● | · | ● | ? | ● | ● |
+| **Built-in themes** <br><sub>`theme.presets` ★</sub> | ● | · | ● | ● | ● | ● | ● | ● | ● | ● | · | · | ? | ● | ● | ● | · | ? | ? | ● | ● |
 | **Dark mode** <br><sub>`theme.dark` ★</sub> | ● | ✎ | ● | ● | ● | ● | ◐ | ✎ | ● | ● | ◐ | ✎ | ⊕ | ● | ● | · | ✎ | ● | ● | ● | ● |
 | **Automatic light/dark from page** <br><sub>`theme.auto.scheme`</sub> | ● | · | ● | · | ● | · | · | · | · | · | ◐ | ● | · | · | · | · | · | · | ? | · | · |
 | **Design tokens (colours, font, grid, axis)** <br><sub>`theme.tokens`</sub> | ● | ● | ◐ | ● | ● | ● | ● | ● | ● | ● | ◐ | ● | ● | ● | ● | ● | ✎ | ● | ● | ● | ● |
 | **CSS variables / class-based styling** <br><sub>`theme.css.vars`</sub> | ● | · | ◐ | · | ● | · | · | ◐ | ● | ● | ● | ● | · | ● | · | ● | ● | · | ● | ● | · |
 | **Custom colour palette** <br><sub>`theme.palette` ★</sub> | ● | ✎ | ✎ | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ✎ | ✎ | ● | ● | ● |
-| **Chart and plot background** <br><sub>`theme.background`</sub> | ● | ✎ | ◐ | ● | ● | ● | ● | ◐ | ✎ | ● | · | ● | ● | ● | ● | ● | ✎ | ● | ● | ● | ● |
+| **Chart and plot background** <br><sub>`theme.background`</sub> | ● | ✎ | ◐ | ● | ● | ● | ● | ◐ | ✎ | ● | · | ● | ● | ● | ● | ● | ✎ | ● | ✎ | ● | ● |
 
 ## Accessibility (`a11y`)
 
@@ -343,15 +343,15 @@ ARIA, alt text, keyboard, patterns, tables
 
 | Feature | CK | CJ | RC | EC | HC | PL | NV | VI | VX | AP | TR | OP | VL | AG | AM | GC | UP | LW | MU | MM | G2 |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **Accessible name / alt text** <br><sub>`a11y.alt` ★</sub> | ● | ✎ | ● | ● | ● | · | ● | ● | ✎ | ● | · | ● | ● | ● | ● | · | · | · | ● | ● | · |
-| **Long description** <br><sub>`a11y.description.long` ★</sub> | ● | · | ● | ● | ● | · | ● | ● | · | · | · | ● | ● | · | ● | · | · | · | ● | ● | · |
+| **Accessible name / alt text** <br><sub>`a11y.alt` ★</sub> | ● | ✎ | ● | ● | ● | · | ● | ● | ✎ | ● | · | ● | ● | ? | ● | · | · | · | ● | ● | · |
+| **Long description** <br><sub>`a11y.description.long` ★</sub> | ● | · | ● | ● | ● | · | ● | ● | · | · | · | ● | ? | · | ● | · | · | · | ● | ● | · |
 | **Auto-generated chart description** <br><sub>`a11y.auto.description`</sub> | · | · | · | ● | ● | · | · | · | · | · | · | · | · | ● | · | · | · | · | · | · | · |
 | **Accessible data table** <br><sub>`a11y.datatable` ★</sub> | ● | · | · | ● | ● | · | · | · | · | ◐ | · | · | · | · | ● | ● | · | · | · | · | · |
 | **Keyboard navigation of data points** <br><sub>`a11y.keyboard` ★</sub> | ● | · | ● | · | ● | · | ● | · | · | ● | · | · | · | ● | ● | · | · | · | ● | · | · |
 | **Pattern fills / non-colour encoding** <br><sub>`a11y.patterns`</sub> | ◐ | ⊕ | ✎ | ● | ⊕ | ● | ● | ✎ | ● | ● | · | ✎ | ● | ● | ● | · | · | · | ✎ | · | ? |
-| **High-contrast / colour-blind safe palettes** <br><sub>`a11y.contrast`</sub> | ◐ | · | · | · | ● | · | · | · | · | ● | · | ● | ● | · | · | · | · | · | ● | · | · |
+| **High-contrast / colour-blind safe palettes** <br><sub>`a11y.contrast`</sub> | ◐ | · | · | · | ● | · | · | · | · | ● | · | ● | ● | · | · | · | · | · | ? | · | · |
 | **Sonification** <br><sub>`a11y.sonification`</sub> | · | · | · | · | ● | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| **SVG/canvas ARIA roles** <br><sub>`a11y.role`</sub> | ● | ✎ | ● | ● | ● | · | ● | ● | ✎ | ● | · | ● | ● | ● | ● | · | · | · | ● | ● | · |
+| **SVG/canvas ARIA roles** <br><sub>`a11y.role`</sub> | ● | ✎ | ● | ● | ● | · | ● | ● | ✎ | ? | · | ? | ● | ? | ● | · | · | · | ? | ● | · |
 
 ## Rendering (`render`)
 
@@ -365,7 +365,7 @@ Output technology and server-side rendering
 | **Server-side rendering (no DOM)** <br><sub>`render.ssr` ★</sub> | ● | ⊕ | ◐ | ● | ⊕ | · | ⊕ | ◐ | ◐ | ● | ◐ | ◐ | ⊕ | ● | · | · | · | · | ◐ | ⊕ | ⊕ |
 | **Hydration / progressive enhancement** <br><sub>`render.hydrate`</sub> | ● | · | ◐ | ● | · | · | ◐ | ◐ | ◐ | ● | ◐ | · | · | · | · | · | · | · | ◐ | · | · |
 | **Text DSL / Markdown auto-render** <br><sub>`render.html.dsl`</sub> | ● | · | · | · | · | · | · | · | · | · | · | · | ⊕ | · | · | · | · | · | · | ● | · |
-| **High-DPI rendering** <br><sub>`render.pixelratio`</sub> | ◐ | ● | ◐ | ● | ◐ | ● | ● | ◐ | ◐ | ◐ | ◐ | ◐ | ⊕ | ● | ● | ◐ | ● | ● | ◐ | ◐ | ? |
+| **High-DPI rendering** <br><sub>`render.pixelratio`</sub> | ◐ | ● | ◐ | ● | ◐ | ● | ● | ◐ | ◐ | ◐ | ◐ | ? | ⊕ | ● | ● | ◐ | ● | ● | ◐ | ? | ? |
 
 ## Frameworks and adapters (`framework`)
 
@@ -392,7 +392,7 @@ Number/date formatting and i18n
 | **Date formatting** <br><sub>`format.date` ★</sub> | ● | ⊕ | ✎ | ● | ● | ● | ● | ✎ | ✎ | ● | · | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 | **Compact / SI number abbreviations** <br><sub>`format.compact` ★</sub> | ● | ✎ | ✎ | ✎ | ● | ● | ● | ✎ | ✎ | ✎ | ✎ | ● | ● | ● | ● | ● | ✎ | ✎ | ✎ | · | ● |
 | **Locale-aware formatting (i18n)** <br><sub>`format.locale` ★</sub> | ● | ● | ✎ | ● | ● | ● | ✎ | ✎ | ✎ | ● | ✎ | ● | ⊕ | ● | ● | ● | ✎ | ● | ● | · | · |
-| **Right-to-left support** <br><sub>`format.rtl`</sub> | · | ● | ● | · | ● | · | · | · | · | · | · | · | · | · | ● | ◐ | · | · | ● | · | · |
+| **Right-to-left support** <br><sub>`format.rtl`</sub> | · | ● | ? | · | ● | · | · | · | · | · | · | · | · | · | ● | ◐ | · | · | ● | · | · |
 | **Units / bytes / durations** <br><sub>`format.units`</sub> | ● | · | · | · | · | · | · | · | · | · | · | · | · | · | ● | · | · | · | · | · | · |
 
 ## Export (`export`)
@@ -413,7 +413,7 @@ Plugins, custom marks, custom renderers
 
 | Feature | CK | CJ | RC | EC | HC | PL | NV | VI | VX | AP | TR | OP | VL | AG | AM | GC | UP | LW | MU | MM | G2 |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **Plugin system** <br><sub>`extend.plugins`</sub> | · | ● | ◐ | ● | ● | ● | ◐ | ◐ | ◐ | ● | · | ● | · | ● | ● | · | ● | ● | ● | ● | ● |
+| **Plugin system** <br><sub>`extend.plugins`</sub> | · | ● | ◐ | ● | ● | ● | ◐ | ◐ | ◐ | ● | · | ● | · | ● | ? | · | ● | ● | ● | ● | ● |
 | **Custom marks / series renderers** <br><sub>`extend.custom.mark`</sub> | · | ● | ● | ● | ● | · | ● | ● | ● | ● | · | ● | · | · | ● | · | ● | ● | ● | · | ● |
 | **Lifecycle hooks / events** <br><sub>`extend.hooks`</sub> | ● | ● | · | ● | ● | ● | · | ● | · | ● | · | · | · | ● | ● | ● | ● | ● | · | ● | ● |
 | **Raw drawing access** <br><sub>`extend.escape`</sub> | · | ● | ● | ● | ● | · | ● | ● | ● | ● | · | ● | · | · | ● | ● | ● | ● | ● | · | ● |

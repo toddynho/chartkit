@@ -27,13 +27,13 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | Observable Plot | native | line | dts-path (strong) | @observablehq/plot/src/marks/line.d.ts:113 Plot.line(data, {x: 'field'}) |
 | Vega-Lite | native | TopLevelSpec.data | dts-path (strong) | vega-lite/build/spec/base.d.ts:30 |
 | AG Charts | native | AgChartOptions.data, series.xKey | dts-path (strong) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:326, ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:50 |
-| amCharts 5 | native | ~valueYField | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:234 settings valueYField / categoryXField on series; data.setAll(rows) |
+| amCharts 5 | native | IXYSeriesSettings.valueYField | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:234 settings valueYField / categoryXField on series; data.setAll(rows) |
 | Google Charts | native | DataTable | dts-path (strong) | @types/google.visualization/index.d.ts:141 google.visualization.arrayToDataTable / DataTable rows |
 | uPlot | none | — | probe-review (absence) | — All hits are AlignedData (column arrays) and related fields. Records must be pivoted first. |
 | TradingView Lightweight Charts | partial | ISeriesApi.setData | dts-path (strong) | lightweight-charts/dist/typings.d.ts:2440 {time, value} objects only |
-| MUI X Charts | native | LineChart.dataset, ~dataKey | dts-path (strong) | @mui/x-charts/internals/plugins/corePlugins/useChartSeries/useChartSeries.types.d.mts:12, @mui/x-charts/ChartsYAxis/useAxisTicksProps.d.ts:40 |
+| MUI X Charts | native | LineChart.dataset, LineSeriesType.dataKey | dts-path (strong) | @mui/x-charts/internals/plugins/corePlugins/useChartSeries/useChartSeries.types.d.mts:12, @mui/x-charts/models/seriesType/line.d.ts:40 |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | mermaid/dist/mermaidAPI.d.ts:82 Charts are written as diagram text; render(id, text) takes a string and there is no data option. Hits not read one by one. |
-| AntV G2 | native | G2Spec.data, ~encode | dts-path (strong) | @antv/g2/lib/spec/composition.d.ts:21, @antv/g2/lib/index.d.ts:61 |
+| AntV G2 | native | G2Spec.data, BaseMark.encode | dts-path (strong) | @antv/g2/lib/spec/composition.d.ts:21, @antv/g2/lib/spec/mark.d.ts:48 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

@@ -60,7 +60,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 |
 | AG Charts | native (ent) | series.type=sankey | dts-path (strong) | ag-charts-types/dist/types/src/series/standalone/sankeyOptions.d.ts:9 |
-| amCharts 5 | native | ~Sankey | dts-grep (weak) | @amcharts/amcharts5/package.json:29 |
+| amCharts 5 | native | Sankey | dts-path (strong) | @amcharts/amcharts5/.internal/charts/flow/Sankey.d.ts:74 |
 | Google Charts | native | Sankey | dts-path (strong) | @types/google.visualization/index.d.ts:1783 |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

@@ -51,7 +51,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~display | dts-grep (weak) | chart.js/dist/types/index.d.ts scales.x.display |
+| Chart.js | native | CoreScaleOptions.display | dts-path (strong) | chart.js/dist/types/index.d.ts:1210 scales.x.display |
 | Recharts | native | XAxis.hide | dts-path (strong) | recharts/types/util/types.d.ts:762 |
 | Apache ECharts | native | xAxis.show | dts-path (strong) | echarts/types/dist/shared.d.ts:2573 |
 | Highcharts | native | xAxis.visible | dts-path (strong) | highcharts/highcharts.d.ts:108812 |
@@ -61,16 +61,16 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | AxisBottom | dts-path (strong) | @visx/axis/lib/axis/AxisBottom.d.ts:9 compose or omit |
 | ApexCharts | native | xaxis.labels.show, yaxis.show | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5293, apexcharts/types/apexcharts.d.ts:5424 |
 | Tremor (npm) | native | LineChart.showXAxis, LineChart.showYAxis | dts-path (strong) | @tremor/react/dist/index.d.ts:62, @tremor/react/dist/index.d.ts:63 |
-| Observable Plot | native | ~axis | dts-grep (weak) | @observablehq/plot/src/scales.d.ts:4 axis: null |
-| Vega-Lite | native | ~axis | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:1066 axis: null |
+| Observable Plot | native | ScaleOptions.axis | dts-path (strong) | @observablehq/plot/src/scales.d.ts:314 axis: null |
+| Vega-Lite | native | PositionFieldDef.axis | dts-path (strong) | vega-lite/build/channeldef.d.ts:325 axis: null |
 | AG Charts | unknown | — | unverified (unknown) | — Not decided: axis title, line, label and gridLine each have enabled, but no option hiding a whole axis was found in ag-charts-types 14.3.0 axisOptions.d.ts; the docs were not checked. |
-| amCharts 5 | native | ~visible | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/exporting/Annotator.d.ts |
+| amCharts 5 | native | IAxisSettings.visible | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Sprite.d.ts:161 |
 | Google Charts | native | ~textPosition | dts-grep (weak) | @types/google.visualization/index.d.ts:533 hAxis.textPosition:'none' |
 | uPlot | native | Options.axes.show | dts-path (strong) | uplot/dist/uPlot.d.ts:1060 |
-| TradingView Lightweight Charts | native | ~visible | dts-grep (weak) | lightweight-charts/dist/typings.d.ts priceScale/timeScale visible |
-| MUI X Charts | native | LineChart.xAxis, ~disableLine\|position | dts-path (strong) | @mui/x-charts/internals/plugins/featurePlugins/useChartCartesianAxis/useChartCartesianAxis.types.d.mts:25, @mui/x-charts/ChartsDataProvider/ChartsDataProvider.d.ts position:'none' |
-| Mermaid (chart-ish diagrams only) | native | ~showAxisLine\|xAxis | dts-grep (weak) | mermaid/dist/themes/theme-redux.d.ts xyChart.xAxis.showLabel etc. |
-| AntV G2 | native | ~axis | dts-grep (weak) | @antv/g2/lib/index.d.ts:110 axis: false |
+| TradingView Lightweight Charts | native | PriceScaleOptions.visible | dts-path (strong) | lightweight-charts/dist/typings.d.ts:3809 priceScale/timeScale visible |
+| MUI X Charts | native | LineChart.xAxis, XAxis.position | dts-path (strong) | @mui/x-charts/internals/plugins/featurePlugins/useChartCartesianAxis/useChartCartesianAxis.types.d.mts:25, @mui/x-charts/models/axis.d.ts:166 position:'none' |
+| Mermaid (chart-ish diagrams only) | native | XYChartAxisConfig.showLabel | dts-path (strong) | mermaid/dist/config.type.d.ts:1506 xyChart.xAxis.showLabel etc. |
+| AntV G2 | native | BaseMark.axis | dts-path (strong) | @antv/g2/lib/spec/mark.d.ts:57 axis: false |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

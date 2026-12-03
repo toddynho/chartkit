@@ -60,7 +60,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | native | cell | dts-path (strong) | @observablehq/plot/src/marks/cell.d.ts:47 |
 | Vega-Lite | native | mark=rect | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19 |
 | AG Charts | native (ent) | series.type=heatmap | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/heatmapOptions.d.ts:78 |
-| amCharts 5 | partial | ColumnSeries, ~heatRules | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/ColumnSeries.d.ts:33, @amcharts/amcharts5/examples/xy-bubble/config.json:551 column series on two category axes + heatRules |
+| amCharts 5 | partial | ColumnSeries, ISeriesSettings.heatRules | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/ColumnSeries.d.ts:33, @amcharts/amcharts5/.internal/core/render/Series.d.ts:288 column series on two category axes + heatRules |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 demo heatmap plugin code |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

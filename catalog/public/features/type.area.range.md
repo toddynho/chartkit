@@ -58,20 +58,20 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Highcharts | native | series.type=arearange | dts-path (strong) | highcharts/options/arearange.d.ts:1294 |
 | Plotly.js | partial | trace.fill=tonexty | dts-path (strong) | plot-schema.json#traces.{scatter,scattergl,scatterpolargl}.attributes.fill two traces |
 | Nivo | manual | Line.layers | dts-mechanism (weak) | @nivo/line/dist/types/types.d.ts:171 |
-| Victory | native | VictoryArea, ~y0 | dts-path (strong) | victory-area/dist/victory-area.d.cts:30, victory-histogram/dist/victory-histogram.d.cts:4 y0 accessor |
-| visx | native | Area, ~y0 | dts-path (strong) | @visx/shape/lib/shapes/Area.d.ts:3, @visx/sankey/node_modules/@types/d3-shape/index.d.ts Area with y0/y1 accessors |
+| Victory | native | VictoryArea, VictoryAreaProps.y0 | dts-path (strong) | victory-area/dist/victory-area.d.cts:30, victory-core/dist/victory-util/common-props.d.cts:17 y0 accessor |
+| visx | native | Area, AreaProps.y0 | dts-path (strong) | @visx/shape/lib/shapes/Area.d.ts:3, @visx/shape/lib/types/D3ShapeConfig.d.ts:35 Area with y0/y1 accessors |
 | ApexCharts | native | chart.type=rangeArea | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1984 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | areaY, ~y1 | dts-path (strong) | @observablehq/plot/src/marks/area.d.ts:205, @observablehq/plot/src/scales.d.ts areaY({y1, y2}) |
-| Vega-Lite | native | mark=errorband, ~y2 | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19, vega-lite/build/vega-lite-schema.json:990 |
+| Observable Plot | native | areaY, AreaYOptions.y1 | dts-path (strong) | @observablehq/plot/src/marks/area.d.ts:205, @observablehq/plot/src/marks/area.d.ts:30 areaY({y1, y2}) |
+| Vega-Lite | native | mark=errorband, Encoding.y2 | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19, vega-lite/build/encoding.d.ts:39 |
 | AG Charts | native | series.type=range-area | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/rangeAreaOptions.d.ts:127 |
-| amCharts 5 | native | ~openValueYField | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:292 area between openValueY and valueY |
-| Google Charts | partial | ~interval | dts-grep (weak) | @types/google.visualization/index.d.ts:46 intervals role style:'area' |
+| amCharts 5 | native | IXYSeriesSettings.openValueYField | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:292 area between openValueY and valueY |
+| Google Charts | partial | google.visualization.Intervals.style=area | dts-path (strong) | @types/google.visualization/index.d.ts:769 intervals role style:'area' |
 | uPlot | partial | Options.bands | dts-path (strong) | uplot/dist/uPlot.d.ts:377 |
-| TradingView Lightweight Charts | manual | ~ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1629 |
+| TradingView Lightweight Charts | manual | ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1862 |
 | MUI X Charts | manual | ChartsContainer | dts-mechanism (weak) | @mui/x-charts/ChartsContainer/ChartsContainer.d.mts:34 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | MarkTypes=area, ~y1 | dts-path (strong) | @antv/g2/lib/spec/mark.d.ts:13, @antv/g2/lib/index.d.ts |
+| AntV G2 | native | MarkTypes=area, ChannelTypes=y1 | dts-path (strong) | @antv/g2/lib/spec/mark.d.ts:13, @antv/g2/lib/spec/mark.d.ts:14 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

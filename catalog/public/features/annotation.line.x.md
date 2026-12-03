@@ -64,11 +64,11 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | ruleX | dts-path (strong) | @observablehq/plot/src/marks/rule.d.ts:114 |
 | Vega-Lite | native | mark=rule | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19 |
-| AG Charts | native | ~crossLines | dts-grep (weak) | ag-charts-enterprise/dist/types/src/main.d.ts |
-| amCharts 5 | native | ~createAxisRange | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:920 |
+| AG Charts | native | AgLineCrossLineOptions.type=line | dts-path (strong) | ag-charts-types/dist/types/src/chart/crossLineOptions.d.ts:33 |
+| amCharts 5 | native | Axis.createAxisRange | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/axes/Axis.d.ts:521 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 |
-| TradingView Lightweight Charts | partial | ~createSeriesMarkers\|setMarkers | dts-grep (weak) | lightweight-charts/dist/typings.d.ts markers at a time, not a line |
+| TradingView Lightweight Charts | partial | createSeriesMarkers | dts-path (strong) | lightweight-charts/dist/typings.d.ts:294 markers at a time, not a line |
 | MUI X Charts | native | ChartsReferenceLine | dts-path (strong) | @mui/x-charts/ChartsReferenceLine/ChartsReferenceLine.d.mts:5 |
 | Mermaid (chart-ish diagrams only) | native | ~todayMarker | dts-grep (weak) | mermaid/dist/diagrams/gantt/ganttDb.d.ts:7 gantt todayMarker |
 | AntV G2 | native | MarkTypes=lineX | dts-path (strong) | @antv/g2/lib/spec/mark.d.ts:13 |

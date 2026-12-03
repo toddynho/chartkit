@@ -56,24 +56,24 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 |---|---|---|---|---|
 | Chart.js | plugin | — | npm (weak) | — |
 | Recharts | native | ReferenceLine.strokeDasharray | dts-path (strong) | @types/react/index.d.ts:3931 |
-| Apache ECharts | native | ~lineStyle | dts-grep (weak) | echarts/types/dist/shared.d.ts:2758 |
-| Highcharts | native | ~dashStyle | dts-grep (weak) | highcharts/highcharts.src.d.ts:367 |
-| Plotly.js | native | ~dash | dts-grep (weak) | @types/plotly.js/index.d.ts |
-| Nivo | native | ~lineStyle | dts-grep (weak) | @nivo/core/index.d.ts:333 |
+| Apache ECharts | native | MarkLineOption.lineStyle | dts-path (strong) | echarts/types/dist/echarts.d.ts:10999 |
+| Highcharts | native | XAxisPlotLinesOptions.dashStyle | dts-path (strong) | highcharts/highcharts.d.ts:109139 |
+| Plotly.js | native | ShapeLine.dash | dts-path (strong) | @types/plotly.js/index.d.ts:1158 |
+| Nivo | native | CartesianMarkerProps.lineStyle | dts-path (strong) | @nivo/core/index.d.ts:333 |
 | Victory | manual | VictoryBarProps.dataComponent | dts-mechanism (weak) | victory-core/dist/victory-util/common-props.d.cts:9 |
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
-| ApexCharts | native | ~strokeDashArray | dts-grep (weak) | apexcharts/types/apexcharts.d.ts:2321 |
+| ApexCharts | native | XAxisAnnotations.strokeDashArray | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2959 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~strokeDasharray | dts-grep (weak) | @observablehq/plot/src/mark.d.ts:364 |
-| Vega-Lite | native | ~strokeDash | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:755 |
-| AG Charts | native | ~lineDash | dts-grep (weak) | ag-charts-types/dist/types/src/presets/gauge/radialGaugeOptions.d.ts:5 |
-| amCharts 5 | native | ~strokeDasharray | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/XYChart.d.ts |
+| Observable Plot | native | RuleYOptions.strokeDasharray | dts-path (strong) | @observablehq/plot/src/mark.d.ts:364 |
+| Vega-Lite | native | ~strokeDash | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:17492 |
+| AG Charts | native | AgCommonCrossLineOptions.lineDash | dts-path (strong) | ag-charts-types/dist/types/src/chart/crossLineOptions.d.ts:25 |
+| amCharts 5 | native | IGridSettings.strokeDasharray | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:51 |
 | Google Charts | partial | ChartAnnotations.stem | dts-path (strong) | @types/google.visualization/index.d.ts:408 Stem colour and length, text style and box style. No dash option for annotations; lineDashStyle is a series option. |
 | uPlot | none | — | probe-review (absence) | — No annotations. Hits are series and legend dash options. |
-| TradingView Lightweight Charts | native | ~lineStyle | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:73 |
-| MUI X Charts | native | ~lineStyle\|sx | dts-grep (weak) | @mui/x-charts/index.d.ts |
+| TradingView Lightweight Charts | native | PriceLineOptions.lineStyle | dts-path (strong) | lightweight-charts/dist/typings.d.ts:3668 |
+| MUI X Charts | native | ChartsReferenceLine.lineStyle | dts-path (strong) | @mui/x-charts/ChartsReferenceLine/common.d.ts:37 |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — No chart annotations. Hits are a use-case token and Wardley-map links. |
-| AntV G2 | native | ~lineDash | dts-grep (weak) | @antv/g2/lib/theme/create.d.ts:207 |
+| AntV G2 | native | — | doc-cited (weak) | — lineX page documents style stroke, strokeOpacity, lineWidth and lineDash for annotation lines |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

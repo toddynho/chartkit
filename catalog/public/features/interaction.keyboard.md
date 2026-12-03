@@ -48,19 +48,19 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
 | Chart.js | none | — | dts-absence (absence) | — |
-| Recharts | native | ~accessibilityLayer | dts-grep (weak) | recharts/types/state/rootPropsSlice.d.ts:10 RechartsChart accessibilityLayer |
+| Recharts | native | LineChart.accessibilityLayer | dts-path (strong) | recharts/types/util/types.d.ts:1375 RechartsChart accessibilityLayer |
 | Apache ECharts | native | aria.enabled | dts-path (strong) | echarts/types/dist/shared.d.ts:8470 aria describes chart; no keyboard point navigation |
 | Highcharts | native | accessibility.keyboardNavigation.enabled | dts-path (strong) | highcharts/highcharts.d.ts:11867 |
 | Plotly.js | none | — | dts-absence (absence) | — |
-| Nivo | native | Line.isFocusable, ~keyboard\|focusable | dts-path (strong) | @nivo/line/dist/types/types.d.ts:193, @nivo/stream/dist/types/props.d.ts:44 isFocusable / role props on some charts |
-| Victory | native | ~VictoryAccessibleGroup\|tabIndex | dts-grep (weak) | victory-zoom-container/dist/victory-zoom-container.d.cts:70 |
+| Nivo | native | Line.isFocusable, LineSvgProps.isFocusable | dts-path (strong) | @nivo/line/dist/types/types.d.ts:193, @nivo/line/dist/types/types.d.ts:193 isFocusable / role props on some charts |
+| Victory | native | VictoryCommonPrimitiveProps.tabIndex | dts-path (strong) | victory-core/dist/victory-util/common-props.d.cts:77 |
 | visx | none | — | dts-absence (absence) | — |
 | ApexCharts | native | chart.accessibility.keyboard | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2624 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | none | — | dts-absence (absence) | — |
 | AG Charts | native | ~keyboard | dts-grep (weak) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:282 keyboard navigation (accessibility) |
-| amCharts 5 | native | ~focusable\|tabindexOrder | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/stock/toolbar/StockToolbar.d.ts:47 |
+| amCharts 5 | native | ISpriteSettings.focusable | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Sprite.d.ts:484 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

@@ -64,7 +64,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | none | — | probe-review (absence) | — Hits are a compiler helper (substring) and the graticule extentMinor option. |
 | AG Charts | none | — | dts-absence (absence) | — The 14.2.0 grep hit was pickOutsideVisibleMinorAxis, which is unrelated; no minor identifier is left in the 14.3.0 types. |
-| amCharts 5 | native | ~minorGridEnabled | dts-grep (weak) | @amcharts/amcharts5/examples/xy-stacked-step/config.json:73 |
+| amCharts 5 | native | IAxisRendererSettings.minorGridEnabled | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/axes/AxisRenderer.d.ts:58 |
 | Google Charts | native | ~minorGridlines | dts-grep (weak) | @types/google.visualization/index.d.ts:531 |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

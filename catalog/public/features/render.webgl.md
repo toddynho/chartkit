@@ -15,7 +15,7 @@ No spec snippet. ChartKit does not support this feature.
 | Chart.js | none | — | dts-absence (absence) | — |
 | Recharts | none | — | dts-absence (absence) | — |
 | Apache ECharts | plugin | — | npm (weak) | — |
-| Highcharts | plugin | ~boost | dts-grep (weak) | highcharts/highcharts.src.d.ts:93444 boost module |
+| Highcharts | plugin | Options.boost | dts-path (strong) | highcharts/highcharts.d.ts:93444 boost module |
 | Plotly.js | native | trace.type=scattergl | dts-path (strong) | plot-schema.json#traces.scattergl |
 | Nivo | none | — | dts-absence (absence) | — |
 | Victory | none | — | dts-absence (absence) | — |

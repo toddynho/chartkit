@@ -57,16 +57,16 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | BarRounded | dts-path (strong) | @visx/shape/lib/shapes/BarRounded.d.ts:43 |
 | ApexCharts | native | plotOptions.bar.borderRadius | dts-path (strong) | apexcharts/types/apexcharts.d.ts:3391 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~rx\|ry | dts-grep (weak) | @observablehq/plot/src/scales.d.ts rx, ry, r on bars |
-| Vega-Lite | native | ~cornerRadius | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:278 |
+| Observable Plot | native | BarYOptions.rx | dts-path (strong) | @observablehq/plot/src/marks/rect.d.ts:88 rx, ry, r on bars |
+| Vega-Lite | native | ~cornerRadius | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:16978 |
 | AG Charts | native | series.cornerRadius | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/barOptions.d.ts:48 |
-| amCharts 5 | native | ~cornerRadiusTL | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/funnel/FunnelSlice.d.ts:30 |
+| amCharts 5 | native | IRoundedRectangleSettings.cornerRadiusTL | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/RoundedRectangle.d.ts:6 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | native | BarChart.borderRadius | dts-path (strong) | @mui/x-charts/BarChart/BarPlot.d.mts:27 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | ~radius | dts-grep (weak) | @antv/g2/lib/coordinate/theta.d.ts:8 |
+| AntV G2 | native | — | doc-cited (weak) | — Interval mark style table documents radius and radiusTopLeft etc. for rounded corners; style is untyped |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

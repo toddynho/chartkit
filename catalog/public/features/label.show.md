@@ -62,13 +62,13 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | native | text | dts-path (strong) | @observablehq/plot/src/marks/text.d.ts:211 |
 | Vega-Lite | native | mark=text | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19 |
 | AG Charts | native | series.label | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:38 |
-| amCharts 5 | native | ~LabelBullet\|labels | dts-grep (weak) | @amcharts/amcharts5/xy.d.ts |
-| Google Charts | native | ~annotations | dts-grep (weak) | @types/google.visualization/index.d.ts:402 annotation role or pieSliceText |
+| amCharts 5 | native | Bullet | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Bullet.d.ts:78 |
+| Google Charts | native | google.visualization.ColumnChartOptions.annotations | dts-path (strong) | @types/google.visualization/index.d.ts:718 annotation role or pieSliceText |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | partial | ~lastValueVisible | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:4062 last value label on price scale |
 | MUI X Charts | native | BarChart.series.barLabel | dts-path (strong) | @mui/x-charts/models/seriesType/bar.d.mts:53 |
 | Mermaid (chart-ish diagrams only) | native | MermaidConfig.pie.textPosition | dts-path (strong) | mermaid/dist/config.type.d.ts:1343 pie labels |
-| AntV G2 | native | ~label | dts-grep (weak) | @antv/g2/lib/index.d.ts:165 |
+| AntV G2 | native | BaseMark.labels | dts-path (strong) | @antv/g2/lib/spec/mark.d.ts:55 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

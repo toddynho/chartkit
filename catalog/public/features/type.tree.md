@@ -28,7 +28,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | Observable Plot | native | tree, cluster | dts-path (strong) | @observablehq/plot/src/marks/tree.d.ts:44, @observablehq/plot/src/marks/tree.d.ts:56 |
 | Vega-Lite | none | — | probe-review (absence) | — The one hit is a dataflow optimizer class. |
 | AG Charts | native (ent) | series.type=organization | dts-path (strong) | ag-charts-types/dist/types/src/series/standalone/organizationOptions.d.ts:10 |
-| amCharts 5 | native | ~Tree | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Classes.d.ts:243 |
+| amCharts 5 | native | Tree | dts-path (strong) | @amcharts/amcharts5/.internal/charts/hierarchy/Tree.d.ts:82 |
 | Google Charts | native | OrgChart | dts-path (strong) | @types/google.visualization/index.d.ts:1678 |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

@@ -53,20 +53,20 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Recharts | none | — | probe-review (absence) | — Hits are Redux state selectors. No selection state on points or series. Hits not read one by one. |
 | Apache ECharts | native | series.selectedMode | dts-path (strong) | echarts/types/dist/shared.d.ts:8378 |
 | Highcharts | native | plotOptions.series.allowPointSelect | dts-path (strong) | highcharts/options/series.d.ts:568 |
-| Plotly.js | native | layout.clickmode, ~selectedpoints | dts-path (strong) | plot-schema.json#layout.layoutAttributes.clickmode, @types/plotly.js/lib/ohlc.d.ts:80 |
+| Plotly.js | native | layout.clickmode, PlotData.selectedpoints | dts-path (strong) | plot-schema.json#layout.layoutAttributes.clickmode, @types/plotly.js/index.d.ts:1717 |
 | Nivo | none | — | probe-review (absence) | — Hits are chord hover-state hooks (useChordSelection); nothing persists a selection. |
 | Victory | native | VictorySelectionContainer | dts-path (strong) | victory-selection-container/dist/victory-selection-container.d.cts:91 |
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
 | ApexCharts | native | states.active.allowMultipleDataPointsSelection | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2656 |
 | Tremor (npm) | partial | BarChart.onValueChange | dts-path (strong) | @tremor/react/dist/index.d.ts:74 single active category |
 | Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 |
-| Vega-Lite | native | ~SelectionParameter\|point | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:369 params select: point \| interval |
-| AG Charts | native | ~selection | dts-grep (weak) | ag-charts-community/dist/types/src/module-support.d.ts |
-| amCharts 5 | native | ~active\|toggleKey | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/exporting/ExportingMenu.d.ts |
-| Google Charts | native | ~selectionMode | dts-grep (weak) | @types/google.visualization/index.d.ts:506 |
+| Vega-Lite | native | SelectionParameter.select | dts-path (strong) | vega-lite/build/selection.d.ts:186 params select: point \| interval |
+| AG Charts | native | AgBaseThemeableChartOptions.selection | dts-path (strong) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:286 |
+| amCharts 5 | native | ISpriteSettings.toggleKey | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Sprite.d.ts:267 |
+| Google Charts | native | google.visualization.LineChartOptions.selectionMode | dts-path (strong) | @types/google.visualization/index.d.ts:803 |
 | uPlot | native | Options.select | dts-path (strong) | uplot/dist/uPlot.d.ts:386 |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | native | ~highlightedItem\|onHighlightChange | dts-grep (weak) | @mui/x-charts-pro/Heatmap/seriesConfig/highlight.d.ts:6 |
+| MUI X Charts | native | LineChart.highlightedItem | dts-path (strong) | @mui/x-charts/internals/plugins/featurePlugins/useChartHighlight/useChartHighlight.types.d.ts:23 |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — No selection on charts. Hits are CSS class selectors. |
 | AntV G2 | native | ~elementSelect | dts-grep (weak) | @antv/g2/lib/index.d.ts:137 |
 

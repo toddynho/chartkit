@@ -28,6 +28,8 @@ Three scripts keep the rival data honest without the original extractor. From th
 npm run matrix:verify              # install the latest releases outside the repo, write verify-report.json
 npm run matrix:verify -- --check   # the same, and exit 1 if matrix.json disagrees with what it finds
 npm run matrix:verify -- --fix     # also rewrite versions, check dates and file:line pointers
+npm run matrix:verify -- --pinned --skip-web --check   # CI: the versions matrix.json records, not @latest
+node catalog/scripts/matrix-resolve.mjs <pkgs dir> <file> <Type.member>   # resolve one type path with the TypeScript checker
 npm run matrix:derive              # rebuild coverage, matrix.csv, features.md and conflicts.md from matrix.json
 npm run matrix:refresh:rivals      # republish features.json and the per-feature Markdown for the other libraries only
 ```
@@ -39,6 +41,8 @@ npm run matrix:refresh:rivals      # republish features.json and the per-feature
 - every `dts-grep` pointer: the line shows the identifier as a name, not inside a comment and not as a fragment of a longer name
 - every `none` cell: the row's absence probe is run again over the shipped declaration files (case-insensitive, identifier and literal contexts, as the extractor did). A hit is a candidate for a person to read, never an automatic upgrade.
 - every `plot-schema.json` path, every plugin package on npm, and every cited docs URL
+
+`--pinned` installs exactly the versions in `libraries[].version` and the companion versions in `verify-report.json`, so `--pinned --check` asks whether the committed matrix is true of the releases it names. It does not go red when a library ships a release. `.github/workflows/matrix.yml` runs it on pull requests that touch the matrix or these scripts. Without `--pinned`, the check also reports every library that has moved on, which is the monthly job.
 
 What it cannot establish: that an option does what the feature says (nothing is rendered or type-checked), that a probe hit is real support, or anything about features that live outside the package, such as llms.txt, MCP servers and wrappers. Those were checked by hand on 2026-11-28 and need checking by hand again.
 
@@ -119,9 +123,17 @@ Other libraries checked 2026-11-28 (first extract 2026-10-18). ChartKit cells re
 | `doc-cited` | weak | Taken from a docs or site URL fetched on the check date. Only the URL answering is machine-checked. |
 | `conflict`, `unverified` | none | Forced to `unknown`. |
 
-A source in `evidence[].loc` is `file:line`. When no single line shows the identifier, it is the file path alone (a file-only pointer): the status and the file stand, and the page should link to the file. 343 of the 3,518 type-file pointers in the other libraries are file-only, nearly all of them on `dts-grep` cells.
+A source in `evidence[].loc` is `file:line`. A pointer with no line carries `fileOnly: true`: the status and the file stand, and a page should link to the file. 7 of the 3,445 type-file pointers in the other libraries are file-only, all on `dts-path` cells. A name-matched (`dts-grep`) pointer is never file-only: it cites a line and stores that line's text in `evidence[].text`, so the claim can be checked without installing anything. An evidence entry marked `noSource: true` has no pointer because no line shows that name; the cell's other evidence carries the claim (none exist after the 2026-12-03 pass, but the mark is supported). The published cell repeats both marks as `fileOnly` and `noSource`.
 
-**Coverage of 5,523 cells** (`coverage` in `matrix.json`, recomputed 2026-11-28 by `matrix:derive`): 36.2% strong (2,002), 32.2% weak (1,776), 31.3% absence or review-verified none (1,726), 0.3% unknown (16: 14 in the other libraries, listed in `conflicts.md`). `coverage.perLibrary` has the per-library numbers.
+### Name-matched pointers and type paths (2026-12-03)
+
+All 1,328 name-matched pointers were graded and read against the recorded releases. 747 did not even declare the name on the cited line (336 had no line, 161 were in internal files, 74 were re-exports, 40 were import lines, the rest comments, mentions and non-type files). After the pass: 980 are type paths resolved with the TypeScript checker, 220 were kept because the line shows the feature, 33 moved to another declaring line, 61 cite a page on the library's own docs site, and 34 were removed because nothing shows the feature, which set 32 cells to unknown. Details are in `resolutions.md` and `pointer-review-2026-12-03.tsv`.
+
+A pointer is `dts-path` (strong) only when `catalog/scripts/matrix-resolve.mjs` resolves the path with the TypeScript checker in the declaration file named in `evidence[].entry`: the root is a declared type, interface, class, namespace, function or component in that file, each further segment is a member, and `=literal` must be in the member's type. `loc` is where the checker says the member is declared. This is the same bar as the original extract, with one difference: the original walked from each library's root options type, and these paths start at the interface that declares the option (`XYChartConfig.showLegend`, not `MermaidConfig.xyChart.showLegend`). It shows the option exists with that name and type. It does not show the option does what the feature says; a person read each one for that, once.
+
+`catalog/scripts/matrix-grep-grade.mjs` grades the 253 pointers that remain name-matched. A line passes when it declares the name (a member, option key, type, class, function, registry key or literal value) in a file on the library's public option surface. Import lines, re-exports, comments, private members, parameters that mention the name, internal files and, for Mermaid, diagrams that are not charts all fail. `npm test` runs this over the stored line text (`matrix-pointers.test.mjs`), and `matrix:verify` runs it over the installed files and checks the stored text still matches.
+
+**Coverage of 5,523 cells** (`coverage` in `matrix.json`, recomputed 2026-12-03 by `matrix:derive`): 51.8% strong (2,862), 16.0% weak (884), 31.3% absence or review-verified none (1,726), 0.9% unknown (48: 46 in the other libraries, listed in `conflicts.md`). `coverage.perLibrary` has the per-library numbers.
 
 ## How to update
 
@@ -155,7 +167,7 @@ A cell is `[n|p|x|m|e|-|?] evidence[, evidence] [{ent|pro|premium}] [# note]`. T
 ## Caveats
 
 - Cells are verified against **types and schemas, not rendering**, except ChartKit's. A typed option can be partly implemented, which favours the other libraries in comparisons.
-- Grep evidence (`dts-grep`) shows the name exists. 32% of cells rest on it or on similarly weak evidence. The libraries with the most grep-based cells are G2, Vega-Lite, amCharts, Chart.js, Plot and AG. The 2026-11-28 re-check repaired where these cells point, not what they claim: a grep cell whose line now shows a declaration of the name can still be the wrong declaration for the feature.
+- Grep evidence (`dts-grep`) shows the name is declared on the cited line. 208 rival cells still rest on it, down from 1,161: those are registry keys, JSON schema definitions, literals and lines a reviewer kept. Each was read once, on 2026-12-03, by a model reviewer working from the installed files; a seeded sample of 20 repaired pointers was then opened by hand and all 20 showed the feature (`audit-2026-11-28.md`).
 - Absence probes look only at identifiers and literals. They can miss support that has an unusual name; those cells are recorded as `none` with strength `absence`.
 - Doc URLs are library-level bases in `libraries[].docs`. Plotly cells link to reference anchors. Individual doc pages were not fetched per cell; the `.d.ts` file:line is the per-cell source.
 - Nivo `@nivo/parallel-coordinates` ships no types, so its parallel row is unknown.

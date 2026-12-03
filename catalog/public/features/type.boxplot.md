@@ -66,7 +66,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Vega-Lite | native | mark=boxplot | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19 |
 | AG Charts | native (ent) | series.type=box-plot | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/boxPlotOptions.d.ts:92 |
 | amCharts 5 | partial | CandlestickSeries | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/CandlestickSeries.d.ts:27 documented box plot via candlestick |
-| Google Charts | partial | ~interval | dts-grep (weak) | @types/google.visualization/index.d.ts:46 intervals style:'boxes' |
+| Google Charts | partial | google.visualization.Intervals.style=boxes | dts-path (strong) | @types/google.visualization/index.d.ts:769 intervals style:'boxes' |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | manual | ChartsContainer | dts-mechanism (weak) | @mui/x-charts/ChartsContainer/ChartsContainer.d.mts:34 |

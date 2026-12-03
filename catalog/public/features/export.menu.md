@@ -56,7 +56,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Chart.js | none | — | dts-absence (absence) | — |
 | Recharts | none | — | dts-absence (absence) | — |
 | Apache ECharts | native | toolbox.feature.saveAsImage | dts-path (strong) | echarts/types/dist/shared.d.ts:12480 |
-| Highcharts | plugin | ~contextButton | dts-grep (weak) | highcharts/highcharts.src.d.ts:10810 exporting module menu |
+| Highcharts | plugin | ExportingButtonsOptions.contextButton | dts-path (strong) | highcharts/highcharts.d.ts:10810 exporting module menu |
 | Plotly.js | native | config.displayModeBar | dts-path (strong) | plot-schema.json#config.displayModeBar |
 | Nivo | none | — | dts-absence (absence) | — |
 | Victory | none | — | dts-absence (absence) | — |
@@ -65,8 +65,8 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | plugin | — | npm (weak) | — actions menu |
-| AG Charts | native | ~contextMenu\|toolbar | dts-grep (weak) | ag-charts-community/dist/types/src/module-support.d.ts |
-| amCharts 5 | plugin | ~ExportingMenu | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Classes.d.ts:90 |
+| AG Charts | native | ~download | dts-grep (weak) | ag-charts-types/dist/types/src/chart/contextMenuOptions.d.ts:5 |
+| amCharts 5 | plugin | ExportingMenu | dts-path (strong) | @amcharts/amcharts5/.internal/plugins/exporting/ExportingMenu.d.ts:126 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

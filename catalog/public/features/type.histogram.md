@@ -61,7 +61,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | ApexCharts | partial | chart.type=histogram | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1984 bar with pre-binned data |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | binX, rectY | dts-path (strong) | @observablehq/plot/src/transforms/bin.d.ts:201, @observablehq/plot/src/marks/rect.d.ts:270 rectY(data, binX()) |
-| Vega-Lite | native | ~bin | dts-grep (weak) | vega-lite/build/vega-lite-schema.json encoding.x.bin |
+| Vega-Lite | native | PositionFieldDef.bin | dts-path (strong) | vega-lite/build/channeldef.d.ts:159 encoding.x.bin |
 | AG Charts | native | series.type=histogram | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/histogramOptions.d.ts:125 |
 | amCharts 5 | manual | Graphics | dts-mechanism (weak) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162 documented histogram via data processing |
 | Google Charts | native | Histogram | dts-path (strong) | @types/google.visualization/index.d.ts:866 |

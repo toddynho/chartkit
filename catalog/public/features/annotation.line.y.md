@@ -66,8 +66,8 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Tremor (npm) | none | — | dts-absence (absence) | — no reference lines |
 | Observable Plot | native | ruleY | dts-path (strong) | @observablehq/plot/src/marks/rule.d.ts:137 |
 | Vega-Lite | native | mark=rule | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19 |
-| AG Charts | native | ~crossLines | dts-grep (weak) | ag-charts-enterprise/dist/types/src/main.d.ts axes[].crossLines type 'line' |
-| amCharts 5 | native | ~createAxisRange\|axisRange | dts-grep (weak) | @amcharts/amcharts5/radar.d.ts:5 |
+| AG Charts | native | AgLineCrossLineOptions.type=line | dts-path (strong) | ag-charts-types/dist/types/src/chart/crossLineOptions.d.ts:33 axes[].crossLines type 'line' |
+| amCharts 5 | native | Axis.createAxisRange | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/axes/Axis.d.ts:521 |
 | Google Charts | none | — | dts-absence (absence) | — use an extra series |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 hooks draw |
 | TradingView Lightweight Charts | native | ~createPriceLine | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:2551 |

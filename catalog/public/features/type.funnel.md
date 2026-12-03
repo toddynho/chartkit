@@ -63,7 +63,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | native (pro) | FunnelChart | dts-path (strong) | @mui/x-charts-pro/FunnelChart/FunnelChart.d.mts:38 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | manual | ~register | dts-mechanism (weak) | @antv/g2/lib/exports.d.ts:2 interval + funnel shape |
+| AntV G2 | manual | register | dts-mechanism (weak) | @antv/g2/lib/api/library.d.ts:4 interval + funnel shape |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

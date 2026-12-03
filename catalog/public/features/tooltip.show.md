@@ -49,7 +49,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~tooltip | dts-grep (weak) | chart.js/dist/types/index.d.ts plugins.tooltip |
+| Chart.js | native | ChartOptions.plugins.tooltip | dts-path (strong) | chart.js/dist/types/index.d.ts:3042 plugins.tooltip |
 | Recharts | native | Tooltip | dts-path (strong) | recharts/types/component/Tooltip.d.ts:250 |
 | Apache ECharts | native | tooltip.show | dts-path (strong) | echarts/types/dist/shared.d.ts:8062 |
 | Highcharts | native | tooltip.enabled | dts-path (strong) | highcharts/highcharts.d.ts:107302 |
@@ -60,10 +60,10 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | ApexCharts | native | tooltip.enabled | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5198 |
 | Tremor (npm) | native | LineChart.showTooltip | dts-path (strong) | @tremor/react/dist/index.d.ts:66 |
 | Observable Plot | native | tip | dts-path (strong) | @observablehq/plot/src/marks/tip.d.ts:110 tip mark / tip:true |
-| Vega-Lite | native | ~tooltip | dts-grep (weak) | vega-lite/build/vega-lite-schema.json |
-| AG Charts | native | ~tooltip | dts-grep (weak) | ag-charts-types/dist/types/src/main.d.ts:41 |
+| Vega-Lite | native | MarkConfig.tooltip | dts-path (strong) | vega-lite/build/mark.d.ts:117 |
+| AG Charts | native | AgBaseThemeableChartOptions.tooltip | dts-path (strong) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:262 |
 | amCharts 5 | native | Tooltip | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Tooltip.d.ts:135 |
-| Google Charts | native | ~tooltip | dts-grep (weak) | @types/google.visualization/index.d.ts:386 |
+| Google Charts | native | google.visualization.LineChartOptions.tooltip | dts-path (strong) | @types/google.visualization/index.d.ts:816 |
 | uPlot | partial | Options.legend.live | dts-path (strong) | uplot/dist/uPlot.d.ts:279 cursor + live legend; tooltip is a plugin demo |
 | TradingView Lightweight Charts | plugin | ~subscribeCrosshairMove | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:1723 tooltip built in user code (official example) |
 | MUI X Charts | native | ChartsTooltip | dts-path (strong) | @mui/x-charts/ChartsTooltip/ChartsTooltip.d.mts:21 |

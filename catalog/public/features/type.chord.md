@@ -25,7 +25,7 @@ No spec snippet. ChartKit does not support this feature.
 | Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 |
 | AG Charts | native (ent) | series.type=chord | dts-path (strong) | ag-charts-types/dist/types/src/series/standalone/chordOptions.d.ts:9 |
-| amCharts 5 | native | ~ChordDirected | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Classes.d.ts:45 |
+| amCharts 5 | native | ChordDirected | dts-path (strong) | @amcharts/amcharts5/.internal/charts/flow/ChordDirected.d.ts:29 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

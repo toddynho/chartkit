@@ -52,7 +52,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~layout | dts-grep (weak) | chart.js/dist/types/layout.d.ts:3 options.layout.padding |
+| Chart.js | native | ChartOptions.layout.padding | dts-path (strong) | chart.js/dist/types/index.d.ts:1742 options.layout.padding |
 | Recharts | native | LineChart.margin | dts-path (strong) | recharts/types/util/types.d.ts:1382 |
 | Apache ECharts | native | grid.left, grid.right | dts-path (strong) | echarts/types/dist/shared.d.ts:7606, echarts/types/dist/shared.d.ts:7604 |
 | Highcharts | native | chart.margin, chart.spacing | dts-path (strong) | highcharts/highcharts.d.ts:6391, highcharts/highcharts.d.ts:6611 |
@@ -62,16 +62,16 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 margins are yours |
 | ApexCharts | native | grid.padding | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5705 |
 | Tremor (npm) | none | — | probe-review (absence) | — The one hit is an internal Button prop. |
-| Observable Plot | native | ~margin\|marginLeft | dts-grep (weak) | @observablehq/plot/src/scales.d.ts |
-| Vega-Lite | native | ~padding\|autosize | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:628 |
-| AG Charts | native | ~padding | dts-grep (weak) | ag-charts-types/dist/types/src/presets/sparkline/sparklineAxisOptions.d.ts:15 |
-| amCharts 5 | native | ~paddingLeft | dts-grep (weak) | @amcharts/amcharts5/.internal/core/render/Container.d.ts:14 |
-| Google Charts | native | ~chartArea | dts-grep (weak) | @types/google.visualization/index.d.ts:493 |
+| Observable Plot | native | PlotOptions.margin | dts-path (strong) | @observablehq/plot/src/plot.d.ts:48 |
+| Vega-Lite | native | TopLevelProperties.padding | dts-path (strong) | vega-lite/build/spec/toplevel.d.ts:57 |
+| AG Charts | native | AgBaseThemeableChartOptions.padding | dts-path (strong) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:246 |
+| amCharts 5 | native | IContainerSettings.paddingLeft | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Container.d.ts:14 |
+| Google Charts | native | google.visualization.LineChartOptions.chartArea | dts-path (strong) | @types/google.visualization/index.d.ts:785 |
 | uPlot | native | Options.padding | dts-path (strong) | uplot/dist/uPlot.d.ts:384 |
 | TradingView Lightweight Charts | none | — | probe-review (absence) | — Hits are autoscale and price-scale margins, which pad the value range inside the pane, not the layout around it. |
 | MUI X Charts | native | LineChart.margin | dts-path (strong) | @mui/x-charts/internals/plugins/corePlugins/useChartDimensions/useChartDimensions.types.d.mts:36 |
-| Mermaid (chart-ish diagrams only) | native | ~plotReservedSpacePercent\|padding | dts-grep (weak) | mermaid/dist/internals.d.ts:36 |
-| AntV G2 | native | ~margin\|padding | dts-grep (weak) | @antv/g2/lib/data/wordCloud.d.ts:79 |
+| Mermaid (chart-ish diagrams only) | native | GanttDiagramConfig.topPadding | dts-path (strong) | mermaid/dist/config.type.d.ts:916 |
+| AntV G2 | native | ViewComposition.padding | dts-path (strong) | @antv/g2/lib/spec/composition.d.ts:24 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

@@ -26,12 +26,12 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | visx | none | — | probe-review (absence) | — Hits are GridColumns components. Shapes take an array with accessor functions. |
 | ApexCharts | native | series.data, xaxis.categories | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2787, apexcharts/types/apexcharts.d.ts:5287 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~ColumnarData\|Arrayish | dts-grep (weak) | @observablehq/plot/src/options.d.ts:5 columnar via {length} + typed arrays |
+| Observable Plot | native | ChannelValue | dts-path (strong) | @observablehq/plot/src/channel.d.ts:134 columnar via {length} + typed arrays |
 | Vega-Lite | none | — | probe-review (absence) | — Hits are facet and legend column counts. Inline data is an array of records. Hits not read one by one. |
 | AG Charts | none | — | probe-review (absence) | — Hits are internal data-model columns. AgChartOptions.data is an array of row objects. Hits not read one by one. |
 | amCharts 5 | none | — | probe-review (absence) | — Hits are the bundled xlsx types and column series. Data is an array of row objects. Hits not read one by one. |
 | Google Charts | partial | DataTable | dts-path (strong) | @types/google.visualization/index.d.ts:141 column-defined table |
-| uPlot | native | ~AlignedData | dts-grep (weak) | uplot/dist/uPlot.d.ts:5 [xs, ys1, ys2] typed arrays |
+| uPlot | native | uPlot.AlignedData | dts-path (strong) | uplot/dist/uPlot.d.ts:220 [xs, ys1, ys2] typed arrays |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | native | LineChart.series.data, LineChart.xAxis.data | dts-path (strong) | @mui/x-charts/models/seriesType/line.d.mts:36, @mui/x-charts/models/axis.d.mts:513 |
 | Mermaid (chart-ish diagrams only) | native | MermaidConfig.xyChart | dts-path (strong) | mermaid/dist/config.type.d.ts:361 x-axis [..] and line [..] arrays |

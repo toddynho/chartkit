@@ -57,16 +57,16 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | GlyphSeries | dts-path (strong) | @visx/xychart/lib/components/series/GlyphSeries.d.ts:5 size accessor |
 | ApexCharts | native | chart.type=bubble | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1984 |
 | Tremor (npm) | native | ScatterChart.size | dts-path (strong) | @tremor/react/dist/index.d.ts:142 |
-| Observable Plot | native | dot, ~r | dts-path (strong) | @observablehq/plot/src/marks/dot.d.ts:112, @observablehq/plot/src/symbol.d.ts r channel |
-| Vega-Lite | native | ~size | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:251 |
+| Observable Plot | native | dot, DotOptions.r | dts-path (strong) | @observablehq/plot/src/marks/dot.d.ts:112, @observablehq/plot/src/marks/dot.d.ts:28 r channel |
+| Vega-Lite | native | Encoding.size | dts-path (strong) | vega-lite/build/encoding.d.ts:138 |
 | AG Charts | native | series.type=bubble | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/bubbleOptions.d.ts:116 |
-| amCharts 5 | native | ~heatRules | dts-grep (weak) | @amcharts/amcharts5/examples/xy-bubble/config.json:551 bullet radius via heatRules |
+| amCharts 5 | native | ISeriesSettings.heatRules | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Series.d.ts:288 bullet radius via heatRules |
 | Google Charts | native | BubbleChart | dts-path (strong) | @types/google.visualization/index.d.ts:1081 |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 demo with custom points path |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | native | ~markerSize | dts-grep (weak) | @mui/x-charts/models/seriesType/scatter.d.ts:31 |
+| MUI X Charts | native | ScatterSeriesType.sizeAxisId | dts-path (strong) | @mui/x-charts/models/seriesType/scatter.d.ts:45 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | ~size | dts-grep (weak) | @antv/g2/lib/api/utils.d.ts:14 |
+| AntV G2 | native | ChannelTypes=size | dts-path (strong) | @antv/g2/lib/spec/mark.d.ts:14 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

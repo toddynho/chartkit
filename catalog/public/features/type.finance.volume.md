@@ -60,16 +60,16 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
 | ApexCharts | manual | ApexCharts.registerPlugin | dts-mechanism (weak) | apexcharts/types/apexcharts.d.ts:501 No pane option; documented approach is two synced charts (chart.group). |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~fy | dts-grep (weak) | @observablehq/plot/src/scales.d.ts facets |
-| Vega-Lite | native | ~vconcat | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:5251 |
-| AG Charts | native (ent) | ~priceVolume | dts-grep (weak) | ag-charts-types/dist/types/src/main.d.ts:47 |
+| Observable Plot | native | MarkOptions.fy | dts-path (strong) | @observablehq/plot/src/mark.d.ts:151 facets |
+| Vega-Lite | native | GenericVConcatSpec.vconcat | dts-path (strong) | vega-lite/build/spec/concat.d.ts:36 |
+| AG Charts | native (ent) | AgPriceVolumePreset.volume | dts-path (strong) | ag-charts-types/dist/types/src/presets/financial/priceVolumeOptions.d.ts:51 |
 | amCharts 5 | native | StockChart | dts-path (strong) | @amcharts/amcharts5/.internal/charts/stock/StockChart.d.ts:198 stock panels |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 synced charts |
 | TradingView Lightweight Charts | native | IChartApi.panes | dts-path (strong) | lightweight-charts/dist/typings.d.ts:1779 |
 | MUI X Charts | manual | ChartsContainer | dts-mechanism (weak) | @mui/x-charts/ChartsContainer/ChartsContainer.d.mts:34 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | manual | ~register | dts-mechanism (weak) | @antv/g2/lib/exports.d.ts:2 |
+| AntV G2 | manual | register | dts-mechanism (weak) | @antv/g2/lib/api/library.d.ts:4 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

@@ -14,8 +14,8 @@ No spec snippet. ChartKit does not support this feature.
 |---|---|---|---|---|
 | Chart.js | plugin | — | npm (weak) | — |
 | Recharts | none | — | dts-absence (absence) | — |
-| Apache ECharts | partial | ~draggable | dts-grep (weak) | echarts/types/dist/echarts.d.ts:1274 Elements of the graphic component can be made draggable. markLine and markPoint cannot, and there are no drawing tools. Hits not read one by one. |
-| Highcharts | native | ~draggable\|annotationsOptions | dts-grep (weak) | highcharts/highcharts.src.d.ts annotations draggable + Stock tools |
+| Apache ECharts | partial | GraphicComponentBaseElementOption.draggable | dts-path (strong) | echarts/types/dist/echarts.d.ts:1310 Elements of the graphic component can be made draggable. markLine and markPoint cannot, and there are no drawing tools. Hits not read one by one. |
+| Highcharts | native | AnnotationsOptions.draggable | dts-path (strong) | highcharts/highcharts.d.ts:2346 annotations draggable + Stock tools |
 | Plotly.js | native | config.edits, config.editable | dts-path (strong) | plot-schema.json#config.edits, plot-schema.json#config.editable |
 | Nivo | none | — | dts-absence (absence) | — |
 | Victory | none | — | dts-absence (absence) | — |
@@ -24,7 +24,7 @@ No spec snippet. ChartKit does not support this feature.
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | none | — | dts-absence (absence) | — |
-| AG Charts | native (ent) | ~annotations | dts-grep (weak) | ag-charts-types/dist/types/src/main.d.ts:7 financial chart toolbar drawing |
+| AG Charts | native (ent) | AgBaseCartesianChartOptions.annotations | dts-path (strong) | ag-charts-types/dist/types/src/chart/cartesianOptions.d.ts:181 financial chart toolbar drawing |
 | amCharts 5 | native | DrawingSeries | dts-path (strong) | @amcharts/amcharts5/.internal/charts/stock/drawing/DrawingSeries.d.ts:88 stock drawing tools |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |

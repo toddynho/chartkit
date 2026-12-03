@@ -69,12 +69,12 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | rectY | dts-path (strong) | @observablehq/plot/src/marks/rect.d.ts:270 bands as marks |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 |
-| AG Charts | native | ~crossLines\|fillOpacity | dts-grep (weak) | ag-charts-enterprise/dist/types/src/main.d.ts |
-| amCharts 5 | native | ~axisFill\|fill | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/ChartSerializer.d.ts axis ranges / alternating fills |
+| AG Charts | native | AgAxisGridStyle.fill | dts-path (strong) | ag-charts-types/dist/types/src/chart/axisOptions.d.ts:286 |
+| amCharts 5 | native | AxisRenderer.axisFills | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/axes/AxisRenderer.d.ts:178 axis ranges / alternating fills |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | native | Options.bands | dts-path (strong) | uplot/dist/uPlot.d.ts:377 |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | native | ~ChartsReferenceLine | dts-grep (weak) | @mui/x-charts/index.d.ts:8 lines only; bands via custom |
+| MUI X Charts | native | ChartsReferenceLine | dts-path (strong) | @mui/x-charts/ChartsReferenceLine/ChartsReferenceLine.d.ts:5 lines only; bands via custom |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
 | AntV G2 | native | ~rangeY | dts-grep (weak) | @antv/g2/lib/index.d.ts:82 |
 

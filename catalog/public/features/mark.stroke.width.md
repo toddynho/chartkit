@@ -57,16 +57,16 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | LinePath.strokeWidth | dts-path (strong) | @types/react/index.d.ts:3937 |
 | ApexCharts | native | stroke.width | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2888 |
 | Tremor (npm) | partial | ProgressCircle.strokeWidth | dts-path (strong) | @tremor/react/dist/index.d.ts:690 ProgressCircle only. LineChart and AreaChart have no stroke width prop. |
-| Observable Plot | native | ~strokeWidth | dts-grep (weak) | @observablehq/plot/src/channel.d.ts:47 |
-| Vega-Lite | native | ~strokeWidth | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:826 |
+| Observable Plot | native | MarkOptions.strokeWidth | dts-path (strong) | @observablehq/plot/src/mark.d.ts:413 |
+| Vega-Lite | native | ~strokeWidth | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:17563 |
 | AG Charts | native | series.strokeWidth | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/commonOptions.d.ts:150 |
-| amCharts 5 | native | ~strokeWidth | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/XYChart.d.ts |
+| amCharts 5 | native | IGraphicsSettings.strokeWidth | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:72 |
 | Google Charts | native | LineChartOptions.lineWidth | dts-path (strong) | @types/google.visualization/index.d.ts:799 |
 | uPlot | native | Options.series.width | dts-path (strong) | uplot/dist/uPlot.d.ts:929 |
-| TradingView Lightweight Charts | native | ~lineWidth | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:471 |
-| MUI X Charts | native | ~strokeWidth | dts-grep (weak) | @mui/x-charts/ChartsYAxis/useAxisTicksProps.d.ts:4071 via sx / slotProps |
+| TradingView Lightweight Charts | native | LineStyleOptions.lineWidth | dts-path (strong) | lightweight-charts/dist/typings.d.ts:3282 |
+| MUI X Charts | native | LineChart.slotProps.line | dts-path (strong) | @mui/x-charts/LineChart/LineElement.d.ts:38 via sx / slotProps |
 | Mermaid (chart-ish diagrams only) | native | MermaidConfig.xyChart | dts-path (strong) | mermaid/dist/config.type.d.ts:361 plotReservedSpacePercent etc; line width in theme |
-| AntV G2 | native | ~lineWidth | dts-grep (weak) | @antv/g2/lib/theme/create.d.ts:52 |
+| AntV G2 | native | — | doc-cited (weak) | — Line mark style table and examples document style.lineWidth; style is Record<string, any> in the types |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

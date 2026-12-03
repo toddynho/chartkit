@@ -57,17 +57,17 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Apache ECharts | none | — | dts-absence (absence) | — |
 | Highcharts | none | — | dts-absence (absence) | — |
 | Plotly.js | none | — | dts-absence (absence) | — |
-| Nivo | native | ~symlog | dts-grep (weak) | @nivo/scatterplot/dist/types/hooks.d.ts:14 |
+| Nivo | native | ScaleSymlogSpec.type=symlog | dts-path (strong) | @nivo/scales/dist/types/types.d.ts:60 |
 | Victory | none | — | dts-absence (absence) | — |
-| visx | native | ~scaleSymlog | dts-grep (weak) | @visx/scale/lib/index.d.ts:12 |
+| visx | native | createSymlogScale | dts-path (strong) | @visx/scale/lib/scales/symlog.d.ts:4 |
 | ApexCharts | none | — | dts-absence (absence) | — |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~symlog | dts-grep (weak) | @observablehq/plot/src/scales.d.ts:213 |
-| Vega-Lite | native | ~symlog | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:21941 |
+| Observable Plot | native | ScaleOptions.type=symlog | dts-path (strong) | @observablehq/plot/src/scales.d.ts:370 |
+| Vega-Lite | native | Scale.type=symlog | dts-path (strong) | vega-lite/build/scale.d.ts:334 |
 | AG Charts | none | — | dts-absence (absence) | — |
 | amCharts 5 | none | — | dts-absence (absence) | — |
 | Google Charts | none | — | dts-absence (absence) | — |
-| uPlot | native | ~asinh | dts-grep (weak) | uplot/dist/uPlot.d.ts:139 distr: 4 (asinh) |
+| uPlot | native | uPlot.Scale.Distr.ArcSinh | dts-path (strong) | uplot/dist/uPlot.d.ts:616 distr: 4 (asinh) |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | native | LineChart.yAxis.scaleType=symlog | dts-path (strong) | @mui/x-charts/models/axis.d.mts:380 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |

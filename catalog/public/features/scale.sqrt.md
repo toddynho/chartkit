@@ -56,11 +56,11 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Plotly.js | none | — | probe-review (absence) | — Hits are the sqrt error-bar type and a notch description, not a scale type. Hits not read one by one. |
 | Nivo | none | — | dts-absence (absence) | — |
 | Victory | native | ~sqrt | dts-grep (weak) | victory-core/dist/types/prop-types.d.cts:95 |
-| visx | native | ~scaleSqrt\|scalePower | dts-grep (weak) | @visx/scale/lib/index.d.ts:8 |
+| visx | native | createSqrtScale | dts-path (strong) | @visx/scale/lib/scales/squareRoot.d.ts:4 |
 | ApexCharts | none | — | probe-review (absence) | — The one hit is the histogram bin rule 'sqrt', not a scale type. |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~sqrt\|pow | dts-grep (weak) | @observablehq/plot/src/scales.d.ts |
-| Vega-Lite | native | ~sqrt | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:22211 |
+| Observable Plot | native | ScaleOptions.type=sqrt | dts-path (strong) | @observablehq/plot/src/scales.d.ts:370 |
+| Vega-Lite | native | Scale.type=sqrt | dts-path (strong) | vega-lite/build/scale.d.ts:334 |
 | AG Charts | none | — | dts-absence (absence) | — |
 | amCharts 5 | none | — | dts-absence (absence) | — |
 | Google Charts | none | — | dts-absence (absence) | — |

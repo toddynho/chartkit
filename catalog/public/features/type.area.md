@@ -62,7 +62,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | native | area | dts-path (strong) | @observablehq/plot/src/marks/area.d.ts:141 |
 | Vega-Lite | native | mark=area | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19 |
 | AG Charts | native | series.type=area | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86 |
-| amCharts 5 | native | LineSeries, ~fillOpacity | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/LineSeries.d.ts:70, @amcharts/amcharts5/.internal/charts/xy/series/LineSeries.d.ts fills.visible on line series |
+| amCharts 5 | native | LineSeries, LineSeries.fills | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/LineSeries.d.ts:70, @amcharts/amcharts5/.internal/charts/xy/series/LineSeries.d.ts:104 fills.visible on line series |
 | Google Charts | native | AreaChart | dts-path (strong) | @types/google.visualization/index.d.ts:912 |
 | uPlot | native | Options.series.fill | dts-path (strong) | uplot/dist/uPlot.d.ts:935 |
 | TradingView Lightweight Charts | native | AreaSeries | dts-path (strong) | lightweight-charts/dist/typings.d.ts:5 |

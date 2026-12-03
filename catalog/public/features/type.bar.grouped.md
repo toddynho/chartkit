@@ -59,12 +59,12 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | BarGroup, AnimatedBarGroup | dts-path (strong) | @visx/shape/lib/shapes/BarGroup.d.ts:56, @visx/xychart/lib/components/series/AnimatedBarGroup.d.ts:3 |
 | ApexCharts | native | chart.type=bar | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1984 |
 | Tremor (npm) | native | BarChart | dts-path (strong) | @tremor/react/dist/index.d.ts:105 multiple categories |
-| Observable Plot | native | barY, ~fx | dts-path (strong) | @observablehq/plot/src/marks/bar.d.ts:203, @observablehq/plot/src/scales.d.ts facet fx or dodge via x + fx |
-| Vega-Lite | native | ~xOffset | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:5180 encoding.xOffset |
+| Observable Plot | native | barY, BarYOptions.fx | dts-path (strong) | @observablehq/plot/src/marks/bar.d.ts:203, @observablehq/plot/src/mark.d.ts:145 facet fx or dodge via x + fx |
+| Vega-Lite | native | Encoding.xOffset | dts-path (strong) | vega-lite/build/encoding.d.ts:23 encoding.xOffset |
 | AG Charts | native | series.grouped | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/barOptions.d.ts:106 |
 | amCharts 5 | native | ColumnSeries | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/ColumnSeries.d.ts:33 clustered by default |
 | Google Charts | native | ColumnChart | dts-path (strong) | @types/google.visualization/index.d.ts:710 |
-| uPlot | partial | ~bars | dts-grep (weak) | uplot/dist/uPlot.d.ts:713 demo grouped bars via multiple series and offsets |
+| uPlot | partial | uPlot.Series.BarsPathBuilderOpts.disp | dts-path (strong) | uplot/dist/uPlot.d.ts:764 demo grouped bars via multiple series and offsets |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | native | BarChart | dts-path (strong) | @mui/x-charts/BarChart/BarChart.d.mts:72 multiple series |
 | Mermaid (chart-ish diagrams only) | partial | MermaidConfig.xyChart | dts-path (strong) | mermaid/dist/config.type.d.ts:361 multiple bar lines overlap rather than group |

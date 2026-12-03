@@ -58,9 +58,9 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | ApexCharts | native | chart.stacked | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2379 |
 | Tremor (npm) | native | BarChart.stack | dts-path (strong) | @tremor/react/dist/index.d.ts:101 |
 | Observable Plot | native | barY, stackY | dts-path (strong) | @observablehq/plot/src/marks/bar.d.ts:203, @observablehq/plot/src/transforms/stack.d.ts:150 implicit stack |
-| Vega-Lite | native | ~stack | dts-grep (weak) | vega-lite/build/vega-lite-schema.json |
+| Vega-Lite | native | PositionFieldDef.stack | dts-path (strong) | vega-lite/build/channeldef.d.ts:302 |
 | AG Charts | native | series.stacked | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:90 |
-| amCharts 5 | native | ~stacked | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Classes.d.ts |
+| amCharts 5 | native | IXYSeriesSettings.stacked | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:206 |
 | Google Charts | native | ColumnChartOptions.isStacked | dts-path (strong) | @types/google.visualization/index.d.ts:731 |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

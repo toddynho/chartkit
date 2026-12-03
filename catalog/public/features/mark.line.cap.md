@@ -57,16 +57,16 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | LinePath.strokeLinecap | dts-path (strong) | @types/react/index.d.ts:3933 |
 | ApexCharts | native | stroke.lineCap | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2886 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~strokeLinecap | dts-grep (weak) | @observablehq/plot/src/mark.d.ts:380 |
-| Vega-Lite | native | ~strokeCap | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:744 |
+| Observable Plot | native | MarkOptions.strokeLinecap | dts-path (strong) | @observablehq/plot/src/mark.d.ts:380 |
+| Vega-Lite | native | ~strokeCap | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:17481 |
 | AG Charts | none | — | probe-review (absence) | — Hits are internal scene nodes (measurer, line shape); no lineCap or lineJoin option in ag-charts-types. |
-| amCharts 5 | native | ~strokeLinecap\|lineJoin | dts-grep (weak) | @amcharts/amcharts5/.internal/core/render/scene/SceneNode.d.ts:202 |
+| amCharts 5 | native | IGraphicsSettings.lineJoin | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:142 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | native | Options.series.cap | dts-path (strong) | uplot/dist/uPlot.d.ts:944 |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | partial | ~strokeLinecap | dts-grep (weak) | @mui/x-charts/ChartsXAxis/useAxisTicksProps.d.ts:4148 via sx |
+| MUI X Charts | partial | LineChart.slotProps.line | dts-path (strong) | @mui/x-charts/LineChart/LineElement.d.ts:38 via sx |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | ~lineCap | dts-grep (weak) | @antv/g2/lib/theme/create.d.ts:53 |
+| AntV G2 | native | — | doc-cited (weak) | — Line mark style table documents lineJoin (miter, round, bevel); lineCap is not listed on the docs pages read and neither is in the public types |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

@@ -52,14 +52,14 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Chart.js | none | — | dts-absence (absence) | — |
 | Recharts | native | autoTheme | dts-path (strong) | recharts/types/theme/autoTheme.d.ts:48 autoTheme uses CSS light-dark() values and follows color-scheme with no re-render (3.11). |
 | Apache ECharts | none | — | dts-absence (absence) | — |
-| Highcharts | native | ~adaptive\|prefers-color-scheme | dts-grep (weak) | highcharts/esm/themes/adaptive.src.d.ts:1 adaptive theme module |
+| Highcharts | native | PaletteOptions.colorScheme | dts-path (strong) | highcharts/highcharts.d.ts:93929 adaptive theme module |
 | Plotly.js | none | — | dts-absence (absence) | — |
 | Nivo | none | — | dts-absence (absence) | — |
 | Victory | none | — | dts-absence (absence) | — |
 | visx | none | — | dts-absence (absence) | — |
 | ApexCharts | none | — | dts-absence (absence) | — |
-| Tremor (npm) | partial | ~dark | dts-grep (weak) | @tremor/react/dist/lib/theme.d.ts:9 |
-| Observable Plot | native | ~currentColor | dts-grep (weak) | @observablehq/plot/src/scales.d.ts inherits CSS colour |
+| Tremor (npm) | partial | — | doc-cited (weak) | — Theming page: by default the prefers-color-scheme media feature toggles dark mode; darkMode 'class' switches to manual control |
+| Observable Plot | native | PlotOptions.style | dts-path (strong) | @observablehq/plot/src/plot.d.ts:97 inherits CSS colour |
 | Vega-Lite | none | — | dts-absence (absence) | — |
 | AG Charts | none | — | dts-absence (absence) | — |
 | amCharts 5 | none | — | dts-absence (absence) | — |

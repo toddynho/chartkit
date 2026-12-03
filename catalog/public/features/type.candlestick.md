@@ -56,7 +56,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
 | ApexCharts | native | chart.type=candlestick | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1984 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ruleX, ~stroke | dts-path (strong) | @observablehq/plot/src/marks/rule.d.ts:114, @observablehq/plot/src/symbol.d.ts documented candlestick with ruleX |
+| Observable Plot | native | ruleX, RuleXOptions.stroke | dts-path (strong) | @observablehq/plot/src/marks/rule.d.ts:114, @observablehq/plot/src/mark.d.ts:354 documented candlestick with ruleX |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 layered rule + bar |
 | AG Charts | native (ent) | series.type=candlestick | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/candlestickOptions.d.ts:41 |
 | amCharts 5 | native | CandlestickSeries | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/CandlestickSeries.d.ts:27 |
@@ -65,7 +65,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | TradingView Lightweight Charts | native | CandlestickSeries | dts-path (strong) | lightweight-charts/dist/typings.d.ts:8 |
 | MUI X Charts | native (premium) | CandlestickChart | dts-path (strong) | @mui/x-charts-premium/CandlestickChart/CandlestickChart.d.mts:66 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | manual | ~register | dts-mechanism (weak) | @antv/g2/lib/exports.d.ts:2 |
+| AntV G2 | manual | register | dts-mechanism (weak) | @antv/g2/lib/api/library.d.ts:4 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

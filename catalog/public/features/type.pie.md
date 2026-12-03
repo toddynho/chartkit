@@ -35,7 +35,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | native | PieChart | dts-path (strong) | @mui/x-charts/PieChart/PieChart.d.mts:56 |
 | Mermaid (chart-ish diagrams only) | native | MermaidConfig.pie | dts-path (strong) | mermaid/dist/config.type.d.ts:359 |
-| AntV G2 | native | ~polar | dts-grep (weak) | @antv/g2/lib/index.d.ts:53 interval + theta coordinate |
+| AntV G2 | native | ThetaCoordinate.type=theta | dts-path (strong) | @antv/g2/lib/spec/coordinate.d.ts:30 interval + theta coordinate |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

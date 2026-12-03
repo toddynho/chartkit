@@ -18,9 +18,9 @@ No spec snippet. This row is not a single option that `validate()` can show.
 |---|---|---|---|---|
 | Chart.js | native | Chart.update | dts-path (strong) | chart.js/dist/types/index.d.ts:564 |
 | Recharts | partial | LineChart | dts-path (strong) | recharts/types/chart/LineChart.d.ts:9 React re-render |
-| Apache ECharts | native | ~setOption | dts-grep (weak) | echarts/types/dist/core.d.ts:1 notMerge / replaceMerge |
-| Highcharts | native | ~update | dts-grep (weak) | highcharts/highcharts.src.d.ts chart.update(options) |
-| Plotly.js | native | ~react\|restyle | dts-grep (weak) | @types/plotly.js/index.d.ts Plotly.react |
+| Apache ECharts | native | SetOptionOpts.notMerge | dts-path (strong) | echarts/types/dist/echarts.d.ts:8976 notMerge / replaceMerge |
+| Highcharts | native | Chart.update | dts-path (strong) | highcharts/highcharts.d.ts:114043 chart.update(options) |
+| Plotly.js | native | react | dts-path (strong) | @types/plotly.js/index.d.ts:536 Plotly.react |
 | Nivo | partial | Line | dts-path (strong) | @nivo/line/dist/types/Line.d.ts:4 |
 | Victory | partial | VictoryChart | dts-path (strong) | victory-chart/dist/victory-chart.d.cts:3 |
 | visx | partial | LinePath | dts-path (strong) | @visx/shape/lib/shapes/LinePath.d.ts:18 |
@@ -28,14 +28,14 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | Tremor (npm) | partial | LineChart | dts-path (strong) | @tremor/react/dist/index.d.ts:130 |
 | Observable Plot | none | — | dts-absence (absence) | — re-render whole plot |
 | Vega-Lite | plugin | — | npm (weak) | — re-embed or changesets via vega View |
-| AG Charts | native | ~update\|updateDelta | dts-grep (weak) | ag-charts-types/dist/types/src/main.d.ts |
-| amCharts 5 | native | ~set\|setAll | dts-grep (weak) | @amcharts/amcharts5/flow.d.ts |
-| Google Charts | native | ~draw | dts-grep (weak) | @types/google.visualization/index.d.ts:61 |
-| uPlot | native | ~setData\|setScale | dts-grep (weak) | uplot/dist/uPlot.d.ts |
-| TradingView Lightweight Charts | native | ~applyOptions\|setData | dts-grep (weak) | lightweight-charts/dist/typings.d.ts |
+| AG Charts | native | AgTypedChartInstance.updateDelta | dts-path (strong) | ag-charts-types/dist/types/src/chartBuilderOptions.d.ts:102 |
+| amCharts 5 | native | Entity.setAll | dts-path (strong) | @amcharts/amcharts5/.internal/core/util/Entity.d.ts:628 |
+| Google Charts | native | google.visualization.ChartWrapper.setOptions | dts-path (strong) | @types/google.visualization/index.d.ts:83 |
+| uPlot | native | uPlot.setData | dts-path (strong) | uplot/dist/uPlot.d.ts:74 |
+| TradingView Lightweight Charts | native | IChartApiBase.applyOptions | dts-path (strong) | lightweight-charts/dist/typings.d.ts:1753 |
 | MUI X Charts | partial | LineChart | dts-path (strong) | @mui/x-charts/LineChart/LineChart.d.mts:88 |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | mermaid/dist/mermaidAPI.d.ts:82 No chart instance to update; calling render() again redraws from text. Hits are config and database setters. Hits not read one by one. |
-| AntV G2 | native | ~changeData\|render | dts-grep (weak) | @antv/g2/lib/exports.d.ts:1 |
+| AntV G2 | native | ~options | dts-grep (weak) | @antv/g2/lib/api/runtime.d.ts:46 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

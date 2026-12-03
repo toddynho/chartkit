@@ -25,9 +25,9 @@ No spec snippet. ChartKit does not support this feature.
 | ApexCharts | none | — | probe-review (absence) | — Hits are ApexPerspective.fromURL/toURL (chart state in a URL) and svgUrl(); none loads data. |
 | Tremor (npm) | none | — | probe-review (absence) | — Both hits are the TextInput type "url". |
 | Observable Plot | none | — | probe-review (absence) | — The one hit is the image mark's URL channel. |
-| Vega-Lite | native | ~UrlData | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:7991 data.url |
+| Vega-Lite | native | UrlData.url | dts-path (strong) | vega-lite/build/data.d.ts:85 data.url |
 | AG Charts | none | — | probe-review (absence) | — Hits are image data URLs and icon URLs; nothing loads data. |
-| amCharts 5 | plugin | ~JsonParser | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Json.d.ts:62 plugins/json + am5.net.load |
+| amCharts 5 | plugin | load | dts-path (strong) | @amcharts/amcharts5/.internal/core/util/Net.d.ts:88 plugins/json + am5.net.load |
 | Google Charts | native | Query | dts-path (strong) | @types/google.visualization/index.d.ts:273 Google Visualization query to a data source URL |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | probe-review (absence) | — The one hit is the image watermark URL. |

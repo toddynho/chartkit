@@ -32,7 +32,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | amCharts 5 | manual | Graphics | dts-mechanism (weak) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162 documented React integration (no wrapper) |
 | Google Charts | plugin | — | npm (weak) | — |
 | uPlot | plugin | — | npm (weak) | — |
-| TradingView Lightweight Charts | manual | ~ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1629 documented React tutorial |
+| TradingView Lightweight Charts | manual | ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1862 documented React tutorial |
 | MUI X Charts | native | LineChart | dts-path (strong) | @mui/x-charts/LineChart/LineChart.d.mts:88 React-only |
 | Mermaid (chart-ish diagrams only) | manual | Mermaid.render | dts-mechanism (weak) | mermaid/dist/mermaidAPI.d.ts:82 No official wrapper (no @mermaid-js/react on npm, checked 2026-11-28). Call mermaid.render() in an effect. |
 | AntV G2 | plugin | — | npm (weak) | — Ant Design Charts React components, which depend on @antv/g2 (checked on npm 2026-11-28). |

@@ -64,7 +64,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~RadialLinearScale | dts-grep (weak) | chart.js/dist/types/index.d.ts:3569 radial scale for radar/polarArea only |
+| Chart.js | native | RadialScaleTypeRegistry.radialLinear | dts-path (strong) | chart.js/dist/types/index.d.ts:3719 radial scale for radar/polarArea only |
 | Recharts | native | PolarAngleAxis, PolarRadiusAxis | dts-path (strong) | recharts/types/polar/PolarAngleAxis.d.ts:186, recharts/types/polar/PolarRadiusAxis.d.ts:187 |
 | Apache ECharts | native | polar, angleAxis | dts-path (strong) | echarts/types/dist/shared.d.ts:12572, echarts/types/dist/shared.d.ts:12574 |
 | Highcharts | native | chart.polar | dts-path (strong) | highcharts/highcharts.d.ts:6526 |
@@ -74,16 +74,16 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | GridPolar, LineRadial | dts-path (strong) | @visx/grid/lib/grids/GridPolar.d.ts:113, @visx/shape/lib/shapes/LineRadial.d.ts:11 |
 | ApexCharts | none | — | probe-review (absence) | — The one hit is a comment about annotation data coordinates. No coordinate-system option. |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~projection | dts-grep (weak) | @observablehq/plot/src/projection.d.ts:117 |
-| Vega-Lite | native | ~projection\|theta | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:860 |
+| Observable Plot | native | PlotOptions.projection | dts-path (strong) | @observablehq/plot/src/plot.d.ts:302 |
+| Vega-Lite | native | Encoding.theta | dts-path (strong) | vega-lite/build/encoding.d.ts:61 |
 | AG Charts | native | ~angle-category\|radius-number | dts-grep (weak) | ag-charts-types/dist/types/src/chart/radiusAxisOptions.d.ts:12 polar axes |
 | amCharts 5 | native | RadarChart | dts-path (strong) | @amcharts/amcharts5/.internal/charts/radar/RadarChart.d.ts:72 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | probe-review (absence) | — Hits are price and time coordinate conversion methods. |
-| MUI X Charts | native | ~rotationAxis\|radiusAxis | dts-grep (weak) | @mui/x-charts/index.d.ts:34 |
+| MUI X Charts | native | ChartsContainer.rotationAxis | dts-path (strong) | @mui/x-charts/internals/plugins/featurePlugins/useChartPolarAxis/useChartPolarAxis.types.d.ts:36 |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — Hits are Wardley-map and layout coordinates. xychart chartOrientation only swaps the axes. |
-| AntV G2 | native | ~coordinate | dts-grep (weak) | @antv/g2/lib/index.d.ts:52 |
+| AntV G2 | native | BaseMark.coordinate | dts-path (strong) | @antv/g2/lib/spec/mark.d.ts:50 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

@@ -81,7 +81,7 @@ for (const feature of matrix.features) {
       cell.assessed ?? "",
       cell.tier ?? "",
       (cell.apiPaths || []).join(" | "),
-      (cell.evidence || []).map((item) => item.loc ?? item.url ?? item.path).filter(Boolean).join(" | "),
+      (cell.evidence || []).filter((item) => !item.noSource).map((item) => (item.loc ? item.loc + (item.fileOnly ? " (file only)" : "") : item.url ?? item.path)).filter(Boolean).join(" | "),
       cell.verified,
       cell.strength,
       cell.note ?? "",

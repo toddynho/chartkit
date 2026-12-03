@@ -51,26 +51,26 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~grace\|bounds | dts-grep (weak) | chart.js/dist/types/index.d.ts:1391 bounds:'ticks' / grace |
+| Chart.js | native | CartesianScaleOptions.bounds | dts-path (strong) | chart.js/dist/types/index.d.ts:3271 bounds:'ticks' / grace |
 | Recharts | native | YAxis.allowDecimals, YAxis.niceTicks | dts-path (strong) | recharts/types/util/types.d.ts:838, recharts/types/cartesian/YAxis.d.ts:171 |
 | Apache ECharts | partial | yAxis.splitNumber | dts-path (strong) | echarts/types/dist/shared.d.ts:2683 nice by default |
 | Highcharts | native | yAxis.startOnTick, yAxis.endOnTick | dts-path (strong) | highcharts/highcharts.d.ts:110609, highcharts/highcharts.d.ts:110145 |
 | Plotly.js | partial | layout.yaxis.autorange | dts-path (strong) | plot-schema.json#layout.layoutAttributes.yaxis.autorange |
-| Nivo | native | ~nice | dts-grep (weak) | @nivo/scales/dist/types/types.d.ts:40 |
+| Nivo | native | ScaleLinearSpec.nice | dts-path (strong) | @nivo/scales/dist/types/types.d.ts:40 |
 | Victory | none | — | dts-absence (absence) | — |
-| visx | native | ~nice | dts-grep (weak) | @visx/scale/lib/index.d.ts:23 |
+| visx | native | LinearScaleConfig.nice | dts-path (strong) | @visx/scale/lib/types/BaseScaleConfig.d.ts:56 |
 | ApexCharts | native | yaxis.forceNiceScale | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5434 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~nice | dts-grep (weak) | @observablehq/plot/src/scales.d.ts:2 |
-| Vega-Lite | native | ~nice | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:1664 |
-| AG Charts | native | ~nice | dts-grep (weak) | ag-charts-community/dist/types/src/module-support.d.ts:22 |
-| amCharts 5 | partial | ~strictMinMax | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/axes/ValueAxis.d.ts:32 |
+| Observable Plot | native | ScaleOptions.nice | dts-path (strong) | @observablehq/plot/src/scales.d.ts:257 |
+| Vega-Lite | native | Scale.nice | dts-path (strong) | vega-lite/build/scale.d.ts:482 |
+| AG Charts | native | AgNumberAxisOptions.nice | dts-path (strong) | ag-charts-types/dist/types/src/chart/axisOptions.d.ts:138 |
+| amCharts 5 | partial | IValueAxisSettings.strictMinMax | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/axes/ValueAxis.d.ts:32 |
 | Google Charts | partial | ~viewWindowMode | dts-grep (weak) | @types/google.visualization/index.d.ts:547 'pretty' |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | native | LineChart.yAxis.domainLimit | dts-path (strong) | @mui/x-charts/models/axis.d.mts:547 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | ~nice | dts-grep (weak) | @antv/g2/lib/composition/d3Projection.d.ts |
+| AntV G2 | native | LinearScale.nice | dts-path (strong) | @antv/scale/lib/types.d.ts:104 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

@@ -59,7 +59,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | AG Charts | native | series.type=bar | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/barOptions.d.ts:104 |
 | amCharts 5 | native | ColumnSeries | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/ColumnSeries.d.ts:33 |
 | Google Charts | native | ColumnChart | dts-path (strong) | @types/google.visualization/index.d.ts:710 |
-| uPlot | native | ~bars\?: | dts-grep (weak) | uplot/dist/uPlot.d.ts:788 |
+| uPlot | native | uPlot.Series.PathBuilderFactories.bars | dts-path (strong) | uplot/dist/uPlot.d.ts:788 |
 | TradingView Lightweight Charts | native | HistogramSeries, BarSeries | dts-path (strong) | lightweight-charts/dist/typings.d.ts:9, lightweight-charts/dist/typings.d.ts:6 HistogramSeries is a column series; BarSeries is OHLC bars |
 | MUI X Charts | native | BarChart | dts-path (strong) | @mui/x-charts/BarChart/BarChart.d.mts:72 |
 | Mermaid (chart-ish diagrams only) | native | MermaidConfig.xyChart | dts-path (strong) | mermaid/dist/config.type.d.ts:361 xychart-beta bar |

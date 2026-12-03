@@ -57,11 +57,11 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | BarStack.offset | dts-path (strong) | @visx/shape/lib/types/D3ShapeConfig.d.ts:78 |
 | ApexCharts | native | chart.stackType=100% | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2387 |
 | Tremor (npm) | native | BarChart.stack, ~percent | dts-path (strong) | @tremor/react/dist/index.d.ts:101 |
-| Observable Plot | native | ~offset | dts-grep (weak) | @observablehq/plot/src/scales.d.ts stackY offset normalize |
-| Vega-Lite | native | ~normalize | dts-grep (weak) | vega-lite/build/vega-lite-schema.json |
+| Observable Plot | native | BarYOptions.offset=normalize | dts-path (strong) | @observablehq/plot/src/transforms/stack.d.ts:85 stackY offset normalize |
+| Vega-Lite | native | PositionFieldDef.stack=normalize | dts-path (strong) | vega-lite/build/channeldef.d.ts:302 |
 | AG Charts | native | series.normalizedTo | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:88 |
-| amCharts 5 | native | ~valueYTotalPercent | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts |
-| Google Charts | native | ColumnChartOptions.isStacked, ~percent | dts-path (strong) | @types/google.visualization/index.d.ts:731, @types/google.visualization/index.d.ts:731 |
+| amCharts 5 | native | IXYSeriesSettings.valueYShow=valueYTotalPercent | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:261 |
+| Google Charts | native | ColumnChartOptions.isStacked, google.visualization.ColumnChartOptions.isStacked=percent | dts-path (strong) | @types/google.visualization/index.d.ts:731, @types/google.visualization/index.d.ts:731 |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 |
 | TradingView Lightweight Charts | none | — | probe-review (absence) | — Hits are percentage price formatters and the percentage price-scale mode, which shows percent change. No stacking. |
 | MUI X Charts | native | BarChart.series.stackOffset=expand | dts-path (strong) | @mui/x-charts/models/seriesType/bar.d.mts:68 |

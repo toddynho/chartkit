@@ -61,16 +61,16 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | none | — | dts-absence (absence) | — |
 | ApexCharts | native | xaxis.labels.hideOverlappingLabels | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5303 |
 | Tremor (npm) | native | LineChart.tickGap | dts-path (strong) | @tremor/react/dist/index.d.ts:86 tickGap, intervalType and startEndOnly thin the x-axis labels. |
-| Observable Plot | native | ~tickSpacing | dts-grep (weak) | @observablehq/plot/src/scales.d.ts:573 |
+| Observable Plot | native | ScaleOptions.tickSpacing | dts-path (strong) | @observablehq/plot/src/scales.d.ts:573 |
 | Vega-Lite | native | ~labelOverlap | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:1493 |
-| AG Charts | native | ~avoidCollisions | dts-grep (weak) | ag-charts-types/dist/types/src/presets/gauge/linearGaugeOptions.d.ts:76 |
-| amCharts 5 | native | ~minGridDistance | dts-grep (weak) | @amcharts/amcharts5/examples/xy-stacked-step/config.json:85 |
+| AG Charts | native | AgBaseAxisLabelOptions.avoidCollisions | dts-path (strong) | ag-charts-types/dist/types/src/chart/axisOptions.d.ts:259 |
+| amCharts 5 | native | IAxisRendererSettings.autoLabels | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/axes/AxisRenderer.d.ts:48 |
 | Google Charts | native | ~showTextEvery\|slantedText | dts-grep (weak) | @types/google.visualization/index.d.ts:539 |
 | uPlot | partial | Options.axes.space | dts-path (strong) | uplot/dist/uPlot.d.ts:1096 |
 | TradingView Lightweight Charts | partial | ~tickMarkMaxCharacterLength | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:1464 |
-| MUI X Charts | native | ~tickLabelInterval | dts-grep (weak) | @mui/x-charts/ChartsYAxis/useAxisTicksProps.d.ts:24 |
+| MUI X Charts | native | XAxis.tickLabelInterval | dts-path (strong) | @mui/x-charts/models/axis.d.ts:102 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | ~labelAutoHide\|labelAutoRotate | dts-grep (weak) | @antv/g2/lib/component/axis.js:162 Axis style options labelAutoHide and labelAutoRotate, read in lib/component/axis.js (not declared in the types). |
+| AntV G2 | native | — | doc-cited (weak) | — Axis page documents labelAutoHide and labelAutoRotate for overlapping labels; not in the public types |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

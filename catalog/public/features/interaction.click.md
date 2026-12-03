@@ -18,24 +18,24 @@ No spec snippet. This row is not a single option that `validate()` can show.
 |---|---|---|---|---|
 | Chart.js | native | ~onClick | dts-grep (weak) | chart.js/dist/types/index.d.ts:1738 options.onClick + getElementsAtEventForMode |
 | Recharts | native | Bar.onClick, LineChart.onClick | dts-path (strong) | recharts/types/cartesian/Bar.d.ts:321, recharts/types/chart/types.d.ts:12 |
-| Apache ECharts | native | ~on | dts-grep (weak) | echarts/types/src/i18n/langZH.d.ts chart.on('click', handler) |
+| Apache ECharts | native | ECharts.on | dts-path (strong) | echarts/types/dist/echarts.d.ts:366 chart.on('click', handler) |
 | Highcharts | native | plotOptions.series.point.events.click | dts-path (strong) | highcharts/highcharts.d.ts:97484 |
-| Plotly.js | native | ~plotly_click | dts-grep (weak) | @types/plotly.js/index.d.ts |
+| Plotly.js | native | ~plotly_click | dts-grep (weak) | @types/plotly.js/index.d.ts:415 |
 | Nivo | native | Bar.onClick | dts-path (strong) | @nivo/bar/dist/types/types.d.ts:133 |
 | Victory | native | VictoryBar.events | dts-path (strong) | victory-bar/dist/victory-bar.d.cts:12 |
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 DOM events on primitives |
 | ApexCharts | native | chart.events.dataPointSelection, chart.events.click | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2063, apexcharts/types/apexcharts.d.ts:2058 |
 | Tremor (npm) | native | LineChart.onValueChange | dts-path (strong) | @tremor/react/dist/index.d.ts:74 |
 | Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 attach listeners to the SVG |
-| Vega-Lite | native | ~addEventListener\|signal | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:4290 vega View API via vega-embed |
-| AG Charts | native | ~nodeClick\|seriesNodeClick | dts-grep (weak) | ag-charts-types/dist/types/src/presets/gauge/commonOptions.d.ts:18 |
-| amCharts 5 | native | ~events | dts-grep (weak) | @amcharts/amcharts5/map.d.ts:2 sprite.events.on('click') |
-| Google Charts | native | ~select\|addListener | dts-grep (weak) | @types/google.visualization/index.d.ts 'select' event |
+| Vega-Lite | unknown | — | unverified (unknown) | — Not decided: no line in the 6.5.0 types and no docs page shows this (pointer review, 2026-12-03). The click callback is the Vega View API (addEventListener), which is not in the vega-lite package: no match for addEventListener in build/*.d.ts or the schema, and the Vega-Lite docs pages usage/embed.html, docs/parameter.html and ecosystem.html do not show it. Vega-Lite itself only declares click-driven selections (PointSelectionConfig.on). |
+| AG Charts | native | AgBaseChartListeners.seriesNodeClick | dts-path (strong) | ag-charts-types/dist/types/src/chart/eventOptions.d.ts:289 |
+| amCharts 5 | native | ISpriteEvents.click | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Sprite.d.ts:809 sprite.events.on('click') |
+| Google Charts | native | google.visualization.events.addListener | dts-path (strong) | @types/google.visualization/index.d.ts:1470 'select' event |
 | uPlot | native | Options.hooks | dts-path (strong) | uplot/dist/uPlot.d.ts:394 |
 | TradingView Lightweight Charts | native | IChartApi.subscribeClick | dts-path (strong) | lightweight-charts/dist/typings.d.ts:1667 |
 | MUI X Charts | native | LineChart.onMarkClick, BarChart.onItemClick | dts-path (strong) | @mui/x-charts/LineChart/LineChart.d.mts:66, @mui/x-charts/BarChart/BarPlot.d.mts:23 |
-| Mermaid (chart-ish diagrams only) | native | ~click | dts-grep (weak) | mermaid/dist/themes/theme-redux.d.ts Mermaid click directives on flowcharts (not charts) |
-| AntV G2 | native | ~on | dts-grep (weak) | @antv/g2/lib/index.d.ts |
+| Mermaid (chart-ish diagrams only) | partial | setClickEvent | dts-path (strong) | mermaid/dist/diagrams/gantt/ganttDb.d.ts:34 Gantt tasks only, among the chart-like diagrams: a click directive calls a function (setClickEvent) or opens a link (setLink). Pie, xychart, sankey, quadrant, timeline, venn and journey have no click handling. Flowchart, class and agentflow diagrams also have it, but they are not charts. Was recorded as native with a pointer into a theme file. |
+| AntV G2 | native | Runtime.on | dts-path (strong) | @antv/g2/lib/api/runtime.d.ts:49 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

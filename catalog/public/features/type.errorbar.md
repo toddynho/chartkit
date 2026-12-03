@@ -60,12 +60,12 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Vega-Lite | native | mark=errorbar | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19 |
 | AG Charts | native (ent) | series.errorBar | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/barOptions.d.ts:114 |
 | amCharts 5 | manual | Graphics | dts-mechanism (weak) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162 |
-| Google Charts | partial | ~interval | dts-grep (weak) | @types/google.visualization/index.d.ts:46 interval role style:'bars' |
+| Google Charts | partial | google.visualization.Intervals.style=bars | dts-path (strong) | @types/google.visualization/index.d.ts:769 interval role style:'bars' |
 | uPlot | partial | Options.bands | dts-path (strong) | uplot/dist/uPlot.d.ts:377 whisker demo |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | dts-absence (absence) | — |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | manual | ~register | dts-mechanism (weak) | @antv/g2/lib/exports.d.ts:2 |
+| AntV G2 | manual | register | dts-mechanism (weak) | @antv/g2/lib/api/library.d.ts:4 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

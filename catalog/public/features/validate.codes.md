@@ -17,7 +17,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | Chart.js | none | — | probe-review (absence) | — Hits are a comment and a fill decoder. |
 | Recharts | none | — | dts-absence (absence) | — |
 | Apache ECharts | none | — | probe-review (absence) | — Hits are encode options and HTML encoding helpers. Hits not read one by one. |
-| Highcharts | native | ~error.*[0-9]+\|errors | dts-grep (weak) | highcharts/highcharts.src.d.ts:1246 numbered errors on highcharts.com/errors |
+| Highcharts | native | error | dts-path (strong) | highcharts/highcharts.d.ts:116962 numbered errors on highcharts.com/errors |
 | Plotly.js | none | — | dts-absence (absence) | — |
 | Nivo | none | — | probe-review (absence) | — Both hits are country-code sample data in @nivo/generators. |
 | Victory | none | — | probe-review (absence) | — The one hit is hashCode() in the bundled Immutable.js types. |

@@ -49,7 +49,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 |
 | AG Charts | native | AgGaugeOptions | dts-path (strong) | ag-charts-types/dist/types/src/chartBuilderOptions.d.ts:67 radial-gauge / linear-gauge (enterprise) |
-| amCharts 5 | native | ~ClockHand | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Classes.d.ts:52 gauge = RadarChart + ClockHand |
+| amCharts 5 | native | ClockHand | dts-path (strong) | @amcharts/amcharts5/.internal/charts/radar/ClockHand.d.ts:50 gauge = RadarChart + ClockHand |
 | Google Charts | native | Gauge | dts-path (strong) | @types/google.visualization/index.d.ts:1751 |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

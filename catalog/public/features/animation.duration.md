@@ -50,7 +50,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~easing\|duration | dts-grep (weak) | chart.js/dist/types/index.d.ts:6 |
+| Chart.js | native | AnimationSpec.duration | dts-path (strong) | chart.js/dist/types/index.d.ts:1751 |
 | Recharts | native | Line.animationDuration, Line.animationEasing | dts-path (strong) | recharts/types/cartesian/Line.d.ts:75, recharts/types/cartesian/Line.d.ts:80 |
 | Apache ECharts | native | animationDuration, animationEasing | dts-path (strong) | echarts/types/dist/shared.d.ts:7668, echarts/types/dist/shared.d.ts:7672 |
 | Highcharts | native | chart.animation | dts-path (strong) | highcharts/highcharts.d.ts:6275 {duration, easing} |
@@ -62,14 +62,14 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Tremor (npm) | native | LineChart.animationDuration | dts-path (strong) | @tremor/react/dist/index.d.ts:37 |
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | partial | Scale.animationDuration | dts-path (strong) | vega-lite/build/scale.d.ts:287 Duration of time-encoding animation only. No easing option. |
-| AG Charts | native | ~duration | dts-grep (weak) | ag-charts-types/dist/types/src/chart/types.d.ts |
-| amCharts 5 | native | ~duration\|easing | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Serializer.d.ts |
+| AG Charts | native | AgAnimationOptions.duration | dts-path (strong) | ag-charts-types/dist/types/src/chart/animationOptions.d.ts:6 |
+| amCharts 5 | native | AnimationOptions.duration | dts-path (strong) | @amcharts/amcharts5/.internal/core/util/Entity.d.ts:231 |
 | Google Charts | native | ~easing\|duration | dts-grep (weak) | @types/google.visualization/index.d.ts:520 |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | probe-review (absence) | — Hits are updateVisibilityDuration for up/down markers. |
 | MUI X Charts | none | — | probe-review (absence) | — Hits are the React media event onDurationChange in SVG prop types; only skipAnimation exists. |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — Hits are flowchart stepDuration, gantt task durations and a profiler. |
-| AntV G2 | native | ~duration\|easing | dts-grep (weak) | @antv/g2/lib/animation/types.d.ts:2 |
+| AntV G2 | native | FadeInAnimation.duration | dts-path (strong) | @antv/g2/lib/spec/animate.d.ts:18 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

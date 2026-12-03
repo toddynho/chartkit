@@ -56,7 +56,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Chart.js | none | — | dts-absence (absence) | — |
 | Recharts | none | — | dts-absence (absence) | — |
 | Apache ECharts | manual | series.type=custom | dts-mechanism (weak) | echarts/types/src/chart/custom/CustomSeries.d.ts:208 dataView |
-| Highcharts | plugin | ~downloadCSV\|getCSV | dts-grep (weak) | highcharts/highcharts.src.d.ts export-data module |
+| Highcharts | plugin | _Highcharts.Exporting.downloadCSV | dts-path (strong) | highcharts/modules/export-data.d.ts:16 export-data module |
 | Plotly.js | none | — | dts-absence (absence) | — |
 | Nivo | none | — | dts-absence (absence) | — |
 | Victory | none | — | dts-absence (absence) | — |
@@ -66,7 +66,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | none | — | probe-review (absence) | — Hits are input data formats (csv, tsv, dsv). |
 | AG Charts | none | — | dts-absence (absence) | — |
-| amCharts 5 | plugin | ~xlsx\|csv | dts-grep (weak) | @amcharts/amcharts5/index.d.ts:67 exporting plugin CSV/XLSX/JSON |
+| amCharts 5 | plugin | ExportingFormats=csv | dts-path (strong) | @amcharts/amcharts5/.internal/plugins/exporting/Exporting.d.ts:18 exporting plugin CSV/XLSX/JSON |
 | Google Charts | partial | dataTableToCsv | dts-path (strong) | @types/google.visualization/index.d.ts:35 Returns a CSV string from a DataTable; no download UI. |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

@@ -17,16 +17,16 @@ No spec snippet. This row is not a single option that `validate()` can show.
 |---|---|---|---|---|
 | Chart.js | none | — | dts-absence (absence) | — |
 | Recharts | none | — | dts-absence (absence) | — |
-| Apache ECharts | native | ~jitter | dts-grep (weak) | echarts/types/src/export/features.d.ts:5 axis jitter (ECharts 6) |
+| Apache ECharts | native | XAXisOption.jitter | dts-path (strong) | echarts/types/dist/echarts.d.ts:2655 axis jitter (ECharts 6) |
 | Highcharts | native | plotOptions.scatter.jitter | dts-path (strong) | highcharts/options/scatter.d.ts:2838 |
 | Plotly.js | partial | trace.boxpoints | dts-path (strong) | plot-schema.json#traces.{box}.attributes.boxpoints box with all points + jitter |
 | Nivo | native | SwarmPlot | dts-path (strong) | @nivo/swarmplot/dist/types/SwarmPlot.d.ts:4 |
 | Victory | none | — | dts-absence (absence) | — |
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
-| ApexCharts | native | ~beeswarm | dts-grep (weak) | apexcharts/types/apexcharts.d.ts unit chart (apexcharts/unit) beeswarm layout |
+| ApexCharts | native | ApexPlotOptions.unit.scatter | dts-path (strong) | apexcharts/types/apexcharts.d.ts:4205 unit chart (apexcharts/unit) beeswarm layout |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | dodgeY, dodgeX | dts-path (strong) | @observablehq/plot/src/transforms/dodge.d.ts:74, @observablehq/plot/src/transforms/dodge.d.ts:62 |
-| Vega-Lite | partial | ~xOffset | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:5180 random offset recipe |
+| Vega-Lite | partial | Encoding.xOffset | dts-path (strong) | vega-lite/build/encoding.d.ts:23 random offset recipe |
 | AG Charts | none | — | dts-absence (absence) | — |
 | amCharts 5 | none | — | dts-absence (absence) | — |
 | Google Charts | none | — | dts-absence (absence) | — |

@@ -28,14 +28,14 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | Tremor (npm) | native | LineChart.customTooltip | dts-path (strong) | @tremor/react/dist/index.d.ts:80 |
 | Observable Plot | native | ~render | dts-grep (weak) | @observablehq/plot/src/mark.d.ts:139 custom render |
 | Vega-Lite | plugin | — | npm (weak) | — Custom HTML through a vega-tooltip handler (formatTooltip), which vega-embed installs. The spec itself only chooses tooltip content (encoding or data). |
-| AG Charts | native | ~renderer | dts-grep (weak) | ag-charts-types/dist/types/src/presets/sparkline/sparklineOptions.d.ts:1 |
-| amCharts 5 | native | ~html\|labelHTML | dts-grep (weak) | @amcharts/amcharts5/element.d.ts:4 |
+| AG Charts | native | AgSeriesTooltip.renderer | dts-path (strong) | ag-charts-types/dist/types/src/chart/tooltipOptions.d.ts:116 |
+| amCharts 5 | native | ITooltipSettings.labelHTML | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Tooltip.d.ts:25 |
 | Google Charts | native | ~isHtml | dts-grep (weak) | @types/google.visualization/index.d.ts:562 |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 hooks |
-| TradingView Lightweight Charts | manual | ~ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1629 |
-| MUI X Charts | native | ChartsTooltip, ~slots | dts-path (strong) | @mui/x-charts/ChartsTooltip/ChartsTooltip.d.mts:21, @mui/x-charts/index.d.ts:29 |
+| TradingView Lightweight Charts | manual | ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1862 |
+| MUI X Charts | native | ChartsTooltip, LineChart.slots.tooltip | dts-path (strong) | @mui/x-charts/ChartsTooltip/ChartsTooltip.d.mts:21, @mui/x-charts/ChartsTooltip/ChartTooltip.types.d.ts:10 |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — No chart tooltip. Hits are text content fields. |
-| AntV G2 | native | ~render\|css | dts-grep (weak) | @antv/g2/lib/exports.d.ts:1 |
+| AntV G2 | native | TooltipInteraction.render | dts-path (strong) | @antv/g2/lib/spec/interaction.d.ts:149 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

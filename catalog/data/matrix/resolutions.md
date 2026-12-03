@@ -531,3 +531,123 @@
 | validate.codes | g2 | unknown (none, conflict) | none | probe-review | probe /code/, 68 hits, sample | Hits are encode specs. Hits not read one by one. | resolved |
 | validate.unknown.keys | g2 | unknown (none, conflict) | none | probe-review | probe /unknown/, 4 hits, all | Hits are the unknown value option of scales and data transforms. | resolved |
 | validate.agentdocs | g2 | none (dts-absence) | native | doc-cited | https://g2.antv.antgroup.com/llms.txt | g2.antv.antgroup.com publishes llms.txt, in Chinese (fetched 2026-11-28). | status changed |
+
+# Pass 2, 2026-12-03: name-matched source pointers
+
+Every name-matched (`dts-grep`) pointer in the 20 other libraries was graded and then read against the installed release: 1328 pointers in 1327 cells. The per-pointer log, with the old and new pointer for each, is `pointer-review-2026-12-03.tsv`.
+
+| | Count |
+|---|---|
+| Pointers checked | 1328 |
+| Failed the structure check before the pass (file-only 336, internal file 161, re-export 74, mention 56, comment 42, import line 40, not a type file 34, private 4) | 747 |
+| Declared the name before the pass (not yet read for meaning) | 581 |
+| Kept: the cited line shows the feature | 220 |
+| Replaced by a path resolved with the TypeScript checker (now `dts-path`) | 980 |
+| Replaced by another declaring line (still `dts-grep`) | 33 |
+| Replaced by a page on the library's own docs site (now `doc-cited`) | 61 |
+| Dropped to no-source | 0 |
+| No line or page shows it: pointer removed | 34 |
+| Cells set to unknown as a result | 32 |
+| Cells whose verification rose from `dts-grep` (weak) to `dts-path` (strong) | 860 |
+| `dts-grep` cells, before → after | 1161 → 208 |
+| File-only name-matched pointers, before → after | 336 → 0 |
+| Unknown rival cells, before → after | 14 → 46 |
+
+By library:
+
+| Library | Pointers | Kept | Type path | Line | Docs page | Unknown |
+|---|---|---|---|---|---|---|
+| Chart.js | 66 | 20 | 45 | 0 | 1 | 0 |
+| Recharts | 16 | 0 | 13 | 0 | 0 | 3 |
+| Apache ECharts | 36 | 2 | 33 | 0 | 1 | 0 |
+| Highcharts | 46 | 1 | 43 | 0 | 1 | 1 |
+| Plotly.js | 21 | 8 | 10 | 2 | 1 | 0 |
+| Nivo | 50 | 0 | 47 | 2 | 0 | 1 |
+| Victory | 17 | 1 | 14 | 1 | 1 | 0 |
+| visx | 36 | 3 | 33 | 0 | 0 | 0 |
+| ApexCharts | 18 | 8 | 9 | 0 | 0 | 1 |
+| Tremor (npm) | 9 | 3 | 1 | 0 | 5 | 0 |
+| Observable Plot | 147 | 45 | 99 | 0 | 0 | 3 |
+| Vega-Lite | 121 | 5 | 95 | 17 | 0 | 4 |
+| AG Charts | 118 | 10 | 92 | 2 | 5 | 9 |
+| amCharts 5 | 141 | 0 | 139 | 0 | 0 | 2 |
+| Google Charts | 83 | 29 | 48 | 0 | 5 | 1 |
+| uPlot | 33 | 7 | 25 | 0 | 1 | 0 |
+| TradingView Lightweight Charts | 80 | 22 | 54 | 0 | 3 | 1 |
+| MUI X Charts | 80 | 0 | 72 | 0 | 4 | 4 |
+| Mermaid (chart-ish diagrams only) | 34 | 13 | 17 | 0 | 2 | 2 |
+| AntV G2 | 176 | 43 | 91 | 9 | 31 | 2 |
+
+## Status changes in pass 2
+
+Made by hand, each from a declaration or a docs page read on 2026-12-03:
+
+| Feature | Library | Was | Now | Source | Note |
+|---|---|---|---|---|---|
+| interaction.click | mermaid | native | partial | mermaid/dist/diagrams/gantt/ganttDb.d.ts:34 | Gantt tasks only, among the chart-like diagrams: a click directive calls a function (setClickEvent) or opens a link (setLink). Pie, xychart, sankey, quadrant, timeline, venn and journey have no click handling. Flowchart, class and agentflow diagrams also have it, but they are not charts. Was recorded as native with a pointer into a theme file. |
+| type.pie.semi | agcharts | native | partial | ag-charts-types/dist/types/src/series/polar/pieOptions.d.ts:75 | Rotation only: pie and donut series declare no start, end or sweep angle (those exist only on the angle axes), so a pie can be rotated but not limited to a partial arc. Scored like Google Charts and Plotly. Was native on sectorSpacing, which does not show it. |
+| data.timezone | lightweight | native | none | https://tradingview.github.io/lightweight-charts/docs/time-zones | The library's own Time zones page says it does not natively support time zones; timestamps have to be shifted before they are passed in (fetched 2026-12-03). Was native on a name match. |
+| axis.ticks.wrap | muix | native | partial | https://mui.com/x/react-charts/axis/ | The axis docs show only line breaks inserted by the axis valueFormatter; no wrap or truncate option is declared. Scored like Chart.js. Was native on tickLabelStyle (reviewer's read of the page, 2026-12-03). |
+| theme.background | muix | native | manual | https://mui.com/x/react-charts/styling/ | Styling docs, "Drawing area background": add your own SVG rect before the plots, which is only possible when composing a chart with ChartsContainer (fetched 2026-12-03). Was native on a name match. |
+
+## Cells set to unknown in pass 2 (32)
+
+The cell's only source was a name match, and neither the types of the recorded release nor the library's docs show the feature. The earlier status is kept in `assessed`.
+
+| Feature | Library | Was | What was checked |
+|---|---|---|---|
+| type.network | agcharts | native | Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). There is no network series type in 14.3.0; networkOptions.d.ts only declares AgNetworkSeriesTreeLayout, a tree layout mixed into the organization series. Searched network, force, graph, nodes, links in ag-charts-types and read the AgStandaloneSeriesOptions union (organization, pyramid, treemap, sunburst, sankey, chord). No docs page was found for a network series. |
+| type.regression | agcharts | native | Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No trend or regression line option exists in the public types; the only hits are the user-drawn 'line' annotation and fibonacci-retracement-trend-based. Searched trend, regression, bestFit, trendline in ag-charts-types; no docs page for it was found. |
+| type.finance.indicators | agcharts | native | Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No technical indicator option (SMA, EMA, MACD, RSI, Bollinger, moving average, indicator) is declared in ag-charts-types, and the financial-charts-configuration docs page does not mention any; the financial toolbar offers chart type selection and drawing annotations only. |
+| mark.glow | recharts | partial | Not decided: no line in the 3.11.2 types and no docs page shows this (pointer review, 2026-12-03). No filter/shadow/glow declaration in recharts/types (searched filter, shadow, glow, feGauss outside state/); Line.filter resolves only to the generic SVG attribute in @types/react. recharts.github.io api index and guide pages (customize, patterns, theming list) have no filter or drop-shadow text. |
+| mark.zindex | agcharts | partial | Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No zIndex or draw-order option in the public types (searched zIndex, z-index, order, front, layer, bringToFront in ag-charts-types). The only related member is AgMultiSeriesHighlightOptions.bringToFront (series/seriesOptions.d.ts:14), which only raises a series while highlighted. Docs not searched beyond the legend and accessibility pages. |
+| axis.title.position | agcharts | native | Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). Nothing in the types positions or aligns the title along the axis: AgAxisCaptionOptions has spacing (gap from the axis), AgCartesianAxisCaptionOptions.orientation rotates it, and AgCartesianAxisCrossAt.titlePlacement only chooses crossing point vs edge. Read chart/axisOptions.d.ts and chart/cartesianOptions.d.ts in full; no title align/position/anchor member. |
+| axis.crosshair.label | g2 | native | Not decided: no line in the 5.4.8 types and no docs page shows this (pointer review, 2026-12-03). Searched crosshairs, crosshairsX, label in spec/interaction.d.ts (TooltipInteraction) and the docs tooltip page: crosshair lines are documented but no axis value label following the cursor. |
+| axis.offset | nivo | native | Not decided: no line in the 0.99.0 types and no docs page shows this (pointer review, 2026-12-03). Searched offset\|tickPadding\|position in @nivo/axes types (AxisProps, Axis component), @nivo/line props and the nivo.rocks axes guide: only legendOffset (title offset) and tickPadding (tick label gap) exist; axis position is fixed by axisTop/Right/Bottom/Left and nothing offsets the axis or makes it cross at zero |
+| axis.offset | amcharts | partial | Not decided: no line in the 5.24.1 types and no docs page shows this (pointer review, 2026-12-03). No axis-crossing or axis-offset option found: grepped offset, cross, zero, crossAt, axisAtZero in charts/xy/axes/*.d.ts (only tooltipIntervalOffset, syncZeros, treatZeroAs; renderers have opposite and inside) and read the docs page charts/xy-chart/axes (Axis position section covers opposite only). |
+| axis.offset | g2 | native | Not decided: no line in the 5.4.8 types and no docs page shows this (pointer review, 2026-12-03). Searched offset, position, cross, zero in spec/component.d.ts (AxisComponent) and the docs axis page: only title/label offsets and side position, nothing for crossing at zero or offsetting the axis. |
+| tooltip.position | googlecharts | native | Not decided: no line in the 0.0.75 types and no docs page shows this (pointer review, 2026-12-03). No tooltip placement or follow-cursor option exists. Searched index.d.ts for position, follow, anchor (only legend, axis-title and text positions) and ChartTooltip members (isHtml, showColorCode, textStyle, trigger, ignoreBounds); read the linechart and customizing_tooltip_content doc pages, which say tooltips are always attached to the mark; the cited line was ChartCrosshair.trigger |
+| tooltip.touch | recharts | native | Not decided: no line in the 3.11.2 types and no docs page shows this (pointer review, 2026-12-03). Searched touch in recharts/types (outside state/): only user event handlers (onTouchStart/Move/End), TouchPointer types and a throttledEvents default comment listing touchmove; Tooltip.trigger is 'hover' |
+| tooltip.touch | muix | native | Not decided: no line in the 9.18.1 types and no docs page shows this (pointer review, 2026-12-03). Searched touch\|pointer\|tap in @mui/x-charts and -pro .d.ts and the tooltip docs page: only the non-exported MousePosition.pointerType ('mouse' |
+| label.collision | plot | native | Not decided: no line in the 0.6.19 types and no docs page shows this (pointer review, 2026-12-03). no label collision option in 0.6.19: dodgeX/dodgeY position dots by radius and textOverflow clips one label; searched dodge, occlusion, overlap, textOverflow in src/**/*.d.ts; docs site not readable (bot checkpoint) |
+| interaction.click | vegalite | native | Not decided: no line in the 6.5.0 types and no docs page shows this (pointer review, 2026-12-03). The click callback is the Vega View API (addEventListener), which is not in the vega-lite package: no match for addEventListener in build/*.d.ts or the schema, and the Vega-Lite docs pages usage/embed.html, docs/parameter.html and ecosystem.html do not show it. Vega-Lite itself only declares click-driven selections (PointSelectionConfig.on). |
+| interaction.drilldown | agcharts | native | Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No drilldown option or event is declared for treemap or sunburst (searched drill, navigat, zoomToNode, expand, collapse in ag-charts-types; only the navigator, keyboard navigation and the organization series expander match), and the treemap-series docs page describes only click listeners and highlighting. |
+| interaction.events.range | vegalite | native | Not decided: no line in the 6.5.0 types and no docs page shows this (pointer review, 2026-12-03). The range-change callback is the Vega View API (addSignalListener), which is not in the vega-lite package: no match for addSignalListener in build/*.d.ts or the schema, and the Vega-Lite docs pages usage/embed.html, docs/parameter.html and ecosystem.html do not show it. |
+| interaction.legend.hover | muix | native | Not decided: no line in the 9.18.1 types and no docs page shows this (pointer review, 2026-12-03). Searched highlight\|hover\|onMouseEnter in @mui/x-charts/ChartsLegend/*.d.ts and the legend and highlighting docs pages: the legend declares onItemClick and toggleVisibilityOnClick only; nothing links legend hover to series highlight |
+| animation.reducedmotion | highcharts | native | Not decided: no line in the 13.1.1 types and no docs page shows this (pointer review, 2026-12-03). Nothing in the 13.1.1 package reads prefers-reduced-motion: no match for reduced-motion, prefers- or matchMedia in highcharts.d.ts, modules/*.d.ts, highcharts.src.js, es-modules or css, and the accessibility docs pages do not mention it. |
+| theme.presets | vegalite | native | Not decided: no line in the 6.5.0 types and no docs page shows this (pointer review, 2026-12-03). Named themes come from the separate vega-themes package, not Vega-Lite. The word theme does not occur in build/*.d.ts, build/spec/*.d.ts or the schema; docs/config.html and ecosystem.html do not mention vega-themes. |
+| theme.presets | lightweight | native | Not decided: no line in the 5.3.0 types and no docs page shows this (pointer review, 2026-12-03). No named theme presets exist: a case-insensitive search of typings.d.ts for theme, preset and dark has no hits, and the docs landing page mentions none; only layout.background / textColor colours can be set by hand. |
+| a11y.alt | agcharts | native | Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No accessible-name or alt-text option for the chart in the public types (searched accessib, aria, alt, description, screen reader; only ImageSegment.alt for inline label images and ToolbarButton ariaLabel), and the accessibility docs page names no such option. |
+| a11y.description.long | vegalite | native | Not decided: no line in the 6.5.0 types and no docs page shows this (pointer review, 2026-12-03). Nothing in Vega-Lite links a long description through aria-describedby; the description properties in the schema only set aria-label. No match for describedby in build/*.d.ts, build/spec/*.d.ts or the schema, nor in docs/config.html and docs/mark.html. |
+| a11y.contrast | muix | native | Not decided: no line in the 9.18.1 types and no docs page shows this (pointer review, 2026-12-03). Searched contrast\|blind\|accessib in @mui/x-charts/colorPalettes/*.d.ts and the styling and accessibility docs pages: palettes such as mangoFusionPalette are exported but none is declared or documented as high-contrast or colour-blind safe |
+| a11y.role | apexcharts | native | Not decided: no line in the 8.9.2 types and no docs page shows this (pointer review, 2026-12-03). Searched role, aria in apexcharts/types/apexcharts.d.ts: only ApexChart.accessibility (enabled, description, announcements, keyboard) and aria-live/aria-label locale strings; apexcharts.com/docs/accessibility documents tabindex, ARIA description and live-region announcements but no role attribute. ApexChart.accessibility is the closest declaration if the maintainer accepts it. |
+| a11y.role | plot | native | Not decided: no line in the 0.6.19 types and no docs page shows this (pointer review, 2026-12-03). searched role and aria in src/**/*.d.ts (only ariaLabel, ariaDescription, ariaHidden options) and the word role in dist/plot.umd.js (0 matches); nothing declares or sets an ARIA role; docs site not readable (bot checkpoint) |
+| a11y.role | agcharts | native | Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No ARIA role declaration in the public types (searched role, aria in ag-charts-types), and the accessibility docs page names no roles or ARIA attributes beyond keyboard.tabIndex on the chart canvas. |
+| a11y.role | muix | native | Not decided: no line in the 9.18.1 types and no docs page shows this (pointer review, 2026-12-03). Searched \brole\b and aria across all @mui/x-charts and -pro .d.ts (excluding useAxisTicksProps and locales) and the accessibility docs page: the only role member is on pro toolbar base slot props; no chart-level role option or documented role, only title/desc props |
+| render.pixelratio | plot | partial | Not decided: no line in the 0.6.19 types and no docs page shows this (pointer review, 2026-12-03). no pixel-ratio option or type exists: searched devicePixelRatio, pixelRatio, svg in src/**/*.d.ts (only RasterOptions.pixelSize, unrelated); the bundle reads window.devicePixelRatio once, internally, for a half-pixel crisp-edge offset; output is SVG (see render.svg); docs site not readable (bot checkpoint) |
+| render.pixelratio | mermaid | partial | Not decided: no line in the 12.4.0 types and no docs page shows this (pointer review, 2026-12-03). No devicePixelRatio or resolution option in config.type.d.ts, mermaid.d.ts or mermaidAPI.d.ts (searched pixelRatio, devicePixel, dpr, resolution, scale; documentation not checked); output is SVG only (RenderResult.svg), which does not itself show DPR handling. |
+| format.rtl | recharts | native | Not decided: no line in the 3.11.2 types and no docs page shows this (pointer review, 2026-12-03). Searched rtl, direction in recharts/types: only Text.d.ts comments saying textAnchor/verticalAnchor do not affect RTL, and Tooltip.reverseDirection (overflow flipping). recharts.github.io api and guide pages have no rtl or right-to-left text. XAxis.reversed mirrors an axis but is not declared as RTL support. |
+| extend.plugins | amcharts | native | Not decided: no line in the 5.24.1 types and no docs page shows this (pointer review, 2026-12-03). amCharts ships plugin modules (exporting, sliceGrouper, colorPicker, json) but no plugin registration or lifecycle-hook API. Grepped plugin and register in .internal/**/*.d.ts: only class doc comments, stock registerClass (serialization class map), map registerProjection and the Root registry; docs concepts/plugins answers 404. |
+
+## Status questions raised and not acted on (16)
+
+The reviewers were told not to change a status. Where one thought a status was wrong and the pointer still showed something, the question is recorded here and the status is unchanged. Each needs a person to decide.
+
+| Feature | Library | Status | Question |
+|---|---|---|---|
+| a11y.auto.description | agcharts | native | Page says the chart generates announcements for screen readers for the focused item, but describes no generated summary of the data, so native may be generous. |
+| format.locale | agcharts | native | AgLocaleOptions only carries UI text (localeText, getLocaleText), not number or date separators or month names, so native looks generous. |
+| data.csv | amcharts | plugin | CSVParser is exported from the core index.d.ts (am5.CSVParser), not from a plugin module. |
+| layout.breakpoints | chartjs | native | The cell's own note says only an onResize callback exists; there are no declarative breakpoint rules, which reads as partial or manual rather than native. |
+| type.arc-diagram | g2 | manual | The registry declares a built-in 'data.arc' layout transform (index.d.ts), which is the arc diagram layout, so this may be more than manual. |
+| type.venn | g2 | manual | The registry declares a built-in 'data.venn' transform (index.d.ts) and DataTransformTypes includes 'venn', so venn layout is built in rather than only reachable through register(). |
+| theme.dark | lightweight | native | There is no dark theme or auto light/dark option; a dark look is made by setting layout.background and textColor by hand. |
+| axis.bands | muix | native | Only reference lines are declared (no band or area component); the cell note itself says bands need custom composition, so native looks overstated. |
+| label.pie | muix | native | arcLabel draws labels inside the arcs only (the cell note says so); no outside labels or leader lines are declared, so native looks overstated. |
+| interaction.legend.hover | nivo | native | Legends only declare an onMouseEnter callback and hover effects on the legend item itself; highlighting the series has to be wired by the developer, so native looks overstated. |
+| tooltip.custom | plot | native | the tip mark renders SVG text only; arbitrary markup needs a custom render function, which is the escape hatch (manual) |
+| layout.legend.space | plot | native | the axisX/axisY doc comments say default axis margins are not affected by tick labels, and the legend is a separate element, so nothing auto-fits |
+| mark.gradient | recharts | partial | The note says there is no preset, but 3.11 exports built-in `gradients` (fadeDown etc.) used through linearGradient(), which may make this native. |
+| mark.pattern | recharts | partial | The note says there is no preset, but 3.11 exports built-in `patterns` (diagonal, dots etc.) used through pattern(), which may make this native. |
+| theme.tokens | recharts | partial | 3.11 ships RechartsTheme (typography, palette, label, axis tokens) with RechartsThemeProvider and light/dark/auto themes, so this looks native rather than partial. |
+| legend.scroll | vegalite | native | Vega-Lite legends do not paginate or scroll; symbolLimit truncates the entries and columns only wraps them. |

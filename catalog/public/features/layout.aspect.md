@@ -45,7 +45,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~aspectRatio | dts-grep (weak) | chart.js/dist/types/index.d.ts:541 |
+| Chart.js | native | ChartOptions.aspectRatio | dts-path (strong) | chart.js/dist/types/index.d.ts:1701 |
 | Recharts | native | ResponsiveContainer.aspect | dts-path (strong) | recharts/types/component/ResponsiveContainer.d.ts:11 |
 | Apache ECharts | none | — | probe-review (absence) | — Hits are minAspectRatio and maxAspectRatio in media queries, which are scored as breakpoints; no aspect-ratio sizing. |
 | Highcharts | partial | chart.height | dts-path (strong) | highcharts/highcharts.d.ts:6350 '56%' percentage height |
@@ -55,7 +55,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
 | ApexCharts | partial | trellis.aspectRatio | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1829 Trellis panels only. A single chart has width and height, no ratio. |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~aspectRatio | dts-grep (weak) | @observablehq/plot/src/plot.d.ts:39 |
+| Observable Plot | native | PlotOptions.aspectRatio | dts-path (strong) | @observablehq/plot/src/plot.d.ts:39 |
 | Vega-Lite | none | — | dts-absence (absence) | — |
 | AG Charts | none | — | probe-review (absence) | — Hits are zoom keepAspectRatio and map and label geometry internals; no chart aspect-ratio option. |
 | amCharts 5 | none | — | dts-absence (absence) | — |

@@ -55,7 +55,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | ApexCharts | native | chart.type=donut | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1984 |
 | Tremor (npm) | native | DonutChart | dts-path (strong) | @tremor/react/dist/index.d.ts:124 |
 | Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 |
-| Vega-Lite | native | ~innerRadius | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:511 |
+| Vega-Lite | native | MarkConfig.innerRadius | dts-path (strong) | vega-lite/build/mark.d.ts:235 |
 | AG Charts | native | series.type=donut | dts-path (strong) | ag-charts-types/dist/types/src/series/polar/donutOptions.d.ts:127 |
 | amCharts 5 | native | PieChart.innerRadius | dts-path (strong) | @amcharts/amcharts5/.internal/charts/pie/PieChart.d.ts:104 |
 | Google Charts | native | PieChartOptions.pieHole | dts-path (strong) | @types/google.visualization/index.d.ts:1061 |
@@ -63,7 +63,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | native | PieChart.series.innerRadius | dts-path (strong) | @mui/x-charts/models/seriesType/pie.d.mts:38 |
 | Mermaid (chart-ish diagrams only) | native | MermaidConfig.pie.donutHole | dts-path (strong) | mermaid/dist/config.type.d.ts:1348 Pie donutHole ratio, 0 to 0.9. |
-| AntV G2 | native | ~innerRadius | dts-grep (weak) | @antv/g2/lib/coordinate/theta.d.ts:8 |
+| AntV G2 | native | ThetaCoordinate.innerRadius | dts-path (strong) | @antv/g2/lib/spec/coordinate.d.ts:33 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

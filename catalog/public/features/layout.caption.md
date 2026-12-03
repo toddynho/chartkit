@@ -24,7 +24,7 @@ No spec snippet. ChartKit does not support this feature.
 | visx | none | — | dts-absence (absence) | — |
 | ApexCharts | none | — | dts-absence (absence) | — |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~caption | dts-grep (weak) | @observablehq/plot/src/plot.d.ts:157 |
+| Observable Plot | native | PlotOptions.caption | dts-path (strong) | @observablehq/plot/src/plot.d.ts:157 |
 | Vega-Lite | none | — | dts-absence (absence) | — |
 | AG Charts | native | AgChartOptions.footnote | dts-path (strong) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:256 |
 | amCharts 5 | manual | Graphics | dts-mechanism (weak) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162 |

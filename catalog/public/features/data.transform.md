@@ -72,7 +72,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Chart.js | partial | ChartConfiguration.options.parsing | dts-path (strong) | chart.js/dist/types/index.d.ts:54 |
 | Recharts | none | — | probe-review (absence) | — Hits are CSS and SVG transform helpers. |
 | Apache ECharts | native | dataset.transform | dts-path (strong) | echarts/types/dist/shared.d.ts:5304 filter, sort, + registerTransform (ecStat) |
-| Highcharts | partial | ~dataGrouping | dts-grep (weak) | highcharts/highcharts.src.d.ts:394 Stock dataGrouping only |
+| Highcharts | partial | Highcharts.PlotLineOptions.dataGrouping | dts-path (strong) | highcharts/options/line.d.ts:788 Stock dataGrouping only |
 | Plotly.js | partial | trace.histfunc | dts-path (strong) | plot-schema.json#traces.histogram.attributes.histfunc Only histogram binning and aggregation (histfunc, histnorm). The transforms attribute is no longer in the 4.3.1 schema. |
 | Nivo | none | — | probe-review (absence) | — Hits are CSS and SVG transform strings. Hits not read one by one. |
 | Victory | none | — | probe-review (absence) | — Hits are SVG transform props. |
@@ -82,13 +82,13 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | native | binX, groupX | dts-path (strong) | @observablehq/plot/src/transforms/bin.d.ts:201, @observablehq/plot/src/transforms/group.d.ts:122 rich transform library |
 | Vega-Lite | native | TopLevelSpec.transform | dts-path (strong) | vega-lite/build/spec/base.d.ts:34 |
 | AG Charts | none | — | probe-review (absence) | — Hits are internal data-processing types; no transform option in ag-charts-types. |
-| amCharts 5 | native | ~DataProcessor | dts-grep (weak) | @amcharts/amcharts5/index.d.ts:68 data processor for dates/numbers only |
-| Google Charts | native | ~data.group\|DataView | dts-grep (weak) | @types/google.visualization/index.d.ts:35 google.visualization.data.group / DataView |
+| amCharts 5 | native | DataProcessor | dts-path (strong) | @amcharts/amcharts5/.internal/core/util/DataProcessor.d.ts:45 data processor for dates/numbers only |
+| Google Charts | native | google.visualization.data.group | dts-path (strong) | @types/google.visualization/index.d.ts:121 google.visualization.data.group / DataView |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | probe-review (absence) | — Hits are SVG transform attributes and label transform helpers. Hits not read one by one. |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | mermaid/dist/mermaidAPI.d.ts:82 No data transforms. Hits are layout and label transform helpers. |
-| AntV G2 | native | ~transform | dts-grep (weak) | @antv/g2/lib/index.d.ts:27 sortX, groupX, binX, stackY, normalizeY... |
+| AntV G2 | native | BaseMark.transform | dts-path (strong) | @antv/g2/lib/spec/mark.d.ts:46 sortX, groupX, binX, stackY, normalizeY... |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

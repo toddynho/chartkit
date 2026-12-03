@@ -65,19 +65,19 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Apache ECharts | native | visualMap | dts-path (strong) | echarts/types/dist/shared.d.ts:12590 piecewise splitNumber/pieces |
 | Highcharts | native | colorAxis.dataClasses | dts-path (strong) | highcharts/highcharts.d.ts:8389 |
 | Plotly.js | none | — | dts-absence (absence) | — |
-| Nivo | native | ~quantize | dts-grep (weak) | @nivo/heatmap/dist/types/hooks.d.ts:30 |
+| Nivo | native | QuantizeColorScaleSchemeConfig.type=quantize | dts-path (strong) | @nivo/colors/dist/types/scales/quantizeColorScale.d.ts:3 |
 | Victory | none | — | dts-absence (absence) | — |
-| visx | native | ~scaleQuantize\|scaleThreshold\|scaleQuantile | dts-grep (weak) | @visx/scale/lib/index.d.ts:10 |
+| visx | native | createQuantizeScale | dts-path (strong) | @visx/scale/lib/scales/quantize.d.ts:4 |
 | ApexCharts | native | plotOptions.heatmap.colorScale.ranges | dts-path (strong) | apexcharts/types/apexcharts.d.ts:3722 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~quantize\|quantile\|threshold | dts-grep (weak) | @observablehq/plot/src/scales.d.ts |
-| Vega-Lite | native | ~quantize\|quantile\|threshold | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:20316 |
+| Observable Plot | native | ScaleOptions.type=quantize | dts-path (strong) | @observablehq/plot/src/scales.d.ts:370 |
+| Vega-Lite | native | Scale.type=quantize | dts-path (strong) | vega-lite/build/scale.d.ts:334 |
 | AG Charts | none | — | dts-absence (absence) | — |
-| amCharts 5 | partial | ~heatRules | dts-grep (weak) | @amcharts/amcharts5/examples/xy-bubble/config.json:551 |
+| amCharts 5 | partial | ISeriesSettings.heatRules | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Series.d.ts:288 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | native | ~piecewise | dts-grep (weak) | @mui/x-charts/ChartsLegend/piecewiseColorLegendClasses.d.ts:1 piecewise color map thresholds |
+| MUI X Charts | native | PiecewiseColorConfig.thresholds | dts-path (strong) | @mui/x-charts/models/colorMapping.d.ts:27 piecewise color map thresholds |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
 | AntV G2 | native | ~quantize\|quantile\|threshold | dts-grep (weak) | @antv/g2/lib/index.d.ts:100 |
 

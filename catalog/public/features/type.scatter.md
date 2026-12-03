@@ -57,7 +57,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | native | dot | dts-path (strong) | @observablehq/plot/src/marks/dot.d.ts:112 |
 | Vega-Lite | native | mark=point | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19 |
 | AG Charts | native | series.type=scatter | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/scatterOptions.d.ts:79 |
-| amCharts 5 | native | LineSeries, ~strokeOpacity | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/LineSeries.d.ts:70, @amcharts/amcharts5/.internal/charts/xy/series/ColumnSeries.d.ts:55 documented: line series with bullets and hidden stroke |
+| amCharts 5 | native | LineSeries, IGraphicsSettings.strokeOpacity | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/LineSeries.d.ts:70, @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:66 documented: line series with bullets and hidden stroke |
 | Google Charts | native | ScatterChart | dts-path (strong) | @types/google.visualization/index.d.ts:666 |
 | uPlot | partial | Options.mode | dts-path (strong) | uplot/dist/uPlot.d.ts:340 mode:2 / points path demo |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

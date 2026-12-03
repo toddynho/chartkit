@@ -29,13 +29,13 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | none | — | probe-review (absence) | — Hits are labelLineHeight on axes and headers. |
 | AG Charts | native | series.calloutLabel, series.calloutLine | dts-path (strong) | ag-charts-types/dist/types/src/series/polar/donutOptions.d.ts:73, ag-charts-types/dist/types/src/series/polar/donutOptions.d.ts:77 |
-| amCharts 5 | native | ~Tick\|alignLabels | dts-grep (weak) | @amcharts/amcharts5/index.d.ts:45 pie series ticks |
-| Google Charts | native | ~pieSliceText\|legend | dts-grep (weak) | @types/google.visualization/index.d.ts:380 legend labeled lines |
+| amCharts 5 | native | PercentSeries.ticks | dts-path (strong) | @amcharts/amcharts5/.internal/charts/percent/PercentSeries.d.ts:159 pie series ticks |
+| Google Charts | native | google.visualization.PieChartLegend.position=labeled | dts-path (strong) | @types/google.visualization/index.d.ts:1045 legend labeled lines |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | native | ~arcLabel | dts-grep (weak) | @mui/x-charts/themeAugmentation/overrides.d.ts inside labels only |
+| MUI X Charts | native | PieSeriesType.arcLabel | dts-path (strong) | @mui/x-charts/models/seriesType/pie.d.ts:82 inside labels only |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | ~connector | dts-grep (weak) | @antv/g2/lib/index.d.ts:79 |
+| AntV G2 | native | — | doc-cited (weak) | — Label page documents connector lines and the outside, spider and surround positions for pie/donut labels; the old line was the connector mark |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
