@@ -114,3 +114,13 @@ export function missingSourceFields(sources: SavedSource[]): string[] {
   });
   return missing;
 }
+
+const RACE_FORMAT_HINT = "The first column is the date (YYYY-MM or YYYY-MM-DD). Each other column is a line.";
+const RACE_SAMPLE_HINT = "The sample is shaped like a lab-mentions promo. The numbers are illustrative, not a measurement.";
+const RACE_ICON_HINT = "Tip icons are monograms. A series icon can be a base64 data:image URL.";
+
+/** The note under the race data box. The sample caveat shows only while the box holds the sample. */
+export function raceDataHint(text: string, sampleCsv: string): string {
+  const same = text.replace(/\r\n?/g, "\n").trim() === sampleCsv.replace(/\r\n?/g, "\n").trim();
+  return [RACE_FORMAT_HINT, same ? RACE_SAMPLE_HINT : "", RACE_ICON_HINT].filter(Boolean).join(" ");
+}

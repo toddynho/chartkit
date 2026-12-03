@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { missingSourceFields, remixCloud, remixExtras, remixId, saveBody, savedCsv, withParentIcons } from "./race-save.ts";
+import { missingSourceFields, raceDataHint, remixCloud, remixExtras, remixId, saveBody, savedCsv, withParentIcons } from "./race-save.ts";
 
 test("remixCloud only honors the default origin or localhost", () => {
   const fallback = "https://cloud.chartkit.dev";
@@ -60,4 +60,14 @@ test("missingSourceFields names each required field", () => {
   assert.deepEqual(missingSourceFields([]), ["a source"]);
   assert.deepEqual(missingSourceFields([{ name: "", url: "ftp://x", asOf: "Nov 30" }]), ["source name", "source URL", "data as-of date"]);
   assert.deepEqual(missingSourceFields([{ name: "Ember", url: "https://ember-energy.org", asOf: "2026-11-30" }]), []);
+});
+
+test("raceDataHint drops the illustrative caveat once the data is not the sample", () => {
+  const sample = "month,A\n2024-01-01,1\n";
+  assert.match(raceDataHint(sample, sample), /illustrative/);
+  assert.match(raceDataHint("month,A\r\n2024-01-01,1", sample), /illustrative/);
+  const remixed = raceDataHint("year,Coal\n2025,5.75", sample);
+  assert.doesNotMatch(remixed, /illustrative|sample/);
+  assert.match(remixed, /^The first column is the date/);
+  assert.match(remixed, /data:image URL\.$/);
 });

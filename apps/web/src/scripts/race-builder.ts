@@ -19,7 +19,7 @@ import {
   type OddsSeries,
   type RacePlayer,
 } from "@chartkitdev/core/race";
-import { missingSourceFields, remixCloud, remixExtras, remixId, saveBody, savedCsv, withParentIcons, type SavedRaceJson, type SavedSource } from "./race-save";
+import { missingSourceFields, raceDataHint, remixCloud, remixExtras, remixId, saveBody, savedCsv, withParentIcons, type SavedRaceJson, type SavedSource } from "./race-save";
 
 const root = document.querySelector<HTMLElement>("[data-race-root]");
 if (root) {
@@ -110,7 +110,7 @@ if (root) {
       hint.textContent =
         next === "odds"
           ? "The first column is the time (YYYY-MM-DD or an ISO time). Other columns are outcome prices, as percent points or as fractions of 1. Samples are illustrative, not a market. Light and dark are themes, not a venue’s brand."
-          : "The first column is the date (YYYY-MM or YYYY-MM-DD). Each other column is a line. The sample is shaped like a lab-mentions promo. The numbers are illustrative, not a measurement. Tip icons are monograms. A series icon can be a base64 data:image URL.";
+          : raceDataHint(data.value, podcastMentionsCsv());
       unitWrap.hidden = next === "odds";
       oddsTools.hidden = next !== "odds";
       for (const block of root.querySelectorAll<HTMLElement>("[data-code]")) block.hidden = block.dataset.code !== next;
@@ -208,6 +208,7 @@ if (root) {
           mount(createOddsReplay({ ...options, width: 1280, height: 720 }));
           return;
         }
+        hint.textContent = raceDataHint(data.value, podcastMentionsCsv());
         const options = readOptions();
         error.hidden = true;
         error.textContent = "";
