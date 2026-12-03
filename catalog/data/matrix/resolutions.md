@@ -548,7 +548,8 @@ Every name-matched (`dts-grep`) pointer in the 20 other libraries was graded and
 | Dropped to no-source | 0 |
 | No line or page shows it: pointer removed | 34 |
 | Cells set to unknown as a result | 32 |
-| Cells whose verification rose from `dts-grep` (weak) to `dts-path` (strong) | 860 |
+| Cells whose verification rose from `dts-grep` (weak) to `dts-path` (strong) | 831 |
+| Type paths that resolve but only support the claim indirectly: `dts-indirect` (weak) | 29 |
 | `dts-grep` cells, before → after | 1161 → 208 |
 | File-only name-matched pointers, before → after | 336 → 0 |
 | Unknown rival cells, before → after | 14 → 46 |
