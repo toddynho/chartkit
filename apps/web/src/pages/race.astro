@@ -12,6 +12,7 @@ import {
 } from "@chartkitdev/core/race";
 import font400 from "@fontsource/geist/files/geist-latin-400-normal.woff2?url";
 import font700 from "@fontsource/geist/files/geist-latin-700-normal.woff2?url";
+import { chartkitCloudUrl } from "../data/cloud-url";
 
 const odds = Astro.url.searchParams.get("type") === "odds";
 const oddsSample = Astro.url.searchParams.get("sample") === "election" ? electionOddsReplay() : matchOddsReplay();
@@ -37,6 +38,7 @@ const pageTitle = odds ? "Odds replay" : "Line chart race";
     data-start={odds ? "1" : "0.62"}
     data-font-400={font400}
     data-font-700={font700}
+    data-cloud-origin={chartkitCloudUrl()}
   >
     <p class="kicker">Prototype</p>
     <div class="race-switch" role="group" aria-label="Chart type">
@@ -126,6 +128,40 @@ const pageTitle = odds ? "Odds replay" : "Line chart race";
         </p>
       </div>
     </div>
+
+    <section class="race-save" data-race-save hidden={odds} aria-labelledby="race-save-h">
+      <h2 id="race-save-h">Save as a page</h2>
+      <p class="race-note" data-race-remix-note hidden></p>
+      <p class="race-note">
+        Saving makes a permanent public page with this race, the table, and CSV and JSON downloads. The page never changes. Editing and saving again makes a new link. Every page needs a source.
+      </p>
+      <div class="race-save-grid">
+        <label class="race-field">
+          Source name
+          <input data-source-name autocomplete="off" placeholder="Ember, Yearly electricity data" required />
+        </label>
+        <label class="race-field">
+          Source URL
+          <input data-source-url type="url" autocomplete="off" placeholder="https://" required />
+        </label>
+        <label class="race-field">
+          Data as of
+          <input data-source-asof type="date" required />
+        </label>
+        <label class="race-field">
+          Source notes (optional)
+          <input data-source-notes autocomplete="off" placeholder="How the numbers were pulled or cleaned" />
+        </label>
+      </div>
+      <label class="race-field">
+        Caveats (optional)
+        <textarea data-race-notes rows="2" autocomplete="off"></textarea>
+      </label>
+      <div class="race-actions">
+        <button type="button" class="btn btn-primary" data-race-save-button>Save page</button>
+      </div>
+      <p class="race-status" data-race-save-status role="status"></p>
+    </section>
 
     <h2>From code</h2>
     <p data-code="race" hidden={odds}>
@@ -267,6 +303,20 @@ await exportLineRace(odds);`}</code></pre>
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+  }
+  .race-save {
+    margin-top: 1.8rem;
+  }
+  .race-save-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+    margin-top: 0.6rem;
+  }
+  @media (max-width: 640px) {
+    .race-save-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .race-swatches {
     display: flex;

@@ -3,6 +3,7 @@
  * render_chart calls the same POST /render path as the HTTP API.
  * share_chart calls the same POST /charts path, so it stores, limits, and expires a chart the same way.
  * validate_chart and repair_chart run @chartkitdev/core/validate in process and draw nothing.
+ * publish_race calls the same POST /api/races path and returns the permanent /r/<id> URL.
  * This is not the stdio server in @chartkitdev/mcp.
  */
 
@@ -111,26 +112,63 @@ const SHARE_TOOL = {
   },
 } as const;
 
-const TOOLS = [RENDER_TOOL, SHARE_TOOL, VALIDATE_TOOL, REPAIR_TOOL];
+const PUBLISH_RACE_TOOL = {
+  name: "publish_race",
+  description:
+    "Save a line chart race as a permanent public page at /r/<id>. The page plays the race, shows the title, subtitle, data sources, and the full table with CSV and JSON downloads, and has a Remix button. Pages never change: the same input returns the same id, and any edit gets a new id. Returns id, url, markdownUrl, csvUrl, jsonUrl, imageUrl (1200x628 end frame), and remixUrl. spec is createLineRace options from @chartkitdev/core/race (title required; subtitle, unit, x, series, duration, scale, digits optional). data is wide rows or a CSV whose first column is the date. sources needs at least one { name, url, asOf: YYYY-MM-DD }, plus optional notes. Pass remixedFrom with the parent id when this is a remix.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      spec: { type: "object", description: "Line race options: { title, subtitle?, unit?, x?, series?, duration?, scale?, digits? }. spec.data is used when data is omitted." },
+      data: { description: "Wide rows ([{ month: '2024-01', A: 1, B: 2 }, ...]) or a CSV string. First column is the date." },
+      sources: {
+        type: "array",
+        minItems: 1,
+        items: {
+          type: "object",
+          properties: {
+            name: { type: "string" },
+            url: { type: "string", description: "http or https." },
+            asOf: { type: "string", description: "Date the data was pulled, YYYY-MM-DD." },
+            notes: { type: "string", description: "How the data was cleaned, or caveats." },
+          },
+          required: ["name", "url", "asOf"],
+          additionalProperties: false,
+        },
+      },
+      notes: { type: "string", description: "Sanitizing or caveat notes for the whole page." },
+      remixedFrom: { type: "string", description: "Id of the /r/<id> page this remixes." },
+    },
+    required: ["spec", "sources"],
+    additionalProperties: false,
+  },
+} as const;
+
+const TOOLS = [RENDER_TOOL, SHARE_TOOL, VALIDATE_TOOL, REPAIR_TOOL, PUBLISH_RACE_TOOL];
 const TOOL_NAMES = TOOLS.map((tool) => tool.name).join(", ");
 
 type JsonRpcId = string | number | null;
 
-/** The HTTP route a tool forwards to: POST /render or POST /charts. */
-export type ToolRoute = "render" | "charts";
-
 interface ToolCall {
-  route: ToolRoute;
   headers?: HeadersInit;
   body: string;
 }
 
+/** Tools that forward { spec, ...fields } and a key to an HTTP route's handler. */
 const FORWARDED = {
-  render_chart: { route: "render", fields: ["format", "w", "h", "scale", "theme", "background"] },
-  share_chart: { route: "charts", fields: ["w", "h", "scale", "theme", "background"] },
+  render_chart: { handler: "render", fields: ["format", "w", "h", "scale", "theme", "background"] },
+  share_chart: { handler: "share", fields: ["w", "h", "scale", "theme", "background"] },
 } as const;
 
-export async function handleMcp(request: Request, forward: (call: ToolCall) => Promise<Response>): Promise<Response> {
+export interface McpHandlers {
+  /** POST /render */
+  render: (call: ToolCall) => Promise<Response>;
+  /** POST /charts */
+  share: (call: ToolCall) => Promise<Response>;
+  publishRace: (call: ToolCall) => Promise<Response>;
+}
+
+export async function handleMcp(request: Request, handlers: McpHandlers): Promise<Response> {
   if (request.method === "GET" || request.method === "DELETE") {
     return reply(request, 405, rpcError(null, -32600, "POST a single JSON-RPC message to /mcp. This server is stateless and does not open an SSE stream."));
   }
@@ -164,7 +202,7 @@ export async function handleMcp(request: Request, forward: (call: ToolCall) => P
     if (method === "initialize") return reply(request, 200, { jsonrpc: "2.0", id, result: initializeResult(message.params) });
     if (method === "ping") return reply(request, 200, { jsonrpc: "2.0", id, result: {} });
     if (method === "tools/list") return reply(request, 200, { jsonrpc: "2.0", id, result: { tools: TOOLS } });
-    if (method === "tools/call") return reply(request, 200, await callTool(id, message.params, request, forward));
+    if (method === "tools/call") return reply(request, 200, await callTool(id, message.params, request, handlers));
     return reply(request, 200, rpcError(id, -32601, `Unknown method ${method}.`));
   } catch (error) {
     const text = error instanceof Error ? error.message : String(error);
@@ -181,10 +219,16 @@ function initializeResult(params: unknown): { protocolVersion: string; capabilit
   };
 }
 
-async function callTool(id: JsonRpcId, params: unknown, request: Request, forward: (call: ToolCall) => Promise<Response>): Promise<unknown> {
+async function callTool(id: JsonRpcId, params: unknown, request: Request, handlers: McpHandlers): Promise<unknown> {
   if (!isRecord(params)) return toolError(id, `tools/call expects { name, arguments }. The tools are ${TOOL_NAMES}.`);
   const name = params.name;
   if (name === "validate_chart" || name === "repair_chart") return checkTool(id, name, params.arguments);
+  if (name === "publish_race") {
+    const args = isRecord(params.arguments) ? params.arguments : null;
+    if (!args) return toolError(id, "publish_race expects { spec, data, sources }.");
+    const response = await handlers.publishRace({ headers: { "content-type": "application/json" }, body: JSON.stringify(args) });
+    return toolResult(id, response, "Publish");
+  }
   if (name !== "render_chart" && name !== "share_chart") return toolError(id, `Unknown tool. The tools are ${TOOL_NAMES}.`);
   const target = FORWARDED[name];
   const args = isRecord(params.arguments) ? params.arguments : null;
@@ -199,12 +243,16 @@ async function callTool(id: JsonRpcId, params: unknown, request: Request, forwar
   const authorization = header || (key ? `Bearer ${key}` : "");
   const headers: Record<string, string> = { "content-type": "application/json" };
   if (authorization) headers.authorization = authorization;
-  const response = await forward({ route: target.route, headers, body: JSON.stringify(body) });
+  const response = await handlers[target.handler]({ headers, body: JSON.stringify(body) });
+  return toolResult(id, response, name === "share_chart" ? "share_chart" : "Render");
+}
+
+async function toolResult(id: JsonRpcId, response: Response, label: string): Promise<unknown> {
   let payload: unknown;
   try {
     payload = (await response.json()) as unknown;
   } catch {
-    return toolError(id, `${name} returned HTTP ${response.status} with a body that is not JSON.`);
+    return toolError(id, `${label} returned HTTP ${response.status} with a body that is not JSON.`);
   }
   const failed = !response.ok || (isRecord(payload) && payload.ok === false);
   return {

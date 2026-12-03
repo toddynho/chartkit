@@ -445,7 +445,9 @@ interface Odometer {
 
 function odometerAt(model: Model, ms: number): Odometer {
   if (model.mode === "number") {
-    const label = formatNumber(ms, Math.abs(ms) >= 100 ? 0 : 1);
+    const whole = Math.round(ms);
+    // A numeric x of 1000–2100 is a year: "2026", not "2,026" (matches the axis ticks).
+    const label = whole >= 1000 && whole <= 2100 ? String(whole) : formatNumber(ms, Math.abs(ms) >= 100 ? 0 : 1);
     return { from: { month: label, year: "" }, to: { month: label, year: "" }, u: 0, label };
   }
   const { index, frac } = locate(model.times, ms);

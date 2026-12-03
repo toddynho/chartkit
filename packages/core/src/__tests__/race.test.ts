@@ -23,6 +23,18 @@ describe("line chart race", () => {
     }
   });
 
+  it("labels a numeric year x as a year, not a thousands number", () => {
+    const rows = "year,A,B\n1925,1,2\n1990,3,4\n2026,5,6";
+    const chart = createLineRace({ ...lineRaceFromCsv(rows), title: "Years" });
+    const odometer = (t: number) => {
+      const svg = chart.frame(t);
+      return svg.slice(svg.indexOf("data-ck-odometer"), svg.indexOf("</text>", svg.indexOf("data-ck-odometer")));
+    };
+    expect(odometer(1)).toContain(">2026");
+    expect(odometer(1)).not.toContain("2,026");
+    expect(odometer(0.5)).toMatch(/>(19[0-9]{2}|20[0-9]{2})$/);
+  });
+
   it("keeps the left edge fixed and grows y with the leader", () => {
     const chart = race();
     const early = chart.state(0.05);

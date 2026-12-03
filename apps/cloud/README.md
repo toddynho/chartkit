@@ -28,6 +28,7 @@ Enforced in `src/draw.ts`, `src/app.ts` and `src/charts.ts`:
 | Rows in `spec.data` | 20,000 | 422 |
 | A chart stored without a key, and not as a share page | kept 30 days | 404 after that |
 | A share chart stored without a key (`POST /charts`, `/s/<id>`) | kept 365 days. `GET /s/<id>` starts another 365 days when the last refresh is 30 days old or older. Opening `/s/<id>` for a 30-day image row promotes it to this rule | 404 after a year with no share-page read |
+| A saved race page (`POST /api/races`, `/r/<id>`) | kept with no expiry, with or without a key | does not expire |
 
 A chart stored with a valid key does not expire, including its share page. SVG has no pixel limit. A share card (`/c/<id>/card.png` or `GET /render?format=png&card=1`) is 1200×628 at scale 1, which is 753,600 pixels and under the PNG pixel limit. `card=1` ignores `w`, `h`, `scale`, and the size in the spec so the unfurl crop stays 1200×628. See [Share card layout](#share-card-layout). The mark follows the same rule as the other renders: a keyed stored chart has no mark, and every GET without a stored key has the mark. A 422 from a limit carries a `CK1006` error with the limit in the message. The PNG pixel limit is set for a Workers isolate's memory (about 128 MB); it was checked in the local runtime, not under production load.
 
@@ -164,11 +165,24 @@ The rate limit is 120 a minute per IP, with or without a key. On Cloudflare the 
 - `POST /validate`
 - `POST /charts` returns `id`, `shareUrl`, `svgUrl`, `pngUrl`, and `cardUrl`. `GET /c/<id>.svg` or `.png` serves the stored image. `GET /c/<id>/card.png` (`cardUrl`) serves the 1200×628 card.
 - `GET /s/<id>` is the share page (Open Graph and Twitter Card tags, absolute image URLs). `GET /s?spec=` is the same page with nothing stored. Its `og:image` is `GET /render?format=png&card=1&spec=`.
-- `POST /mcp` — stateless [Streamable HTTP](https://modelcontextprotocol.io). `GET /mcp` is 405. This is not `@chartkitdev/mcp` on stdio. Four tools:
+- `POST /api/races` saves a line race as a permanent page. See [Saved race pages](#saved-race-pages).
+- `GET /r/<id>` is the race page. `/r/<id>.md`, `.csv`, and `.json` are its Markdown twin and downloads. `/r/<id>/og.png` is the 1200×628 card. `GET /assets/race-player.js` is the page's player.
+- `POST /mcp` — stateless [Streamable HTTP](https://modelcontextprotocol.io). `GET /mcp` is 405. This is not `@chartkitdev/mcp` on stdio. Five tools:
   - `render_chart` calls the same render path as `POST /render`. Omit `format`, or pass `svg`. Pass `png` only when the host cannot display SVG (email, a GitHub README image, some Slack clients), and then set `scale` to 2 or higher.
   - `share_chart` calls the same path as `POST /charts`: it stores the repaired spec and returns `id`, `shareUrl`, `svgUrl`, `pngUrl`, `cardUrl`, and the diagnostics. See [Share a chart from an agent](#share-a-chart-from-an-agent).
   - `validate_chart` runs `@chartkitdev/core/validate` and returns `ok`, `errors`, and `warnings` with CK codes, paths, hints, and fix patches. It does not change the spec. Pass `data` to check other rows.
   - `repair_chart` applies the safe fix patches and returns the repaired `spec`, the `applied` patches, and what is left. It takes `w`, `h`, and `theme` the way `render_chart` does. It is what `POST /validate` returns over HTTP.
+  - `publish_race` calls the same path as `POST /api/races` and returns the `/r/<id>` URL.
+
+### Saved race pages
+
+`POST /api/races` takes `{ spec, data, sources, notes?, remixedFrom? }`. `spec` is `createLineRace` options from `@chartkitdev/core/race`; only those keys are kept, and `title` is required. `data` is wide rows or a CSV whose first column is the date. It wins over `spec.data`. `sources` needs at least one `{ name, url, asOf }`, where `url` is http or https and `asOf` is `YYYY-MM-DD`. Each source can carry `notes`. A bad spec or a missing source is a 422 with every problem in `errors`.
+
+The response is `201` with `id`, `url`, `markdownUrl`, `csvUrl`, `jsonUrl`, `imageUrl`, and `remixUrl`. The id is a hash of the options, rows, sources, notes, and parent, so the same body returns `200` with the same id and an edit gets a new id. A saved page never changes. Rows are `ck:race:<id>` in the same store as charts, with no TTL, with or without a key.
+
+`/r/<id>` draws the final frame on the server, then `/assets/race-player.js` plays the race with play, pause, scrub, and replay. Remix opens `https://chartkit.dev/race?remix=<id>` (`CHARTKIT_WEB_URL` overrides the host), which reads `/r/<id>.json`. Saving from there sends `remixedFrom`, and the new page links back to the parent. A `remixedFrom` that does not exist is a 422.
+
+The card is `frame(1)` at 1200×628 in the bundled Inter. There is no video preview: a Worker cannot encode MP4 or GIF. The Node entry (`api/index.ts`) does not install the player, so pages served there show the poster frame only.
 
 ### Share a chart from an agent
 
@@ -315,7 +329,7 @@ Cloud launches with the v1 npm publish. Do these in order from `apps/cloud`, on 
    # PNG
    curl -sG -o chart.png -w '%{http_code} %{content_type}\n' "$HOST/render" --data-urlencode "spec=$SPEC" --data-urlencode format=png
 
-   # MCP: lists render_chart, share_chart, validate_chart, repair_chart
+   # MCP: lists render_chart, share_chart, validate_chart, repair_chart, publish_race
    curl -s "$HOST/mcp" -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
      -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 
