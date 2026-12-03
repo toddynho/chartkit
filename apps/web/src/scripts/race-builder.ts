@@ -19,6 +19,7 @@ import {
   type OddsSeries,
   type RacePlayer,
 } from "@chartkitdev/core/race";
+import { missingSourceFields, remixCloud, remixId, saveBody, savedCsv, type SavedRaceJson } from "./race-save";
 
 const root = document.querySelector<HTMLElement>("[data-race-root]");
 if (root) {
@@ -399,7 +400,102 @@ if (root) {
       }
     });
 
+    const saveRoot = root.querySelector<HTMLElement>("[data-race-save]");
+    const sourceName = root.querySelector<HTMLInputElement>("[data-source-name]");
+    const sourceUrl = root.querySelector<HTMLInputElement>("[data-source-url]");
+    const sourceAsOf = root.querySelector<HTMLInputElement>("[data-source-asof]");
+    const sourceNotes = root.querySelector<HTMLInputElement>("[data-source-notes]");
+    const raceNotes = root.querySelector<HTMLTextAreaElement>("[data-race-notes]");
+    const saveButton = root.querySelector<HTMLButtonElement>("[data-race-save-button]");
+    const saveStatus = root.querySelector<HTMLElement>("[data-race-save-status]");
+    const remixNote = root.querySelector<HTMLElement>("[data-race-remix-note]");
     const params = new URLSearchParams(location.search);
+    const cloud = remixCloud(params.get("cloud"), root.dataset.cloudOrigin || "https://cloud.chartkit.dev");
+    let remixedFrom: string | null = null;
+
+    if (saveRoot && sourceName && sourceUrl && sourceAsOf && sourceNotes && raceNotes && saveButton && saveStatus && remixNote) {
+      for (const button of root.querySelectorAll<HTMLButtonElement>("button[data-kind]")) {
+        button.addEventListener("click", () => {
+          saveRoot.hidden = button.dataset.kind === "odds";
+        });
+      }
+      saveButton.addEventListener("click", async () => {
+        if (kind !== "race") return;
+        const sources = [{ name: sourceName.value, url: sourceUrl.value, asOf: sourceAsOf.value, notes: sourceNotes.value }];
+        const missing = missingSourceFields(sources);
+        if (missing.length > 0) {
+          saveStatus.textContent = `Add the ${missing.join(", ")} before saving.`;
+          return;
+        }
+        let options: LineRaceOptions;
+        try {
+          options = readOptions();
+        } catch (err) {
+          saveStatus.textContent = err instanceof Error ? err.message : "Could not read that table.";
+          return;
+        }
+        saveButton.disabled = true;
+        saveStatus.textContent = "Saving…";
+        try {
+          const response = await fetch(`${cloud}/api/races`, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(saveBody(options as LineRaceOptions & Record<string, unknown>, { sources, notes: raceNotes.value, remixedFrom })),
+          });
+          const result = (await response.json()) as { ok: boolean; url?: string; error?: string };
+          if (!result.ok || !result.url) throw new Error(result.error ?? `Save failed with HTTP ${response.status}.`);
+          saveStatus.replaceChildren(document.createTextNode("Saved: "));
+          const link = document.createElement("a");
+          link.href = result.url;
+          link.textContent = result.url;
+          saveStatus.append(link);
+        } catch (err) {
+          saveStatus.textContent = err instanceof Error ? err.message : "Save failed.";
+        } finally {
+          saveButton.disabled = false;
+        }
+      });
+
+      const fromId = remixId(params.get("remix"));
+      if (fromId) {
+        remixNote.hidden = false;
+        remixNote.textContent = `Loading /r/${fromId}…`;
+        void (async () => {
+          try {
+            const response = await fetch(`${cloud}/r/${fromId}.json`);
+            if (!response.ok) throw new Error(`No saved race /r/${fromId}.`);
+            const saved = (await response.json()) as SavedRaceJson;
+            title.value = saved.spec.title;
+            subtitle.value = saved.spec.subtitle ?? "";
+            unit.value = saved.spec.unit ?? "";
+            if (typeof saved.spec.duration === "number") duration.value = String(Math.round(saved.spec.duration / 1000));
+            data.value = savedCsv(saved);
+            colors.clear();
+            swatchKey = "";
+            for (const series of saved.spec.series ?? []) if (series.color) colors.set(series.name, series.color);
+            const source = saved.sources[0];
+            if (source) {
+              sourceName.value = source.name;
+              sourceUrl.value = source.url;
+              sourceAsOf.value = source.asOf;
+              sourceNotes.value = source.notes ?? "";
+            }
+            raceNotes.value = saved.notes ?? "";
+            remixedFrom = fromId;
+            remixNote.replaceChildren(document.createTextNode("Remixing "));
+            const link = document.createElement("a");
+            link.href = `${cloud}/r/${fromId}`;
+            link.textContent = `/r/${fromId}`;
+            remixNote.append(link, document.createTextNode(". Saving makes a new page that credits it."));
+            start = 0;
+            apply();
+          } catch (err) {
+            remixNote.textContent = err instanceof Error ? err.message : "Could not load that race.";
+          }
+        })();
+      }
+    }
+
     if (params.get("type") === "odds") {
       oddsSample = params.get("sample") === "election" ? "election" : "match";
       setKind("odds");

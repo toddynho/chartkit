@@ -18,6 +18,19 @@ const entries = {
   "@chartkitdev/core/validate/convert": join(core, "foreign-convert.ts"),
 };
 
+// The /r/<id> player runs in the browser. Saved as .js.txt so Wrangler imports it as a string.
+await esbuild.build({
+  absWorkingDir: cloud,
+  entryPoints: ["src/race-player.client.ts"],
+  outfile: "dist/race-player.js.txt",
+  bundle: true,
+  format: "iife",
+  platform: "browser",
+  target: "es2020",
+  minify: true,
+  legalComments: "none",
+});
+
 await esbuild.build({
   absWorkingDir: cloud,
   entryPoints: ["src/worker.ts"],
@@ -38,7 +51,7 @@ await esbuild.build({
           }
           return { path: mapped };
         });
-        build.onResolve({ filter: /\.(wasm|ttf)$/ }, (args) => ({
+        build.onResolve({ filter: /\.(wasm|ttf|js\.txt)$/ }, (args) => ({
           path: args.path,
           external: true,
         }));
@@ -50,4 +63,6 @@ await esbuild.build({
 
 const { statSync } = await import("node:fs");
 const bytes = statSync(join(cloud, "dist/worker.js")).size;
+const playerBytes = statSync(join(cloud, "dist/race-player.js.txt")).size;
 process.stdout.write(`bundled apps/cloud/dist/worker.js (${bytes} bytes)\n`);
+process.stdout.write(`bundled apps/cloud/dist/race-player.js.txt (${playerBytes} bytes)\n`);
