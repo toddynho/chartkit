@@ -4,10 +4,15 @@ import { chartStoreFromEnv } from "./charts.ts";
 import { cacheKey, drawSpec, parseSpec, readFrame, repairSpec, type Frame } from "./draw.ts";
 import { playgroundHref, shareDocument, shareMessage, specDescription, specTitle } from "./share.ts";
 import { cardDrawingSize } from "./watermark.ts";
-import { FONT_FALLBACK } from "./png.ts";
+import { FONT_FALLBACK, rasterize } from "./png.ts";
 import { keyStoreFromEnv, storeKind, type KeyStore, type StoreKind } from "./keys.ts";
 import { clientIp, limiterFrom, type RateLimiter } from "./limit.ts";
 import { handleMcp } from "./mcp.ts";
+import { createLineRace } from "../../../packages/core/src/race.ts";
+import { checkRaceBody, raceCsv, raceStoreFromEnv, specWithoutData, type RaceStore } from "./races.ts";
+import { RACE_WEB, raceDocument, raceMarkdown, raceUrls, type RaceLinks } from "./race-page.ts";
+import { racePlayerSource } from "./race-assets.ts";
+import { CARD_HEIGHT, CARD_WIDTH } from "./watermark.ts";
 import { createCheckout, stripeFromEnv, stripeReady, verifyStripe, type StripeConfig } from "./stripe.ts";
 
 const EXPOSE = "ETag, X-ChartKit-Repairs, X-ChartKit-Warnings, X-ChartKit-Errors, X-ChartKit-Ok, X-ChartKit-Repair-Patch, X-ChartKit-Watermark, X-ChartKit-Cache, X-ChartKit-Key, X-RateLimit-Limit, X-RateLimit-Remaining, Retry-After";
@@ -29,6 +34,10 @@ interface Cached {
 export interface CloudDeps {
   keys?: KeyStore;
   charts?: ChartStore;
+  /** Saved race pages, /r/<id>. Same backend as charts when omitted. */
+  races?: RaceStore;
+  /** Where Remix opens /race. Defaults to CHARTKIT_WEB_URL, then https://chartkit.dev. */
+  web?: string;
   limiter?: RateLimiter;
   stripe?: StripeConfig;
   fetch?: typeof fetch;
@@ -53,6 +62,8 @@ export function createApp(deps: CloudDeps = {}): CloudApp {
   const bindings = { kv: deps.bindings?.kv };
   const keys = deps.keys ?? keyStoreFromEnv(process.env, bindings);
   const charts = deps.charts ?? chartStoreFromEnv(process.env, bindings);
+  const races = deps.races ?? raceStoreFromEnv(process.env, bindings);
+  const web = (deps.web ?? process.env.CHARTKIT_WEB_URL ?? RACE_WEB).replace(/\/+$/, "");
   const storage = deps.storage ?? (deps.keys && deps.charts ? "memory" : storeKind(process.env, bindings));
   const limiter = deps.limiter ?? limiterFrom(deps.bindings?.rateLimit);
   const stripe = deps.stripe ?? stripeFromEnv();
@@ -94,12 +105,23 @@ export function createApp(deps: CloudDeps = {}): CloudApp {
       if (!limited.ok) return limitedResponse(request, limited.limit, limited.retryAfter);
 
       if (path === "/mcp") {
-        return handleMcp(request, async (call) => {
-          const nextUrl = new URL("/render", url.origin);
-          const next = new Request(nextUrl, { method: "POST", headers: call.headers, body: call.body });
-          return renderPost(next, nextUrl, keys, charts, cache);
+        return handleMcp(request, {
+          render: async (call) => {
+            const nextUrl = new URL("/render", url.origin);
+            const next = new Request(nextUrl, { method: "POST", headers: call.headers, body: call.body });
+            return renderPost(next, nextUrl, keys, charts, cache);
+          },
+          publishRace: async (call) => {
+            const nextUrl = new URL("/api/races", url.origin);
+            const next = new Request(nextUrl, { method: "POST", headers: call.headers, body: call.body });
+            return saveRace(next, { origin: url.origin, web }, races);
+          },
         });
       }
+      if (path === "/api/races" && request.method === "POST") return saveRace(request, { origin: url.origin, web }, races);
+      if (path === "/assets/race-player.js" && request.method === "GET") return racePlayer();
+      const race = path.match(/^\/r\/([A-Za-z0-9_-]{12})(?:\.(md|csv|json)|\/(og\.png))?$/);
+      if (race && (request.method === "GET" || request.method === "HEAD")) return raceGet(race[1] ?? "", race[2] ?? race[3] ?? "", { origin: url.origin, web }, races);
       if (path === "/render" && request.method === "GET") return renderGet(request, url, cache);
       if (path === "/render" && request.method === "POST") return renderPost(request, url, keys, charts, cache);
       if (path === "/charts" && request.method === "POST") return storeChart(request, url, keys, charts);
@@ -114,6 +136,89 @@ export function createApp(deps: CloudDeps = {}): CloudApp {
       return json(404, { ok: false, error: "Not found." });
     },
   };
+}
+
+async function saveRace(request: Request, links: RaceLinks, races: RaceStore): Promise<Response> {
+  const body = await readBody(request);
+  if (body instanceof Response) return body;
+  const checked = checkRaceBody(body);
+  if (!checked.ok) return json(checked.status, { ok: false, error: checked.errors[0], errors: checked.errors });
+  if (checked.input.remixedFrom && !(await races.get(checked.input.remixedFrom))) {
+    return json(422, { ok: false, error: `remixedFrom: no race page /r/${checked.input.remixedFrom}.`, errors: [`remixedFrom: no race page /r/${checked.input.remixedFrom}.`] });
+  }
+  const { race, created } = await races.put(checked.input);
+  const urls = raceUrls(race.id, links);
+  return json(created ? 201 : 200, {
+    ok: true,
+    id: race.id,
+    url: urls.page,
+    created,
+    markdownUrl: urls.markdown,
+    csvUrl: urls.csv,
+    jsonUrl: urls.json,
+    imageUrl: urls.og,
+    remixUrl: urls.remix,
+    ...(race.remixedFrom ? { remixedFrom: race.remixedFrom } : {}),
+  });
+}
+
+async function raceGet(id: string, kind: string, links: RaceLinks, races: RaceStore): Promise<Response> {
+  const race = await races.get(id);
+  if (!race) {
+    if (kind === "") return htmlDocument(404, shareMessage("Unknown race", "This link does not match a saved race. POST /api/races returns the id."), "no-store");
+    return json(404, { ok: false, error: "Unknown race." });
+  }
+  const headers = cors(new Headers()) as Headers;
+  headers.set("cache-control", LONG_CACHE);
+  if (kind === "") {
+    headers.set("content-type", "text/html; charset=utf-8");
+    return new Response(raceDocument(race, links, "/assets/race-player.js"), { status: 200, headers });
+  }
+  if (kind === "md") {
+    headers.set("content-type", "text/markdown; charset=utf-8");
+    return new Response(raceMarkdown(race, links), { status: 200, headers });
+  }
+  if (kind === "csv") {
+    headers.set("content-type", "text/csv; charset=utf-8");
+    headers.set("content-disposition", `attachment; filename="${race.id}.csv"`);
+    return new Response(raceCsv(race.options), { status: 200, headers });
+  }
+  if (kind === "json") {
+    headers.set("content-type", "application/json; charset=utf-8");
+    const urls = raceUrls(race.id, links);
+    const body = {
+      id: race.id,
+      url: urls.page,
+      createdAt: race.createdAt,
+      ...(race.remixedFrom ? { remixedFrom: race.remixedFrom } : {}),
+      spec: specWithoutData(race.options),
+      data: race.options.data,
+      sources: race.sources,
+      ...(race.notes ? { notes: race.notes } : {}),
+    };
+    return new Response(JSON.stringify(body, null, 2), { status: 200, headers });
+  }
+  headers.set("content-type", "image/png");
+  return new Response(new Uint8Array(await raceCard(race.options)), { status: 200, headers });
+}
+
+/** The X and OG card: the final frame at 1200x628 in the bundled Inter face. */
+export async function raceCard(options: Parameters<typeof createLineRace>[0]): Promise<Uint8Array> {
+  const race = createLineRace({ ...options, width: CARD_WIDTH, height: CARD_HEIGHT, fontFamily: FONT_FALLBACK });
+  return rasterize(race.frame(1), 1, FONT_FALLBACK);
+}
+
+function racePlayer(): Response {
+  const source = racePlayerSource();
+  const headers = cors(new Headers()) as Headers;
+  if (!source) {
+    headers.set("content-type", "text/plain; charset=utf-8");
+    headers.set("cache-control", "no-store");
+    return new Response("The race player is not bundled in this build. Run npm run build:worker.", { status: 404, headers });
+  }
+  headers.set("content-type", "text/javascript; charset=utf-8");
+  headers.set("cache-control", "public, max-age=300");
+  return new Response(source, { status: 200, headers });
 }
 
 async function renderGet(request: Request, url: URL, cache: Map<string, Cached>): Promise<Response> {

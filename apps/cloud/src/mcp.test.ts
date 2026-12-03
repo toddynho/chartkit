@@ -40,7 +40,7 @@ describe("POST /mcp", () => {
       result: { tools: { name: string; description: string; inputSchema: { properties: { format: { default?: string; description?: string; enum?: string[] }; scale: { description?: string } } } }[] };
     };
     expect(listed.headers.get("content-type")).toContain("application/json");
-    expect(tools.result.tools.map((tool) => tool.name)).toEqual(["render_chart", "validate_chart", "repair_chart"]);
+    expect(tools.result.tools.map((tool) => tool.name)).toEqual(["render_chart", "validate_chart", "repair_chart", "publish_race"]);
     const tool = tools.result.tools[0];
     expect(tool?.description).toMatch(/Omit format, or pass svg/);
     expect(tool?.description).toMatch(/GitHub README image/);
