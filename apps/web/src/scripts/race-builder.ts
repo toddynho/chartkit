@@ -19,7 +19,7 @@ import {
   type OddsSeries,
   type RacePlayer,
 } from "@chartkitdev/core/race";
-import { missingSourceFields, remixCloud, remixId, saveBody, savedCsv, type SavedRaceJson } from "./race-save";
+import { missingSourceFields, remixCloud, remixExtras, remixId, saveBody, savedCsv, withParentIcons, type SavedRaceJson, type SavedSource } from "./race-save";
 
 const root = document.querySelector<HTMLElement>("[data-race-root]");
 if (root) {
@@ -59,6 +59,10 @@ if (root) {
     let timer = 0;
     let abort: AbortController | null = null;
     let fontCss: Promise<string> | null = null;
+    /** The spec of the /r/<id> page being remixed, for the options the form does not show. */
+    let remixParent: SavedRaceJson["spec"] | null = null;
+    let remixedFrom: string | null = null;
+    let extraSources: SavedSource[] = [];
     const live: { loop: boolean; from?: number; onFrame?: (t: number, playing: boolean) => void } = { loop: loop.checked };
 
     const clock = (ms: number) => {
@@ -128,13 +132,12 @@ if (root) {
         series: [...colors.entries()].map(([name, color]) => ({ name, color })),
       };
       const options = text.startsWith("{") || text.startsWith("[") ? lineRaceFromJson(text, override) : lineRaceFromCsv(text, override);
-      return {
-        ...options,
-        series: (options.series ?? []).map((series) => ({
-          ...series,
-          color: colors.get(series.name) ?? series.color,
-        })),
-      };
+      const series = (options.series ?? []).map((series) => ({
+        ...series,
+        color: colors.get(series.name) ?? series.color,
+      }));
+      if (!remixParent) return { ...options, series };
+      return { ...remixExtras(remixParent), ...options, series: withParentIcons(series, remixParent.series) };
     };
 
     const readOdds = (): OddsReplayOptions => {
@@ -348,6 +351,14 @@ if (root) {
     legendBox.addEventListener("change", schedule);
 
     reset.addEventListener("click", () => {
+      remixParent = null;
+      remixedFrom = null;
+      extraSources = [];
+      const remixNote = root.querySelector<HTMLElement>("[data-race-remix-note]");
+      if (remixNote) {
+        remixNote.hidden = true;
+        remixNote.textContent = "";
+      }
       if (kind === "odds") loadOddsSample(oddsSample);
       else {
         const sample = podcastMentionsRace();
@@ -410,8 +421,7 @@ if (root) {
     const saveStatus = root.querySelector<HTMLElement>("[data-race-save-status]");
     const remixNote = root.querySelector<HTMLElement>("[data-race-remix-note]");
     const params = new URLSearchParams(location.search);
-    const cloud = remixCloud(params.get("cloud"), root.dataset.cloudOrigin || "https://cloud.chartkit.dev");
-    let remixedFrom: string | null = null;
+    const cloud = remixCloud(params.get("cloud"), root.dataset.cloudOrigin || "https://cloud.chartkit.dev", location.hostname);
 
     if (saveRoot && sourceName && sourceUrl && sourceAsOf && sourceNotes && raceNotes && saveButton && saveStatus && remixNote) {
       for (const button of root.querySelectorAll<HTMLButtonElement>("button[data-kind]")) {
@@ -421,7 +431,7 @@ if (root) {
       }
       saveButton.addEventListener("click", async () => {
         if (kind !== "race") return;
-        const sources = [{ name: sourceName.value, url: sourceUrl.value, asOf: sourceAsOf.value, notes: sourceNotes.value }];
+        const sources = [{ name: sourceName.value, url: sourceUrl.value, asOf: sourceAsOf.value, notes: sourceNotes.value }, ...extraSources];
         const missing = missingSourceFields(sources);
         if (missing.length > 0) {
           saveStatus.textContent = `Add the ${missing.join(", ")} before saving.`;
@@ -473,6 +483,8 @@ if (root) {
             colors.clear();
             swatchKey = "";
             for (const series of saved.spec.series ?? []) if (series.color) colors.set(series.name, series.color);
+            remixParent = saved.spec;
+            extraSources = saved.sources.slice(1);
             const source = saved.sources[0];
             if (source) {
               sourceName.value = source.name;
@@ -486,7 +498,8 @@ if (root) {
             const link = document.createElement("a");
             link.href = `${cloud}/r/${fromId}`;
             link.textContent = `/r/${fromId}`;
-            remixNote.append(link, document.createTextNode(". Saving makes a new page that credits it."));
+            const more = extraSources.length ? ` Its other ${extraSources.length === 1 ? "source is" : `${extraSources.length} sources are`} kept.` : "";
+            remixNote.append(link, document.createTextNode(`. Saving makes a new page that credits it.${more}`));
             start = 0;
             apply();
           } catch (err) {

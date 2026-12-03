@@ -223,6 +223,51 @@ describe("CSV and JSON downloads", () => {
     expect((saved.spec as Record<string, unknown>).title).toBe("Edge cases");
     expect(saved).not.toHaveProperty("spec.data");
   });
+
+  it("normalizes rows so the CSV is the canonical form", async () => {
+    const { app, races } = appFor();
+    const data = [
+      { year: 2020, Wind: "12", Solar: 1 },
+      { year: 2021, Wind: 15, Solar: 2, Hydro: 40 },
+      { year: 2022, Wind: "1,500", Solar: 3, Hydro: 41 },
+    ];
+    const { json } = await save(app, { spec: { title: "Numeric x" }, data, sources: [SOURCE] });
+    expect(json.ok).toBe(true);
+    const stored = (await races.get(String(json.id)))!;
+    expect(stored.options.data).toEqual([
+      { year: "2020", Wind: 12, Solar: 1, Hydro: null },
+      { year: "2021", Wind: 15, Solar: 2, Hydro: 40 },
+      { year: "2022", Wind: 1500, Solar: 3, Hydro: 41 },
+    ]);
+    const csv = await (await app.handle(new Request(String(json.csvUrl)))).text();
+    expect(csv.split("\n")[0]).toBe("year,Wind,Solar,Hydro");
+    expect(lineRaceFromCsv(csv).data).toEqual(stored.options.data);
+    const html = await (await app.handle(new Request(String(json.url)))).text();
+    expect(html).toContain('<th scope="col">Hydro</th>');
+  });
+});
+
+describe("hostile input", () => {
+  it("keeps markup out of every rendered field", async () => {
+    const { app } = appFor();
+    const evil = '"><img src=x onerror=alert(1)>';
+    const { json } = await save(app, {
+      spec: { title: `T${evil}`, subtitle: `S${evil}`, unit: `U${evil}`, fontFamily: `F${evil}`, series: [{ name: `N${evil}`, field: `C${evil}` }] },
+      data: [
+        { month: "2024-01", [`C${evil}`]: 1 },
+        { month: "2024-02", [`C${evil}`]: 2 },
+      ],
+      sources: [{ name: `Src${evil}`, url: `https://example.com/?q=${encodeURIComponent(evil)}`, asOf: "2026-11-30", notes: `Note${evil}` }],
+      notes: `Caveat${evil}`,
+    });
+    expect(json.ok).toBe(true);
+    const html = await (await app.handle(new Request(String(json.url)))).text();
+    const outside = html.replace(/<script type="application\/json" id="race-data">[\s\S]*?<\/script>/, "");
+    expect(outside).not.toContain("<img");
+    expect(outside).not.toMatch(/"\s*>\s*<img|onerror=alert\(1\)>/);
+    const md = await (await app.handle(new Request(`${json.url}.md`))).text();
+    expect(md).not.toContain("<img");
+  });
 });
 
 describe("remix lineage", () => {

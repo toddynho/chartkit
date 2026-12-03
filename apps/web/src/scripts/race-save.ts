@@ -22,13 +22,15 @@ export interface SavedRaceJson {
 
 const RACE_ID = /^[A-Za-z0-9_-]{12}$/;
 
-/** The page's ?cloud= is only honored for the default origin or a local dev server. */
-export function remixCloud(requested: string | null, fallback: string): string {
+const LOCAL = ["localhost", "127.0.0.1", "[::1]"];
+
+/** The page's ?cloud= is only honored for the default origin, or for a local server when this page is local too. */
+export function remixCloud(requested: string | null, fallback: string, pageHost = ""): string {
   if (!requested) return fallback;
   try {
     const url = new URL(requested);
     if (url.origin === new URL(fallback).origin) return url.origin;
-    if (["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) return url.origin;
+    if (LOCAL.includes(url.hostname) && LOCAL.includes(pageHost)) return url.origin;
   } catch {
     return fallback;
   }
@@ -43,15 +45,40 @@ function csvCell(value: string): string {
   return /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
 }
 
-/** CSV in the saved column order: the x field, then each series field. */
+/**
+ * CSV in the saved column order: the x field, then each series.
+ * Headers are series names, so a renamed field keeps its name in the /race editor.
+ */
 export function savedCsv(saved: Pick<SavedRaceJson, "spec" | "data">): string {
   const first = saved.data[0] ?? {};
   const x = saved.spec.x || Object.keys(first)[0] || "x";
-  const fields = saved.spec.series?.length ? saved.spec.series.map((series) => series.field ?? series.name) : Object.keys(first).filter((key) => key !== x);
-  const columns = [x, ...fields];
-  const lines = [columns.map(csvCell).join(",")];
-  for (const row of saved.data) lines.push(columns.map((column) => csvCell(row[column] == null ? "" : String(row[column]))).join(","));
+  const series = saved.spec.series?.length
+    ? saved.spec.series.map((item) => ({ name: item.name, field: item.field ?? item.name }))
+    : Object.keys(first).filter((key) => key !== x).map((key) => ({ name: key, field: key }));
+  const lines = [[x, ...series.map((item) => item.name)].map(csvCell).join(",")];
+  for (const row of saved.data) {
+    const cells = [row[x], ...series.map((item) => row[item.field])];
+    lines.push(cells.map((value) => csvCell(value == null ? "" : String(value))).join(","));
+  }
   return `${lines.join("\n")}\n`;
+}
+
+/** Spec keys the /race form has no control for. A remix keeps them under the form's values. */
+const CARRIED = ["scale", "digits", "connectNulls", "background", "fontFamily", "fps"] as const;
+
+export function remixExtras(spec: SavedRaceJson["spec"]): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const key of CARRIED) if (spec[key] !== undefined) out[key] = spec[key];
+  return out;
+}
+
+/** Puts the parent's series icons back on series the editor rebuilt by name. */
+export function withParentIcons<T extends { name: string; icon?: string }>(series: T[], parent: SavedRaceJson["spec"]["series"]): T[] {
+  if (!parent?.length) return series;
+  return series.map((item) => {
+    const icon = parent.find((p) => p.name === item.name)?.icon;
+    return icon && !item.icon ? { ...item, icon } : item;
+  });
 }
 
 export interface SaveForm {

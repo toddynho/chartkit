@@ -187,7 +187,31 @@ function readOptions(spec: Record<string, unknown>, data: unknown): LineRaceOpti
   if (!Array.isArray(source)) throw new Error("data must be an array of rows or a CSV string.");
   if (source.length < 2) throw new Error("A line race needs at least two rows.");
   const rows = source.map((row, index) => readRow(row, index));
-  return clean({ ...(picked as Partial<LineRaceOptions>), title: picked.title as string, data: rows, series });
+  // Rows go through the same CSV reader as a CSV upload, so the stored rows are exactly what the
+  // CSV download parses back to: every column kept, numeric strings as numbers, x as text.
+  const csv = rowsToCsv(rows, typeof picked.x === "string" ? picked.x : undefined, series);
+  return readOptions(spec, csv);
+}
+
+function rowsToCsv(rows: Array<Record<string, string | number | null>>, x: string | undefined, series: LineRaceSeries[] | undefined): string {
+  const xField = x || Object.keys(rows[0] ?? {})[0] || "x";
+  const seen = new Set<string>();
+  const fields: string[] = [];
+  if (series?.length) for (const item of series) fields.push(item.field ?? item.name);
+  else
+    for (const row of rows)
+      for (const key of Object.keys(row)) {
+        if (key === xField || seen.has(key)) continue;
+        seen.add(key);
+        fields.push(key);
+      }
+  const lines = [[xField, ...fields].map(csvEscape).join(",")];
+  for (const row of rows) {
+    const at = row[xField];
+    const xText = typeof at === "number" && Math.abs(at) > 1e11 ? new Date(at).toISOString() : cellText(at);
+    lines.push([xText, ...fields.map((field) => cellText(row[field]))].map(csvEscape).join(","));
+  }
+  return lines.join("\n");
 }
 
 function readSeries(value: unknown): LineRaceSeries[] {
@@ -214,7 +238,7 @@ function readRow(row: unknown, index: number): Record<string, string | number | 
 
 function clean(options: Partial<LineRaceOptions> & { title: string; data: LineRaceOptions["data"] }): LineRaceOptions {
   const out: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(options)) if (value !== undefined) out[key] = value;
+  for (const [key, value] of Object.entries(options)) if (value !== undefined && !(typeof value === "string" && value.trim() === "" && key !== "title")) out[key] = value;
   return out as unknown as LineRaceOptions;
 }
 
