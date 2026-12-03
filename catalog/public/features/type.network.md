@@ -24,7 +24,7 @@ No spec snippet. ChartKit does not support this feature.
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 d3-force + dot/link (documented) |
 | Vega-Lite | none | — | dts-absence (absence) | — |
-| AG Charts | unknown | — | unverified (unknown) | — Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). There is no network series type in 14.3.0; networkOptions.d.ts only declares AgNetworkSeriesTreeLayout, a tree layout mixed into the organization series. Searched network, force, graph, nodes, links in ag-charts-types and read the AgStandaloneSeriesOptions union (organization, pyramid, treemap, sunburst, sankey, chord). No docs page was found for a network series. |
+| AG Charts | unknown | — | unverified (unknown) | — Not decided: no line in the 14.3.0 types; the docs could not be checked for it (pointer review, 2026-12-03). There is no network series type in 14.3.0; networkOptions.d.ts only declares AgNetworkSeriesTreeLayout, a tree layout mixed into the organization series. Searched network, force, graph, nodes, links in ag-charts-types and read the AgStandaloneSeriesOptions union (organization, pyramid, treemap, sunburst, sankey, chord). No docs page was found for a network series. |
 | amCharts 5 | native | ForceDirected | dts-path (strong) | @amcharts/amcharts5/.internal/charts/hierarchy/ForceDirected.d.ts:139 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |

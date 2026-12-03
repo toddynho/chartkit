@@ -65,7 +65,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | AxisBottom.top | dts-path (strong) | @visx/axis/lib/types.d.ts:116 |
 | ApexCharts | native | xaxis.offsetY | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5290 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | AxisXOptions.dy | dts-path (strong) | @observablehq/plot/src/mark.d.ts:324 |
+| Observable Plot | native | AxisXOptions.dy | dts-indirect (weak) | @observablehq/plot/src/mark.d.ts:324 Indirect source: dy offsets an axis from the plot; no cross-at-zero option was found. |
 | Vega-Lite | native | ~offset\|translate | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:1555 |
 | AG Charts | native | ~crossAt | dts-grep (weak) | ag-charts-types/dist/types/src/chart/cartesianOptions.d.ts:20 |
 | amCharts 5 | unknown | — | unverified (unknown) | — Not decided: no line in the 5.24.1 types and no docs page shows this (pointer review, 2026-12-03). No axis-crossing or axis-offset option found: grepped offset, cross, zero, crossAt, axisAtZero in charts/xy/axes/*.d.ts (only tooltipIntervalOffset, syncZeros, treatZeroAs; renderers have opposite and inside) and read the docs page charts/xy-chart/axes (Axis position section covers opposite only). |

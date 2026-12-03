@@ -63,8 +63,8 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Vega-Lite | native | Encoding.color | dts-path (strong) | vega-lite/build/encoding.d.ts:86 |
 | AG Charts | native | AgBarSeriesThemeableOptions.itemStyler | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/barOptions.d.ts:72 itemStyler callback |
 | amCharts 5 | native | ISpriteSettings.templateField | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Sprite.d.ts:234 template adapters / heatRules |
-| Google Charts | native | google.visualization.DataTableColumnDescription.role | dts-path (strong) | @types/google.visualization/index.d.ts:222 style role column |
-| uPlot | partial | uPlot.Series.BarsPathBuilderDisplay.fill | dts-path (strong) | uplot/dist/uPlot.d.ts:743 fill can be a function (gradient), not per point |
+| Google Charts | native | google.visualization.DataTableColumnDescription.role | dts-indirect (weak) | @types/google.visualization/index.d.ts:222 style role column. Indirect source: the types show only that a column can have a role; the style role name is a plain string. |
+| uPlot | partial | uPlot.Series.BarsPathBuilderDisplay.fill | dts-indirect (weak) | uplot/dist/uPlot.d.ts:743 fill can be a function (gradient), not per point. Indirect source: a bar fill facet per data point; lines and points have no per-point colour. |
 | TradingView Lightweight Charts | native | HistogramData.color | dts-path (strong) | lightweight-charts/dist/typings.d.ts:1326 per-bar color field in data |
 | MUI X Charts | native | AxisScaleConfig.band.colorMap | dts-path (strong) | @mui/x-charts/models/axis.d.ts:341 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |

@@ -63,7 +63,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Vega-Lite | native | mark=bar, Encoding.y2 | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19, vega-lite/build/encoding.d.ts:39 |
 | AG Charts | native | series.type=range-bar | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/rangeBarOptions.d.ts:90 |
 | amCharts 5 | native | IXYSeriesSettings.openValueYField | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/XYSeries.d.ts:292 |
-| Google Charts | partial | google.visualization.Timeline | dts-path (strong) | @types/google.visualization/index.d.ts:1216 interval roles or Timeline |
+| Google Charts | partial | google.visualization.Timeline | dts-indirect (weak) | @types/google.visualization/index.d.ts:1216 interval roles or Timeline. Indirect source: the Timeline chart draws ranges; interval roles are plain strings and not in the types. |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | manual | ChartsContainer | dts-mechanism (weak) | @mui/x-charts/ChartsContainer/ChartsContainer.d.mts:34 |

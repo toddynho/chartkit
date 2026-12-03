@@ -56,7 +56,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Chart.js | none | — | dts-absence (absence) | — |
 | Recharts | none | — | dts-absence (absence) | — |
 | Apache ECharts | manual | series.type=custom | dts-mechanism (weak) | echarts/types/src/chart/custom/CustomSeries.d.ts:208 dataView |
-| Highcharts | plugin | _Highcharts.Exporting.downloadCSV | dts-path (strong) | highcharts/modules/export-data.d.ts:16 export-data module |
+| Highcharts | plugin | Exporting.downloadCSV | dts-path (strong) | highcharts/modules/export-data.d.ts:16 export-data module |
 | Plotly.js | none | — | dts-absence (absence) | — |
 | Nivo | none | — | dts-absence (absence) | — |
 | Victory | none | — | dts-absence (absence) | — |

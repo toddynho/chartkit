@@ -60,7 +60,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | plugin | — | npm (weak) | — renderer 'canvas' |
 | AG Charts | native | — | doc-cited (weak) | — Page introduces AG Charts as a high-performance, canvas-based JavaScript charting library; no renderer option exists in the types. |
-| amCharts 5 | native | IRootSettings.renderer | dts-path (strong) | @amcharts/amcharts5/.internal/core/Root.d.ts:184 |
+| amCharts 5 | native | IRootSettings.renderer | dts-indirect (weak) | @amcharts/amcharts5/.internal/core/Root.d.ts:184 Indirect source: the root renderer setting; amCharts 5 draws to canvas by default. |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | native | uPlot.ctx | dts-path (strong) | uplot/dist/uPlot.d.ts:22 |
 | TradingView Lightweight Charts | native | — | doc-cited (weak) | — Docs page on the canvas rendering target says custom series and primitive renderers draw with the browser's 2D Canvas API through a CanvasRenderingContext2D; the types only import the fancy-canvas target type. |

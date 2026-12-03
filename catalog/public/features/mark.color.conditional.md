@@ -68,7 +68,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Vega-Lite | native | Encoding.color.condition | dts-path (strong) | vega-lite/build/channeldef.d.ts:72 conditional encoding |
 | AG Charts | partial | AgBarSeriesThemeableOptions.itemStyler | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/barOptions.d.ts:72 |
 | amCharts 5 | native | Template.adapters | dts-path (strong) | @amcharts/amcharts5/.internal/core/util/Template.d.ts:130 |
-| Google Charts | partial | google.visualization.DataTableColumnDescription.role | dts-path (strong) | @types/google.visualization/index.d.ts:222 |
+| Google Charts | partial | google.visualization.DataTableColumnDescription.role | dts-indirect (weak) | @types/google.visualization/index.d.ts:222 Indirect source: the types show only that a column can have a role; the style role name is a plain string. |
 | uPlot | partial | uPlot.Series.fill | dts-path (strong) | uplot/dist/uPlot.d.ts:935 |
 | TradingView Lightweight Charts | native | BaselineSeries | dts-path (strong) | lightweight-charts/dist/typings.d.ts:7 baseline series colours above/below |
 | MUI X Charts | native | AxisScaleConfig.linear.colorMap, PiecewiseColorConfig.type=piecewise | dts-path (strong) | @mui/x-charts/models/axis.d.ts:392, @mui/x-charts/models/colorMapping.d.ts:23 |

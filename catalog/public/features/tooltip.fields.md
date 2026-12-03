@@ -65,7 +65,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Vega-Lite | native | Encoding.tooltip | dts-path (strong) | vega-lite/build/encoding.d.ts:175 array of field defs |
 | AG Charts | native | AgTooltipRendererResult.data | dts-path (strong) | ag-charts-types/dist/types/src/chart/tooltipOptions.d.ts:98 |
 | amCharts 5 | native | ITooltipSettings.labelText | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Tooltip.d.ts:19 |
-| Google Charts | native | google.visualization.DataTableColumnDescription.role | dts-path (strong) | @types/google.visualization/index.d.ts:222 tooltip role column |
+| Google Charts | native | google.visualization.DataTableColumnDescription.role | dts-indirect (weak) | @types/google.visualization/index.d.ts:222 tooltip role column. Indirect source: the types show only that a column can have a role; the tooltip role name is a plain string. |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | native | ChartsTooltipProps.sort | dts-path (strong) | @mui/x-charts/ChartsTooltip/ChartsTooltip.d.ts:10 |

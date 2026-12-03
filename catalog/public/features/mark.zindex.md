@@ -78,12 +78,12 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | partial | marks | dts-path (strong) | @observablehq/plot/src/mark.d.ts:506 mark order |
 | Vega-Lite | partial | LayerSpec.layer | dts-path (strong) | vega-lite/build/spec/layer.d.ts:27 |
-| AG Charts | unknown | — | unverified (unknown) | — Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No zIndex or draw-order option in the public types (searched zIndex, z-index, order, front, layer, bringToFront in ag-charts-types). The only related member is AgMultiSeriesHighlightOptions.bringToFront (series/seriesOptions.d.ts:14), which only raises a series while highlighted. Docs not searched beyond the legend and accessibility pages. |
+| AG Charts | unknown | — | unverified (unknown) | — Not decided: no line in the 14.3.0 types; the docs could not be checked for it (pointer review, 2026-12-03). No zIndex or draw-order option in the public types (searched zIndex, z-index, order, front, layer, bringToFront in ag-charts-types). The only related member is AgMultiSeriesHighlightOptions.bringToFront (series/seriesOptions.d.ts:14), which only raises a series while highlighted. Docs not searched beyond the legend and accessibility pages. |
 | amCharts 5 | native | Sprite.toFront | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Sprite.d.ts:1336 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | partial | Options.series | dts-path (strong) | uplot/dist/uPlot.d.ts:375 series order |
 | TradingView Lightweight Charts | native | ISeriesApi.setSeriesOrder | dts-path (strong) | lightweight-charts/dist/typings.d.ts:2633 |
-| MUI X Charts | partial | ChartsContainer | dts-path (strong) | @mui/x-charts/ChartsContainer/ChartsContainer.d.ts:34 |
+| MUI X Charts | partial | ChartsContainer | dts-indirect (weak) | @mui/x-charts/ChartsContainer/ChartsContainer.d.ts:34 Indirect source: draw order is the order of children in ChartsContainer; there is no z-index option. |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
 | AntV G2 | native | BaseMark.zIndex | dts-path (strong) | @antv/g2/lib/spec/mark.d.ts:42 |
 

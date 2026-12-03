@@ -6,7 +6,7 @@ Checked 2026-11-28 (other libraries). 263 features in 23 categories × 21 librar
 
 Legend: ● native · ◐ partial · ⊕ plugin · ✎ manual (escape hatch only) · \· none · ? unknown/unverified. Suffix ᴱ = AG Enterprise, ᴾ = MUI Pro/Premium (paid).
 
-Coverage: 51.8% strong (type-checked path / schema / runtime probe / licence file), 16.0% weak (identifier grep, plugin on npm, escape-hatch only, docs), 31.3% absence-verified "none", 0.9% unknown. ChartKit `type.pie`, `label.pie`, `mark.color.point`, and `mark.color.conditional` were rechecked native on 2026-10-19, along with the axis finishing and marks and labels cells.
+Coverage: 51.3% strong (type-checked path / schema / runtime probe / licence file), 16.5% weak (identifier grep, plugin on npm, escape-hatch only, docs), 31.3% absence-verified "none", 0.9% unknown. ChartKit `type.pie`, `label.pie`, `mark.color.point`, and `mark.color.conditional` were rechecked native on 2026-10-19, along with the axis finishing and marks and labels cells.
 
 ## Libraries
 

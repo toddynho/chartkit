@@ -117,7 +117,8 @@ Other libraries checked 2026-11-28 (first extract 2026-10-18). ChartKit cells re
 | `pkg-license` | strong | Licence read from package.json or LICENSE. |
 | `dts-absence` | moderate | A `none` where no identifier or literal matched the row probe in the library's types and sources. |
 | `probe-review` | moderate | A `none` where the row probe matches something in the current release, or a row with no probe. A person read the hits, or the declaration cited in the evidence, and found no support. `evidence[].hits` is the count that was reviewed; `evidence[].reviewed` is `all` when every hit was read and `sample` when the claim rests on the cited declaration plus a sample of the hits. `matrix:verify` flags the cell again when the count changes. |
-| `dts-grep` | weak | The identifier exists. Semantics were not checked. |
+| `dts-grep` | weak | The cited line declares the identifier in the library's public types. A reviewer read it; nothing machine-checks the meaning. |
+| `dts-indirect` | weak | A type-checked declaration that supports the claim without naming the feature. The note says how. |
 | `dts-mechanism` | weak | A `manual` claim where only the escape hatch was verified to exist. |
 | `npm` | weak | The plugin package exists. It was not tested. |
 | `doc-cited` | weak | Taken from a docs or site URL fetched on the check date. Only the URL answering is machine-checked. |
@@ -129,11 +130,13 @@ A source in `evidence[].loc` is `file:line`. A pointer with no line carries `fil
 
 All 1,328 name-matched pointers were graded and read against the recorded releases. 747 did not even declare the name on the cited line (336 had no line, 161 were in internal files, 74 were re-exports, 40 were import lines, the rest comments, mentions and non-type files). After the pass: 980 are type paths resolved with the TypeScript checker, 220 were kept because the line shows the feature, 33 moved to another declaring line, 61 cite a page on the library's own docs site, and 34 were removed because nothing shows the feature, which set 32 cells to unknown. Details are in `resolutions.md` and `pointer-review-2026-12-03.tsv`.
 
-A pointer is `dts-path` (strong) only when `catalog/scripts/matrix-resolve.mjs` resolves the path with the TypeScript checker in the declaration file named in `evidence[].entry`: the root is a declared type, interface, class, namespace, function or component in that file, each further segment is a member, and `=literal` must be in the member's type. `loc` is where the checker says the member is declared. This is the same bar as the original extract, with one difference: the original walked from each library's root options type, and these paths start at the interface that declares the option (`XYChartConfig.showLegend`, not `MermaidConfig.xyChart.showLegend`). It shows the option exists with that name and type. It does not show the option does what the feature says; a person read each one for that, once.
+A pointer is `dts-path` (strong) only when `catalog/scripts/matrix-resolve.mjs` resolves the path with the TypeScript checker in the declaration file named in `evidence[].entry`: the root is a declared type, interface, class, namespace, function or component in that file, each further segment is a member, and `=literal` must be in the member's type. `loc` is where the checker says the member is declared. This is the same bar as the original extract, with one difference: the original walked from each library's root options type, and these paths start at the interface that declares the option (`XYChartConfig.showLegend`, not `MermaidConfig.xyChart.showLegend`). It shows the option exists with that name and type. It does not show the option does what the feature says; a reviewer read each one for that, once.
+
+29 of these paths resolve but support the claim only indirectly (SVG output cited for high-DPI rendering, a colour string that accepts rgba cited for opacity). Those cells are `dts-indirect`, weak, with `evidence[].indirect: true` and a note that says how. They are not counted as strong.
 
 `catalog/scripts/matrix-grep-grade.mjs` grades the 253 pointers that remain name-matched. A line passes when it declares the name (a member, option key, type, class, function, registry key or literal value) in a file on the library's public option surface. Import lines, re-exports, comments, private members, parameters that mention the name, internal files and, for Mermaid, diagrams that are not charts all fail. `npm test` runs this over the stored line text (`matrix-pointers.test.mjs`), and `matrix:verify` runs it over the installed files and checks the stored text still matches.
 
-**Coverage of 5,523 cells** (`coverage` in `matrix.json`, recomputed 2026-12-03 by `matrix:derive`): 51.8% strong (2,862), 16.0% weak (884), 31.3% absence or review-verified none (1,726), 0.9% unknown (48: 46 in the other libraries, listed in `conflicts.md`). `coverage.perLibrary` has the per-library numbers.
+**Coverage of 5,523 cells** (`coverage` in `matrix.json`, recomputed 2026-12-03 by `matrix:derive`): 51.3% strong (2,833), 16.5% weak (913), 31.3% absence or review-verified none (1,726), 0.9% unknown (48: 46 in the other libraries, listed in `conflicts.md`). `coverage.perLibrary` has the per-library numbers.
 
 ## How to update
 
@@ -167,7 +170,7 @@ A cell is `[n|p|x|m|e|-|?] evidence[, evidence] [{ent|pro|premium}] [# note]`. T
 ## Caveats
 
 - Cells are verified against **types and schemas, not rendering**, except ChartKit's. A typed option can be partly implemented, which favours the other libraries in comparisons.
-- Grep evidence (`dts-grep`) shows the name is declared on the cited line. 208 rival cells still rest on it, down from 1,161: those are registry keys, JSON schema definitions, literals and lines a reviewer kept. Each was read once, on 2026-12-03, by a model reviewer working from the installed files; a seeded sample of 20 repaired pointers was then opened by hand and all 20 showed the feature (`audit-2026-11-28.md`).
+- Grep evidence (`dts-grep`) shows the name is declared on the cited line. 208 rival cells still rest on it, down from 1,161: those are registry keys, JSON schema definitions, literals and lines a reviewer kept. Each was read once, on 2026-12-03, by a model reviewer working from the installed files; seeded samples of 20 repaired and 20 kept pointers were then opened by hand and all 40 showed the feature (`audit-2026-11-28.md`).
 - Absence probes look only at identifiers and literals. They can miss support that has an unusual name; those cells are recorded as `none` with strength `absence`.
 - Doc URLs are library-level bases in `libraries[].docs`. Plotly cells link to reference anchors. Individual doc pages were not fetched per cell; the `.d.ts` file:line is the per-cell source.
 - Nivo `@nivo/parallel-coordinates` ships no types, so its parallel row is unknown.

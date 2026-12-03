@@ -57,7 +57,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | LinePath.defined | dts-path (strong) | @visx/shape/lib/types/D3ShapeConfig.d.ts:41 |
 | ApexCharts | native | stroke, ApexAxisChartSeries.data | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1704, apexcharts/types/apexcharts.d.ts:2787 |
 | Tremor (npm) | native | LineChart.connectNulls | dts-path (strong) | @tremor/react/dist/index.d.ts:128 |
-| Observable Plot | native | line | dts-path (strong) | @observablehq/plot/src/marks/line.d.ts:113 undefined values create gaps |
+| Observable Plot | native | line | dts-indirect (weak) | @observablehq/plot/src/marks/line.d.ts:113 undefined values create gaps. Indirect source: the gap behaviour is stated only in the doc comment on line(). |
 | Vega-Lite | native | MarkConfig.invalid | dts-path (strong) | vega-lite/build/invalid.d.ts:34 mark.invalid / config.mark.invalid: 'filter' \| 'break-paths-show-domains' ... |
 | AG Charts | native | series.connectMissingData | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:42 |
 | amCharts 5 | native | ILineSeriesSettings.connect | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/LineSeries.d.ts:21 LineSeries connect / autoGapCount |

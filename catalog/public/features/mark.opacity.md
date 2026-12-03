@@ -63,7 +63,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | amCharts 5 | native | IGraphicsSettings.fillOpacity | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:61 |
 | Google Charts | native | AreaChartOptions.areaOpacity | dts-path (strong) | @types/google.visualization/index.d.ts:921 |
 | uPlot | partial | uPlot.Series.alpha | dts-path (strong) | uplot/dist/uPlot.d.ts:947 rgba |
-| TradingView Lightweight Charts | partial | AreaStyleOptions.topColor | dts-path (strong) | lightweight-charts/dist/typings.d.ts:434 rgba |
+| TradingView Lightweight Charts | partial | AreaStyleOptions.topColor | dts-indirect (weak) | lightweight-charts/dist/typings.d.ts:434 rgba. Indirect source: colour options are strings that accept rgba(); there is no opacity option. |
 | MUI X Charts | partial | LineChart.slotProps.area | dts-path (strong) | @mui/x-charts/LineChart/AreaElement.d.ts:36 |
 | Mermaid (chart-ish diagrams only) | partial | ~pieOpacity | dts-grep (weak) | mermaid/dist/diagrams/pie/pieTypes.d.ts:32 Pie only, through the pieOpacity theme variable. No opacity option on xychart. |
 | AntV G2 | native | — | doc-cited (weak) | — Interval mark style table documents fillOpacity, strokeOpacity and opacity; style is untyped |

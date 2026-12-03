@@ -56,7 +56,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Plotly.js | native | layout.template | dts-path (strong) | plot-schema.json#layout.layoutAttributes.template plotly_dark |
 | Nivo | partial | Line.theme | dts-path (strong) | @nivo/line/dist/types/types.d.ts:136 |
 | Victory | manual | VictoryBarProps.dataComponent | dts-mechanism (weak) | victory-core/dist/victory-util/common-props.d.cts:9 |
-| visx | native | default | dts-path (strong) | @visx/xychart/lib/theme/themes/dark.d.ts:1 |
+| visx | native | darkTheme | dts-path (strong) | @visx/xychart/lib/theme/themes/dark.d.ts:1 |
 | ApexCharts | native | theme.mode=dark | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5715 |
 | Tremor (npm) | partial | — | doc-cited (weak) | — Theming page: dark-mode colours are the 'dark-tremor' token group in tailwind.config, applied through Tailwind dark: classes; the old line was a palette shade number |
 | Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 CSS currentColor |
@@ -65,7 +65,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | amCharts 5 | native | MidnightTheme | dts-path (strong) | @amcharts/amcharts5/.internal/themes/MidnightTheme.d.ts:10 |
 | Google Charts | none | — | probe-review (absence) | — The one hit is a gantt track colour. No dark theme option. |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 |
-| TradingView Lightweight Charts | native | LayoutOptions.background | dts-path (strong) | lightweight-charts/dist/typings.d.ts:3149 |
+| TradingView Lightweight Charts | native | LayoutOptions.background | dts-indirect (weak) | lightweight-charts/dist/typings.d.ts:3149 Indirect source: a dark look is set by hand through layout.background and textColor; there is no dark theme option. |
 | MUI X Charts | native | LineChart.theme | dts-path (strong) | @mui/x-charts/internals/plugins/corePlugins/useChartSeries/useChartSeries.types.d.ts:28 follows MUI palette mode |
 | Mermaid (chart-ish diagrams only) | native | MermaidConfig.theme=dark | dts-path (strong) | mermaid/dist/config.type.d.ts:83 |
 | AntV G2 | native | DarkTheme.type=dark | dts-path (strong) | @antv/g2/lib/spec/theme.d.ts:14 |

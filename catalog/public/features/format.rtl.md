@@ -51,7 +51,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
 | Chart.js | native | ~rtl\|textDirection | dts-grep (weak) | chart.js/dist/types/index.d.ts:2551 |
-| Recharts | unknown | — | unverified (unknown) | — Not decided: no line in the 3.11.2 types and no docs page shows this (pointer review, 2026-12-03). Searched rtl, direction in recharts/types: only Text.d.ts comments saying textAnchor/verticalAnchor do not affect RTL, and Tooltip.reverseDirection (overflow flipping). recharts.github.io api and guide pages have no rtl or right-to-left text. XAxis.reversed mirrors an axis but is not declared as RTL support. |
+| Recharts | unknown | — | unverified (unknown) | — Not decided: no line in the 3.11.2 types; the docs could not be checked for it (pointer review, 2026-12-03). Searched rtl, direction in recharts/types: only Text.d.ts comments saying textAnchor/verticalAnchor do not affect RTL, and Tooltip.reverseDirection (overflow flipping). recharts.github.io api and guide pages have no rtl or right-to-left text. XAxis.reversed mirrors an axis but is not declared as RTL support. |
 | Apache ECharts | none | — | probe-review (absence) | — Hits are substrings (_startLoop, startLocator). |
 | Highcharts | native | LegendOptions.rtl | dts-path (strong) | highcharts/highcharts.d.ts:13580 |
 | Plotly.js | none | — | dts-absence (absence) | — |

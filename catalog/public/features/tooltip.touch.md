@@ -51,7 +51,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
 | Chart.js | native | ChartOptions.events | dts-path (strong) | chart.js/dist/types/index.d.ts:1728 default events include touchstart/touchmove |
-| Recharts | unknown | — | unverified (unknown) | — Not decided: no line in the 3.11.2 types and no docs page shows this (pointer review, 2026-12-03). Searched touch in recharts/types (outside state/): only user event handlers (onTouchStart/Move/End), TouchPointer types and a throttledEvents default comment listing touchmove; Tooltip.trigger is 'hover' |
+| Recharts | unknown | — | unverified (unknown) | — Not decided: no line in the 3.11.2 types; the docs could not be checked for it (pointer review, 2026-12-03). Searched touch in recharts/types (outside state/): only user event handlers (onTouchStart/Move/End), TouchPointer types and a throttledEvents default comment listing touchmove; Tooltip.trigger is 'hover' |
 | Apache ECharts | native | TooltipOption.triggerOn | dts-path (strong) | echarts/types/dist/echarts.d.ts:8066 'mousemove\|click' incl. touch |
 | Highcharts | native | TooltipOptions.followTouchMove | dts-path (strong) | highcharts/highcharts.d.ts:107335 |
 | Plotly.js | none | — | dts-absence (absence) | — |
@@ -60,7 +60,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | EventType | dts-path (strong) | @visx/event/lib/types.d.ts:2 |
 | ApexCharts | none | — | probe-review (absence) | — Both hits are an internal isTouchDevice flag; there is no touch option for the tooltip. |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | pointer | dts-path (strong) | @observablehq/plot/src/interactions/pointer.d.ts:62 |
+| Observable Plot | native | pointer | dts-indirect (weak) | @observablehq/plot/src/interactions/pointer.d.ts:62 Indirect source: the pointer transform listens to pointer events, which include touch; the types do not say so. |
 | Vega-Lite | none | — | dts-absence (absence) | — |
 | AG Charts | native | AgTouchOptions.dragAction | dts-path (strong) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:226 |
 | amCharts 5 | native | ISpriteSettings.showTooltipOn | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Sprite.d.ts:377 |

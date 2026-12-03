@@ -59,7 +59,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Tremor (npm) | manual | LineChart.valueFormatter | dts-mechanism (weak) | @tremor/react/dist/index.d.ts:60 valueFormatter callback (for example with Intl.NumberFormat); no locale prop. |
 | Observable Plot | native | formatNumber | dts-path (strong) | @observablehq/plot/src/format.d.ts:9 numbers and dates use locale |
 | Vega-Lite | plugin | — | npm (weak) | — formatLocale / timeFormatLocale |
-| AG Charts | native | AgBaseThemeableChartOptions.locale | dts-path (strong) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:278 ag-charts-locale package |
+| AG Charts | native | AgBaseThemeableChartOptions.locale | dts-indirect (weak) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:278 ag-charts-locale package. Indirect source: the locale option carries UI text; number and date formatting come from formatters. |
 | amCharts 5 | native | Root.locale | dts-path (strong) | @amcharts/amcharts5/.internal/core/Root.d.ts:314 am5locales |
 | Google Charts | native | ~language | dts-grep (weak) | @types/google.visualization/index.d.ts:21 google.charts.load({language}) |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 |

@@ -62,7 +62,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | none | — | dts-absence (absence) | — static output |
 | Vega-Lite | none | — | probe-review (absence) | — Hits are messages and scale options for time-encoding animation, which is scored as frame animation. No on/off switch for transitions. |
 | AG Charts | native | AgAnimationOptions.enabled | dts-path (strong) | ag-charts-types/dist/types/src/chart/animationOptions.d.ts:4 |
-| amCharts 5 | native | Entity.animate | dts-path (strong) | @amcharts/amcharts5/.internal/core/util/Entity.d.ts:647 sprite.animate / series.appear() |
+| amCharts 5 | native | Entity.animate | dts-indirect (weak) | @amcharts/amcharts5/.internal/core/util/Entity.d.ts:647 sprite.animate / series.appear(). Indirect source: the animate() method; animation is switched on by adding the Animated theme, whose class is marked @ignore in the types. |
 | Google Charts | native | google.visualization.LineChartOptions.animation | dts-path (strong) | @types/google.visualization/index.d.ts:781 animation: {startup, duration} |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | partial | LineStyleOptions.lastPriceAnimation | dts-path (strong) | lightweight-charts/dist/typings.d.ts:531 Only the last-price marker animation can be switched (LastPriceAnimationMode). Series do not animate. |

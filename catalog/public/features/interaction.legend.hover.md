@@ -29,7 +29,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | native | LegendStreamBinding.legend | dts-path (strong) | vega-lite/build/selection.d.ts:15 |
 | AG Charts | native | AgBaseSeriesThemeableOptions.highlight | dts-path (strong) | ag-charts-types/dist/types/src/series/seriesOptions.d.ts:36 |
-| amCharts 5 | native | ISpriteEvents.pointerover | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Sprite.d.ts:826 |
+| amCharts 5 | native | ISpriteEvents.pointerover | dts-indirect (weak) | @amcharts/amcharts5/.internal/core/render/Sprite.d.ts:826 Indirect source: a generic pointerover event; legend hover highlighting is built in and has no dedicated option in the types. |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

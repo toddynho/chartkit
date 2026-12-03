@@ -25,6 +25,7 @@
       "source-review": "Probe hit in ChartKit source read by hand and found unrelated (strong for \"none\")",
       "pkg-license": "Read from package.json / LICENSE (strong)",
       "dts-grep": "Identifier matched in the library\u2019s public types: the cited line declares the name, and its text is stored in evidence[].text (weak: semantics were read by a reviewer, not machine-checked)",
+      "dts-indirect": "A real, type-checked declaration that supports the claim without naming the feature (for example SVG output cited for high-DPI rendering). The note says how. evidence[].indirect is true (weak)",
       "dts-mechanism": "\"manual\" claim \u2014 only the escape hatch was verified to exist (weak)",
       "npm": "Plugin package exists on npm (weak: not tested)",
       "doc-cited": "Cited from a docs or site URL fetched on the check date, not machine-checked beyond the URL answering (weak)",
@@ -6150,12 +6151,13 @@
               "kind": "dts-path",
               "path": "google.visualization.Timeline",
               "loc": "@types/google.visualization/index.d.ts:1216",
-              "entry": "@types/google.visualization/index.d.ts"
+              "entry": "@types/google.visualization/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "interval roles or Timeline",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "interval roles or Timeline. Indirect source: the Timeline chart draws ranges; interval roles are plain strings and not in the types.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "uplot": {
           "status": "manual",
@@ -19069,7 +19071,7 @@
           "tier": null,
           "apiPaths": [],
           "evidence": [],
-          "note": "Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). There is no network series type in 14.3.0; networkOptions.d.ts only declares AgNetworkSeriesTreeLayout, a tree layout mixed into the organization series. Searched network, force, graph, nodes, links in ag-charts-types and read the AgStandaloneSeriesOptions union (organization, pyramid, treemap, sunburst, sankey, chord). No docs page was found for a network series.",
+          "note": "Not decided: no line in the 14.3.0 types; the docs could not be checked for it (pointer review, 2026-12-03). There is no network series type in 14.3.0; networkOptions.d.ts only declares AgNetworkSeriesTreeLayout, a tree layout mixed into the organization series. Searched network, force, graph, nodes, links in ag-charts-types and read the AgStandaloneSeriesOptions union (organization, pyramid, treemap, sunburst, sankey, chord). No docs page was found for a network series.",
           "verified": "unverified",
           "strength": "unknown",
           "assessed": "native"
@@ -22308,7 +22310,7 @@
           "tier": null,
           "apiPaths": [],
           "evidence": [],
-          "note": "Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No trend or regression line option exists in the public types; the only hits are the user-drawn 'line' annotation and fibonacci-retracement-trend-based. Searched trend, regression, bestFit, trendline in ag-charts-types; no docs page for it was found.",
+          "note": "Not decided: no line in the 14.3.0 types; the docs could not be checked for it (pointer review, 2026-12-03). No trend or regression line option exists in the public types; the only hits are the user-drawn 'line' annotation and fibonacci-retracement-trend-based. Searched trend, regression, bestFit, trendline in ag-charts-types; no docs page for it was found.",
           "verified": "unverified",
           "strength": "unknown",
           "assessed": "native"
@@ -31744,12 +31746,13 @@
               "kind": "dts-path",
               "path": "line",
               "loc": "@observablehq/plot/src/marks/line.d.ts:113",
-              "entry": "@observablehq/plot/src/marks/line.d.ts"
+              "entry": "@observablehq/plot/src/marks/line.d.ts",
+              "indirect": true
             }
           ],
-          "note": "undefined values create gaps",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "undefined values create gaps. Indirect source: the gap behaviour is stated only in the doc comment on line().",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "vegalite": {
           "status": "native",
@@ -33714,12 +33717,13 @@
               "kind": "dts-path",
               "path": "HorzScaleOptions.enableConflation",
               "loc": "lightweight-charts/dist/typings.d.ts:1506",
-              "entry": "lightweight-charts/dist/typings.d.ts"
+              "entry": "lightweight-charts/dist/typings.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: enableConflation merges bars when zoomed far out; no option named for large data.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "muix": {
           "status": "native",
@@ -35657,12 +35661,13 @@
               "kind": "dts-path",
               "path": "google.visualization.DataTableColumnDescription.role",
               "loc": "@types/google.visualization/index.d.ts:222",
-              "entry": "@types/google.visualization/index.d.ts"
+              "entry": "@types/google.visualization/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "style role column",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "style role column. Indirect source: the types show only that a column can have a role; the style role name is a plain string.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "uplot": {
           "status": "partial",
@@ -35675,12 +35680,13 @@
               "kind": "dts-path",
               "path": "uPlot.Series.BarsPathBuilderDisplay.fill",
               "loc": "uplot/dist/uPlot.d.ts:743",
-              "entry": "uplot/dist/uPlot.d.ts"
+              "entry": "uplot/dist/uPlot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "fill can be a function (gradient), not per point",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "fill can be a function (gradient), not per point. Indirect source: a bar fill facet per data point; lines and points have no per-point colour.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "lightweight": {
           "status": "native",
@@ -36039,12 +36045,13 @@
               "kind": "dts-path",
               "path": "google.visualization.DataTableColumnDescription.role",
               "loc": "@types/google.visualization/index.d.ts:222",
-              "entry": "@types/google.visualization/index.d.ts"
+              "entry": "@types/google.visualization/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the types show only that a column can have a role; the style role name is a plain string.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "uplot": {
           "status": "partial",
@@ -37975,12 +37982,13 @@
               "kind": "dts-path",
               "path": "AreaStyleOptions.topColor",
               "loc": "lightweight-charts/dist/typings.d.ts:434",
-              "entry": "lightweight-charts/dist/typings.d.ts"
+              "entry": "lightweight-charts/dist/typings.d.ts",
+              "indirect": true
             }
           ],
-          "note": "rgba",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "rgba. Indirect source: colour options are strings that accept rgba(); there is no opacity option.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "muix": {
           "status": "partial",
@@ -40438,7 +40446,7 @@
           "tier": null,
           "apiPaths": [],
           "evidence": [],
-          "note": "Not decided: no line in the 3.11.2 types and no docs page shows this (pointer review, 2026-12-03). No filter/shadow/glow declaration in recharts/types (searched filter, shadow, glow, feGauss outside state/); Line.filter resolves only to the generic SVG attribute in @types/react. recharts.github.io api index and guide pages (customize, patterns, theming list) have no filter or drop-shadow text.",
+          "note": "Not decided: no line in the 3.11.2 types; the docs could not be checked for it (pointer review, 2026-12-03). No filter/shadow/glow declaration in recharts/types (searched filter, shadow, glow, feGauss outside state/); Line.filter resolves only to the generic SVG attribute in @types/react. recharts.github.io api index and guide pages (customize, patterns, theming list) have no filter or drop-shadow text.",
           "verified": "unverified",
           "strength": "unknown",
           "assessed": "partial"
@@ -40985,7 +40993,7 @@
           "tier": null,
           "apiPaths": [],
           "evidence": [],
-          "note": "Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No zIndex or draw-order option in the public types (searched zIndex, z-index, order, front, layer, bringToFront in ag-charts-types). The only related member is AgMultiSeriesHighlightOptions.bringToFront (series/seriesOptions.d.ts:14), which only raises a series while highlighted. Docs not searched beyond the legend and accessibility pages.",
+          "note": "Not decided: no line in the 14.3.0 types; the docs could not be checked for it (pointer review, 2026-12-03). No zIndex or draw-order option in the public types (searched zIndex, z-index, order, front, layer, bringToFront in ag-charts-types). The only related member is AgMultiSeriesHighlightOptions.bringToFront (series/seriesOptions.d.ts:14), which only raises a series while highlighted. Docs not searched beyond the legend and accessibility pages.",
           "verified": "unverified",
           "strength": "unknown",
           "assessed": "partial"
@@ -41070,12 +41078,13 @@
               "kind": "dts-path",
               "path": "ChartsContainer",
               "loc": "@mui/x-charts/ChartsContainer/ChartsContainer.d.ts:34",
-              "entry": "@mui/x-charts/ChartsContainer/ChartsContainer.d.ts"
+              "entry": "@mui/x-charts/ChartsContainer/ChartsContainer.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: draw order is the order of children in ChartsContainer; there is no z-index option.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "mermaid": {
           "status": "none",
@@ -44731,12 +44740,13 @@
               "kind": "dts-path",
               "path": "ScaleOptions.domain",
               "loc": "@observablehq/plot/src/scales.d.ts:386",
-              "entry": "@observablehq/plot/src/scales.d.ts"
+              "entry": "@observablehq/plot/src/scales.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the domain option; a one-sided domain is not declared as such.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "vegalite": {
           "status": "native",
@@ -46031,12 +46041,13 @@
               "kind": "dts-path",
               "path": "LinearScale.range",
               "loc": "@antv/scale/lib/types.d.ts:96",
-              "entry": "@antv/g2/lib/spec/scale.d.ts"
+              "entry": "@antv/g2/lib/spec/scale.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: there is no reverse flag; the docs say to swap the scale range.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         }
       }
     },
@@ -54781,12 +54792,13 @@
               "kind": "dts-path",
               "path": "AxisXOptions.dy",
               "loc": "@observablehq/plot/src/mark.d.ts:324",
-              "entry": "@observablehq/plot/src/marks/axis.d.ts"
+              "entry": "@observablehq/plot/src/marks/axis.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: dy offsets an axis from the plot; no cross-at-zero option was found.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "vegalite": {
           "status": "native",
@@ -59087,12 +59099,13 @@
               "kind": "dts-path",
               "path": "google.visualization.DataTableColumnDescription.role",
               "loc": "@types/google.visualization/index.d.ts:222",
-              "entry": "@types/google.visualization/index.d.ts"
+              "entry": "@types/google.visualization/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "tooltip role column",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "tooltip role column. Indirect source: the types show only that a column can have a role; the tooltip role name is a plain string.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "uplot": {
           "status": "manual",
@@ -60004,7 +60017,7 @@
           "tier": null,
           "apiPaths": [],
           "evidence": [],
-          "note": "Not decided: no line in the 3.11.2 types and no docs page shows this (pointer review, 2026-12-03). Searched touch in recharts/types (outside state/): only user event handlers (onTouchStart/Move/End), TouchPointer types and a throttledEvents default comment listing touchmove; Tooltip.trigger is 'hover'",
+          "note": "Not decided: no line in the 3.11.2 types; the docs could not be checked for it (pointer review, 2026-12-03). Searched touch in recharts/types (outside state/): only user event handlers (onTouchStart/Move/End), TouchPointer types and a throttledEvents default comment listing touchmove; Tooltip.trigger is 'hover'",
           "verified": "unverified",
           "strength": "unknown",
           "assessed": "native"
@@ -60158,12 +60171,13 @@
               "kind": "dts-path",
               "path": "pointer",
               "loc": "@observablehq/plot/src/interactions/pointer.d.ts:62",
-              "entry": "@observablehq/plot/src/interactions/pointer.d.ts"
+              "entry": "@observablehq/plot/src/interactions/pointer.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the pointer transform listens to pointer events, which include touch; the types do not say so.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "vegalite": {
           "status": "none",
@@ -65100,12 +65114,13 @@
               "kind": "dts-path",
               "path": "google.visualization.NumberFormat",
               "loc": "@types/google.visualization/index.d.ts:1646",
-              "entry": "@types/google.visualization/index.d.ts"
+              "entry": "@types/google.visualization/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: NumberFormat formats a data column; there is no label-specific format option in the types.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "uplot": {
           "status": "none",
@@ -65395,7 +65410,7 @@
           "tier": null,
           "apiPaths": [],
           "evidence": [],
-          "note": "Not decided: no line in the 0.6.19 types and no docs page shows this (pointer review, 2026-12-03). no label collision option in 0.6.19: dodgeX/dodgeY position dots by radius and textOverflow clips one label; searched dodge, occlusion, overlap, textOverflow in src/**/*.d.ts; docs site not readable (bot checkpoint)",
+          "note": "Not decided: no line in the 0.6.19 types; the docs could not be checked for it (pointer review, 2026-12-03). no label collision option in 0.6.19: dodgeX/dodgeY position dots by radius and textOverflow clips one label; searched dodge, occlusion, overlap, textOverflow in src/**/*.d.ts; docs site not readable (bot checkpoint)",
           "verified": "unverified",
           "strength": "unknown",
           "assessed": "native"
@@ -70666,12 +70681,13 @@
               "kind": "dts-path",
               "path": "ISpriteEvents.pointerover",
               "loc": "@amcharts/amcharts5/.internal/core/render/Sprite.d.ts:826",
-              "entry": "@amcharts/amcharts5/.internal/core/render/Sprite.d.ts"
+              "entry": "@amcharts/amcharts5/.internal/core/render/Sprite.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: a generic pointerover event; legend hover highlighting is built in and has no dedicated option in the types.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "googlecharts": {
           "status": "none",
@@ -71032,12 +71048,13 @@
               "kind": "dts-path",
               "path": "Entity.animate",
               "loc": "@amcharts/amcharts5/.internal/core/util/Entity.d.ts:647",
-              "entry": "@amcharts/amcharts5/.internal/core/util/Entity.d.ts"
+              "entry": "@amcharts/amcharts5/.internal/core/util/Entity.d.ts",
+              "indirect": true
             }
           ],
-          "note": "sprite.animate / series.appear()",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "sprite.animate / series.appear(). Indirect source: the animate() method; animation is switched on by adding the Animated theme, whose class is marked @ignore in the types.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "googlecharts": {
           "status": "native",
@@ -75803,12 +75820,13 @@
               "kind": "dts-path",
               "path": "PlotOptions.projection",
               "loc": "@observablehq/plot/src/plot.d.ts:302",
-              "entry": "@observablehq/plot/src/plot.d.ts"
+              "entry": "@observablehq/plot/src/plot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: projection is geographic only; no polar or transposed coordinate option.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "vegalite": {
           "status": "native",
@@ -75992,12 +76010,13 @@
               "kind": "dts-path",
               "path": "LayoutItem",
               "loc": "chart.js/dist/types/layout.d.ts:5",
-              "entry": "chart.js/dist/types/layout.d.ts"
+              "entry": "chart.js/dist/types/layout.d.ts",
+              "indirect": true
             }
           ],
-          "note": "automatic layout of boxes",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "automatic layout of boxes. Indirect source: LayoutItem is the box-layout interface legends and scales implement; there is no option to cite.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "recharts": {
           "status": "partial",
@@ -76159,12 +76178,13 @@
               "kind": "dts-path",
               "path": "PlotOptions.marginLeft",
               "loc": "@observablehq/plot/src/plot.d.ts:76",
-              "entry": "@observablehq/plot/src/plot.d.ts"
+              "entry": "@observablehq/plot/src/plot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "auto margins from tick labels",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "auto margins from tick labels. Indirect source: margins are options; automatic fitting is behaviour the types do not declare.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "vegalite": {
           "status": "native",
@@ -76210,12 +76230,13 @@
               "kind": "dts-path",
               "path": "IContainerSettings.layout",
               "loc": "@amcharts/amcharts5/.internal/core/render/Container.d.ts:41",
-              "entry": "@amcharts/amcharts5/.internal/core/render/Container.d.ts"
+              "entry": "@amcharts/amcharts5/.internal/core/render/Container.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the container layout setting; automatic fitting is behaviour the types do not declare.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "googlecharts": {
           "status": "native",
@@ -76466,7 +76487,7 @@
           "status": "native",
           "tier": null,
           "apiPaths": [
-            "default"
+            "lightTheme"
           ],
           "evidence": [
             {
@@ -76831,7 +76852,7 @@
           "status": "native",
           "tier": null,
           "apiPaths": [
-            "default"
+            "darkTheme"
           ],
           "evidence": [
             {
@@ -76988,12 +77009,13 @@
               "kind": "dts-path",
               "path": "LayoutOptions.background",
               "loc": "lightweight-charts/dist/typings.d.ts:3149",
-              "entry": "lightweight-charts/dist/typings.d.ts"
+              "entry": "lightweight-charts/dist/typings.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: a dark look is set by hand through layout.background and textColor; there is no dark theme option.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "muix": {
           "status": "native",
@@ -79915,7 +79937,7 @@
               "url": "https://www.ag-grid.com/charts/javascript/accessibility/"
             }
           ],
-          "note": "Page says the chart generates announcements for screen readers for the focused item, but describes no generated summary of the data, so native may be generous.",
+          "note": "The accessibility page describes screen-reader announcements for the focused item. It does not describe a generated summary of the data, so native may be generous (question recorded in resolutions.md).",
           "verified": "doc-cited",
           "strength": "weak"
         },
@@ -81999,7 +82021,7 @@
           "tier": null,
           "apiPaths": [],
           "evidence": [],
-          "note": "Not decided: no line in the 0.6.19 types and no docs page shows this (pointer review, 2026-12-03). searched role and aria in src/**/*.d.ts (only ariaLabel, ariaDescription, ariaHidden options) and the word role in dist/plot.umd.js (0 matches); nothing declares or sets an ARIA role; docs site not readable (bot checkpoint)",
+          "note": "Not decided: no line in the 0.6.19 types; the docs could not be checked for it (pointer review, 2026-12-03). searched role and aria in src/**/*.d.ts (only ariaLabel, ariaDescription, ariaHidden options) and the word role in dist/plot.umd.js (0 matches); nothing declares or sets an ARIA role; docs site not readable (bot checkpoint)",
           "verified": "unverified",
           "strength": "unknown",
           "assessed": "native"
@@ -82756,12 +82778,13 @@
               "kind": "dts-path",
               "path": "IRootSettings.renderer",
               "loc": "@amcharts/amcharts5/.internal/core/Root.d.ts:184",
-              "entry": "@amcharts/amcharts5/.internal/core/Root.d.ts"
+              "entry": "@amcharts/amcharts5/.internal/core/Root.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the root renderer setting; amCharts 5 draws to canvas by default.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "googlecharts": {
           "status": "none",
@@ -84315,12 +84338,13 @@
               "kind": "dts-path",
               "path": "Surface",
               "loc": "recharts/types/container/Surface.d.ts:26",
-              "entry": "recharts/types/index.d.ts"
+              "entry": "recharts/types/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: SVG output scales with the display; there is no pixel-ratio declaration.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "echarts": {
           "status": "native",
@@ -84405,12 +84429,13 @@
               "kind": "dts-path",
               "path": "Path",
               "loc": "victory-core/dist/victory-primitives/path.d.cts:3",
-              "entry": "victory-core/dist/victory-primitives/path.d.cts"
+              "entry": "victory-core/dist/victory-primitives/path.d.cts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: SVG output scales with the display; there is no pixel-ratio declaration.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "visx": {
           "status": "partial",
@@ -84423,12 +84448,13 @@
               "kind": "dts-path",
               "path": "Group",
               "loc": "@visx/group/lib/Group.d.ts:15",
-              "entry": "@visx/group/lib/Group.d.ts"
+              "entry": "@visx/group/lib/Group.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: SVG output scales with the display; there is no pixel-ratio declaration.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "apexcharts": {
           "status": "partial",
@@ -84441,12 +84467,13 @@
               "kind": "dts-path",
               "path": "ApexChart.renderer=svg",
               "loc": "apexcharts/types/apexcharts.d.ts:2349",
-              "entry": "apexcharts/types/apexcharts.d.ts"
+              "entry": "apexcharts/types/apexcharts.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the default SVG renderer scales with the display; there is no pixel-ratio declaration.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "tremor": {
           "status": "partial",
@@ -84468,7 +84495,7 @@
           "tier": null,
           "apiPaths": [],
           "evidence": [],
-          "note": "Not decided: no line in the 0.6.19 types and no docs page shows this (pointer review, 2026-12-03). no pixel-ratio option or type exists: searched devicePixelRatio, pixelRatio, svg in src/**/*.d.ts (only RasterOptions.pixelSize, unrelated); the bundle reads window.devicePixelRatio once, internally, for a half-pixel crisp-edge offset; output is SVG (see render.svg); docs site not readable (bot checkpoint)",
+          "note": "Not decided: no line in the 0.6.19 types; the docs could not be checked for it (pointer review, 2026-12-03). no pixel-ratio option or type exists: searched devicePixelRatio, pixelRatio, svg in src/**/*.d.ts (only RasterOptions.pixelSize, unrelated); the bundle reads window.devicePixelRatio once, internally, for a half-pixel crisp-edge offset; output is SVG (see render.svg); docs site not readable (bot checkpoint)",
           "verified": "unverified",
           "strength": "unknown",
           "assessed": "partial"
@@ -84582,19 +84609,20 @@
               "kind": "dts-path",
               "path": "ChartImageExportOptions.pixelRatio",
               "loc": "@mui/x-charts-pro/internals/plugins/useChartProExport/useChartProExport.types.d.ts:79",
-              "entry": "@mui/x-charts-pro/internals/plugins/useChartProExport/useChartProExport.types.d.ts"
+              "entry": "@mui/x-charts-pro/internals/plugins/useChartProExport/useChartProExport.types.d.ts",
+              "indirect": true
             }
           ],
-          "note": "only pixelRatio declaration is on the pro image export (defaults to devicePixelRatio); on-screen rendering is SVG",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "only pixelRatio declaration is on the pro image export (defaults to devicePixelRatio); on-screen rendering is SVG. Indirect source: pixelRatio exists only on the Pro image export; on-screen rendering is SVG.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "mermaid": {
           "status": "unknown",
           "tier": null,
           "apiPaths": [],
           "evidence": [],
-          "note": "Not decided: no line in the 12.4.0 types and no docs page shows this (pointer review, 2026-12-03). No devicePixelRatio or resolution option in config.type.d.ts, mermaid.d.ts or mermaidAPI.d.ts (searched pixelRatio, devicePixel, dpr, resolution, scale; documentation not checked); output is SVG only (RenderResult.svg), which does not itself show DPR handling.",
+          "note": "Not decided: no line in the 12.4.0 types; the docs could not be checked for it (pointer review, 2026-12-03). No devicePixelRatio or resolution option in config.type.d.ts, mermaid.d.ts or mermaidAPI.d.ts (searched pixelRatio, devicePixel, dpr, resolution, scale; documentation not checked); output is SVG only (RenderResult.svg), which does not itself show DPR handling.",
           "verified": "unverified",
           "strength": "unknown",
           "assessed": "partial"
@@ -88767,12 +88795,13 @@
               "kind": "dts-path",
               "path": "AgBaseThemeableChartOptions.locale",
               "loc": "ag-charts-types/dist/types/src/chart/chartOptions.d.ts:278",
-              "entry": "ag-charts-types/dist/types/src/chart/chartOptions.d.ts"
+              "entry": "ag-charts-types/dist/types/src/chart/chartOptions.d.ts",
+              "indirect": true
             }
           ],
-          "note": "ag-charts-locale package",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "ag-charts-locale package. Indirect source: the locale option carries UI text; number and date formatting come from formatters.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "amcharts": {
           "status": "native",
@@ -88944,7 +88973,7 @@
           "tier": null,
           "apiPaths": [],
           "evidence": [],
-          "note": "Not decided: no line in the 3.11.2 types and no docs page shows this (pointer review, 2026-12-03). Searched rtl, direction in recharts/types: only Text.d.ts comments saying textAnchor/verticalAnchor do not affect RTL, and Tooltip.reverseDirection (overflow flipping). recharts.github.io api and guide pages have no rtl or right-to-left text. XAxis.reversed mirrors an axis but is not declared as RTL support.",
+          "note": "Not decided: no line in the 3.11.2 types; the docs could not be checked for it (pointer review, 2026-12-03). Searched rtl, direction in recharts/types: only Text.d.ts comments saying textAnchor/verticalAnchor do not affect RTL, and Tooltip.reverseDirection (overflow flipping). recharts.github.io api and guide pages have no rtl or right-to-left text. XAxis.reversed mirrors an axis but is not declared as RTL support.",
           "verified": "unverified",
           "strength": "unknown",
           "assessed": "native"
@@ -90394,7 +90423,7 @@
           "status": "plugin",
           "tier": null,
           "apiPaths": [
-            "_Highcharts.Exporting.downloadCSV"
+            "Exporting.downloadCSV"
           ],
           "evidence": [
             {
@@ -96289,12 +96318,13 @@
               "kind": "dts-path",
               "path": "AgChartValidationsOptions.consoleOn",
               "loc": "ag-charts-types/dist/types/src/chart/chartOptions.d.ts:356",
-              "entry": "ag-charts-types/dist/types/src/chart/chartOptions.d.ts"
+              "entry": "ag-charts-types/dist/types/src/chart/chartOptions.d.ts",
+              "indirect": true
             }
           ],
-          "note": "Options are validated and an unknown key warns \"Unknown option\" with suggestions (ag-charts-core 14.3.0 bundle).",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Options are validated and an unknown key warns \"Unknown option\" with suggestions (ag-charts-core 14.3.0 bundle). Indirect source: the validations option configures where validation messages go; the unknown-option message itself is in the ag-charts-core bundle.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "amcharts": {
           "status": "none",
@@ -98441,8 +98471,8 @@
   ],
   "coverage": {
     "cells": 5523,
-    "strong": 2862,
-    "weak": 884,
+    "strong": 2833,
+    "weak": 913,
     "absence": 1726,
     "unknown": 48,
     "byStatus": {
@@ -98467,8 +98497,8 @@
         "undefined": null
       },
       "chartjs": {
-        "strong": 88,
-        "weak": 99,
+        "strong": 87,
+        "weak": 100,
         "absence": 75,
         "unknown": 1,
         "native": 96,
@@ -98478,8 +98508,8 @@
         "none": 77
       },
       "recharts": {
-        "strong": 153,
-        "weak": 22,
+        "strong": 152,
+        "weak": 23,
         "absence": 85,
         "unknown": 3,
         "native": 119,
@@ -98533,8 +98563,8 @@
         "none": 89
       },
       "victory": {
-        "strong": 131,
-        "weak": 37,
+        "strong": 130,
+        "weak": 38,
         "absence": 95,
         "unknown": 0,
         "native": 101,
@@ -98544,8 +98574,8 @@
         "none": 97
       },
       "visx": {
-        "strong": 127,
-        "weak": 69,
+        "strong": 126,
+        "weak": 70,
         "absence": 67,
         "unknown": 0,
         "native": 112,
@@ -98555,8 +98585,8 @@
         "none": 69
       },
       "apexcharts": {
-        "strong": 175,
-        "weak": 24,
+        "strong": 174,
+        "weak": 25,
         "absence": 62,
         "unknown": 2,
         "native": 167,
@@ -98577,8 +98607,8 @@
         "none": 181
       },
       "plot": {
-        "strong": 147,
-        "weak": 45,
+        "strong": 141,
+        "weak": 51,
         "absence": 67,
         "unknown": 4,
         "native": 140,
@@ -98599,8 +98629,8 @@
         "none": 60
       },
       "agcharts": {
-        "strong": 158,
-        "weak": 23,
+        "strong": 156,
+        "weak": 25,
         "absence": 73,
         "unknown": 9,
         "native": 165,
@@ -98610,8 +98640,8 @@
         "none": 74
       },
       "amcharts": {
-        "strong": 195,
-        "weak": 27,
+        "strong": 191,
+        "weak": 31,
         "absence": 39,
         "unknown": 2,
         "native": 179,
@@ -98621,8 +98651,8 @@
         "none": 40
       },
       "googlecharts": {
-        "strong": 107,
-        "weak": 48,
+        "strong": 102,
+        "weak": 53,
         "absence": 106,
         "unknown": 2,
         "native": 117,
@@ -98632,8 +98662,8 @@
         "none": 108
       },
       "uplot": {
-        "strong": 86,
-        "weak": 43,
+        "strong": 85,
+        "weak": 44,
         "absence": 134,
         "unknown": 0,
         "native": 68,
@@ -98643,8 +98673,8 @@
         "none": 136
       },
       "lightweight": {
-        "strong": 60,
-        "weak": 39,
+        "strong": 57,
+        "weak": 42,
         "absence": 163,
         "unknown": 1,
         "native": 72,
@@ -98654,8 +98684,8 @@
         "none": 165
       },
       "muix": {
-        "strong": 151,
-        "weak": 30,
+        "strong": 149,
+        "weak": 32,
         "absence": 76,
         "unknown": 6,
         "native": 137,
@@ -98676,8 +98706,8 @@
         "none": 181
       },
       "g2": {
-        "strong": 89,
-        "weak": 122,
+        "strong": 88,
+        "weak": 123,
         "absence": 45,
         "unknown": 7,
         "native": 167,

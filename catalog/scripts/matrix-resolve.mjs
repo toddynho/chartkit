@@ -14,7 +14,7 @@
  * A path that resolves here is what the matrix calls dts-path. Only declaration files are
  * read; no package code runs.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
@@ -98,7 +98,10 @@ function hasLiteral(checker, symbol, source, literal) {
  * Returns { file, line, text } for the declaration the path resolves to (file relative to
  * node_modules), or { error } saying which segment did not resolve.
  */
-export function resolveTypePath(nodeModules, file, path) {
+export function resolveTypePath(nodeModulesDir, file, path) {
+  // Work on real paths: a temp directory is often a symlink (macOS /var -> /private/var), and
+  // the compiler reports real file names for resolved imports.
+  const nodeModules = existsSync(nodeModulesDir) ? realpathSync(nodeModulesDir) : nodeModulesDir;
   const abs = join(nodeModules, file);
   const { checker, source } = programFor(abs);
   if (!source) return { error: `cannot read ${file}` };
@@ -118,7 +121,7 @@ export function resolveTypePath(nodeModules, file, path) {
   const where = declaration.getSourceFile();
   const node = ts.getNameOfDeclaration(declaration) ?? declaration;
   const line = where.getLineAndCharacterOfPosition(node.getStart(where)).line + 1;
-  const rel = relative(nodeModules, where.fileName).split(sep).join("/");
+  const rel = relative(nodeModules, existsSync(where.fileName) ? realpathSync(where.fileName) : where.fileName).split(sep).join("/");
   if (rel.startsWith("..")) return { error: `${path} resolves outside the install (${where.fileName})` };
   return { file: rel, line, text: where.text.split("\n")[line - 1].trim() };
 }

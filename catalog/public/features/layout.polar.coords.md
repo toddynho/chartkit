@@ -74,7 +74,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | GridPolar, LineRadial | dts-path (strong) | @visx/grid/lib/grids/GridPolar.d.ts:113, @visx/shape/lib/shapes/LineRadial.d.ts:11 |
 | ApexCharts | none | — | probe-review (absence) | — The one hit is a comment about annotation data coordinates. No coordinate-system option. |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | PlotOptions.projection | dts-path (strong) | @observablehq/plot/src/plot.d.ts:302 |
+| Observable Plot | native | PlotOptions.projection | dts-indirect (weak) | @observablehq/plot/src/plot.d.ts:302 Indirect source: projection is geographic only; no polar or transposed coordinate option. |
 | Vega-Lite | native | Encoding.theta | dts-path (strong) | vega-lite/build/encoding.d.ts:61 |
 | AG Charts | native | ~angle-category\|radius-number | dts-grep (weak) | ag-charts-types/dist/types/src/chart/radiusAxisOptions.d.ts:12 polar axes |
 | amCharts 5 | native | RadarChart | dts-path (strong) | @amcharts/amcharts5/.internal/charts/radar/RadarChart.d.ts:72 |

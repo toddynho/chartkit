@@ -70,7 +70,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | TradingView Lightweight Charts | native | ~invertScale | dts-grep (weak) | lightweight-charts/dist/typings.d.ts:3756 |
 | MUI X Charts | native | LineChart.yAxis.reverse | dts-path (strong) | @mui/x-charts/models/axis.d.mts:540 |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | mermaid/dist/diagrams/xychart/chartBuilder/interfaces.d.ts:61 No reverse option on xychart axes. Hits are gitGraph commit types. |
-| AntV G2 | native | LinearScale.range | dts-path (strong) | @antv/scale/lib/types.d.ts:96 |
+| AntV G2 | native | LinearScale.range | dts-indirect (weak) | @antv/scale/lib/types.d.ts:96 Indirect source: there is no reverse flag; the docs say to swap the scale range. |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

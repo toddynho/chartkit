@@ -26,7 +26,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | none | — | probe-review (absence) | — The one hit is the scale unknown option. |
 | Vega-Lite | native | ~additionalProperties | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:31691 schema has additionalProperties:false |
-| AG Charts | native | AgChartValidationsOptions.consoleOn | dts-path (strong) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:356 Options are validated and an unknown key warns "Unknown option" with suggestions (ag-charts-core 14.3.0 bundle). |
+| AG Charts | native | AgChartValidationsOptions.consoleOn | dts-indirect (weak) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:356 Options are validated and an unknown key warns "Unknown option" with suggestions (ag-charts-core 14.3.0 bundle). Indirect source: the validations option configures where validation messages go; the unknown-option message itself is in the ag-charts-core bundle. |
 | amCharts 5 | none | — | probe-review (absence) | — Hits are the flow-node unknown field. |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |

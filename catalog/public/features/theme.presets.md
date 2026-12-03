@@ -56,7 +56,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Plotly.js | native | layout.template | dts-path (strong) | plot-schema.json#layout.layoutAttributes.template plotly, plotly_dark, ggplot2, seaborn... |
 | Nivo | native | Line.theme | dts-path (strong) | @nivo/line/dist/types/types.d.ts:136 |
 | Victory | native | VictoryChart.theme | dts-path (strong) | victory-core/dist/victory-util/common-props.d.cts:58 grayscale, material, clean |
-| visx | native | default | dts-path (strong) | @visx/xychart/lib/theme/themes/light.d.ts:1 |
+| visx | native | lightTheme | dts-path (strong) | @visx/xychart/lib/theme/themes/light.d.ts:1 |
 | ApexCharts | native | theme.palette, theme.mode | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5722, apexcharts/types/apexcharts.d.ts:5715 |
 | Tremor (npm) | none | — | probe-review (absence) | — The one hit is an internal colour range. Styling is through Tailwind classes. |
 | Observable Plot | none | — | dts-absence (absence) | — |

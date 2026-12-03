@@ -59,7 +59,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | none | — | dts-absence (absence) | — |
 | ApexCharts | native | dataLabels.avoidOverlap | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5082 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | unknown | — | unverified (unknown) | — Not decided: no line in the 0.6.19 types and no docs page shows this (pointer review, 2026-12-03). no label collision option in 0.6.19: dodgeX/dodgeY position dots by radius and textOverflow clips one label; searched dodge, occlusion, overlap, textOverflow in src/**/*.d.ts; docs site not readable (bot checkpoint) |
+| Observable Plot | unknown | — | unverified (unknown) | — Not decided: no line in the 0.6.19 types; the docs could not be checked for it (pointer review, 2026-12-03). no label collision option in 0.6.19: dodgeX/dodgeY position dots by radius and textOverflow clips one label; searched dodge, occlusion, overlap, textOverflow in src/**/*.d.ts; docs site not readable (bot checkpoint) |
 | Vega-Lite | none | — | probe-review (absence) | — Hits are axis and legend labelOverlap, which thins guide labels and is scored there. Text marks have no overlap handling. |
 | AG Charts | native | AgChartLabelCollisionFitOptions.collision | dts-path (strong) | ag-charts-types/dist/types/src/chart/labelOptions.d.ts:80 |
 | amCharts 5 | native | ISeriesSettings.autoLabels | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Series.d.ts:356 |

@@ -66,7 +66,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | amCharts 5 | none | — | dts-absence (absence) | — |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | native | — | doc-cited (weak) | — README (the library's own docs) states it creates a chart of 166,650 points in 25ms and scales ~100,000 pts/ms |
-| TradingView Lightweight Charts | native | HorzScaleOptions.enableConflation | dts-path (strong) | lightweight-charts/dist/typings.d.ts:1506 |
+| TradingView Lightweight Charts | native | HorzScaleOptions.enableConflation | dts-indirect (weak) | lightweight-charts/dist/typings.d.ts:1506 Indirect source: enableConflation merges bars when zoomed far out; no option named for large data. |
 | MUI X Charts | native | ChartsWebGLLayer | dts-path (strong) | @mui/x-charts-premium/ChartsWebGLLayer/ChartsWebGLLayer.d.ts:2 premium WebGL layer |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
 | AntV G2 | none | — | dts-absence (absence) | — |

@@ -50,7 +50,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
 | Chart.js | manual | Plugin.afterDatasetsDraw | dts-mechanism (weak) | chart.js/dist/types/index.d.ts:1086 plugin drawing ctx.shadow* |
-| Recharts | unknown | — | unverified (unknown) | — Not decided: no line in the 3.11.2 types and no docs page shows this (pointer review, 2026-12-03). No filter/shadow/glow declaration in recharts/types (searched filter, shadow, glow, feGauss outside state/); Line.filter resolves only to the generic SVG attribute in @types/react. recharts.github.io api index and guide pages (customize, patterns, theming list) have no filter or drop-shadow text. |
+| Recharts | unknown | — | unverified (unknown) | — Not decided: no line in the 3.11.2 types; the docs could not be checked for it (pointer review, 2026-12-03). No filter/shadow/glow declaration in recharts/types (searched filter, shadow, glow, feGauss outside state/); Line.filter resolves only to the generic SVG attribute in @types/react. recharts.github.io api index and guide pages (customize, patterns, theming list) have no filter or drop-shadow text. |
 | Apache ECharts | native | series.lineStyle.shadowBlur | dts-path (strong) | echarts/types/dist/shared.d.ts:7623 |
 | Highcharts | native | plotOptions.series.shadow | dts-path (strong) | highcharts/options/series.d.ts:1243 |
 | Plotly.js | none | — | probe-review (absence) | — The shadow hits are font.shadow (a text shadow) repeated across traces. No shadow or glow on series marks. Hits not read one by one. |

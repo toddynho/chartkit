@@ -63,7 +63,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Vega-Lite | native | StringFieldDef.format | dts-path (strong) | vega-lite/build/channeldef.d.ts:257 |
 | AG Charts | native | AgChartLabelOptions.formatter | dts-path (strong) | ag-charts-types/dist/types/src/chart/labelOptions.d.ts:42 |
 | amCharts 5 | native | ILabelSettings.text | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Label.d.ts:15 |
-| Google Charts | native | google.visualization.NumberFormat | dts-path (strong) | @types/google.visualization/index.d.ts:1646 |
+| Google Charts | native | google.visualization.NumberFormat | dts-indirect (weak) | @types/google.visualization/index.d.ts:1646 Indirect source: NumberFormat formats a data column; there is no label-specific format option in the types. |
 | uPlot | none | — | probe-review (absence) | — No data labels. The one hit is the date formatter factory for axes. |
 | TradingView Lightweight Charts | none | — | probe-review (absence) | — Hits are price and time formatters for the scales and crosshair; there are no data labels. Hits not read one by one. |
 | MUI X Charts | native | BarChart.series.barLabel | dts-path (strong) | @mui/x-charts/models/seriesType/bar.d.mts:53 function |

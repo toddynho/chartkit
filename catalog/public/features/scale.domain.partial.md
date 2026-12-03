@@ -64,7 +64,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | none | — | dts-absence (absence) | — |
 | ApexCharts | native | yaxis.min | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5441 min only or function |
 | Tremor (npm) | native | LineChart.minValue | dts-path (strong) | @tremor/react/dist/index.d.ts:70 |
-| Observable Plot | native | ScaleOptions.domain | dts-path (strong) | @observablehq/plot/src/scales.d.ts:386 |
+| Observable Plot | native | ScaleOptions.domain | dts-indirect (weak) | @observablehq/plot/src/scales.d.ts:386 Indirect source: the domain option; a one-sided domain is not declared as such. |
 | Vega-Lite | native | Scale.domainMax | dts-path (strong) | vega-lite/build/scale.d.ts:366 |
 | AG Charts | native | AgNumberAxisOptions.min | dts-path (strong) | ag-charts-types/dist/types/src/chart/axisOptions.d.ts:125 |
 | amCharts 5 | native | ValueAxis.min | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/axes/ValueAxis.d.ts:13 min and max are separate ValueAxis settings. |
