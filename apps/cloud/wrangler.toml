@@ -55,3 +55,9 @@ fallthrough = true
 type = "Data"
 globs = ["**/*.ttf"]
 fallthrough = true
+
+# The /r/<id> browser player, built by scripts/bundle.mjs and served at /assets/race-player.js.
+[[rules]]
+type = "Text"
+globs = ["**/*.js.txt"]
+fallthrough = true
