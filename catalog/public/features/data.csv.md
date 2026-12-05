@@ -22,19 +22,19 @@ No spec snippet. ChartKit does not support this feature.
 | Nivo | none | — | dts-absence (absence) | — |
 | Victory | none | — | dts-absence (absence) | — |
 | visx | none | — | dts-absence (absence) | — |
-| ApexCharts | unknown | — | conflict (unknown) | — |
+| ApexCharts | none | — | probe-review (absence) | — The one hit is the toolbar CSV export option (chart.toolbar.export.csv), which is export, not parsing. |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | none | — | dts-absence (absence) | — |
-| Vega-Lite | native | ~DsvDataFormat\|csv | dts-grep (weak) | 7846:    "CsvDataFormat" |
+| Vega-Lite | native | CsvDataFormat.type | dts-path (strong) | vega-lite/build/data.d.ts:27 |
 | AG Charts | none | — | dts-absence (absence) | — |
-| amCharts 5 | plugin | ~CSVParser | dts-grep (weak) | @amcharts/amcharts5/index.d.ts:67 |
+| amCharts 5 | plugin | CSVParser.parse | dts-path (strong) | @amcharts/amcharts5/.internal/core/util/DataParser.d.ts:71 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | dts-absence (absence) | — |
-| Mermaid (chart-ish diagrams only) | native | MermaidConfig.sankey | dts-path (strong) | mermaid/dist/config.type.d.ts:233 sankey-beta takes CSV rows |
+| Mermaid (chart-ish diagrams only) | native | MermaidConfig.sankey | dts-path (strong) | mermaid/dist/config.type.d.ts:369 sankey-beta takes CSV rows |
 | AntV G2 | native | ~csv | dts-grep (weak) | @antv/g2/lib/spec/data.d.ts:7 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

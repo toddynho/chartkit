@@ -67,26 +67,26 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
 | Chart.js | native | ChartConfiguration.data.datasets.order | dts-path (strong) | chart.js/dist/types/index.d.ts:83 |
-| Recharts | native | ~zIndex | dts-grep (weak) | recharts/types/index.d.ts:130 ZIndexLayer (v3) |
+| Recharts | native | Line.zIndex | dts-path (strong) | recharts/types/cartesian/Line.d.ts:263 ZIndexLayer (v3) |
 | Apache ECharts | native | series.z, series.zlevel | dts-path (strong) | echarts/types/dist/shared.d.ts:8228, echarts/types/dist/shared.d.ts:8229 |
 | Highcharts | native | plotOptions.series.zIndex | dts-path (strong) | highcharts/options/series.d.ts:1377 |
-| Plotly.js | partial | ~order | dts-grep (weak) | @types/plotly.js/index.d.ts:239 trace order |
+| Plotly.js | partial | PlotData.zorder | dts-path (strong) | @types/plotly.js/index.d.ts:1698 trace order |
 | Nivo | native | Line.layers | dts-path (strong) | @nivo/line/dist/types/types.d.ts:171 |
-| Victory | partial | VictoryChart | dts-path (strong) | victory-chart/lib/victory-chart.d.ts:3 child order |
+| Victory | partial | VictoryChart | dts-path (strong) | victory-chart/dist/victory-chart.d.cts:3 child order |
 | visx | partial | Group | dts-path (strong) | @visx/group/lib/Group.d.ts:15 |
-| ApexCharts | unknown | — | conflict (unknown) | — |
+| ApexCharts | native | series.zIndex | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2772 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | partial | marks | dts-path (strong) | @observablehq/plot/src/mark.d.ts:496 mark order |
-| Vega-Lite | partial | ~layer\|zindex | dts-grep (weak) | 579:          "description" |
-| AG Charts | partial | ~zIndex | dts-grep (weak) | ag-charts-community/dist/types/src/module-support.d.ts:98 |
-| amCharts 5 | native | ~zIndex\|toFront | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/axes/Axis.d.ts:218 |
+| Observable Plot | partial | marks | dts-path (strong) | @observablehq/plot/src/mark.d.ts:506 mark order |
+| Vega-Lite | partial | LayerSpec.layer | dts-path (strong) | vega-lite/build/spec/layer.d.ts:27 |
+| AG Charts | unknown | — | unverified (unknown) | — Not decided: no line in the 14.3.0 types; the docs could not be checked for it (pointer review, 2026-12-03). No zIndex or draw-order option in the public types (searched zIndex, z-index, order, front, layer, bringToFront in ag-charts-types). The only related member is AgMultiSeriesHighlightOptions.bringToFront (series/seriesOptions.d.ts:14), which only raises a series while highlighted. Docs not searched beyond the legend and accessibility pages. |
+| amCharts 5 | native | Sprite.toFront | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Sprite.d.ts:1336 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | partial | Options.series | dts-path (strong) | uplot/dist/uPlot.d.ts:375 series order |
-| TradingView Lightweight Charts | native | ~zOrder | dts-grep (weak) | 2182:	 * @returns the desired position in the visual layer stack. @see {@link PrimitivePaneViewZOrder} |
-| MUI X Charts | partial | ~zIndex\|slots | dts-grep (weak) | @mui/x-charts/index.d.ts:29 |
+| TradingView Lightweight Charts | native | ISeriesApi.setSeriesOrder | dts-path (strong) | lightweight-charts/dist/typings.d.ts:2633 |
+| MUI X Charts | partial | ChartsContainer | dts-indirect (weak) | @mui/x-charts/ChartsContainer/ChartsContainer.d.ts:34 Indirect source: draw order is the order of children in ChartsContainer; there is no z-index option. |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | ~zIndex | dts-grep (weak) | @antv/g2/lib/component/axis.d.ts:6 |
+| AntV G2 | native | BaseMark.zIndex | dts-path (strong) | @antv/g2/lib/spec/mark.d.ts:42 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

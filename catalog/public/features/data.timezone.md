@@ -60,25 +60,25 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 |---|---|---|---|---|
 | Chart.js | plugin | — | npm (weak) | — zone via adapter options |
 | Recharts | none | — | dts-absence (absence) | — |
-| Apache ECharts | native | ~useUTC | dts-grep (weak) | echarts/types/src/model/globalDefault.d.ts:66 |
+| Apache ECharts | native | EChartsOption.useUTC | dts-path (strong) | echarts/types/dist/echarts.d.ts:7437 |
 | Highcharts | native | time.timezone, time.useUTC | dts-path (strong) | highcharts/highcharts.d.ts:106988, highcharts/highcharts.d.ts:107015 |
 | Plotly.js | none | — | dts-absence (absence) | — dates are treated as naive (no tz conversion) |
-| Nivo | partial | ~useUTC | dts-grep (weak) | @nivo/scales/dist/types/types.d.ts:90 xScale.useUTC |
+| Nivo | partial | ScaleTimeSpec.useUTC | dts-path (strong) | @nivo/scales/dist/types/types.d.ts:90 xScale.useUTC |
 | Victory | none | — | dts-absence (absence) | — |
-| visx | native | ~scaleUtc | dts-grep (weak) | @visx/scale/lib/index.d.ts:6 |
-| ApexCharts | native | xaxis.labels.datetimeUTC | dts-path (strong) | apexcharts/types/apexcharts.d.ts:4927 |
+| visx | native | createUtcScale | dts-path (strong) | @visx/scale/lib/scales/utc.d.ts:4 |
+| ApexCharts | native | xaxis.labels.datetimeUTC | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5319 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~utc | dts-grep (weak) | @observablehq/plot/src/scales.d.ts:181 utc vs time scales |
-| Vega-Lite | native | ~utc | dts-grep (weak) | 1645:          "description" timeUnit utc*, scale type utc |
-| AG Charts | native | ~timezone\|utc | dts-grep (weak) | ag-charts-community/dist/types/src/module-support.d.ts:21 |
-| amCharts 5 | native | ~timezone | dts-grep (weak) | @amcharts/amcharts5/index.d.ts:48 root.timezone |
-| Google Charts | unknown | — | conflict (unknown) | — |
+| Observable Plot | native | ScaleOptions.type=utc | dts-path (strong) | @observablehq/plot/src/scales.d.ts:370 utc vs time scales |
+| Vega-Lite | native | Scale.type=utc | dts-path (strong) | vega-lite/build/scale.d.ts:334 timeUnit utc*, scale type utc |
+| AG Charts | native | ~timezone\|utc | dts-grep (weak) | ag-charts-types/dist/types/src/chart/axisOptions.d.ts:310 |
+| amCharts 5 | native | Root.timezone | dts-path (strong) | @amcharts/amcharts5/.internal/core/Root.d.ts:333 root.timezone |
+| Google Charts | partial | DateFormatOptions.timeZone | dts-path (strong) | @types/google.visualization/index.d.ts:1593 A GMT offset on the DateFormat formatter only. No named time zones. |
 | uPlot | native | Options.tzDate | dts-path (strong) | uplot/dist/uPlot.d.ts:361 |
-| TradingView Lightweight Charts | native | ~localization\|timeFormatter | dts-grep (weak) | 1006:	 * Basic localization options timestamps are UTC; format via localization |
+| TradingView Lightweight Charts | none | — | doc-cited (weak) | — The library's own Time zones page says it does not natively support time zones; timestamps have to be shifted before they are passed in (fetched 2026-12-03). Was native on a name match. |
 | MUI X Charts | none | — | dts-absence (absence) | — |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | unknown | ~utc | unverified (unknown) | — |
+| AntV G2 | partial | ~utc | dts-grep (weak) | @antv/scale/lib/types.d.ts:151 A utc flag on the time scale, declared in the @antv/scale dependency. No named time zones. |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

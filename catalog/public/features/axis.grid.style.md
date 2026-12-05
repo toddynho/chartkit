@@ -51,27 +51,27 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~borderDash\|tickBorderDash | dts-grep (weak) | chart.js/dist/types/index.d.ts:1865 grid.color / lineWidth / tickBorderDash |
-| Recharts | native | CartesianGrid.strokeDasharray | dts-path (strong) | recharts/types/cartesian/CartesianGrid.d.ts:155 |
+| Chart.js | native | GridLineOptions.color | dts-path (strong) | chart.js/dist/types/index.d.ts:3078 grid.color / lineWidth / tickBorderDash |
+| Recharts | native | CartesianGrid.strokeDasharray | dts-path (strong) | recharts/types/cartesian/CartesianGrid.d.ts:164 |
 | Apache ECharts | native | yAxis.splitLine.lineStyle | dts-path (strong) | echarts/types/dist/shared.d.ts:2834 |
 | Highcharts | native | yAxis.gridLineDashStyle | dts-path (strong) | highcharts/highcharts.d.ts:110170 |
 | Plotly.js | native | layout.yaxis.griddash | dts-path (strong) | plot-schema.json#layout.layoutAttributes.yaxis.griddash |
-| Nivo | partial | ~theme | dts-grep (weak) | @nivo/tree/dist/types/types.d.ts:6 theme.grid.line |
-| Victory | native | VictoryAxis.style | dts-path (strong) | victory-core/lib/victory-theme/types.d.ts:46 |
+| Nivo | partial | PartialTheme.grid.line | dts-path (strong) | @nivo/theming/dist/types/types.d.ts:118 theme.grid.line |
+| Victory | native | VictoryAxis.style | dts-path (strong) | victory-core/dist/victory-theme/types.d.cts:40 |
 | visx | native | GridRows.strokeDasharray | dts-path (strong) | @visx/grid/lib/types.d.ts:33 |
-| ApexCharts | native | grid.strokeDashArray, grid.borderColor | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5269, apexcharts/types/apexcharts.d.ts:5268 |
+| ApexCharts | native | grid.strokeDashArray, grid.borderColor | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5669, apexcharts/types/apexcharts.d.ts:5667 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~strokeDasharray\|strokeOpacity | dts-grep (weak) | @observablehq/plot/src/mark.d.ts:357 |
-| Vega-Lite | native | ~gridDash\|gridColor | dts-grep (weak) | 1186:        "gridColor" |
-| AG Charts | native | ~lineDash | dts-grep (weak) | ag-charts-types/dist/types/src/presets/gauge/radialGaugeOptions.d.ts:5 |
-| amCharts 5 | native | ~strokeDasharray | dts-grep (weak) | @amcharts/amcharts5/.internal/charts/xy/XYChart.d.ts:37 |
-| Google Charts | native | ~gridlines\|color | dts-grep (weak) | @types/google.visualization/index.d.ts:372 |
+| Observable Plot | native | GridYOptions.strokeDasharray | dts-path (strong) | @observablehq/plot/src/mark.d.ts:364 |
+| Vega-Lite | native | Axis.gridDash | dts-path (strong) | vega-lite/build/axis.d.ts:150 |
+| AG Charts | native | AgAxisGridStyle.lineDash | dts-path (strong) | ag-charts-types/dist/types/src/chart/axisOptions.d.ts:294 |
+| amCharts 5 | native | IGridSettings.strokeDasharray | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:51 |
+| Google Charts | native | google.visualization.ChartGridlines.color | dts-path (strong) | @types/google.visualization/index.d.ts:552 |
 | uPlot | native | Options.axes.grid.dash | dts-path (strong) | uplot/dist/uPlot.d.ts:1037 |
-| TradingView Lightweight Charts | native | ~LineStyle\|style | dts-grep (weak) | 71: * Represents the possible line styles. |
-| MUI X Charts | native | ~gridClasses\|sx | dts-grep (weak) | @mui/x-charts/index.d.ts:11 |
+| TradingView Lightweight Charts | native | GridLineOptions.style | dts-path (strong) | lightweight-charts/dist/typings.d.ts:1242 |
+| MUI X Charts | native | ChartsGridClasses.line | dts-path (strong) | @mui/x-charts/ChartsGrid/chartsGridClasses.d.ts:5 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | ~gridLineDash | dts-grep (weak) | @antv/g2/lib/theme/create.d.ts:207 |
+| AntV G2 | native | — | doc-cited (weak) | — Axis page documents gridLineDash, gridLineWidth and gridStroke |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

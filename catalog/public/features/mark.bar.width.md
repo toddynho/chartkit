@@ -47,27 +47,27 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ChartConfiguration.data.datasets.barPercentage, ChartConfiguration.data.datasets.categoryPercentage | dts-path (strong) | chart.js/dist/types/index.d.ts:114, chart.js/dist/types/index.d.ts:119 |
-| Recharts | native | BarChart.barCategoryGap, BarChart.barGap | dts-path (strong) | recharts/types/util/types.d.ts:1323, recharts/types/util/types.d.ts:1331 |
+| Chart.js | native | ChartConfiguration.data.datasets.barPercentage, ChartConfiguration.data.datasets.categoryPercentage | dts-path (strong) | chart.js/dist/types/index.d.ts:119, chart.js/dist/types/index.d.ts:124 |
+| Recharts | native | BarChart.barCategoryGap, BarChart.barGap | dts-path (strong) | recharts/types/util/types.d.ts:1465, recharts/types/util/types.d.ts:1473 |
 | Apache ECharts | native | series.barWidth, series.barGap | dts-path (strong) | echarts/types/dist/shared.d.ts:11141, echarts/types/dist/shared.d.ts:11145 |
 | Highcharts | native | plotOptions.column.pointPadding, plotOptions.column.groupPadding | dts-path (strong) | highcharts/options/column.d.ts:1124, highcharts/options/column.d.ts:940 |
 | Plotly.js | native | layout.bargap, layout.bargroupgap | dts-path (strong) | plot-schema.json#layout.layoutAttributes.bargap, plot-schema.json#layout.layoutAttributes.bargroupgap |
 | Nivo | native | Bar.padding, Bar.innerPadding | dts-path (strong) | @nivo/bar/dist/types/types.d.ts:144, @nivo/bar/dist/types/types.d.ts:143 |
-| Victory | native | VictoryBar.barWidth, VictoryBar.barRatio | dts-path (strong) | victory-bar/lib/victory-bar.d.ts:10, victory-bar/lib/victory-bar.d.ts:9 |
-| visx | native | ~paddingInner | dts-grep (weak) | @visx/scale/lib/types/ScaleConfig.d.ts:31 band scale padding |
-| ApexCharts | native | plotOptions.bar.columnWidth, plotOptions.bar.barHeight | dts-path (strong) | apexcharts/types/apexcharts.d.ts:3100, apexcharts/types/apexcharts.d.ts:3101 |
+| Victory | native | VictoryBar.barWidth, VictoryBar.barRatio | dts-path (strong) | victory-bar/dist/victory-bar.d.cts:10, victory-bar/dist/victory-bar.d.cts:9 |
+| visx | native | BandScaleConfig.paddingInner | dts-path (strong) | @visx/scale/lib/types/BaseScaleConfig.d.ts:72 band scale padding |
+| ApexCharts | native | plotOptions.bar.columnWidth, plotOptions.bar.barHeight | dts-path (strong) | apexcharts/types/apexcharts.d.ts:3388, apexcharts/types/apexcharts.d.ts:3389 |
 | Tremor (npm) | native | BarChart.barCategoryGap | dts-path (strong) | @tremor/react/dist/index.d.ts:103 |
-| Observable Plot | native | ~inset\|insetLeft | dts-grep (weak) | @observablehq/plot/src/scales.d.ts:1 inset + band padding |
-| Vega-Lite | native | ~binSpacing\|discreteBandSize | dts-grep (weak) | 3067:        "binSpacing" mark.width / scale.paddingInner |
-| AG Charts | native | series.width, ~paddingInner | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/barOptions.d.ts:80, ag-charts-types/dist/types/src/presets/sparkline/sparklineAxisOptions.d.ts:15 |
-| amCharts 5 | native | ~width | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/exporting/Exporting.d.ts:48 columns.template width % |
+| Observable Plot | native | BarYOptions.inset | dts-path (strong) | @observablehq/plot/src/inset.d.ts:9 inset + band padding |
+| Vega-Lite | native | MarkDef.width | dts-path (strong) | vega-lite/build/mark.d.ts:452 mark.width / scale.paddingInner |
+| AG Charts | native | series.width, AgCategoryAxisOptions.paddingInner | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/barOptions.d.ts:80, ag-charts-types/dist/types/src/chart/cartesianOptions.d.ts:249 |
+| amCharts 5 | native | IRoundedRectangleSettings.width | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Sprite.d.ts:79 columns.template width % |
 | Google Charts | native | ColumnChartOptions.bar | dts-path (strong) | @types/google.visualization/index.d.ts:721 |
-| uPlot | partial | ~size | dts-grep (weak) | 70:	/** destroys DOM, removes resize & scroll listeners, etc. */ bars({size:[factor, max]}) |
+| uPlot | partial | uPlot.Series.BarsPathBuilderOpts.size | dts-path (strong) | uplot/dist/uPlot.d.ts:755 bars({size:[factor, max]}) |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | native | BarChart.xAxis, ~categoryGapRatio\|barGapRatio | dts-path (strong) | @mui/x-charts/internals/plugins/featurePlugins/useChartCartesianAxis/useChartCartesianAxis.types.d.mts:25, @mui/x-charts/ChartsYAxis/useAxisTicksProps.d.ts:3233 |
+| MUI X Charts | native | BarChart.xAxis, AxisScaleConfig.band.categoryGapRatio | dts-path (strong) | @mui/x-charts/internals/plugins/featurePlugins/useChartCartesianAxis/useChartCartesianAxis.types.d.mts:25, @mui/x-charts/models/axis.d.ts:334 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | ~padding | dts-grep (weak) | @antv/g2/lib/runtime/component.d.ts:14 |
+| AntV G2 | native | BandScale.padding | dts-path (strong) | @antv/scale/lib/types.d.ts:179 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

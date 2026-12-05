@@ -49,27 +49,27 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | manual | Plugin.afterDatasetsDraw | dts-mechanism (weak) | chart.js/dist/types/index.d.ts:1051 |
-| Recharts | native | LineChart.syncId | dts-path (strong) | recharts/types/util/types.d.ts:1259 |
-| Apache ECharts | native | ~connect | dts-grep (weak) | echarts/types/dist/shared.d.ts:6987 echarts.connect(group) |
+| Chart.js | manual | Plugin.afterDatasetsDraw | dts-mechanism (weak) | chart.js/dist/types/index.d.ts:1086 |
+| Recharts | native | LineChart.syncId | dts-path (strong) | recharts/types/util/types.d.ts:1394 |
+| Apache ECharts | native | connect | dts-path (strong) | echarts/types/dist/echarts.d.ts:9258 echarts.connect(group) |
 | Highcharts | manual | SVGRenderer | dts-mechanism (weak) | highcharts/highcharts.d.ts:115777 documented synchronized charts demo |
 | Plotly.js | manual | layout.shapes | dts-mechanism (weak) | plot-schema.json#layout.layoutAttributes.shapes |
 | Nivo | none | — | dts-absence (absence) | — |
-| Victory | manual | VictoryBarProps.dataComponent | dts-mechanism (weak) | victory-core/lib/victory-util/common-props.d.ts:9 |
+| Victory | manual | VictoryBarProps.dataComponent | dts-mechanism (weak) | victory-core/dist/victory-util/common-props.d.cts:9 |
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
-| ApexCharts | native | chart.group | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2111 |
+| ApexCharts | native | chart.group | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2328 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | none | — | dts-absence (absence) | — |
-| Vega-Lite | native | ~concat | dts-grep (weak) | 5232:          "description" resolve/selection across concat views |
-| AG Charts | native | ~sync | dts-grep (weak) | ag-charts-types/dist/types/src/presets/financial/priceVolumeOptions.d.ts:70 sync options (enterprise) |
+| Vega-Lite | native | GenericConcatSpec.concat | dts-path (strong) | vega-lite/build/spec/concat.d.ts:27 resolve/selection across concat views |
+| AG Charts | native | AgBaseThemeableChartOptions.sync | dts-path (strong) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:315 sync options (enterprise) |
 | amCharts 5 | manual | Graphics | dts-mechanism (weak) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162 |
-| Google Charts | unknown | — | unverified (unknown) | — Dashboard controls bind charts |
+| Google Charts | partial | Dashboard.bind | dts-path (strong) | @types/google.visualization/index.d.ts:1354 A Dashboard binds one control (for example ChartRangeFilter) to several charts, which shares the range. No shared cursor. |
 | uPlot | native | Options.cursor.sync | dts-path (strong) | uplot/dist/uPlot.d.ts:592 |
-| TradingView Lightweight Charts | manual | ~ICustomSeriesPaneView | dts-mechanism (weak) | 1629:	addCustomSeries<TData extends CustomData<HorzScaleItem>, TOptions extends CustomSeriesOptions, TPartialOptions extends SeriesPartialOptions<TOptions> = SeriesPartialOptions<TOptions>>(customPaneView documented sync example |
+| TradingView Lightweight Charts | manual | ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1862 documented sync example |
 | MUI X Charts | manual | ChartsContainer | dts-mechanism (weak) | @mui/x-charts/ChartsContainer/ChartsContainer.d.mts:34 |
-| Mermaid (chart-ish diagrams only) | unknown | — | conflict (unknown) | — |
-| AntV G2 | manual | ~register | dts-mechanism (weak) | @antv/g2/lib/exports.d.ts:2 |
+| Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — Hits are icon loader types (Async, Sync). |
+| AntV G2 | manual | register | dts-mechanism (weak) | @antv/g2/lib/api/library.d.ts:4 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json
