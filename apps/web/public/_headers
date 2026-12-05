@@ -16,12 +16,15 @@
   Cache-Control: public, max-age=3600
 
 # JSON that other origins fetch: the schema, the agent index and the catalog data.
+# /features.json and the /features/*.md twins are served to agents as before, but kept out of search
+# (X-Robots-Tag) until the features pages are redesigned and promoted.
 /llms.json
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=3600
 /features.json
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=3600
+  X-Robots-Tag: noindex
 /recipes.json
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=3600
@@ -40,6 +43,7 @@
 
 /features/*.md
   Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
 /dashboards/*.md
   Content-Type: text/markdown; charset=utf-8
 /showcase/*.md
