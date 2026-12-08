@@ -28,9 +28,12 @@ export function raceUrls(id: string, links: RaceLinks) {
 }
 
 export function raceDescription(race: SavedRace): string {
+  const sentence = (text: string) => (/[.!?…]["')\]]?$/.test(text) ? text : `${text}.`);
   const subtitle = race.options.subtitle?.trim();
-  const names = race.sources.map((source) => source.name).join(", ");
-  return [subtitle, names ? `Source: ${names}.` : ""].filter(Boolean).join(" ");
+  // Source names often contain commas ("Ember, Yearly electricity data"), so sources are split by semicolons.
+  const names = race.sources.map((source) => source.name.trim()).filter(Boolean);
+  const credit = names.length ? sentence(`${names.length === 1 ? "Source" : "Sources"}: ${names.join("; ")}`) : "";
+  return [subtitle ? sentence(subtitle) : "", credit].filter(Boolean).join(" ");
 }
 
 export function raceDocument(race: SavedRace, links: RaceLinks, playerSrc: string): string {

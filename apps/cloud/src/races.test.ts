@@ -4,7 +4,8 @@ import { memoryCharts } from "./charts.ts";
 import { memoryKeys } from "./keys.ts";
 import { memoryLimiter } from "./limit.ts";
 import { installRacePlayer } from "./race-assets.ts";
-import { checkRaceBody, memoryRaces, raceCsv, raceId } from "./races.ts";
+import { raceDescription } from "./race-page.ts";
+import { checkRaceBody, memoryRaces, raceCsv, raceId, type SavedRace } from "./races.ts";
 import { lineRaceFromCsv } from "../../../packages/core/src/race-data.ts";
 import { podcastMentionsCsv, podcastMentionsRace } from "../../../packages/core/src/race-sample.ts";
 
@@ -339,5 +340,27 @@ describe("publish_race over MCP", () => {
     const missing = (await (await call(sampleBody({ sources: [] }))).json()) as { result: { content: { text: string }[]; isError: boolean } };
     expect(missing.result.isError).toBe(true);
     expect(missing.result.content[0]?.text).toMatch(/at least one source/);
+  });
+});
+
+describe("link preview description", () => {
+  const race = (subtitle: string | undefined, names: string[]): SavedRace => ({
+    v: 1,
+    id: "AAAAAAAAAAAA",
+    createdAt: "2026-12-07T00:00:00.000Z",
+    options: { title: "T", subtitle, data: [] } as unknown as SavedRace["options"],
+    sources: names.map((name) => ({ name, url: "https://example.com", asOf: "2026-12-02" })),
+  });
+
+  it("ends the subtitle as a sentence and splits comma-bearing source names with semicolons", () => {
+    expect(raceDescription(race("Annual generation, 1925–2026", ["Ember, Yearly electricity data", "Our World in Data"]))).toBe(
+      "Annual generation, 1925–2026. Sources: Ember, Yearly electricity data; Our World in Data.",
+    );
+  });
+
+  it("keeps punctuation that is already there and says Source for one", () => {
+    expect(raceDescription(race("Who leads?", ["Ember."]))).toBe("Who leads? Source: Ember.");
+    expect(raceDescription(race(undefined, ["Ember"]))).toBe("Source: Ember.");
+    expect(raceDescription(race("  ", ["Ember"]))).toBe("Source: Ember.");
   });
 });
