@@ -183,6 +183,17 @@ body {
 .dash-summary span.is-down { color: var(--d-down); }
 .dash-chart { flex: 1; min-height: 0; min-width: 0; max-width: 100%; position: relative; overflow: hidden; }
 .dash-chart svg, .dash-chart canvas { width: 100%; max-width: 100%; min-width: 0; height: 100%; display: block; }
+.dash-about {
+  border-top: 1px solid var(--d-border);
+  padding: 24px var(--d-pad) 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--d-muted);
+}
+.dash-about h2 { margin: 0 0 6px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--d-text); }
+.dash-about p { margin: 0; max-width: 64ch; }
+.dash-about p + p { margin-top: 4px; }
+.dash-about a { color: var(--d-text); }
 .dash-spacer { height: 148px; }
 
 /* Floating bar */
@@ -444,11 +455,13 @@ body {
 .dash-drawer__foot a { margin-left: auto; color: #7fb0f5; }
 
 html.is-cover .dash-float,
+html.is-cover .dash-about,
 html.is-cover .dash-spacer,
 html.is-cover .dash-scrim,
 html.is-cover .dash-drawer { display: none !important; }
 html.is-bare .dash-side,
-html.is-bare .dash-top { display: none !important; }
+html.is-bare .dash-top,
+html.is-bare .dash-about { display: none !important; }
 
 @media (max-width: 1099px) and (min-width: 768px) {
   .dash-side { width: 56px; padding: 18px 8px; }
