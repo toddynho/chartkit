@@ -20,8 +20,8 @@ No spec snippet. ChartKit does not support this feature.
 | Highcharts | native | addEvent | dts-path (strong) | highcharts/highcharts.d.ts:116686 modules + Highcharts.wrap / addEvent |
 | Plotly.js | native | ~register | dts-grep (weak) | @types/plotly.js/index.d.ts:544 Plotly.register (internal modules) |
 | Nivo | partial | Line.layers | dts-path (strong) | @nivo/line/dist/types/types.d.ts:171 custom layers |
-| Victory | partial | VictoryChart | dts-path (strong) | victory-chart/dist/victory-chart.d.cts:3 composition |
-| visx | partial | Group | dts-path (strong) | @visx/group/lib/Group.d.ts:15 composition |
+| Victory | partial | VictoryChart | dts-indirect (weak) | victory-chart/dist/victory-chart.d.cts:3 composition. Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it. |
+| visx | partial | Group | dts-indirect (weak) | @visx/group/lib/Group.d.ts:15 composition. Indirect source: the SVG group primitive; this follows from composing your own SVG, and nothing in the types names it. |
 | ApexCharts | native | ApexCharts.registerPlugin | dts-path (strong) | apexcharts/types/apexcharts.d.ts:501 Weave plugin platform (hooks afterParse, afterScales, draw, afterUpdate, destroy). |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | initializer | dts-path (strong) | @observablehq/plot/src/transforms/basic.d.ts:108 custom transforms/initializers |

@@ -58,9 +58,9 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Apache ECharts | native | ~renderToSVGString\|getSvgDataURL | dts-grep (weak) | echarts/types/dist/shared.d.ts:9106 |
 | Highcharts | plugin | ~ExportingMimeTypeValue | dts-grep (weak) | highcharts/highcharts.d.ts:549 exporting module (type image/svg+xml, getSVG), scored like Highcharts PNG and PDF export. |
 | Plotly.js | native | ToImageButtonOptions.format=svg | dts-path (strong) | @types/plotly.js/index.d.ts:2245 format: 'svg' |
-| Nivo | partial | Line | dts-path (strong) | @nivo/line/dist/types/Line.d.ts:4 serialise DOM SVG |
-| Victory | partial | VictoryChart | dts-path (strong) | victory-chart/dist/victory-chart.d.cts:3 |
-| visx | partial | LinePath | dts-path (strong) | @visx/shape/lib/shapes/LinePath.d.ts:18 |
+| Nivo | partial | Line | dts-indirect (weak) | @nivo/line/dist/types/Line.d.ts:4 serialise DOM SVG. Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it. |
+| Victory | partial | VictoryChart | dts-indirect (weak) | victory-chart/dist/victory-chart.d.cts:3 Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it. |
+| visx | partial | LinePath | dts-indirect (weak) | @visx/shape/lib/shapes/LinePath.d.ts:18 Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it. |
 | ApexCharts | native | ApexCharts.getSvgString | dts-path (strong) | apexcharts/types/apexcharts.d.ts:331 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | partial | plot | dts-path (strong) | @observablehq/plot/src/plot.d.ts:434 returns an SVG element |

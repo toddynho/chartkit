@@ -52,8 +52,8 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | manual | Plugin.afterDatasetsDraw | dts-mechanism (weak) | chart.js/dist/types/index.d.ts:1086 per dataset or Colors plugin |
-| Recharts | manual | Customized | dts-mechanism (weak) | recharts/types/component/Customized.d.ts:30 |
+| Chart.js | manual | PluginOptionsByType.colors | dts-indirect (weak) | chart.js/dist/types/index.d.ts:3036 per dataset or Colors plugin. Indirect source: Chart.js 4 ships a Colors plugin with a default palette, so this may be more than manual (question recorded in resolutions.md). |
+| Recharts | manual | lightPalette | dts-indirect (weak) | recharts/types/theme/lightTheme.d.ts:31 Indirect source: 3.11 exports lightPalette, darkPalette and autoPalette with its themes, so this may be more than manual (question recorded in resolutions.md). |
 | Apache ECharts | native | color | dts-path (strong) | echarts/types/dist/shared.d.ts:7594 |
 | Highcharts | native | colors | dts-path (strong) | highcharts/highcharts.d.ts:93499 |
 | Plotly.js | native | layout.colorway | dts-path (strong) | plot-schema.json#layout.layoutAttributes.colorway |
@@ -67,8 +67,8 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | AG Charts | native | AgBaseChartThemeOptions.palette | dts-path (strong) | ag-charts-types/dist/types/src/chart/themeOptions.d.ts:72 |
 | amCharts 5 | native | ColorSet | dts-path (strong) | @amcharts/amcharts5/.internal/core/util/ColorSet.d.ts:83 |
 | Google Charts | native | LineChartOptions.colors | dts-path (strong) | @types/google.visualization/index.d.ts:786 |
-| uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 |
-| TradingView Lightweight Charts | manual | ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1862 |
+| uPlot | manual | uPlot.Series.stroke | dts-indirect (weak) | uplot/dist/uPlot.d.ts:932 Indirect source: no palette; each series sets its own stroke. |
+| TradingView Lightweight Charts | manual | LineStyleOptions.color | dts-indirect (weak) | lightweight-charts/dist/typings.d.ts:3270 Indirect source: no palette option; each series takes its own colour. |
 | MUI X Charts | native | LineChart.colors | dts-path (strong) | @mui/x-charts/internals/plugins/corePlugins/useChartSeries/useChartSeries.types.d.ts:23 palettes exported |
 | Mermaid (chart-ish diagrams only) | native | XYChartThemeConfig.plotColorPalette | dts-path (strong) | mermaid/dist/diagrams/xychart/chartBuilder/interfaces.d.ts:20 |
 | AntV G2 | native | BaseScale.palette | dts-path (strong) | @antv/g2/lib/spec/scale.d.ts:9 |

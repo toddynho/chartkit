@@ -31,7 +31,7 @@ No spec snippet. ChartKit does not support this feature.
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | dts-absence (absence) | — |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | manual | register | dts-mechanism (weak) | @antv/g2/lib/api/library.d.ts:4 |
+| AntV G2 | manual | ~arc | dts-indirect (weak) | @antv/g2/lib/index.d.ts:175 Indirect source: a built-in arc data transform lays the nodes out, so this may be more than manual (question recorded in resolutions.md). |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

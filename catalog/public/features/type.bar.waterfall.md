@@ -62,7 +62,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
 | ApexCharts | native | chart.type=waterfall | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1984 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 barY with cumulative transform (documented example) |
+| Observable Plot | manual | barY | dts-indirect (weak) | @observablehq/plot/src/marks/bar.d.ts:203 barY with cumulative transform (documented example). Indirect source: built from the barY mark with a cumulative transform, not from a custom render function; there is no dedicated mark. |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 window transform recipe in examples |
 | AG Charts | native | series.type=waterfall | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/waterfallOptions.d.ts:95 |
 | amCharts 5 | manual | Graphics | dts-mechanism (weak) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162 documented 'waterfall' demo using openValueY |
@@ -71,7 +71,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | manual | ChartsContainer | dts-mechanism (weak) | @mui/x-charts/ChartsContainer/ChartsContainer.d.mts:34 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | manual | register | dts-mechanism (weak) | @antv/g2/lib/api/library.d.ts:4 interval + y1 recipe |
+| AntV G2 | manual | ~interval | dts-indirect (weak) | @antv/g2/lib/index.d.ts:65 interval + y1 recipe. Indirect source: built from the interval mark with y and y1, not from register(). |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

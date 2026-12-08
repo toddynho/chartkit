@@ -52,7 +52,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Apache ECharts | native | series.lineStyle.type | dts-path (strong) | echarts/types/dist/shared.d.ts:7782 |
 | Highcharts | native | plotOptions.series.dashStyle | dts-path (strong) | highcharts/options/series.d.ts:805 |
 | Plotly.js | native | trace.line.dash | dts-path (strong) | plot-schema.json#traces.{contour,contourcarpet,histogram2dcontour,ohlc,scatter,scatter3d,…}.attributes.line.dash |
-| Nivo | partial | Line.layers | dts-path (strong) | @nivo/line/dist/types/types.d.ts:171 custom layer / theme |
+| Nivo | partial | Line.layers | dts-indirect (weak) | @nivo/line/dist/types/types.d.ts:171 custom layer / theme. Indirect source: the layers prop, which orders layers and accepts custom ones; there is no option named for this. |
 | Victory | native | VictoryLine.style | dts-path (strong) | victory-line/dist/victory-line.d.cts:80 |
 | visx | native | LinePath.strokeDasharray | dts-path (strong) | @types/react/index.d.ts:3931 |
 | ApexCharts | native | stroke.dashArray | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2900 |

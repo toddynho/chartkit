@@ -22,7 +22,7 @@ No spec snippet. ChartKit does not support this feature.
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
 | ApexCharts | none | — | dts-absence (absence) | — |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 rect with stacked x intervals (documented) |
+| Observable Plot | manual | rect | dts-indirect (weak) | @observablehq/plot/src/marks/rect.d.ts:244 rect with stacked x intervals (documented). Indirect source: built from the rect mark with stacked x intervals, not from a custom render function; there is no dedicated mark. |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 |
 | AG Charts | none | — | dts-absence (absence) | — No marimekko or variable-width bar series and no custom-draw hook in the types (formatters and itemStyler only), so the assessed manual has no mechanism. |
 | amCharts 5 | manual | Graphics | dts-mechanism (weak) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162 |

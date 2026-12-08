@@ -55,7 +55,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Highcharts | native | plotOptions.series.shadow | dts-path (strong) | highcharts/options/series.d.ts:1243 |
 | Plotly.js | none | — | probe-review (absence) | — The shadow hits are font.shadow (a text shadow) repeated across traces. No shadow or glow on series marks. Hits not read one by one. |
 | Nivo | none | — | dts-absence (absence) | — |
-| Victory | partial | VictoryLine.style | dts-path (strong) | victory-line/dist/victory-line.d.cts:80 |
+| Victory | partial | VictoryLine.style | dts-indirect (weak) | victory-line/dist/victory-line.d.cts:80 Indirect source: the style prop takes SVG filter CSS; no shadow option. |
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
 | ApexCharts | native | chart.dropShadow | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2047 |
 | Tremor (npm) | none | — | probe-review (absence) | — Hits are a box-shadow style token and an icon variant. |

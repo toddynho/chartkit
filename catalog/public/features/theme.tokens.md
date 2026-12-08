@@ -59,7 +59,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | buildChartTheme | dts-path (strong) | @visx/xychart/lib/theme/buildChartTheme.d.ts:19 |
 | ApexCharts | native | chart.fontFamily, chart.foreColor | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2043, apexcharts/types/apexcharts.d.ts:2042 |
 | Tremor (npm) | partial | — | doc-cited (weak) | — Theming page: tokens (tremor / dark-tremor colours, boxShadow, borderRadius, fontSize) are set under theme.extend in tailwind.config.js; tremorTwMerge is a class-merge helper, not tokens |
-| Observable Plot | native | PlotOptions.style | dts-path (strong) | @observablehq/plot/src/plot.d.ts:97 |
+| Observable Plot | native | PlotOptions.style | dts-indirect (weak) | @observablehq/plot/src/plot.d.ts:97 Indirect source: the style option and CSS; no theme object. |
 | Vega-Lite | native | TopLevel.config | dts-path (strong) | vega-lite/build/spec/toplevel.d.ts:29 |
 | AG Charts | native | AgBaseChartThemeOptions.params | dts-path (strong) | ag-charts-types/dist/types/src/chart/themeOptions.d.ts:78 theme.params / overrides |
 | amCharts 5 | native | Theme.rule | dts-path (strong) | @amcharts/amcharts5/.internal/core/Theme.d.ts:65 theme rules |

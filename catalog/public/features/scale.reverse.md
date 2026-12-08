@@ -57,7 +57,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Highcharts | native | yAxis.reversed | dts-path (strong) | highcharts/highcharts.d.ts:110532 |
 | Plotly.js | native | layout.yaxis.autorange=reversed | dts-path (strong) | plot-schema.json#layout.layoutAttributes.yaxis.autorange |
 | Nivo | native | ScaleLinearSpec.reverse | dts-path (strong) | @nivo/scales/dist/types/types.d.ts:38 |
-| Victory | partial | VictoryChart.scale | dts-path (strong) | victory-core/dist/victory-util/common-props.d.cts:42 via domain ordering |
+| Victory | partial | VictoryChart.scale | dts-indirect (weak) | victory-core/dist/victory-util/common-props.d.cts:42 via domain ordering. Indirect source: the scale prop; a reversed axis comes from a reversed domain, and no member names it. |
 | visx | native | ScaleConfig.reverse | dts-path (strong) | @visx/scale/lib/types/BaseScaleConfig.d.ts:87 reverse on the scale config (applyReverse operator). |
 | ApexCharts | native | yaxis.reversed | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5429 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |

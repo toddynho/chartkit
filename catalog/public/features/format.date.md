@@ -52,13 +52,13 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
 | Chart.js | plugin | — | npm (weak) | — time.displayFormats |
-| Recharts | manual | Customized | dts-mechanism (weak) | recharts/types/component/Customized.d.ts:30 |
+| Recharts | manual | XAxis.tickFormatter | dts-indirect (weak) | recharts/types/util/types.d.ts:813 Indirect source: tickFormatter takes a function; no format option. |
 | Apache ECharts | native | TimeAxisBaseOption.axisLabel.formatter | dts-path (strong) | echarts/types/dist/echarts.d.ts:2820 time axis formatter templates {yyyy} |
 | Highcharts | native | xAxis.dateTimeLabelFormats | dts-path (strong) | highcharts/highcharts.d.ts:108217 |
 | Plotly.js | native | layout.xaxis.tickformat | dts-path (strong) | plot-schema.json#layout.layoutAttributes.xaxis.tickformat d3-time-format |
 | Nivo | native | LineSvgProps.xFormat | dts-path (strong) | @nivo/line/dist/types/types.d.ts:131 xFormat 'time:%Y' |
-| Victory | manual | VictoryBarProps.dataComponent | dts-mechanism (weak) | victory-core/dist/victory-util/common-props.d.cts:9 |
-| visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
+| Victory | manual | VictoryAxisProps.tickFormat | dts-indirect (weak) | victory-core/dist/victory-theme/types.d.cts:51 Indirect source: tickFormat takes a function; no format option. |
+| visx | manual | SharedAxisProps.tickFormat | dts-indirect (weak) | @visx/axis/lib/types.d.ts:67 Indirect source: tickFormat takes a function; no format option. |
 | ApexCharts | native | xaxis.labels.datetimeFormatter | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5320 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | ScaleOptions.tickFormat | dts-path (strong) | @observablehq/plot/src/scales.d.ts:592 |

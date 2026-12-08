@@ -59,7 +59,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | none | — | dts-absence (absence) | — |
 | ApexCharts | none | — | dts-absence (absence) | — |
 | Tremor (npm) | partial | — | doc-cited (weak) | — Theming page: by default the prefers-color-scheme media feature toggles dark mode; darkMode 'class' switches to manual control |
-| Observable Plot | native | PlotOptions.style | dts-path (strong) | @observablehq/plot/src/plot.d.ts:97 inherits CSS colour |
+| Observable Plot | native | PlotOptions.style | dts-indirect (weak) | @observablehq/plot/src/plot.d.ts:97 inherits CSS colour. Indirect source: the style option and CSS; no theme object. |
 | Vega-Lite | none | — | dts-absence (absence) | — |
 | AG Charts | none | — | dts-absence (absence) | — |
 | amCharts 5 | none | — | dts-absence (absence) | — |

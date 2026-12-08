@@ -70,7 +70,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | uPlot | native | uPlot.Scale.range | dts-path (strong) | uplot/dist/uPlot.d.ts:633 scales.y.range / min / max |
 | TradingView Lightweight Charts | native | SeriesOptionsCommon.autoscaleInfoProvider | dts-path (strong) | lightweight-charts/dist/typings.d.ts:4198 |
 | MUI X Charts | native | LineChart.yAxis.min, LineChart.yAxis.max | dts-path (strong) | @mui/x-charts/models/axis.d.mts:482, @mui/x-charts/models/axis.d.mts:487 |
-| Mermaid (chart-ish diagrams only) | native | MermaidConfig.xyChart | dts-path (strong) | mermaid/dist/config.type.d.ts:361 y-axis min --> max |
+| Mermaid (chart-ish diagrams only) | native | LinearAxisDataType.min | dts-path (strong) | mermaid/dist/diagrams/xychart/chartBuilder/interfaces.d.ts:58 y-axis min --> max. A y-axis range written in the diagram text sets min and max. |
 | AntV G2 | native | LinearScale.domain | dts-path (strong) | @antv/scale/lib/types.d.ts:98 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.

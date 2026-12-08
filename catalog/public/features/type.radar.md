@@ -64,7 +64,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 GridPolar + LineRadial |
 | ApexCharts | native | chart.type=radar | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1984 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 documented radar example built from line + projection |
+| Observable Plot | manual | line | dts-indirect (weak) | @observablehq/plot/src/marks/line.d.ts:113 documented radar example built from line + projection. Indirect source: built from the line and link marks on computed polar positions, not from a custom render function; there is no dedicated mark. |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 |
 | AG Charts | native | series.type=radar-line | dts-path (strong) | ag-charts-types/dist/types/src/series/polar/radarLineOptions.d.ts:15 |
 | amCharts 5 | native | RadarChart, RadarLineSeries | dts-path (strong) | @amcharts/amcharts5/.internal/charts/radar/RadarChart.d.ts:72, @amcharts/amcharts5/.internal/charts/radar/RadarLineSeries.d.ts:25 |

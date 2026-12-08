@@ -60,7 +60,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
 | ApexCharts | manual | ApexCharts.registerPlugin | dts-mechanism (weak) | apexcharts/types/apexcharts.d.ts:501 No pane option; documented approach is two synced charts (chart.group). |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | MarkOptions.fy | dts-path (strong) | @observablehq/plot/src/mark.d.ts:151 facets |
+| Observable Plot | native | MarkOptions.fy | dts-indirect (weak) | @observablehq/plot/src/mark.d.ts:151 facets. Indirect source: facets stack panels that share x, but they also share the y scale; there is no separate volume pane. |
 | Vega-Lite | native | GenericVConcatSpec.vconcat | dts-path (strong) | vega-lite/build/spec/concat.d.ts:36 |
 | AG Charts | native (ent) | AgPriceVolumePreset.volume | dts-path (strong) | ag-charts-types/dist/types/src/presets/financial/priceVolumeOptions.d.ts:51 |
 | amCharts 5 | native | StockChart | dts-path (strong) | @amcharts/amcharts5/.internal/charts/stock/StockChart.d.ts:198 stock panels |

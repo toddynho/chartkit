@@ -57,7 +57,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
 | ApexCharts | plugin | — | npm (weak) | — separate ApexGantt product; core has rangeBar timelines |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 barX with x1/x2 |
+| Observable Plot | manual | barX | dts-indirect (weak) | @observablehq/plot/src/marks/bar.d.ts:162 barX with x1/x2. Indirect source: built from the barX mark with x1 and x2, not from a custom render function; there is no dedicated mark. |
 | Vega-Lite | partial | mark=bar, Encoding.x2 | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19, vega-lite/build/encoding.d.ts:33 bar with x/x2 |
 | AG Charts | none | — | dts-absence (absence) | — No gantt series type (range-bar draws task bars without dependencies) and no custom-draw hook in the types (formatters and itemStyler only), so the assessed manual has no mechanism. |
 | amCharts 5 | native | GanttSeries | dts-path (strong) | @amcharts/amcharts5/.internal/charts/gantt/GanttSeries.d.ts:155 |

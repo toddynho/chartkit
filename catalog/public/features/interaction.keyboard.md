@@ -49,18 +49,18 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 |---|---|---|---|---|
 | Chart.js | none | — | dts-absence (absence) | — |
 | Recharts | native | LineChart.accessibilityLayer | dts-path (strong) | recharts/types/util/types.d.ts:1375 RechartsChart accessibilityLayer |
-| Apache ECharts | native | aria.enabled | dts-path (strong) | echarts/types/dist/shared.d.ts:8470 aria describes chart; no keyboard point navigation |
+| Apache ECharts | unknown | — | unverified (unknown) | — Not decided: was native on aria.enabled, which describes the chart for screen readers and says nothing about keyboard focus; no keyboard option is declared in echarts 6.1.0 types. The docs were not checked. |
 | Highcharts | native | accessibility.keyboardNavigation.enabled | dts-path (strong) | highcharts/highcharts.d.ts:11867 |
 | Plotly.js | none | — | dts-absence (absence) | — |
-| Nivo | native | Line.isFocusable, LineSvgProps.isFocusable | dts-path (strong) | @nivo/line/dist/types/types.d.ts:193, @nivo/line/dist/types/types.d.ts:193 isFocusable / role props on some charts |
-| Victory | native | VictoryCommonPrimitiveProps.tabIndex | dts-path (strong) | victory-core/dist/victory-util/common-props.d.cts:77 |
+| Nivo | partial | Line.isFocusable, LineSvgProps.isFocusable | dts-path (strong) | @nivo/line/dist/types/types.d.ts:193, @nivo/line/dist/types/types.d.ts:193 isFocusable / role props on some charts. isFocusable makes points reachable by Tab on some charts; no keyboard handlers or arrow-key navigation are declared. Was native. |
+| Victory | partial | VictoryCommonPrimitiveProps.tabIndex | dts-path (strong) | victory-core/dist/victory-util/common-props.d.cts:77 Elements can be given a tabIndex so Tab reaches them; there is no keyboard navigation between data points. Was native. |
 | visx | none | — | dts-absence (absence) | — |
 | ApexCharts | native | chart.accessibility.keyboard | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2624 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | none | — | dts-absence (absence) | — |
 | AG Charts | native | ~keyboard | dts-grep (weak) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:282 keyboard navigation (accessibility) |
-| amCharts 5 | native | ISpriteSettings.focusable | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Sprite.d.ts:484 |
+| amCharts 5 | native | ISpriteSettings.focusableGroup | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Sprite.d.ts:502 focusable makes an element reachable by Tab; focusableGroup lets the arrow keys move between the elements of a group (doc comment on the setting). |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |

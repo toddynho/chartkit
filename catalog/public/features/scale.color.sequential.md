@@ -61,7 +61,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Plotly.js | native | trace.colorscale | dts-path (strong) | plot-schema.json#traces.{choropleth,choroplethmap,cone,contour,contourcarpet,densitymap,…}.attributes.colorscale |
 | Nivo | native | SequentialColorScaleBaseConfig.type=sequential | dts-path (strong) | @nivo/colors/dist/types/scales/sequentialColorScale.d.ts:3 |
 | Victory | none | — | probe-review (absence) | — Hits are the line interpolation prop. |
-| visx | native | createLinearScale | dts-path (strong) | @visx/scale/lib/scales/linear.d.ts:4 with colour range |
+| visx | native | createLinearScale | dts-indirect (weak) | @visx/scale/lib/scales/linear.d.ts:4 with colour range. Indirect source: the linear scale factory; you build the colour scale or drawing code yourself. |
 | ApexCharts | native | plotOptions.heatmap.colorScale | dts-path (strong) | apexcharts/types/apexcharts.d.ts:3721 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | ScaleOptions.scheme | dts-path (strong) | @observablehq/plot/src/scales.d.ts:467 |

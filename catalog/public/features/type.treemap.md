@@ -59,7 +59,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | Treemap | dts-path (strong) | @visx/hierarchy/lib/hierarchies/Treemap.d.ts:45 |
 | ApexCharts | native | chart.type=treemap | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1984 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 d3 hierarchy + rect (documented) |
+| Observable Plot | manual | rect | dts-indirect (weak) | @observablehq/plot/src/marks/rect.d.ts:244 d3 hierarchy + rect (documented). Indirect source: built from the rect mark over a d3-hierarchy layout you compute, not from a custom render function; there is no dedicated mark. |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 vega (not vega-lite) has treemap |
 | AG Charts | native (ent) | series.type=treemap | dts-path (strong) | ag-charts-types/dist/types/src/series/standalone/treemapOptions.d.ts:160 |
 | amCharts 5 | native | Treemap | dts-path (strong) | @amcharts/amcharts5/.internal/charts/hierarchy/Treemap.d.ts:93 |

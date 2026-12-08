@@ -65,7 +65,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | uPlot | native | Options.series.width | dts-path (strong) | uplot/dist/uPlot.d.ts:929 |
 | TradingView Lightweight Charts | native | LineStyleOptions.lineWidth | dts-path (strong) | lightweight-charts/dist/typings.d.ts:3282 |
 | MUI X Charts | native | LineChart.slotProps.line | dts-path (strong) | @mui/x-charts/LineChart/LineElement.d.ts:38 via sx / slotProps |
-| Mermaid (chart-ish diagrams only) | native | MermaidConfig.xyChart | dts-path (strong) | mermaid/dist/config.type.d.ts:361 plotReservedSpacePercent etc; line width in theme |
+| Mermaid (chart-ish diagrams only) | native | MermaidConfig.xyChart | dts-indirect (weak) | mermaid/dist/config.type.d.ts:361 plotReservedSpacePercent etc; line width in theme. Indirect source: the xychart config section; the diagram text and theme carry this, and no config member names it. |
 | AntV G2 | native | — | doc-cited (weak) | — Line mark style table and examples document style.lineWidth; style is Record<string, any> in the types |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.

@@ -21,9 +21,9 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | Apache ECharts | native | EChartsInitOpts.renderer=svg | dts-path (strong) | echarts/types/dist/echarts.d.ts:9017 renderer: 'svg' \| 'canvas' |
 | Highcharts | native | SVGRenderer | dts-path (strong) | highcharts/highcharts.d.ts:115777 |
 | Plotly.js | native | — | doc-cited (weak) | — The Plotly.js landing page states that most Plotly graphs are drawn with SVG; the types have no renderer option (Icon.svg is a modebar icon). |
-| Nivo | native | Line | dts-path (strong) | @nivo/line/dist/types/Line.d.ts:4 SVG variants (+Canvas variants) |
+| Nivo | native | Line | dts-indirect (weak) | @nivo/line/dist/types/Line.d.ts:4 SVG variants (+Canvas variants). Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it. |
 | Victory | native | Path | dts-path (strong) | victory-core/dist/victory-primitives/path.d.cts:3 |
-| visx | native | Group | dts-path (strong) | @visx/group/lib/Group.d.ts:15 |
+| visx | native | Group | dts-indirect (weak) | @visx/group/lib/Group.d.ts:15 Indirect source: the SVG group primitive; this follows from composing your own SVG, and nothing in the types names it. |
 | ApexCharts | native | ApexChart.renderer=svg | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2349 |
 | Tremor (npm) | native | — | doc-cited (weak) | — Page description states Tremor is built on top of Tailwind CSS and Recharts, and the live examples mount in a recharts-responsive-container; the page does not itself say "SVG" in prose |
 | Observable Plot | native | plot | dts-path (strong) | @observablehq/plot/src/plot.d.ts:434 |

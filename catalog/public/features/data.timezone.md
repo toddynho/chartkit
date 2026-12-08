@@ -60,17 +60,17 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 |---|---|---|---|---|
 | Chart.js | plugin | — | npm (weak) | — zone via adapter options |
 | Recharts | none | — | dts-absence (absence) | — |
-| Apache ECharts | native | EChartsOption.useUTC | dts-path (strong) | echarts/types/dist/echarts.d.ts:7437 |
+| Apache ECharts | partial | EChartsOption.useUTC | dts-path (strong) | echarts/types/dist/echarts.d.ts:7437 UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native. |
 | Highcharts | native | time.timezone, time.useUTC | dts-path (strong) | highcharts/highcharts.d.ts:106988, highcharts/highcharts.d.ts:107015 |
 | Plotly.js | none | — | dts-absence (absence) | — dates are treated as naive (no tz conversion) |
 | Nivo | partial | ScaleTimeSpec.useUTC | dts-path (strong) | @nivo/scales/dist/types/types.d.ts:90 xScale.useUTC |
 | Victory | none | — | dts-absence (absence) | — |
-| visx | native | createUtcScale | dts-path (strong) | @visx/scale/lib/scales/utc.d.ts:4 |
-| ApexCharts | native | xaxis.labels.datetimeUTC | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5319 |
+| visx | partial | createUtcScale | dts-path (strong) | @visx/scale/lib/scales/utc.d.ts:4 UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native. |
+| ApexCharts | partial | xaxis.labels.datetimeUTC | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5319 UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native. |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ScaleOptions.type=utc | dts-path (strong) | @observablehq/plot/src/scales.d.ts:370 utc vs time scales |
-| Vega-Lite | native | Scale.type=utc | dts-path (strong) | vega-lite/build/scale.d.ts:334 timeUnit utc*, scale type utc |
-| AG Charts | native | ~timezone\|utc | dts-grep (weak) | ag-charts-types/dist/types/src/chart/axisOptions.d.ts:310 |
+| Observable Plot | partial | ScaleOptions.type=utc | dts-path (strong) | @observablehq/plot/src/scales.d.ts:370 utc vs time scales. UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native. |
+| Vega-Lite | partial | Scale.type=utc | dts-path (strong) | vega-lite/build/scale.d.ts:334 timeUnit utc*, scale type utc. UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native. |
+| AG Charts | partial | ~timezone\|utc | dts-grep (weak) | ag-charts-types/dist/types/src/chart/axisOptions.d.ts:310 UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native. |
 | amCharts 5 | native | Root.timezone | dts-path (strong) | @amcharts/amcharts5/.internal/core/Root.d.ts:333 root.timezone |
 | Google Charts | partial | DateFormatOptions.timeZone | dts-path (strong) | @types/google.visualization/index.d.ts:1593 A GMT offset on the DateFormat formatter only. No named time zones. |
 | uPlot | native | Options.tzDate | dts-path (strong) | uplot/dist/uPlot.d.ts:361 |

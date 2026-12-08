@@ -323,26 +323,26 @@
  },
  "counts": {
   "cells": 5260,
-  "pointers": 3445,
-  "typeChecked": 982,
+  "pointers": 3446,
+  "typeChecked": 1032,
   "mappedByDiff": 0,
   "changedByDiff": 0,
-  "ok": 3438,
+  "ok": 3439,
   "moved": 0,
   "fileOnly": 0,
   "alreadyFileOnly": 7,
   "gone": 0,
   "fileMissing": 0,
-  "schemaOk": 213,
+  "schemaOk": 211,
   "schemaGone": 0,
   "noneChecked": 1696,
   "noneHit": 0,
   "noneReviewed": 311,
-  "grepChecked": 253,
+  "grepChecked": 240,
   "grepBadLine": 0,
-  "grepGraded": 253,
+  "grepGraded": 240,
   "grepFailing": 0,
-  "unknown": 46
+  "unknown": 47
  },
  "findingsByKind": {},
  "npm": {
@@ -358,7 +358,7 @@
   },
   "chartjs-chart-sankey": {
    "status": 200,
-   "version": "0.24.1",
+   "version": "0.25.0",
    "deprecated": null
   },
   "apexsankey": {
@@ -693,7 +693,7 @@
   },
   "angular-google-charts": {
    "status": 200,
-   "version": "16.1.1",
+   "version": "21.0.0",
    "deprecated": null
   },
   "@google-web-components/google-chart": {
@@ -743,7 +743,7 @@
   },
   "@amcharts/amcharts5": {
    "status": 200,
-   "version": "5.25.0",
+   "version": "5.25.1",
    "deprecated": null
   },
   "vega-lite": {
@@ -982,6 +982,14 @@
   {
    "feature": "interaction.drilldown",
    "library": "agcharts",
+   "assessed": "native",
+   "verified": "unverified",
+   "probeHits": null,
+   "firstHit": null
+  },
+  {
+   "feature": "interaction.keyboard",
+   "library": "echarts",
    "assessed": "native",
    "verified": "unverified",
    "probeHits": null,

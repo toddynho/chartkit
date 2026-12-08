@@ -55,8 +55,8 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Victory | native | VictoryChart.width | dts-path (strong) | victory-core/dist/victory-util/common-props.d.cts:55 responsive via viewBox by default |
 | visx | native | ParentSize, ScaleSVG | dts-path (strong) | @visx/responsive/lib/components/ParentSize.d.ts:20, @visx/responsive/lib/components/ScaleSVG.d.ts:18 |
 | ApexCharts | native | chart.width | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1982 '100%' |
-| Tremor (npm) | native | LineChart | dts-path (strong) | @tremor/react/dist/index.d.ts:130 fills parent by default |
-| Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 fixed width; re-render on resize |
+| Tremor (npm) | native | LineChart | dts-indirect (weak) | @tremor/react/dist/index.d.ts:130 fills parent by default. Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it. |
+| Observable Plot | manual | PlotOptions.width | dts-indirect (weak) | @observablehq/plot/src/plot.d.ts:19 fixed width; re-render on resize. Indirect source: width is fixed per render; measure the container and call plot() again on resize. |
 | Vega-Lite | native | LayoutSizeMixins.width=container | dts-path (strong) | vega-lite/build/spec/base.d.ts:76 width: 'container' |
 | AG Charts | native | — | doc-cited (weak) | — Page says the chart auto-sizes by default, taking the size of the container element and resizing dynamically; width/height fix the size and minWidth/minHeight set the floor. |
 | amCharts 5 | native | Root.autoResize | dts-path (strong) | @amcharts/amcharts5/.internal/core/Root.d.ts:453 root autoResize |

@@ -59,7 +59,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | native | darkTheme | dts-path (strong) | @visx/xychart/lib/theme/themes/dark.d.ts:1 |
 | ApexCharts | native | theme.mode=dark | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5715 |
 | Tremor (npm) | partial | — | doc-cited (weak) | — Theming page: dark-mode colours are the 'dark-tremor' token group in tailwind.config, applied through Tailwind dark: classes; the old line was a palette shade number |
-| Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 CSS currentColor |
+| Observable Plot | manual | PlotOptions.style | dts-indirect (weak) | @observablehq/plot/src/plot.d.ts:97 CSS currentColor. Indirect source: marks default to currentColor, so page CSS or the style option sets a dark look; no dark theme. |
 | Vega-Lite | plugin | — | npm (weak) | — dark theme |
 | AG Charts | native | ~ag-default-dark | dts-grep (weak) | ag-charts-types/dist/types/src/chart/themeOptions.d.ts:48 Built-in dark themes (ag-default-dark and the other -dark names). |
 | amCharts 5 | native | MidnightTheme | dts-path (strong) | @amcharts/amcharts5/.internal/themes/MidnightTheme.d.ts:10 |

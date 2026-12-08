@@ -67,7 +67,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | uPlot | partial | uPlot.Axis.values | dts-path (strong) | uplot/dist/uPlot.d.ts:1108 category labels via axis values fn |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | native | LineChart.xAxis.scaleType=band | dts-path (strong) | @mui/x-charts/models/axis.d.mts:380 |
-| Mermaid (chart-ish diagrams only) | native | MermaidConfig.xyChart | dts-path (strong) | mermaid/dist/config.type.d.ts:361 x-axis [a, b, c] |
+| Mermaid (chart-ish diagrams only) | native | BandAxisDataType.type=band | dts-path (strong) | mermaid/dist/diagrams/xychart/chartBuilder/interfaces.d.ts:51 x-axis [a, b, c]. The xychart category axis is a band axis. |
 | AntV G2 | native | ~band | dts-grep (weak) | @antv/g2/lib/index.d.ts:93 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.

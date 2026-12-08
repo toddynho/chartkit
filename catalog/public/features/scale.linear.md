@@ -67,7 +67,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | uPlot | native | Options.scales | dts-path (strong) | uplot/dist/uPlot.d.ts:379 |
 | TradingView Lightweight Charts | native | PriceScaleMode.Normal | dts-path (strong) | lightweight-charts/dist/typings.d.ts:149 normal mode |
 | MUI X Charts | native | LineChart.yAxis.scaleType=linear | dts-path (strong) | @mui/x-charts/models/axis.d.mts:380 |
-| Mermaid (chart-ish diagrams only) | native | MermaidConfig.xyChart | dts-path (strong) | mermaid/dist/config.type.d.ts:361 y-axis min --> max |
+| Mermaid (chart-ish diagrams only) | native | LinearAxisDataType.type=linear | dts-path (strong) | mermaid/dist/diagrams/xychart/chartBuilder/interfaces.d.ts:56 y-axis min --> max. The xychart value axis is linear. |
 | AntV G2 | native | ~linear | dts-grep (weak) | @antv/g2/lib/index.d.ts:91 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.

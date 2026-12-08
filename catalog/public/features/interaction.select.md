@@ -59,7 +59,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
 | ApexCharts | native | states.active.allowMultipleDataPointsSelection | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2656 |
 | Tremor (npm) | partial | BarChart.onValueChange | dts-path (strong) | @tremor/react/dist/index.d.ts:74 single active category |
-| Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 |
+| Observable Plot | manual | plot | dts-indirect (weak) | @observablehq/plot/src/plot.d.ts:434 Indirect source: plot() returns an SVG element; selection state is yours to keep and re-render from. |
 | Vega-Lite | native | SelectionParameter.select | dts-path (strong) | vega-lite/build/selection.d.ts:186 params select: point \| interval |
 | AG Charts | native | AgBaseThemeableChartOptions.selection | dts-path (strong) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:286 |
 | amCharts 5 | native | ISpriteSettings.toggleKey | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Sprite.d.ts:267 |

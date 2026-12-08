@@ -89,7 +89,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | amCharts 5 | manual | Graphics | dts-mechanism (weak) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162 |
 | Google Charts | manual | DataView | dts-mechanism (weak) | @types/google.visualization/index.d.ts:308 No facet option; draw one chart per filtered DataView. |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 |
-| TradingView Lightweight Charts | manual | ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1862 |
+| TradingView Lightweight Charts | manual | createChart | dts-indirect (weak) | lightweight-charts/dist/typings.d.ts:212 Indirect source: no facet option; create one chart per panel. |
 | MUI X Charts | manual | ChartsContainer | dts-mechanism (weak) | @mui/x-charts/ChartsContainer/ChartsContainer.d.mts:34 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
 | AntV G2 | native | ~facetRect | dts-grep (weak) | @antv/g2/lib/index.d.ts:161 |

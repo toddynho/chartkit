@@ -67,7 +67,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
 | ApexCharts | native | grid.row.colors | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5686 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | rectY | dts-path (strong) | @observablehq/plot/src/marks/rect.d.ts:270 bands as marks |
+| Observable Plot | native | rectY | dts-indirect (weak) | @observablehq/plot/src/marks/rect.d.ts:270 bands as marks. Indirect source: the rectY mark, drawn by hand behind the data; no band option on axes. |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 |
 | AG Charts | native | AgAxisGridStyle.fill | dts-path (strong) | ag-charts-types/dist/types/src/chart/axisOptions.d.ts:286 |
 | amCharts 5 | native | AxisRenderer.axisFills | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/axes/AxisRenderer.d.ts:178 axis ranges / alternating fills |

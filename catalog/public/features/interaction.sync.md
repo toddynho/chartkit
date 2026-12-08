@@ -60,15 +60,15 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | ApexCharts | native | chart.group | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2328 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | none | — | dts-absence (absence) | — |
-| Vega-Lite | native | GenericConcatSpec.concat | dts-path (strong) | vega-lite/build/spec/concat.d.ts:27 resolve/selection across concat views |
+| Vega-Lite | native | IntervalSelectionConfig.resolve | dts-path (strong) | vega-lite/build/selection.d.ts:56 A selection is resolved across the views of a concatenated or repeated chart (resolve: global, union or intersect), and an interval selection bound to scales shares zoom. Was cited to concat, which only places views side by side. |
 | AG Charts | native | AgBaseThemeableChartOptions.sync | dts-path (strong) | ag-charts-types/dist/types/src/chart/chartOptions.d.ts:315 sync options (enterprise) |
 | amCharts 5 | manual | Graphics | dts-mechanism (weak) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162 |
 | Google Charts | partial | Dashboard.bind | dts-path (strong) | @types/google.visualization/index.d.ts:1354 A Dashboard binds one control (for example ChartRangeFilter) to several charts, which shares the range. No shared cursor. |
 | uPlot | native | Options.cursor.sync | dts-path (strong) | uplot/dist/uPlot.d.ts:592 |
-| TradingView Lightweight Charts | manual | ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1862 documented sync example |
+| TradingView Lightweight Charts | manual | ITimeScaleApi.subscribeVisibleLogicalRangeChange | dts-indirect (weak) | lightweight-charts/dist/typings.d.ts:3021 documented sync example. Indirect source: subscribe to one chart's visible range and set it on the other; no sync option. |
 | MUI X Charts | manual | ChartsContainer | dts-mechanism (weak) | @mui/x-charts/ChartsContainer/ChartsContainer.d.mts:34 |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — Hits are icon loader types (Async, Sync). |
-| AntV G2 | manual | register | dts-mechanism (weak) | @antv/g2/lib/api/library.d.ts:4 |
+| AntV G2 | manual | Runtime.emit | dts-indirect (weak) | @antv/g2/lib/api/runtime.d.ts:51 Indirect source: listen with on() on one chart and emit() the event on the other; no sync option. |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 

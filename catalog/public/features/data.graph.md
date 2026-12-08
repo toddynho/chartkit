@@ -32,7 +32,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | native | SankeyChart, SankeyData.links | dts-path (strong) | @mui/x-charts-pro/SankeyChart/SankeyChart.d.mts:31, @mui/x-charts-pro/SankeyChart/sankey.types.d.ts:143 |
-| Mermaid (chart-ish diagrams only) | native | MermaidConfig.sankey | dts-path (strong) | mermaid/dist/config.type.d.ts:369 |
+| Mermaid (chart-ish diagrams only) | native | MermaidConfig.sankey | dts-indirect (weak) | mermaid/dist/config.type.d.ts:369 Indirect source: the sankey config section; sankey input is CSV text of source, target and value. |
 | AntV G2 | native | ~links | dts-grep (weak) | @antv/g2/lib/spec/mark.d.ts:93 |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.

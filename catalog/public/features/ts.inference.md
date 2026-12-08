@@ -27,7 +27,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | ApexCharts | partial | chart.type | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1984 |
 | Tremor (npm) | partial | LineChart | dts-path (strong) | @tremor/react/dist/index.d.ts:130 |
 | Observable Plot | partial | PlotOptions | dts-path (strong) | @observablehq/plot/src/plot.d.ts:8 |
-| Vega-Lite | native | mark=line | dts-path (strong) | vega-lite/build/spec/unit.d.ts:19 |
+| Vega-Lite | native | mark=line | dts-indirect (weak) | vega-lite/build/spec/unit.d.ts:19 Indirect source: the mark type; nothing here shows per-chart-type option types. |
 | AG Charts | native | series.type | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/areaOptions.d.ts:86 |
 | amCharts 5 | partial | ILineSeriesSettings | dts-path (strong) | @amcharts/amcharts5/.internal/charts/xy/series/LineSeries.d.ts:13 |
 | Google Charts | partial | LineChartOptions | dts-path (strong) | @types/google.visualization/index.d.ts:779 |

@@ -6,7 +6,7 @@ Checked 2026-11-28 (other libraries). 263 features in 23 categories × 21 librar
 
 Legend: ● native · ◐ partial · ⊕ plugin · ✎ manual (escape hatch only) · \· none · ? unknown/unverified. Suffix ᴱ = AG Enterprise, ᴾ = MUI Pro/Premium (paid).
 
-Coverage: 51.3% strong (type-checked path / schema / runtime probe / licence file), 16.5% weak (identifier grep, plugin on npm, escape-hatch only, docs), 31.3% absence-verified "none", 0.9% unknown. ChartKit `type.pie`, `label.pie`, `mark.color.point`, and `mark.color.conditional` were rechecked native on 2026-10-19, along with the axis finishing and marks and labels cells.
+Coverage: 50.5% strong (type-checked path / schema / runtime probe / licence file), 17.3% weak (identifier grep, plugin on npm, escape-hatch only, docs), 31.3% absence-verified "none", 0.9% unknown. ChartKit `type.pie`, `label.pie`, `mark.color.point`, and `mark.color.conditional` were rechecked native on 2026-10-19, along with the axis finishing and marks and labels cells.
 
 ## Libraries
 
@@ -136,7 +136,7 @@ How data is supplied, shaped, streamed and cleaned
 | **Built-in data transforms** <br><sub>`data.transform` ★</sub> | ◐ | ◐ | · | ● | ◐ | ◐ | · | · | · | · | · | ● | ● | · | ● | ● | · | · | · | · | ● |
 | **Missing values / gaps** <br><sub>`data.missing` ★</sub> | ● | ● | ● | ● | ● | ● | ● | ◐ | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | · | ● |
 | **Time values (Date/ISO/epoch)** <br><sub>`data.time` ★</sub> | ● | ⊕ | ◐ | ● | ● | ● | ● | ● | ● | ● | · | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
-| **Time zone handling** <br><sub>`data.timezone` ★</sub> | · | ⊕ | · | ● | ● | · | ◐ | · | ● | ● | · | ● | ● | ● | ● | ◐ | ● | · | · | · | ◐ |
+| **Time zone handling** <br><sub>`data.timezone` ★</sub> | · | ⊕ | · | ◐ | ● | · | ◐ | · | ◐ | ◐ | · | ◐ | ◐ | ◐ | ● | ◐ | ● | · | · | · | ◐ |
 | **Streaming / realtime append** <br><sub>`data.streaming` ★</sub> | ◐ | ⊕ | ◐ | ● | ● | ● | ◐ | ◐ | ◐ | ● | ◐ | · | ⊕ | ◐ | ● | ◐ | ● | ● | ◐ | · | ◐ |
 | **Downsampling / decimation** <br><sub>`data.decimation`</sub> | ● | ● | · | ● | ● | · | · | ◐ | · | · | · | · | · | · | ● | · | · | ● | · | · | · |
 | **Large dataset mode (100k+ points)** <br><sub>`data.large` ★</sub> | ◐ | ◐ | · | ● | ⊕ | ◐ | ◐ | · | · | ● | · | · | · | ◐ | · | · | ● | ● | ● | · | · |
@@ -289,7 +289,7 @@ Hover, zoom, pan, brush, selection, events, drilldown
 | **Brush / range selection** <br><sub>`interaction.brush`</sub> | ● | · | ● | ● | ● | ● | · | ● | ● | ● | · | · | ● | ● | ● | ● | ● | · | ● | · | ● |
 | **Overview navigator / range slider** <br><sub>`interaction.navigator`</sub> | · | · | ● | ● | ● | ● | · | ✎ | ✎ | ◐ | · | · | ✎ | ● | ● | ● | ✎ | · | ●ᴾ | · | ● |
 | **Drilldown** <br><sub>`interaction.drilldown`</sub> | · | ✎ | ✎ | ● | ● | ◐ | ✎ | ✎ | ✎ | ● | · | · | ✎ | ? | ● | ● | · | · | · | · | ● |
-| **Keyboard navigation** <br><sub>`interaction.keyboard`</sub> | ● | · | ● | ● | ● | · | ● | ● | · | ● | · | · | · | ● | ● | · | · | · | ● | · | · |
+| **Keyboard navigation** <br><sub>`interaction.keyboard`</sub> | ● | · | ● | ? | ● | · | ◐ | ◐ | · | ● | · | · | · | ● | ● | · | · | · | ● | · | · |
 | **Range / zoom change events** <br><sub>`interaction.events.range`</sub> | ● | ⊕ | ● | ● | ● | ● | · | ● | ● | ● | · | · | ? | ● | ● | ◐ | ● | ● | ●ᴾ | · | ● |
 | **Synchronised charts** <br><sub>`interaction.sync`</sub> | · | ✎ | ● | ● | ✎ | ✎ | · | ✎ | ✎ | ● | · | · | ● | ● | ✎ | ◐ | ● | ✎ | ✎ | · | ✎ |
 | **Legend hover highlights series** <br><sub>`interaction.legend.hover`</sub> | ● | ● | ● | ● | ● | · | ● | ✎ | ✎ | ● | · | · | ● | ● | ● | · | · | · | ? | · | ● |
@@ -347,7 +347,7 @@ ARIA, alt text, keyboard, patterns, tables
 | **Long description** <br><sub>`a11y.description.long` ★</sub> | ● | · | ● | ● | ● | · | ● | ● | · | · | · | ● | ? | · | ● | · | · | · | ● | ● | · |
 | **Auto-generated chart description** <br><sub>`a11y.auto.description`</sub> | · | · | · | ● | ● | · | · | · | · | · | · | · | · | ● | · | · | · | · | · | · | · |
 | **Accessible data table** <br><sub>`a11y.datatable` ★</sub> | ● | · | · | ● | ● | · | · | · | · | ◐ | · | · | · | · | ● | ● | · | · | · | · | · |
-| **Keyboard navigation of data points** <br><sub>`a11y.keyboard` ★</sub> | ● | · | ● | · | ● | · | ● | · | · | ● | · | · | · | ● | ● | · | · | · | ● | · | · |
+| **Keyboard navigation of data points** <br><sub>`a11y.keyboard` ★</sub> | ● | · | ● | · | ● | · | ◐ | · | · | ● | · | · | · | ● | ● | · | · | · | ● | · | · |
 | **Pattern fills / non-colour encoding** <br><sub>`a11y.patterns`</sub> | ◐ | ⊕ | ✎ | ● | ⊕ | ● | ● | ✎ | ● | ● | · | ✎ | ● | ● | ● | · | · | · | ✎ | · | ? |
 | **High-contrast / colour-blind safe palettes** <br><sub>`a11y.contrast`</sub> | ◐ | · | · | · | ● | · | · | · | · | ● | · | ● | ● | · | · | · | · | · | ? | · | · |
 | **Sonification** <br><sub>`a11y.sonification`</sub> | · | · | · | · | ● | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |

@@ -652,3 +652,48 @@ The reviewers were told not to change a status. Where one thought a status was w
 | mark.pattern | recharts | partial | The note says there is no preset, but 3.11 exports built-in `patterns` (diagonal, dots etc.) used through pattern(), which may make this native. |
 | theme.tokens | recharts | partial | 3.11 ships RechartsTheme (typography, palette, label, axis tokens) with RechartsThemeProvider and light/dark/auto themes, so this looks native rather than partial. |
 | legend.scroll | vegalite | native | Vega-Lite legends do not paginate or scroll; symbolLimit truncates the entries and columns only wraps them. |
+
+# Pass 3, 2026-12-07: escape-hatch pointers and loosely related type paths
+
+An outside sample of 20 pass-2 pointers found 4 that did not show the feature: an escape hatch cited for a framework row and a tooltip row, and two type paths that resolve but are not the feature. This pass went through those two classes. The per-cell log is `pointer-review-2026-12-07.tsv`.
+
+## Escape-hatch (`dts-mechanism`) pointers from pass 2
+
+The question for each: is this escape hatch how you would build the feature? A custom mark registered for a lollipop, yes. A custom series cited for React, no.
+
+| Library | Pointers | Kept | Re-pointed | No-source | Unknown |
+|---|---|---|---|---|---|
+| TradingView Lightweight Charts | 13 | 3 | 10 | 0 | 0 |
+| Observable Plot | 42 | 24 | 18 | 0 | 0 |
+| AntV G2 | 32 | 23 | 9 | 0 | 0 |
+| **Total** | **87** | **50** | **37** | **0** | **0** |
+
+A re-pointed cell keeps its status (manual) and now cites the API you would actually use: the function you call on mount for a framework row, the formatter callback for a number-format row, the built-in mark a recipe is made of. Because that API supports the claim without naming the feature, the cell is `dts-indirect` (weak) with a note, not `dts-mechanism`.
+
+The same rows in the other libraries had the same fault (a drawing hook cited for a framework, a number format or a palette), so 34 more cells were re-pointed the same way: uPlot 6, Chart.js 3, ECharts 2, Nivo 1, Victory 4, MUI X 1, Recharts 5, visx 4, Plotly 2, amCharts 4, Vega-Lite 2.
+
+## Type paths that resolve but do not name the feature
+
+Starting from every path that three or more features share within one library (73 paths, 294 cells), and the two-feature paths added in pass 2 (61 paths): 44 cells were downgraded from `dts-path` (strong) to `dts-indirect` (weak) with a note, and 6 were re-pointed to the member that does show the feature. The largest group is a chart component cited for server rendering, hydration, SVG export or updates in the React libraries: true of any React component, but not something the types name.
+
+## Status changes in pass 3
+
+| Feature | Library | Was | Now | Note |
+|---|---|---|---|---|
+| data.timezone | echarts | native | partial | UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native. |
+| data.timezone | visx | native | partial | UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native. |
+| data.timezone | apexcharts | native | partial | UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native. |
+| data.timezone | plot | native | partial | utc vs time scales. UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native. |
+| data.timezone | vegalite | native | partial | timeUnit utc*, scale type utc. UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native. |
+| data.timezone | agcharts | native | partial | UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native. |
+| interaction.keyboard | victory | native | partial | Elements can be given a tabIndex so Tab reaches them; there is no keyboard navigation between data points. Was native. |
+| interaction.keyboard | nivo | native | partial | isFocusable / role props on some charts. isFocusable makes points reachable by Tab on some charts; no keyboard handlers or arrow-key navigation are declared. Was native. |
+| a11y.keyboard | nivo | native | partial | isFocusable makes points reachable by Tab on some charts; no arrow-key traversal is declared. Was native. |
+| interaction.keyboard | echarts | native | unknown | Not decided: was native on aria.enabled, which describes the chart for screen readers and says nothing about keyboard focus; no keyboard option is declared in echarts 6.1.0 types. The docs were not checked. |
+
+Row rules used. Time zone handling: native needs a named or explicit time zone option; a UTC switch alone is partial. Keyboard navigation: native needs keyboard navigation between data points; elements that can merely be made focusable are partial. amCharts stays native on both keyboard rows and now cites `focusableGroup`, whose doc comment describes arrow-key movement within a group.
+
+## Not reviewed in pass 3
+
+- 368 cells are still `dts-mechanism`. 50 were reviewed and kept here. The rest, in the 17 libraries outside this pass's scope, were only checked on the framework, number-format and palette rows; an annotation, tooltip or chart-type row citing that library's escape hatch was not re-read.
+- Type paths used by one feature only were not re-read. The checker proves the member exists; whether a single-use path is the feature rests on the pass-2 review and its samples.

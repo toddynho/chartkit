@@ -47,13 +47,13 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 |
 | ApexCharts | native | chart.sparkline | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2376 |
 | Tremor (npm) | native | SparkLineChart, SparkAreaChart | dts-path (strong) | @tremor/react/dist/index.d.ts:569, @tremor/react/dist/index.d.ts:577 |
-| Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 |
+| Observable Plot | manual | PlotOptions.axis | dts-indirect (weak) | @observablehq/plot/src/scales.d.ts:314 Indirect source: a line mark with axes turned off (axis: null); no sparkline type. |
 | Vega-Lite | manual | TopLevelSpec.layer | dts-mechanism (weak) | vega-lite/build/spec/layer.d.ts:27 |
 | AG Charts | native | AgSparklineOptions | dts-path (strong) | ag-charts-types/dist/types/src/chartBuilderOptions.d.ts:71 AG sparkline API (used by AG Grid) |
 | amCharts 5 | manual | Graphics | dts-mechanism (weak) | @amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 |
-| TradingView Lightweight Charts | manual | ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1862 |
+| TradingView Lightweight Charts | manual | HorzScaleOptions.visible | dts-indirect (weak) | lightweight-charts/dist/typings.d.ts:1423 Indirect source: a line series with the time and price scales hidden; there is no sparkline type and no custom series is needed. |
 | MUI X Charts | native | SparkLineChart | dts-path (strong) | @mui/x-charts/SparkLineChart/SparkLineChart.d.mts:133 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
 | AntV G2 | manual | register | dts-mechanism (weak) | @antv/g2/lib/api/library.d.ts:4 |

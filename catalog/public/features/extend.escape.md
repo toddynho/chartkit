@@ -21,7 +21,7 @@ No spec snippet. ChartKit does not support this feature.
 | Plotly.js | none | — | dts-absence (absence) | — |
 | Nivo | native | Line.layers | dts-path (strong) | @nivo/line/dist/types/types.d.ts:171 layer receives scales |
 | Victory | native | VictoryCommonProps.dataComponent | dts-path (strong) | victory-core/dist/victory-util/common-props.d.cts:9 A custom dataComponent receives the scale and position props, scored like Nivo layers. The types show the prop only. |
-| visx | native | createLinearScale | dts-path (strong) | @visx/scale/lib/scales/linear.d.ts:4 you own the scales |
+| visx | native | createLinearScale | dts-indirect (weak) | @visx/scale/lib/scales/linear.d.ts:4 you own the scales. Indirect source: the linear scale factory; you build the colour scale or drawing code yourself. |
 | ApexCharts | native | ApexPluginAPI.scales | dts-path (strong) | apexcharts/types/apexcharts.d.ts:1114 Plugin layer plus scales.x()/y() give drawing in data coordinates. |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
 | Observable Plot | native | ~render | dts-grep (weak) | @observablehq/plot/src/mark.d.ts:139 |

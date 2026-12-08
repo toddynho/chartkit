@@ -34,7 +34,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | uPlot | native | uPlot.AlignedData | dts-path (strong) | uplot/dist/uPlot.d.ts:220 [xs, ys1, ys2] typed arrays |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | native | LineChart.series.data, LineChart.xAxis.data | dts-path (strong) | @mui/x-charts/models/seriesType/line.d.mts:36, @mui/x-charts/models/axis.d.mts:513 |
-| Mermaid (chart-ish diagrams only) | native | MermaidConfig.xyChart | dts-path (strong) | mermaid/dist/config.type.d.ts:361 x-axis [..] and line [..] arrays |
+| Mermaid (chart-ish diagrams only) | native | MermaidConfig.xyChart | dts-indirect (weak) | mermaid/dist/config.type.d.ts:361 x-axis [..] and line [..] arrays. Indirect source: the xychart config section; the diagram text and theme carry this, and no config member names it. |
 | AntV G2 | none | — | probe-review (absence) | — Hits are an internal helper and a comment. Data is an array of records. |
 
 Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.

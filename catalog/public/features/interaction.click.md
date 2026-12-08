@@ -26,7 +26,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | visx | manual | Group | dts-mechanism (weak) | @visx/group/lib/Group.d.ts:15 DOM events on primitives |
 | ApexCharts | native | chart.events.dataPointSelection, chart.events.click | dts-path (strong) | apexcharts/types/apexcharts.d.ts:2063, apexcharts/types/apexcharts.d.ts:2058 |
 | Tremor (npm) | native | LineChart.onValueChange | dts-path (strong) | @tremor/react/dist/index.d.ts:74 |
-| Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 attach listeners to the SVG |
+| Observable Plot | manual | plot | dts-indirect (weak) | @observablehq/plot/src/plot.d.ts:434 attach listeners to the SVG. Indirect source: plot() returns an SVG element; you attach your own listeners to it. |
 | Vega-Lite | unknown | — | unverified (unknown) | — Not decided: no line in the 6.5.0 types and no docs page shows this (pointer review, 2026-12-03). The click callback is the Vega View API (addEventListener), which is not in the vega-lite package: no match for addEventListener in build/*.d.ts or the schema, and the Vega-Lite docs pages usage/embed.html, docs/parameter.html and ecosystem.html do not show it. Vega-Lite itself only declares click-driven selections (PointSelectionConfig.on). |
 | AG Charts | native | AgBaseChartListeners.seriesNodeClick | dts-path (strong) | ag-charts-types/dist/types/src/chart/eventOptions.d.ts:289 |
 | amCharts 5 | native | ISpriteEvents.click | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Sprite.d.ts:809 sprite.events.on('click') |

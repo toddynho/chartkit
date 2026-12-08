@@ -6450,18 +6450,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "barY"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "barY",
+              "loc": "@observablehq/plot/src/marks/bar.d.ts:203",
+              "entry": "@observablehq/plot/src/marks/bar.d.ts",
+              "indirect": true
             }
           ],
-          "note": "barY with cumulative transform (documented example)",
-          "verified": "dts-mechanism",
+          "note": "barY with cumulative transform (documented example). Indirect source: built from the barY mark with a cumulative transform, not from a custom render function; there is no dedicated mark.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -6602,18 +6603,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "register"
+            "~interval"
           ],
           "evidence": [
             {
-              "kind": "dts-path",
-              "path": "register",
-              "loc": "@antv/g2/lib/api/library.d.ts:4",
-              "entry": "@antv/g2/lib/api/library.d.ts"
+              "kind": "dts-grep",
+              "path": "interval",
+              "loc": "@antv/g2/lib/index.d.ts:65",
+              "text": "'mark.interval': import(\"./exports\").MarkComponent<import(\"./mark\").IntervalOptions>;",
+              "indirect": true
             }
           ],
-          "note": "interval + y1 recipe",
-          "verified": "dts-mechanism",
+          "note": "interval + y1 recipe. Indirect source: built from the interval mark with y and y1, not from register().",
+          "verified": "dts-indirect",
           "strength": "weak"
         }
       }
@@ -9055,18 +9057,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "line"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "line",
+              "loc": "@observablehq/plot/src/marks/line.d.ts:113",
+              "entry": "@observablehq/plot/src/marks/line.d.ts",
+              "indirect": true
             }
           ],
-          "note": "line with reversed rank scale (documented example)",
-          "verified": "dts-mechanism",
+          "note": "line with reversed rank scale (documented example). Indirect source: built from the line mark on a reversed rank scale, not from a custom render function; there is no dedicated mark.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -9783,18 +9786,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "rect"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "rect",
+              "loc": "@observablehq/plot/src/marks/rect.d.ts:244",
+              "entry": "@observablehq/plot/src/marks/rect.d.ts",
+              "indirect": true
             }
           ],
-          "note": "rect with stacked x intervals (documented)",
-          "verified": "dts-mechanism",
+          "note": "rect with stacked x intervals (documented). Indirect source: built from the rect mark with stacked x intervals, not from a custom render function; there is no dedicated mark.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -12081,18 +12085,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "line"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "line",
+              "loc": "@observablehq/plot/src/marks/line.d.ts:113",
+              "entry": "@observablehq/plot/src/marks/line.d.ts",
+              "indirect": true
             }
           ],
-          "note": "documented radar example built from line + projection",
-          "verified": "dts-mechanism",
+          "note": "documented radar example built from line + projection. Indirect source: built from the line and link marks on computed polar positions, not from a custom render function; there is no dedicated mark.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -13588,18 +13593,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "PlotOptions.axis"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "PlotOptions.axis",
+              "loc": "@observablehq/plot/src/scales.d.ts:314",
+              "entry": "@observablehq/plot/src/plot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: a line mark with axes turned off (axis: null); no sparkline type.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -13690,18 +13696,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "ICustomSeriesPaneView"
+            "HorzScaleOptions.visible"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "ICustomSeriesPaneView",
-              "loc": "lightweight-charts/dist/typings.d.ts:1862",
-              "entry": "lightweight-charts/dist/typings.d.ts"
+              "path": "HorzScaleOptions.visible",
+              "loc": "lightweight-charts/dist/typings.d.ts:1423",
+              "entry": "lightweight-charts/dist/typings.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: a line series with the time and price scales hidden; there is no sparkline type and no custom series is needed.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "muix": {
@@ -15804,18 +15811,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "rect"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "rect",
+              "loc": "@observablehq/plot/src/marks/rect.d.ts:244",
+              "entry": "@observablehq/plot/src/marks/rect.d.ts",
+              "indirect": true
             }
           ],
-          "note": "d3 hierarchy + rect (documented)",
-          "verified": "dts-mechanism",
+          "note": "d3 hierarchy + rect (documented). Indirect source: built from the rect mark over a d3-hierarchy layout you compute, not from a custom render function; there is no dedicated mark.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -18101,18 +18109,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "register"
+            "~arc"
           ],
           "evidence": [
             {
-              "kind": "dts-path",
-              "path": "register",
-              "loc": "@antv/g2/lib/api/library.d.ts:4",
-              "entry": "@antv/g2/lib/api/library.d.ts"
+              "kind": "dts-grep",
+              "path": "arc",
+              "loc": "@antv/g2/lib/index.d.ts:175",
+              "text": "'data.arc': import(\"./runtime\").DataComponent<import(\"./data\").ArcOptions>;",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: a built-in arc data transform lays the nodes out, so this may be more than manual (question recorded in resolutions.md).",
+          "verified": "dts-indirect",
           "strength": "weak"
         }
       }
@@ -19036,18 +19045,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "dot"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "dot",
+              "loc": "@observablehq/plot/src/marks/dot.d.ts:112",
+              "entry": "@observablehq/plot/src/marks/dot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "d3-force + dot/link (documented)",
-          "verified": "dts-mechanism",
+          "note": "d3-force + dot/link (documented). Indirect source: built from the dot and link marks over a d3-force layout you compute, not from a custom render function; there is no dedicated mark.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -19898,18 +19908,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "register"
+            "~venn"
           ],
           "evidence": [
             {
-              "kind": "dts-path",
-              "path": "register",
-              "loc": "@antv/g2/lib/api/library.d.ts:4",
-              "entry": "@antv/g2/lib/api/library.d.ts"
+              "kind": "dts-grep",
+              "path": "venn",
+              "loc": "@antv/g2/lib/index.d.ts:171",
+              "text": "'data.venn': import(\"./runtime\").DataComponent<import(\"./data\").VennOptions>;",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: a built-in venn data transform lays the sets out and a path mark draws them, so this may be more than manual (question recorded in resolutions.md).",
+          "verified": "dts-indirect",
           "strength": "weak"
         }
       }
@@ -21199,18 +21210,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "areaX"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "areaX",
+              "loc": "@observablehq/plot/src/marks/area.d.ts:173",
+              "entry": "@observablehq/plot/src/marks/area.d.ts",
+              "indirect": true
             }
           ],
-          "note": "areaX with density transform (documented)",
-          "verified": "dts-mechanism",
+          "note": "areaX with density transform (documented). Indirect source: built from the areaX mark with a density transform, not from a custom render function; there is no dedicated mark.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -21346,18 +21358,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "register"
+            "~density"
           ],
           "evidence": [
             {
-              "kind": "dts-path",
-              "path": "register",
-              "loc": "@antv/g2/lib/api/library.d.ts:4",
-              "entry": "@antv/g2/lib/api/library.d.ts"
+              "kind": "dts-grep",
+              "path": "density",
+              "loc": "@antv/g2/lib/index.d.ts:85",
+              "text": "'mark.density': import(\"./exports\").MarkComponent<import(\"./mark\").DensityOptions>;",
+              "indirect": true
             }
           ],
-          "note": "density mark + polygon",
-          "verified": "dts-mechanism",
+          "note": "density mark + polygon. Indirect source: built from the built-in density mark, not from register().",
+          "verified": "dts-indirect",
           "strength": "weak"
         }
       }
@@ -23732,12 +23745,13 @@
               "kind": "dts-path",
               "path": "MarkOptions.fy",
               "loc": "@observablehq/plot/src/mark.d.ts:151",
-              "entry": "@observablehq/plot/src/mark.d.ts"
+              "entry": "@observablehq/plot/src/mark.d.ts",
+              "indirect": true
             }
           ],
-          "note": "facets",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "facets. Indirect source: facets stack panels that share x, but they also share the y scale; there is no separate volume pane.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "vegalite": {
           "status": "native",
@@ -24089,18 +24103,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "barX"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "barX",
+              "loc": "@observablehq/plot/src/marks/bar.d.ts:162",
+              "entry": "@observablehq/plot/src/marks/bar.d.ts",
+              "indirect": true
             }
           ],
-          "note": "barX with x1/x2",
-          "verified": "dts-mechanism",
+          "note": "barX with x1/x2. Indirect source: built from the barX mark with x1 and x2, not from a custom render function; there is no dedicated mark.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -30060,12 +30075,13 @@
             {
               "kind": "dts-path",
               "path": "MermaidConfig.xyChart",
-              "loc": "mermaid/dist/config.type.d.ts:361"
+              "loc": "mermaid/dist/config.type.d.ts:361",
+              "indirect": true
             }
           ],
-          "note": "x-axis [..] and line [..] arrays",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "x-axis [..] and line [..] arrays. Indirect source: the xychart config section; the diagram text and theme carry this, and no config member names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "g2": {
           "status": "none",
@@ -31120,12 +31136,13 @@
             {
               "kind": "dts-path",
               "path": "MermaidConfig.sankey",
-              "loc": "mermaid/dist/config.type.d.ts:369"
+              "loc": "mermaid/dist/config.type.d.ts:369",
+              "indirect": true
             }
           ],
-          "note": "sankey-beta takes CSV rows",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "sankey-beta takes CSV rows. Indirect source: the sankey config section; sankey input is CSV text of source, target and value.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "g2": {
           "status": "native",
@@ -32360,7 +32377,7 @@
           "strength": "absence"
         },
         "echarts": {
-          "status": "native",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
             "EChartsOption.useUTC"
@@ -32373,7 +32390,7 @@
               "entry": "echarts/types/dist/echarts.d.ts"
             }
           ],
-          "note": "",
+          "note": "UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native.",
           "verified": "dts-path",
           "strength": "strong"
         },
@@ -32451,7 +32468,7 @@
           "strength": "absence"
         },
         "visx": {
-          "status": "native",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
             "createUtcScale"
@@ -32464,12 +32481,12 @@
               "entry": "@visx/scale/lib/scales/utc.d.ts"
             }
           ],
-          "note": "",
+          "note": "UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native.",
           "verified": "dts-path",
           "strength": "strong"
         },
         "apexcharts": {
-          "status": "native",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
             "xaxis.labels.datetimeUTC"
@@ -32481,7 +32498,7 @@
               "loc": "apexcharts/types/apexcharts.d.ts:5319"
             }
           ],
-          "note": "",
+          "note": "UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native.",
           "verified": "dts-path",
           "strength": "strong"
         },
@@ -32502,7 +32519,7 @@
           "strength": "absence"
         },
         "plot": {
-          "status": "native",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
             "ScaleOptions.type=utc"
@@ -32515,12 +32532,12 @@
               "entry": "@observablehq/plot/src/scales.d.ts"
             }
           ],
-          "note": "utc vs time scales",
+          "note": "utc vs time scales. UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native.",
           "verified": "dts-path",
           "strength": "strong"
         },
         "vegalite": {
-          "status": "native",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
             "Scale.type=utc"
@@ -32533,12 +32550,12 @@
               "entry": "vega-lite/build/scale.d.ts"
             }
           ],
-          "note": "timeUnit utc*, scale type utc",
+          "note": "timeUnit utc*, scale type utc. UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native.",
           "verified": "dts-path",
           "strength": "strong"
         },
         "agcharts": {
-          "status": "native",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
             "~timezone|utc"
@@ -32551,7 +32568,7 @@
               "text": "utc?: boolean;"
             }
           ],
-          "note": "",
+          "note": "UTC or local only: no named or explicit time zone option in the types. Scored like Nivo, G2 and Google Charts; was native.",
           "verified": "dts-grep",
           "strength": "weak"
         },
@@ -34936,12 +34953,13 @@
             {
               "kind": "dts-path",
               "path": "MermaidConfig.sankey",
-              "loc": "mermaid/dist/config.type.d.ts:369"
+              "loc": "mermaid/dist/config.type.d.ts:369",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the sankey config section; sankey input is CSV text of source, target and value.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "g2": {
           "status": "native",
@@ -37258,12 +37276,13 @@
             {
               "kind": "dts-path",
               "path": "MermaidConfig.xyChart",
-              "loc": "mermaid/dist/config.type.d.ts:361"
+              "loc": "mermaid/dist/config.type.d.ts:361",
+              "indirect": true
             }
           ],
-          "note": "plotReservedSpacePercent etc; line width in theme",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "plotReservedSpacePercent etc; line width in theme. Indirect source: the xychart config section; the diagram text and theme carry this, and no config member names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "g2": {
           "status": "native",
@@ -37403,12 +37422,13 @@
             {
               "kind": "dts-path",
               "path": "Line.layers",
-              "loc": "@nivo/line/dist/types/types.d.ts:171"
+              "loc": "@nivo/line/dist/types/types.d.ts:171",
+              "indirect": true
             }
           ],
-          "note": "custom layer / theme",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "custom layer / theme. Indirect source: the layers prop, which orders layers and accepts custom ones; there is no option named for this.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "victory": {
           "status": "native",
@@ -40527,12 +40547,13 @@
             {
               "kind": "dts-path",
               "path": "VictoryLine.style",
-              "loc": "victory-line/dist/victory-line.d.cts:80"
+              "loc": "victory-line/dist/victory-line.d.cts:80",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the style prop takes SVG filter CSS; no shadow option.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "visx": {
           "status": "manual",
@@ -40879,12 +40900,13 @@
             {
               "kind": "dts-path",
               "path": "Line.layers",
-              "loc": "@nivo/line/dist/types/types.d.ts:171"
+              "loc": "@nivo/line/dist/types/types.d.ts:171",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the layers prop, which orders layers and accepts custom ones; there is no option named for this.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "victory": {
           "status": "partial",
@@ -40896,12 +40918,13 @@
             {
               "kind": "dts-path",
               "path": "VictoryChart",
-              "loc": "victory-chart/dist/victory-chart.d.cts:3"
+              "loc": "victory-chart/dist/victory-chart.d.cts:3",
+              "indirect": true
             }
           ],
-          "note": "child order",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "child order. Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "visx": {
           "status": "partial",
@@ -40913,12 +40936,13 @@
             {
               "kind": "dts-path",
               "path": "Group",
-              "loc": "@visx/group/lib/Group.d.ts:15"
+              "loc": "@visx/group/lib/Group.d.ts:15",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the SVG group primitive; this follows from composing your own SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "apexcharts": {
           "status": "native",
@@ -41042,12 +41066,13 @@
             {
               "kind": "dts-path",
               "path": "Options.series",
-              "loc": "uplot/dist/uPlot.d.ts:375"
+              "loc": "uplot/dist/uPlot.d.ts:375",
+              "indirect": true
             }
           ],
-          "note": "series order",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "series order. Indirect source: series draw in array order; no z-index option.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "lightweight": {
           "status": "native",
@@ -41476,16 +41501,17 @@
           "status": "native",
           "tier": null,
           "apiPaths": [
-            "MermaidConfig.xyChart"
+            "LinearAxisDataType.type=linear"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "MermaidConfig.xyChart",
-              "loc": "mermaid/dist/config.type.d.ts:361"
+              "path": "LinearAxisDataType.type=linear",
+              "loc": "mermaid/dist/diagrams/xychart/chartBuilder/interfaces.d.ts:56",
+              "entry": "mermaid/dist/diagrams/xychart/chartBuilder/interfaces.d.ts"
             }
           ],
-          "note": "y-axis min --> max",
+          "note": "y-axis min --> max. The xychart value axis is linear.",
           "verified": "dts-path",
           "strength": "strong"
         },
@@ -43344,16 +43370,17 @@
           "status": "native",
           "tier": null,
           "apiPaths": [
-            "MermaidConfig.xyChart"
+            "BandAxisDataType.type=band"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "MermaidConfig.xyChart",
-              "loc": "mermaid/dist/config.type.d.ts:361"
+              "path": "BandAxisDataType.type=band",
+              "loc": "mermaid/dist/diagrams/xychart/chartBuilder/interfaces.d.ts:51",
+              "entry": "mermaid/dist/diagrams/xychart/chartBuilder/interfaces.d.ts"
             }
           ],
-          "note": "x-axis [a, b, c]",
+          "note": "x-axis [a, b, c]. The xychart category axis is a band axis.",
           "verified": "dts-path",
           "strength": "strong"
         },
@@ -44494,16 +44521,17 @@
           "status": "native",
           "tier": null,
           "apiPaths": [
-            "MermaidConfig.xyChart"
+            "LinearAxisDataType.min"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "MermaidConfig.xyChart",
-              "loc": "mermaid/dist/config.type.d.ts:361"
+              "path": "LinearAxisDataType.min",
+              "loc": "mermaid/dist/diagrams/xychart/chartBuilder/interfaces.d.ts:58",
+              "entry": "mermaid/dist/diagrams/xychart/chartBuilder/interfaces.d.ts"
             }
           ],
-          "note": "y-axis min --> max",
+          "note": "y-axis min --> max. A y-axis range written in the diagram text sets min and max.",
           "verified": "dts-path",
           "strength": "strong"
         },
@@ -45813,12 +45841,13 @@
             {
               "kind": "dts-path",
               "path": "VictoryChart.scale",
-              "loc": "victory-core/dist/victory-util/common-props.d.cts:42"
+              "loc": "victory-core/dist/victory-util/common-props.d.cts:42",
+              "indirect": true
             }
           ],
-          "note": "via domain ordering",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "via domain ordering. Indirect source: the scale prop; a reversed axis comes from a reversed domain, and no member names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "visx": {
           "status": "native",
@@ -46996,12 +47025,13 @@
               "kind": "dts-path",
               "path": "createLinearScale",
               "loc": "@visx/scale/lib/scales/linear.d.ts:4",
-              "entry": "@visx/scale/lib/scales/linear.d.ts"
+              "entry": "@visx/scale/lib/scales/linear.d.ts",
+              "indirect": true
             }
           ],
-          "note": "with colour range",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "with colour range. Indirect source: the linear scale factory; you build the colour scale or drawing code yourself.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "apexcharts": {
           "status": "native",
@@ -53665,12 +53695,13 @@
             {
               "kind": "dts-path",
               "path": "rectY",
-              "loc": "@observablehq/plot/src/marks/rect.d.ts:270"
+              "loc": "@observablehq/plot/src/marks/rect.d.ts:270",
+              "indirect": true
             }
           ],
-          "note": "bands as marks",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "bands as marks. Indirect source: the rectY mark, drawn by hand behind the data; no band option on axes.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "vegalite": {
           "status": "manual",
@@ -56037,16 +56068,18 @@
             {
               "kind": "dts-path",
               "path": "Options.legend.live",
-              "loc": "uplot/dist/uPlot.d.ts:279"
+              "loc": "uplot/dist/uPlot.d.ts:279",
+              "indirect": true
             },
             {
               "kind": "grep-miss",
-              "path": "onClick"
+              "path": "onClick",
+              "indirect": true
             }
           ],
-          "note": "click toggles series",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "click toggles series. Indirect source: the live legend; series toggling is built in and no member names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "lightweight": {
           "status": "none",
@@ -59507,18 +59540,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "ICustomSeriesPaneView"
+            "IChartApi.subscribeCrosshairMove"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "ICustomSeriesPaneView",
-              "loc": "lightweight-charts/dist/typings.d.ts:1862",
-              "entry": "lightweight-charts/dist/typings.d.ts"
+              "path": "IChartApi.subscribeCrosshairMove",
+              "loc": "lightweight-charts/dist/typings.d.ts:1723",
+              "entry": "lightweight-charts/dist/typings.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: there is no built-in tooltip; you draw your own element from the crosshair move subscription.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "muix": {
@@ -66140,18 +66174,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "text"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "text",
+              "loc": "@observablehq/plot/src/marks/text.d.ts:211",
+              "entry": "@observablehq/plot/src/marks/text.d.ts",
+              "indirect": true
             }
           ],
-          "note": "text on groupX sum",
-          "verified": "dts-mechanism",
+          "note": "text on groupX sum. Indirect source: built from the text mark over a groupX sum, not from a custom render function; there is no dedicated mark.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -66289,18 +66324,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "register"
+            "~text"
           ],
           "evidence": [
             {
-              "kind": "dts-path",
-              "path": "register",
-              "loc": "@antv/g2/lib/api/library.d.ts:4",
-              "entry": "@antv/g2/lib/api/library.d.ts"
+              "kind": "dts-grep",
+              "path": "text",
+              "loc": "@antv/g2/lib/index.d.ts:69",
+              "text": "'mark.text': import(\"./exports\").MarkComponent<import(\"./mark\").TextOptions>;",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: a text mark over totals you aggregate; no stack-total option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         }
       }
@@ -66928,18 +66964,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "plot"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "plot",
+              "loc": "@observablehq/plot/src/plot.d.ts:434",
+              "entry": "@observablehq/plot/src/plot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "attach listeners to the SVG",
-          "verified": "dts-mechanism",
+          "note": "attach listeners to the SVG. Indirect source: plot() returns an SVG element; you attach your own listeners to it.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -67305,18 +67342,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "plot"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "plot",
+              "loc": "@observablehq/plot/src/plot.d.ts:434",
+              "entry": "@observablehq/plot/src/plot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: plot() returns an SVG element; selection state is yours to keep and re-render from.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -69397,21 +69435,14 @@
           "strength": "strong"
         },
         "echarts": {
-          "status": "native",
+          "status": "unknown",
           "tier": null,
-          "apiPaths": [
-            "aria.enabled"
-          ],
-          "evidence": [
-            {
-              "kind": "dts-path",
-              "path": "aria.enabled",
-              "loc": "echarts/types/dist/shared.d.ts:8470"
-            }
-          ],
-          "note": "aria describes chart; no keyboard point navigation",
-          "verified": "dts-path",
-          "strength": "strong"
+          "apiPaths": [],
+          "evidence": [],
+          "note": "Not decided: was native on aria.enabled, which describes the chart for screen readers and says nothing about keyboard focus; no keyboard option is declared in echarts 6.1.0 types. The docs were not checked.",
+          "verified": "unverified",
+          "strength": "unknown",
+          "assessed": "native"
         },
         "highcharts": {
           "status": "native",
@@ -69447,7 +69478,7 @@
           "strength": "absence"
         },
         "nivo": {
-          "status": "native",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
             "Line.isFocusable",
@@ -69466,12 +69497,12 @@
               "entry": "@nivo/line/dist/types/types.d.ts"
             }
           ],
-          "note": "isFocusable / role props on some charts",
+          "note": "isFocusable / role props on some charts. isFocusable makes points reachable by Tab on some charts; no keyboard handlers or arrow-key navigation are declared. Was native.",
           "verified": "dts-path",
           "strength": "strong"
         },
         "victory": {
-          "status": "native",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
             "VictoryCommonPrimitiveProps.tabIndex"
@@ -69484,7 +69515,7 @@
               "entry": "victory-core/dist/victory-util/common-props.d.cts"
             }
           ],
-          "note": "",
+          "note": "Elements can be given a tabIndex so Tab reaches them; there is no keyboard navigation between data points. Was native.",
           "verified": "dts-path",
           "strength": "strong"
         },
@@ -69591,17 +69622,17 @@
           "status": "native",
           "tier": null,
           "apiPaths": [
-            "ISpriteSettings.focusable"
+            "ISpriteSettings.focusableGroup"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "ISpriteSettings.focusable",
-              "loc": "@amcharts/amcharts5/.internal/core/render/Sprite.d.ts:484",
+              "path": "ISpriteSettings.focusableGroup",
+              "loc": "@amcharts/amcharts5/.internal/core/render/Sprite.d.ts:502",
               "entry": "@amcharts/amcharts5/.internal/core/render/Sprite.d.ts"
             }
           ],
-          "note": "",
+          "note": "focusable makes an element reachable by Tab; focusableGroup lets the arrow keys move between the elements of a group (doc comment on the setting).",
           "verified": "dts-path",
           "strength": "strong"
         },
@@ -70270,17 +70301,17 @@
           "status": "native",
           "tier": null,
           "apiPaths": [
-            "GenericConcatSpec.concat"
+            "IntervalSelectionConfig.resolve"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "GenericConcatSpec.concat",
-              "loc": "vega-lite/build/spec/concat.d.ts:27",
-              "entry": "vega-lite/build/spec/concat.d.ts"
+              "path": "IntervalSelectionConfig.resolve",
+              "loc": "vega-lite/build/selection.d.ts:56",
+              "entry": "vega-lite/build/selection.d.ts"
             }
           ],
-          "note": "resolve/selection across concat views",
+          "note": "A selection is resolved across the views of a concatenated or repeated chart (resolve: global, union or intersect), and an interval selection bound to scales shares zoom. Was cited to concat, which only places views side by side.",
           "verified": "dts-path",
           "strength": "strong"
         },
@@ -70357,18 +70388,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "ICustomSeriesPaneView"
+            "ITimeScaleApi.subscribeVisibleLogicalRangeChange"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "ICustomSeriesPaneView",
-              "loc": "lightweight-charts/dist/typings.d.ts:1862",
-              "entry": "lightweight-charts/dist/typings.d.ts"
+              "path": "ITimeScaleApi.subscribeVisibleLogicalRangeChange",
+              "loc": "lightweight-charts/dist/typings.d.ts:3021",
+              "entry": "lightweight-charts/dist/typings.d.ts",
+              "indirect": true
             }
           ],
-          "note": "documented sync example",
-          "verified": "dts-mechanism",
+          "note": "documented sync example. Indirect source: subscribe to one chart's visible range and set it on the other; no sync option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "muix": {
@@ -70407,18 +70439,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "register"
+            "Runtime.emit"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "register",
-              "loc": "@antv/g2/lib/api/library.d.ts:4",
-              "entry": "@antv/g2/lib/api/library.d.ts"
+              "path": "Runtime.emit",
+              "loc": "@antv/g2/lib/api/runtime.d.ts:51",
+              "entry": "@antv/g2/lib/api/runtime.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: listen with on() on one chart and emit() the event on the other; no sync option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         }
       }
@@ -72819,29 +72852,31 @@
             {
               "kind": "dts-path",
               "path": "LineChart",
-              "loc": "@tremor/react/dist/index.d.ts:130"
+              "loc": "@tremor/react/dist/index.d.ts:130",
+              "indirect": true
             }
           ],
-          "note": "fills parent by default",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "fills parent by default. Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "plot": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "PlotOptions.width"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "PlotOptions.width",
+              "loc": "@observablehq/plot/src/plot.d.ts:19",
+              "entry": "@observablehq/plot/src/plot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "fixed width; re-render on resize",
-          "verified": "dts-mechanism",
+          "note": "fixed width; re-render on resize. Indirect source: width is fixed per render; measure the container and call plot() again on resize.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -75169,18 +75204,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "ICustomSeriesPaneView"
+            "createChart"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "ICustomSeriesPaneView",
-              "loc": "lightweight-charts/dist/typings.d.ts:1862",
-              "entry": "lightweight-charts/dist/typings.d.ts"
+              "path": "createChart",
+              "loc": "lightweight-charts/dist/typings.d.ts:212",
+              "entry": "lightweight-charts/dist/typings.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no facet option; create one chart per panel.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "muix": {
@@ -76902,18 +76938,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "PlotOptions.style"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "PlotOptions.style",
+              "loc": "@observablehq/plot/src/plot.d.ts:97",
+              "entry": "@observablehq/plot/src/plot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "CSS currentColor",
-          "verified": "dts-mechanism",
+          "note": "CSS currentColor. Indirect source: marks default to currentColor, so page CSS or the style option sets a dark look; no dark theme.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -77271,12 +77308,13 @@
               "kind": "dts-path",
               "path": "PlotOptions.style",
               "loc": "@observablehq/plot/src/plot.d.ts:97",
-              "entry": "@observablehq/plot/src/plot.d.ts"
+              "entry": "@observablehq/plot/src/plot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "inherits CSS colour",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "inherits CSS colour. Indirect source: the style option and CSS; no theme object.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "vegalite": {
           "status": "none",
@@ -77666,12 +77704,13 @@
               "kind": "dts-path",
               "path": "PlotOptions.style",
               "loc": "@observablehq/plot/src/plot.d.ts:97",
-              "entry": "@observablehq/plot/src/plot.d.ts"
+              "entry": "@observablehq/plot/src/plot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the style option and CSS; no theme object.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "vegalite": {
           "status": "native",
@@ -78230,34 +78269,38 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Plugin.afterDatasetsDraw"
+            "PluginOptionsByType.colors"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Plugin.afterDatasetsDraw",
-              "loc": "chart.js/dist/types/index.d.ts:1086"
+              "path": "PluginOptionsByType.colors",
+              "loc": "chart.js/dist/types/index.d.ts:3036",
+              "entry": "chart.js/dist/types/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "per dataset or Colors plugin",
-          "verified": "dts-mechanism",
+          "note": "per dataset or Colors plugin. Indirect source: Chart.js 4 ships a Colors plugin with a default palette, so this may be more than manual (question recorded in resolutions.md).",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "recharts": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Customized"
+            "lightPalette"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Customized",
-              "loc": "recharts/types/component/Customized.d.ts:30"
+              "path": "lightPalette",
+              "loc": "recharts/types/theme/lightTheme.d.ts:31",
+              "entry": "recharts/types/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: 3.11 exports lightPalette, darkPalette and autoPalette with its themes, so this may be more than manual (question recorded in resolutions.md).",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "echarts": {
@@ -78490,35 +78533,38 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Options.hooks"
+            "uPlot.Series.stroke"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Options.hooks",
-              "loc": "uplot/dist/uPlot.d.ts:394"
+              "path": "uPlot.Series.stroke",
+              "loc": "uplot/dist/uPlot.d.ts:932",
+              "entry": "uplot/dist/uPlot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no palette; each series sets its own stroke.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "lightweight": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "ICustomSeriesPaneView"
+            "LineStyleOptions.color"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "ICustomSeriesPaneView",
-              "loc": "lightweight-charts/dist/typings.d.ts:1862",
-              "entry": "lightweight-charts/dist/typings.d.ts"
+              "path": "LineStyleOptions.color",
+              "loc": "lightweight-charts/dist/typings.d.ts:3270",
+              "entry": "lightweight-charts/dist/typings.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no palette option; each series takes its own colour.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "muix": {
@@ -80518,7 +80564,7 @@
           "strength": "absence"
         },
         "nivo": {
-          "status": "native",
+          "status": "partial",
           "tier": null,
           "apiPaths": [
             "LineSvgProps.isFocusable"
@@ -80531,7 +80577,7 @@
               "entry": "@nivo/line/dist/types/types.d.ts"
             }
           ],
-          "note": "",
+          "note": "isFocusable makes points reachable by Tab on some charts; no arrow-key traversal is declared. Was native.",
           "verified": "dts-path",
           "strength": "strong"
         },
@@ -80654,17 +80700,17 @@
           "status": "native",
           "tier": null,
           "apiPaths": [
-            "ISpriteSettings.focusable"
+            "ISpriteSettings.focusableGroup"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "ISpriteSettings.focusable",
-              "loc": "@amcharts/amcharts5/.internal/core/render/Sprite.d.ts:484",
+              "path": "ISpriteSettings.focusableGroup",
+              "loc": "@amcharts/amcharts5/.internal/core/render/Sprite.d.ts:502",
               "entry": "@amcharts/amcharts5/.internal/core/render/Sprite.d.ts"
             }
           ],
-          "note": "",
+          "note": "focusableGroup: Tab reaches the first element of a group and the arrow keys move between the rest (doc comment on the setting).",
           "verified": "dts-path",
           "strength": "strong"
         },
@@ -82282,12 +82328,13 @@
             {
               "kind": "dts-path",
               "path": "Line",
-              "loc": "@nivo/line/dist/types/Line.d.ts:4"
+              "loc": "@nivo/line/dist/types/Line.d.ts:4",
+              "indirect": true
             }
           ],
-          "note": "SVG variants (+Canvas variants)",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "SVG variants (+Canvas variants). Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "victory": {
           "status": "native",
@@ -82318,12 +82365,13 @@
               "kind": "dts-path",
               "path": "Group",
               "loc": "@visx/group/lib/Group.d.ts:15",
-              "entry": "@visx/group/lib/Group.d.ts"
+              "entry": "@visx/group/lib/Group.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the SVG group primitive; this follows from composing your own SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "apexcharts": {
           "status": "native",
@@ -83284,12 +83332,13 @@
             {
               "kind": "dts-path",
               "path": "LineChart",
-              "loc": "recharts/types/chart/LineChart.d.ts:9"
+              "loc": "recharts/types/chart/LineChart.d.ts:9",
+              "indirect": true
             }
           ],
-          "note": "React SSR emits SVG when sized explicitly (ResponsiveContainer needs DOM)",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "React SSR emits SVG when sized explicitly (ResponsiveContainer needs DOM). Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "echarts": {
           "status": "native",
@@ -83363,12 +83412,13 @@
             {
               "kind": "dts-path",
               "path": "VictoryChart",
-              "loc": "victory-chart/dist/victory-chart.d.cts:3"
+              "loc": "victory-chart/dist/victory-chart.d.cts:3",
+              "indirect": true
             }
           ],
-          "note": "React SSR SVG",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "React SSR SVG. Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "visx": {
           "status": "partial",
@@ -83380,12 +83430,13 @@
             {
               "kind": "dts-path",
               "path": "LinePath",
-              "loc": "@visx/shape/lib/shapes/LinePath.d.ts:18"
+              "loc": "@visx/shape/lib/shapes/LinePath.d.ts:18",
+              "indirect": true
             }
           ],
-          "note": "React SSR SVG",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "React SSR SVG. Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "apexcharts": {
           "status": "native",
@@ -83415,12 +83466,13 @@
             {
               "kind": "dts-path",
               "path": "LineChart",
-              "loc": "@tremor/react/dist/index.d.ts:130"
+              "loc": "@tremor/react/dist/index.d.ts:130",
+              "indirect": true
             }
           ],
-          "note": "React SSR via Recharts",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "React SSR via Recharts. Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "plot": {
           "status": "partial",
@@ -83545,12 +83597,13 @@
             {
               "kind": "dts-path",
               "path": "LineChart",
-              "loc": "@mui/x-charts/LineChart/LineChart.d.mts:88"
+              "loc": "@mui/x-charts/LineChart/LineChart.d.mts:88",
+              "indirect": true
             }
           ],
-          "note": "React SSR (with explicit size)",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "React SSR (with explicit size). Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "mermaid": {
           "status": "plugin",
@@ -83633,12 +83686,13 @@
             {
               "kind": "dts-path",
               "path": "LineChart",
-              "loc": "recharts/types/chart/LineChart.d.ts:9"
+              "loc": "recharts/types/chart/LineChart.d.ts:9",
+              "indirect": true
             }
           ],
-          "note": "React hydration",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "React hydration. Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "echarts": {
           "status": "native",
@@ -83699,12 +83753,13 @@
             {
               "kind": "dts-path",
               "path": "Line",
-              "loc": "@nivo/line/dist/types/Line.d.ts:4"
+              "loc": "@nivo/line/dist/types/Line.d.ts:4",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "victory": {
           "status": "partial",
@@ -83716,12 +83771,13 @@
             {
               "kind": "dts-path",
               "path": "VictoryChart",
-              "loc": "victory-chart/dist/victory-chart.d.cts:3"
+              "loc": "victory-chart/dist/victory-chart.d.cts:3",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "visx": {
           "status": "partial",
@@ -83733,12 +83789,13 @@
             {
               "kind": "dts-path",
               "path": "LinePath",
-              "loc": "@visx/shape/lib/shapes/LinePath.d.ts:18"
+              "loc": "@visx/shape/lib/shapes/LinePath.d.ts:18",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "apexcharts": {
           "status": "native",
@@ -83767,12 +83824,13 @@
             {
               "kind": "dts-path",
               "path": "LineChart",
-              "loc": "@tremor/react/dist/index.d.ts:130"
+              "loc": "@tremor/react/dist/index.d.ts:130",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "plot": {
           "status": "none",
@@ -83896,12 +83954,13 @@
             {
               "kind": "dts-path",
               "path": "LineChart",
-              "loc": "@mui/x-charts/LineChart/LineChart.d.mts:88"
+              "loc": "@mui/x-charts/LineChart/LineChart.d.mts:88",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "mermaid": {
           "status": "none",
@@ -84830,18 +84889,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "plot"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "plot",
+              "loc": "@observablehq/plot/src/plot.d.ts:434",
+              "entry": "@observablehq/plot/src/plot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "call plot() in an effect",
-          "verified": "dts-mechanism",
+          "note": "call plot() in an effect. Indirect source: no official wrapper; call plot() on mount and append the element it returns.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -84876,17 +84936,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Graphics"
+            "Root.new"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Graphics",
-              "loc": "@amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162"
+              "path": "Root.new",
+              "loc": "@amcharts/amcharts5/.internal/core/Root.d.ts:504",
+              "entry": "@amcharts/amcharts5/.internal/core/Root.d.ts",
+              "indirect": true
             }
           ],
-          "note": "documented React integration (no wrapper)",
-          "verified": "dts-mechanism",
+          "note": "documented React integration (no wrapper). Indirect source: no wrapper; create the Root on mount and dispose it on unmount.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "googlecharts": {
@@ -84921,18 +84983,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "ICustomSeriesPaneView"
+            "createChart"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "ICustomSeriesPaneView",
-              "loc": "lightweight-charts/dist/typings.d.ts:1862",
-              "entry": "lightweight-charts/dist/typings.d.ts"
+              "path": "createChart",
+              "loc": "lightweight-charts/dist/typings.d.ts:212",
+              "entry": "lightweight-charts/dist/typings.d.ts",
+              "indirect": true
             }
           ],
-          "note": "documented React tutorial",
-          "verified": "dts-mechanism",
+          "note": "documented React tutorial. Indirect source: no official wrapper; call createChart on mount and remove the chart on unmount.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "muix": {
@@ -85072,18 +85135,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "layout.shapes"
+            "newPlot"
           ],
           "evidence": [
             {
-              "kind": "schema-path",
-              "path": "layout.shapes",
-              "loc": "plot-schema.json#layout.layoutAttributes.shapes",
-              "url": "https://plotly.com/javascript/reference/layout/#layout-shapes"
+              "kind": "dts-path",
+              "path": "newPlot",
+              "loc": "@types/plotly.js/index.d.ts:496",
+              "entry": "@types/plotly.js/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no official wrapper for this framework; call Plotly.newPlot on mount.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "nivo": {
@@ -85168,35 +85232,38 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "plot"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "plot",
+              "loc": "@observablehq/plot/src/plot.d.ts:434",
+              "entry": "@observablehq/plot/src/plot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no official wrapper; call plot() on mount and append the element it returns.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "TopLevelSpec.layer"
+            "compile"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "TopLevelSpec.layer",
-              "loc": "vega-lite/build/spec/layer.d.ts:27"
+              "path": "compile",
+              "loc": "vega-lite/build/compile/compile.d.ts:50",
+              "entry": "vega-lite/build/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no official wrapper for this framework; compile the spec and mount the Vega view yourself (usually with vega-embed).",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "agcharts": {
@@ -85217,17 +85284,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Graphics"
+            "Root.new"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Graphics",
-              "loc": "@amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162"
+              "path": "Root.new",
+              "loc": "@amcharts/amcharts5/.internal/core/Root.d.ts:504",
+              "entry": "@amcharts/amcharts5/.internal/core/Root.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no wrapper; create the Root on mount and dispose it on unmount.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "googlecharts": {
@@ -85262,18 +85331,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "ICustomSeriesPaneView"
+            "createChart"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "ICustomSeriesPaneView",
-              "loc": "lightweight-charts/dist/typings.d.ts:1862",
-              "entry": "lightweight-charts/dist/typings.d.ts"
+              "path": "createChart",
+              "loc": "lightweight-charts/dist/typings.d.ts:212",
+              "entry": "lightweight-charts/dist/typings.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no official wrapper; call createChart on mount and remove the chart on unmount.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "muix": {
@@ -85313,18 +85383,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "register"
+            "Chart"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "register",
-              "loc": "@antv/g2/lib/api/library.d.ts:4",
-              "entry": "@antv/g2/lib/api/library.d.ts"
+              "path": "Chart",
+              "loc": "@antv/g2/lib/api/chart.d.ts:6",
+              "entry": "@antv/g2/lib/api/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no official wrapper for this framework; create a Chart on mount and destroy it on unmount.",
+          "verified": "dts-indirect",
           "strength": "weak"
         }
       }
@@ -85416,18 +85487,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "layout.shapes"
+            "newPlot"
           ],
           "evidence": [
             {
-              "kind": "schema-path",
-              "path": "layout.shapes",
-              "loc": "plot-schema.json#layout.layoutAttributes.shapes",
-              "url": "https://plotly.com/javascript/reference/layout/#layout-shapes"
+              "kind": "dts-path",
+              "path": "newPlot",
+              "loc": "@types/plotly.js/index.d.ts:496",
+              "entry": "@types/plotly.js/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no official wrapper for this framework; call Plotly.newPlot on mount.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "nivo": {
@@ -85512,18 +85584,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "plot"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "plot",
+              "loc": "@observablehq/plot/src/plot.d.ts:434",
+              "entry": "@observablehq/plot/src/plot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no official wrapper; call plot() on mount and append the element it returns.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
@@ -85561,17 +85634,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Graphics"
+            "Root.new"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Graphics",
-              "loc": "@amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162"
+              "path": "Root.new",
+              "loc": "@amcharts/amcharts5/.internal/core/Root.d.ts:504",
+              "entry": "@amcharts/amcharts5/.internal/core/Root.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no wrapper; create the Root on mount and dispose it on unmount.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "googlecharts": {
@@ -85595,35 +85670,38 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Options.hooks"
+            "uPlot"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Options.hooks",
-              "loc": "uplot/dist/uPlot.d.ts:394"
+              "path": "uPlot",
+              "loc": "uplot/dist/uPlot.d.ts:1",
+              "entry": "uplot/dist/uPlot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no official wrapper; construct uPlot on mount and destroy it on unmount.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "lightweight": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "ICustomSeriesPaneView"
+            "createChart"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "ICustomSeriesPaneView",
-              "loc": "lightweight-charts/dist/typings.d.ts:1862",
-              "entry": "lightweight-charts/dist/typings.d.ts"
+              "path": "createChart",
+              "loc": "lightweight-charts/dist/typings.d.ts:212",
+              "entry": "lightweight-charts/dist/typings.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no official wrapper; call createChart on mount and remove the chart on unmount.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "muix": {
@@ -85663,18 +85741,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "register"
+            "Chart"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "register",
-              "loc": "@antv/g2/lib/api/library.d.ts:4",
-              "entry": "@antv/g2/lib/api/library.d.ts"
+              "path": "Chart",
+              "loc": "@antv/g2/lib/api/chart.d.ts:6",
+              "entry": "@antv/g2/lib/api/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no official wrapper for this framework; create a Chart on mount and destroy it on unmount.",
+          "verified": "dts-indirect",
           "strength": "weak"
         }
       }
@@ -85857,35 +85936,38 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "~render"
+            "plot"
           ],
           "evidence": [
             {
-              "kind": "dts-grep",
-              "path": "render",
-              "loc": "@observablehq/plot/src/mark.d.ts:139",
-              "text": "render?: RenderFunction;"
+              "kind": "dts-path",
+              "path": "plot",
+              "loc": "@observablehq/plot/src/plot.d.ts:434",
+              "entry": "@observablehq/plot/src/plot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no official wrapper; call plot() on mount and append the element it returns.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "vegalite": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "TopLevelSpec.layer"
+            "compile"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "TopLevelSpec.layer",
-              "loc": "vega-lite/build/spec/layer.d.ts:27"
+              "path": "compile",
+              "loc": "vega-lite/build/compile/compile.d.ts:50",
+              "entry": "vega-lite/build/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no official wrapper for this framework; compile the spec and mount the Vega view yourself (usually with vega-embed).",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "agcharts": {
@@ -85906,17 +85988,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Graphics"
+            "Root.new"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Graphics",
-              "loc": "@amcharts/amcharts5/.internal/core/render/Graphics.d.ts:162"
+              "path": "Root.new",
+              "loc": "@amcharts/amcharts5/.internal/core/Root.d.ts:504",
+              "entry": "@amcharts/amcharts5/.internal/core/Root.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no wrapper; create the Root on mount and dispose it on unmount.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "googlecharts": {
@@ -85937,35 +86021,38 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Options.hooks"
+            "uPlot"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Options.hooks",
-              "loc": "uplot/dist/uPlot.d.ts:394"
+              "path": "uPlot",
+              "loc": "uplot/dist/uPlot.d.ts:1",
+              "entry": "uplot/dist/uPlot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no official wrapper; construct uPlot on mount and destroy it on unmount.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "lightweight": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "ICustomSeriesPaneView"
+            "createChart"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "ICustomSeriesPaneView",
-              "loc": "lightweight-charts/dist/typings.d.ts:1862",
-              "entry": "lightweight-charts/dist/typings.d.ts"
+              "path": "createChart",
+              "loc": "lightweight-charts/dist/typings.d.ts:212",
+              "entry": "lightweight-charts/dist/typings.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no official wrapper; call createChart on mount and remove the chart on unmount.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "muix": {
@@ -86005,18 +86092,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "register"
+            "Chart"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "register",
-              "loc": "@antv/g2/lib/api/library.d.ts:4",
-              "entry": "@antv/g2/lib/api/library.d.ts"
+              "path": "Chart",
+              "loc": "@antv/g2/lib/api/chart.d.ts:6",
+              "entry": "@antv/g2/lib/api/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: no official wrapper for this framework; create a Chart on mount and destroy it on unmount.",
+          "verified": "dts-indirect",
           "strength": "weak"
         }
       }
@@ -87438,51 +87526,57 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Plugin.afterDatasetsDraw"
+            "TickOptions.callback"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Plugin.afterDatasetsDraw",
-              "loc": "chart.js/dist/types/index.d.ts:1086"
+              "path": "TickOptions.callback",
+              "loc": "chart.js/dist/types/index.d.ts:3136",
+              "entry": "chart.js/dist/types/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "callback with Intl",
-          "verified": "dts-mechanism",
+          "note": "callback with Intl. Indirect source: the ticks callback formats values (for example with Intl.NumberFormat); no format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "recharts": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Customized"
+            "XAxis.tickFormatter"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Customized",
-              "loc": "recharts/types/component/Customized.d.ts:30"
+              "path": "XAxis.tickFormatter",
+              "loc": "recharts/types/util/types.d.ts:813",
+              "entry": "recharts/types/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "tickFormatter callback",
-          "verified": "dts-mechanism",
+          "note": "tickFormatter callback. Indirect source: tickFormatter takes a function; no format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "echarts": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "series.type=custom"
+            "AxisBaseOptionCommon.axisLabel"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "series.type=custom",
-              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
+              "path": "AxisBaseOptionCommon.axisLabel",
+              "loc": "echarts/types/dist/echarts.d.ts:2616",
+              "entry": "echarts/types/dist/echarts.d.ts",
+              "indirect": true
             }
           ],
-          "note": "formatter callback / template",
-          "verified": "dts-mechanism",
+          "note": "formatter callback / template. Indirect source: axisLabel.formatter takes a callback or template; no number format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "highcharts": {
@@ -87542,34 +87636,38 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "VictoryBarProps.dataComponent"
+            "VictoryAxisProps.tickFormat"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "VictoryBarProps.dataComponent",
-              "loc": "victory-core/dist/victory-util/common-props.d.cts:9"
+              "path": "VictoryAxisProps.tickFormat",
+              "loc": "victory-core/dist/victory-theme/types.d.cts:51",
+              "entry": "victory-axis/dist/victory-axis.d.cts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: tickFormat takes a function; no format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "visx": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Group"
+            "SharedAxisProps.tickFormat"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Group",
-              "loc": "@visx/group/lib/Group.d.ts:15"
+              "path": "SharedAxisProps.tickFormat",
+              "loc": "@visx/axis/lib/types.d.ts:67",
+              "entry": "@visx/axis/lib/types.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: tickFormat takes a function; no format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "apexcharts": {
@@ -87706,17 +87804,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Options.hooks"
+            "uPlot.Axis.values"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Options.hooks",
-              "loc": "uplot/dist/uPlot.d.ts:394"
+              "path": "uPlot.Axis.values",
+              "loc": "uplot/dist/uPlot.d.ts:1108",
+              "entry": "uplot/dist/uPlot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: the axis values callback formats ticks; no number format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "lightweight": {
@@ -87835,17 +87935,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Customized"
+            "XAxis.tickFormatter"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Customized",
-              "loc": "recharts/types/component/Customized.d.ts:30"
+              "path": "XAxis.tickFormatter",
+              "loc": "recharts/types/util/types.d.ts:813",
+              "entry": "recharts/types/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: tickFormatter takes a function; no format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "echarts": {
@@ -87923,34 +88025,38 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "VictoryBarProps.dataComponent"
+            "VictoryAxisProps.tickFormat"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "VictoryBarProps.dataComponent",
-              "loc": "victory-core/dist/victory-util/common-props.d.cts:9"
+              "path": "VictoryAxisProps.tickFormat",
+              "loc": "victory-core/dist/victory-theme/types.d.cts:51",
+              "entry": "victory-axis/dist/victory-axis.d.cts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: tickFormat takes a function; no format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "visx": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Group"
+            "SharedAxisProps.tickFormat"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Group",
-              "loc": "@visx/group/lib/Group.d.ts:15"
+              "path": "SharedAxisProps.tickFormat",
+              "loc": "@visx/axis/lib/types.d.ts:67",
+              "entry": "@visx/axis/lib/types.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: tickFormat takes a function; no format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "apexcharts": {
@@ -88195,51 +88301,57 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Plugin.afterDatasetsDraw"
+            "TickOptions.callback"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Plugin.afterDatasetsDraw",
-              "loc": "chart.js/dist/types/index.d.ts:1086"
+              "path": "TickOptions.callback",
+              "loc": "chart.js/dist/types/index.d.ts:3136",
+              "entry": "chart.js/dist/types/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: the ticks callback formats values (for example with Intl.NumberFormat); no format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "recharts": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Customized"
+            "XAxis.tickFormatter"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Customized",
-              "loc": "recharts/types/component/Customized.d.ts:30"
+              "path": "XAxis.tickFormatter",
+              "loc": "recharts/types/util/types.d.ts:813",
+              "entry": "recharts/types/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: tickFormatter takes a function; no format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "echarts": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "series.type=custom"
+            "AxisBaseOptionCommon.axisLabel"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "series.type=custom",
-              "loc": "echarts/types/src/chart/custom/CustomSeries.d.ts:208"
+              "path": "AxisBaseOptionCommon.axisLabel",
+              "loc": "echarts/types/dist/echarts.d.ts:2616",
+              "entry": "echarts/types/dist/echarts.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: axisLabel.formatter takes a callback or template; no number format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "highcharts": {
@@ -88299,34 +88411,38 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "VictoryBarProps.dataComponent"
+            "VictoryAxisProps.tickFormat"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "VictoryBarProps.dataComponent",
-              "loc": "victory-core/dist/victory-util/common-props.d.cts:9"
+              "path": "VictoryAxisProps.tickFormat",
+              "loc": "victory-core/dist/victory-theme/types.d.cts:51",
+              "entry": "victory-axis/dist/victory-axis.d.cts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: tickFormat takes a function; no format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "visx": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Group"
+            "SharedAxisProps.tickFormat"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Group",
-              "loc": "@visx/group/lib/Group.d.ts:15"
+              "path": "SharedAxisProps.tickFormat",
+              "loc": "@visx/axis/lib/types.d.ts:67",
+              "entry": "@visx/axis/lib/types.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: tickFormat takes a function; no format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "apexcharts": {
@@ -88454,52 +88570,57 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Options.hooks"
+            "uPlot.Axis.values"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Options.hooks",
-              "loc": "uplot/dist/uPlot.d.ts:394"
+              "path": "uPlot.Axis.values",
+              "loc": "uplot/dist/uPlot.d.ts:1108",
+              "entry": "uplot/dist/uPlot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: the axis values callback formats ticks; no number format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "lightweight": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "ICustomSeriesPaneView"
+            "PriceFormatCustom.formatter"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "ICustomSeriesPaneView",
-              "loc": "lightweight-charts/dist/typings.d.ts:1862",
-              "entry": "lightweight-charts/dist/typings.d.ts"
+              "path": "PriceFormatCustom.formatter",
+              "loc": "lightweight-charts/dist/typings.d.ts:3619",
+              "entry": "lightweight-charts/dist/typings.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: a custom price formatter callback; no abbreviation option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "muix": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "ChartsContainer"
+            "AxisConfig.valueFormatter"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "ChartsContainer",
-              "loc": "@mui/x-charts/ChartsContainer/ChartsContainer.d.mts:34"
+              "path": "AxisConfig.valueFormatter",
+              "loc": "@mui/x-charts/models/axis.d.ts:532",
+              "entry": "@mui/x-charts/models/axis.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: the axis valueFormatter callback; no abbreviation option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "mermaid": {
@@ -88581,17 +88702,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Customized"
+            "XAxis.tickFormatter"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Customized",
-              "loc": "recharts/types/component/Customized.d.ts:30"
+              "path": "XAxis.tickFormatter",
+              "loc": "recharts/types/util/types.d.ts:813",
+              "entry": "recharts/types/index.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: tickFormatter takes a function; no format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "echarts": {
@@ -88665,51 +88788,57 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Line.layers"
+            "AxisProps.format"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Line.layers",
-              "loc": "@nivo/line/dist/types/types.d.ts:171"
+              "path": "AxisProps.format",
+              "loc": "@nivo/axes/dist/types/types.d.ts:19",
+              "entry": "@nivo/axes/dist/types/types.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: axis format takes a d3 format string or a function; no locale prop.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "victory": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "VictoryBarProps.dataComponent"
+            "VictoryAxisProps.tickFormat"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "VictoryBarProps.dataComponent",
-              "loc": "victory-core/dist/victory-util/common-props.d.cts:9"
+              "path": "VictoryAxisProps.tickFormat",
+              "loc": "victory-core/dist/victory-theme/types.d.cts:51",
+              "entry": "victory-axis/dist/victory-axis.d.cts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: tickFormat takes a function; no format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "visx": {
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Group"
+            "SharedAxisProps.tickFormat"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Group",
-              "loc": "@visx/group/lib/Group.d.ts:15"
+              "path": "SharedAxisProps.tickFormat",
+              "loc": "@visx/axis/lib/types.d.ts:67",
+              "entry": "@visx/axis/lib/types.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: tickFormat takes a function; no format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "apexcharts": {
@@ -88843,17 +88972,19 @@
           "status": "manual",
           "tier": null,
           "apiPaths": [
-            "Options.hooks"
+            "uPlot.Axis.values"
           ],
           "evidence": [
             {
               "kind": "dts-path",
-              "path": "Options.hooks",
-              "loc": "uplot/dist/uPlot.d.ts:394"
+              "path": "uPlot.Axis.values",
+              "loc": "uplot/dist/uPlot.d.ts:1108",
+              "entry": "uplot/dist/uPlot.d.ts",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-mechanism",
+          "note": "Indirect source: the axis values callback formats ticks; no number format option.",
+          "verified": "dts-indirect",
           "strength": "weak"
         },
         "lightweight": {
@@ -90103,12 +90234,13 @@
             {
               "kind": "dts-path",
               "path": "Line",
-              "loc": "@nivo/line/dist/types/Line.d.ts:4"
+              "loc": "@nivo/line/dist/types/Line.d.ts:4",
+              "indirect": true
             }
           ],
-          "note": "serialise DOM SVG",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "serialise DOM SVG. Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "victory": {
           "status": "partial",
@@ -90120,12 +90252,13 @@
             {
               "kind": "dts-path",
               "path": "VictoryChart",
-              "loc": "victory-chart/dist/victory-chart.d.cts:3"
+              "loc": "victory-chart/dist/victory-chart.d.cts:3",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "visx": {
           "status": "partial",
@@ -90137,12 +90270,13 @@
             {
               "kind": "dts-path",
               "path": "LinePath",
-              "loc": "@visx/shape/lib/shapes/LinePath.d.ts:18"
+              "loc": "@visx/shape/lib/shapes/LinePath.d.ts:18",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "apexcharts": {
           "status": "native",
@@ -91558,12 +91692,13 @@
             {
               "kind": "dts-path",
               "path": "VictoryChart",
-              "loc": "victory-chart/dist/victory-chart.d.cts:3"
+              "loc": "victory-chart/dist/victory-chart.d.cts:3",
+              "indirect": true
             }
           ],
-          "note": "composition",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "composition. Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "visx": {
           "status": "partial",
@@ -91575,12 +91710,13 @@
             {
               "kind": "dts-path",
               "path": "Group",
-              "loc": "@visx/group/lib/Group.d.ts:15"
+              "loc": "@visx/group/lib/Group.d.ts:15",
+              "indirect": true
             }
           ],
-          "note": "composition",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "composition. Indirect source: the SVG group primitive; this follows from composing your own SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "apexcharts": {
           "status": "native",
@@ -92696,12 +92832,13 @@
               "kind": "dts-path",
               "path": "createLinearScale",
               "loc": "@visx/scale/lib/scales/linear.d.ts:4",
-              "entry": "@visx/scale/lib/scales/linear.d.ts"
+              "entry": "@visx/scale/lib/scales/linear.d.ts",
+              "indirect": true
             }
           ],
-          "note": "you own the scales",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "you own the scales. Indirect source: the linear scale factory; you build the colour scale or drawing code yourself.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "apexcharts": {
           "status": "native",
@@ -94720,12 +94857,13 @@
             {
               "kind": "dts-path",
               "path": "LineChart",
-              "loc": "recharts/types/chart/LineChart.d.ts:9"
+              "loc": "recharts/types/chart/LineChart.d.ts:9",
+              "indirect": true
             }
           ],
-          "note": "React re-render",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "React re-render. Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "echarts": {
           "status": "native",
@@ -94791,12 +94929,13 @@
             {
               "kind": "dts-path",
               "path": "Line",
-              "loc": "@nivo/line/dist/types/Line.d.ts:4"
+              "loc": "@nivo/line/dist/types/Line.d.ts:4",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "victory": {
           "status": "partial",
@@ -94808,12 +94947,13 @@
             {
               "kind": "dts-path",
               "path": "VictoryChart",
-              "loc": "victory-chart/dist/victory-chart.d.cts:3"
+              "loc": "victory-chart/dist/victory-chart.d.cts:3",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "visx": {
           "status": "partial",
@@ -94825,12 +94965,13 @@
             {
               "kind": "dts-path",
               "path": "LinePath",
-              "loc": "@visx/shape/lib/shapes/LinePath.d.ts:18"
+              "loc": "@visx/shape/lib/shapes/LinePath.d.ts:18",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "apexcharts": {
           "status": "native",
@@ -94860,12 +95001,13 @@
             {
               "kind": "dts-path",
               "path": "LineChart",
-              "loc": "@tremor/react/dist/index.d.ts:130"
+              "loc": "@tremor/react/dist/index.d.ts:130",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "plot": {
           "status": "none",
@@ -94997,12 +95139,13 @@
             {
               "kind": "dts-path",
               "path": "LineChart",
-              "loc": "@mui/x-charts/LineChart/LineChart.d.mts:88"
+              "loc": "@mui/x-charts/LineChart/LineChart.d.mts:88",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the chart component itself; this follows from it being a React component that renders SVG, and nothing in the types names it.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "mermaid": {
           "status": "none",
@@ -97355,12 +97498,13 @@
             {
               "kind": "dts-path",
               "path": "mark=line",
-              "loc": "vega-lite/build/spec/unit.d.ts:19"
+              "loc": "vega-lite/build/spec/unit.d.ts:19",
+              "indirect": true
             }
           ],
-          "note": "",
-          "verified": "dts-path",
-          "strength": "strong"
+          "note": "Indirect source: the mark type; nothing here shows per-chart-type option types.",
+          "verified": "dts-indirect",
+          "strength": "weak"
         },
         "agcharts": {
           "status": "native",
@@ -98471,17 +98615,17 @@
   ],
   "coverage": {
     "cells": 5523,
-    "strong": 2833,
-    "weak": 913,
+    "strong": 2788,
+    "weak": 957,
     "absence": 1726,
-    "unknown": 48,
+    "unknown": 49,
     "byStatus": {
-      "native": 2781,
-      "partial": 332,
+      "native": 2771,
+      "partial": 341,
       "none": 1771,
       "manual": 440,
       "plugin": 151,
-      "unknown": 48
+      "unknown": 49
     },
     "perLibrary": {
       "chartkit": {
@@ -98508,8 +98652,8 @@
         "none": 77
       },
       "recharts": {
-        "strong": 152,
-        "weak": 23,
+        "strong": 149,
+        "weak": 26,
         "absence": 85,
         "unknown": 3,
         "native": 119,
@@ -98519,12 +98663,12 @@
         "none": 87
       },
       "echarts": {
-        "strong": 187,
+        "strong": 186,
         "weak": 44,
         "absence": 32,
-        "unknown": 0,
-        "native": 181,
-        "partial": 7,
+        "unknown": 1,
+        "native": 179,
+        "partial": 8,
         "plugin": 13,
         "manual": 28,
         "none": 34
@@ -98552,34 +98696,34 @@
         "none": 59
       },
       "nivo": {
-        "strong": 153,
-        "weak": 22,
+        "strong": 147,
+        "weak": 28,
         "absence": 87,
         "unknown": 1,
-        "native": 131,
-        "partial": 22,
+        "native": 129,
+        "partial": 24,
         "plugin": 2,
         "manual": 18,
         "none": 89
       },
       "victory": {
-        "strong": 130,
-        "weak": 38,
+        "strong": 122,
+        "weak": 46,
         "absence": 95,
         "unknown": 0,
-        "native": 101,
-        "partial": 31,
+        "native": 100,
+        "partial": 32,
         "plugin": 1,
         "manual": 33,
         "none": 97
       },
       "visx": {
-        "strong": 126,
-        "weak": 70,
+        "strong": 117,
+        "weak": 79,
         "absence": 67,
         "unknown": 0,
-        "native": 112,
-        "partial": 16,
+        "native": 111,
+        "partial": 17,
         "plugin": 0,
         "manual": 66,
         "none": 69
@@ -98589,15 +98733,15 @@
         "weak": 25,
         "absence": 62,
         "unknown": 2,
-        "native": 167,
-        "partial": 16,
+        "native": 166,
+        "partial": 17,
         "plugin": 9,
         "manual": 6,
         "none": 63
       },
       "tremor": {
-        "strong": 75,
-        "weak": 9,
+        "strong": 71,
+        "weak": 13,
         "absence": 179,
         "unknown": 0,
         "native": 57,
@@ -98607,23 +98751,23 @@
         "none": 181
       },
       "plot": {
-        "strong": 141,
-        "weak": 51,
+        "strong": 137,
+        "weak": 55,
         "absence": 67,
         "unknown": 4,
-        "native": 140,
-        "partial": 8,
+        "native": 139,
+        "partial": 9,
         "plugin": 0,
         "manual": 42,
         "none": 69
       },
       "vegalite": {
-        "strong": 123,
-        "weak": 77,
+        "strong": 122,
+        "weak": 78,
         "absence": 58,
         "unknown": 5,
-        "native": 134,
-        "partial": 9,
+        "native": 133,
+        "partial": 10,
         "plugin": 19,
         "manual": 36,
         "none": 60
@@ -98633,8 +98777,8 @@
         "weak": 25,
         "absence": 73,
         "unknown": 9,
-        "native": 165,
-        "partial": 10,
+        "native": 164,
+        "partial": 11,
         "plugin": 4,
         "manual": 1,
         "none": 74
@@ -98662,8 +98806,8 @@
         "none": 108
       },
       "uplot": {
-        "strong": 85,
-        "weak": 44,
+        "strong": 83,
+        "weak": 46,
         "absence": 134,
         "unknown": 0,
         "native": 68,
@@ -98684,8 +98828,8 @@
         "none": 165
       },
       "muix": {
-        "strong": 149,
-        "weak": 32,
+        "strong": 146,
+        "weak": 35,
         "absence": 76,
         "unknown": 6,
         "native": 137,
@@ -98695,8 +98839,8 @@
         "none": 77
       },
       "mermaid": {
-        "strong": 59,
-        "weak": 23,
+        "strong": 55,
+        "weak": 27,
         "absence": 179,
         "unknown": 2,
         "native": 61,

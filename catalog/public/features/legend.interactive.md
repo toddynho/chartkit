@@ -64,7 +64,7 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | AG Charts | native | AgChartLegendOptions.toggleSeries | dts-path (strong) | ag-charts-types/dist/types/src/chart/legendOptions.d.ts:241 legend.item.toggleSeries |
 | amCharts 5 | native | ILegendSettings.clickTarget | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Legend.d.ts:95 |
 | Google Charts | none | — | probe-review (absence) | — The one hit is GeoChartRegionClickEvent. No legend toggle. |
-| uPlot | native | Options.legend.live, ~onClick | dts-path (strong) | uplot/dist/uPlot.d.ts:279 click toggles series |
+| uPlot | native | Options.legend.live, ~onClick | dts-indirect (weak) | uplot/dist/uPlot.d.ts:279 click toggles series. Indirect source: the live legend; series toggling is built in and no member names it. |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | native | ChartsLegendProps.toggleVisibilityOnClick | dts-path (strong) | @mui/x-charts/ChartsLegend/ChartsLegend.d.ts:27 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |

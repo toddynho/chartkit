@@ -32,7 +32,7 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | amCharts 5 | native | ITooltipSettings.labelHTML | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Tooltip.d.ts:25 |
 | Google Charts | native | ~isHtml | dts-grep (weak) | @types/google.visualization/index.d.ts:562 |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 hooks |
-| TradingView Lightweight Charts | manual | ICustomSeriesPaneView | dts-mechanism (weak) | lightweight-charts/dist/typings.d.ts:1862 |
+| TradingView Lightweight Charts | manual | IChartApi.subscribeCrosshairMove | dts-indirect (weak) | lightweight-charts/dist/typings.d.ts:1723 Indirect source: there is no built-in tooltip; you draw your own element from the crosshair move subscription. |
 | MUI X Charts | native | ChartsTooltip, LineChart.slots.tooltip | dts-path (strong) | @mui/x-charts/ChartsTooltip/ChartsTooltip.d.mts:21, @mui/x-charts/ChartsTooltip/ChartTooltip.types.d.ts:10 |
 | Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — No chart tooltip. Hits are text content fields. |
 | AntV G2 | native | TooltipInteraction.render | dts-path (strong) | @antv/g2/lib/spec/interaction.d.ts:149 |
