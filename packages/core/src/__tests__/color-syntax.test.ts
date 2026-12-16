@@ -31,6 +31,21 @@ function strings(value: unknown, out: string[] = []): string[] {
   return out;
 }
 
+it.each(["light", "dark"] as const)("keeps the optional Soft %s stylesheet in sync with the built-in palette", (mode) => {
+  const css = readFileSync(join(here, "../../themes/candidates.css"), "utf8");
+  const block = css.split(`[data-ck-theme="soft"][data-ck-scheme="${mode}"] {`)[1]?.split("}")[0];
+  const soft = candidates.find((look) => look.id === "soft")!;
+  const colors = soft[mode];
+  for (const key of ["background", "surface", "text", "muted", "grid", "axis", "track", "accent", "positive", "negative"] as const) {
+    expect(block).toContain(`--ck-${key}: ${colors[key]};`);
+  }
+  colors.series.forEach((color, i) => expect(block).toContain(`--ck-series-${i + 1}: ${color};`));
+  colors.lines.forEach((color, i) => expect(block).toContain(`--ck-line-${i + 1}: ${color};`));
+  colors.sequential.forEach((color, i) => expect(block).toContain(`--ck-seq-${i + 1}: ${color};`));
+  colors.diverging.forEach((color, i) => expect(block).toContain(`--ck-div-${i + 1}: ${color};`));
+  expect(block).toContain(`--ck-area-opacity: ${soft.geometry.fillOpacity};`);
+});
+
 describe("legacy rgba colour syntax", () => {
   it("keeps shipped theme tokens off slash-alpha", () => {
     const css = readFileSync(join(here, "../../themes/candidates.css"), "utf8");
@@ -38,11 +53,11 @@ describe("legacy rgba colour syntax", () => {
     for (const item of shipped) {
       for (const color of strings(item)) expect(color).not.toMatch(MODERN_COLOR);
     }
-    expect(auto.grid).toBe("light-dark(rgba(0, 0, 0, 0.09), rgba(245, 245, 247, 0.12))");
-    expect(auto.axis).toBe("light-dark(rgba(0, 0, 0, 0.2), rgba(245, 245, 247, 0.24))");
-    expect(auto.track).toBe("light-dark(rgba(0, 0, 0, 0.10), rgba(245, 245, 247, 0.16))");
-    expect(css).toContain("rgba(0, 0, 0, 0.09)");
-    expect(css).toContain("rgba(245, 245, 247, 0.16)");
+    expect(auto.grid).toBe("light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.11))");
+    expect(auto.axis).toBe("light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.24))");
+    expect(auto.track).toBe("light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.16))");
+    expect(css).toContain("rgba(0, 0, 0, 0.08)");
+    expect(css).toContain("rgba(255, 255, 255, 0.16)");
   });
 
   it("does not emit slash-alpha from theme sources or rendered SVG", () => {
@@ -76,9 +91,9 @@ describe("legacy rgba colour syntax", () => {
       expect(svg).not.toMatch(MODERN_COLOR);
       expect(svg).not.toContain(" / ");
     }
-    expect(line).toContain("rgba(0, 0, 0, 0.09)");
-    expect(line).toContain("rgba(245, 245, 247, 0.12)");
-    expect(gauge).toContain("light-dark(#6e6e73, #98989d)");
+    expect(line).toContain("rgba(0, 0, 0, 0.08)");
+    expect(line).toContain("rgba(255, 255, 255, 0.11)");
+    expect(gauge).toContain("light-dark(#6e6e73, #a1a1a6)");
     expect(gauge).not.toContain("rgba(0, 0, 0, 0.10)");
   });
 });

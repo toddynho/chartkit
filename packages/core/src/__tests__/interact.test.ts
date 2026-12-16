@@ -3,9 +3,11 @@ import { describe, expect, it } from "vitest";
 import { render } from "../all";
 import { render as renderExtra } from "../extra";
 import { attach, buildHoverIndex, lookupIndex, patchSvg, writeTooltip, type ClickDetail, type InteractSpec, type Selection } from "../interact";
+import { softDark, softLight } from "../themes/soft-colors";
 import { validate } from "../validate";
 
 const alt = "Sample series used to exercise client interaction.";
+const firstSoftSeries = `light-dark(${softLight[0]}, ${softDark[0]})`;
 
 function lineSpec(extra: Record<string, unknown> = {}): InteractSpec {
   return {
@@ -300,7 +302,16 @@ describe("attach", () => {
     svg.dispatchEvent(new PointerEvent("pointermove", { clientX: x, clientY: 80, bubbles: true }));
     const tip = host.querySelector("[data-ck-tip]") as HTMLElement;
     expect(tip.hidden).toBe(false);
-    expect(tip.textContent).toContain("Apr");
+    expect(tip.querySelector(".ck-tip-head")?.textContent).toBe("Apr");
+    expect(tip.querySelectorAll(".ck-row")).toHaveLength(2);
+    const dots = svg.querySelectorAll("[data-ck-dot]");
+    expect(dots).toHaveLength(2);
+    expect(dots[0].getAttribute("stroke-width")).toBe("2");
+    expect(dots[0].getAttribute("stroke")).toBe("var(--ck-surface,light-dark(#ffffff,#2c2c2e))");
+    const css = document.getElementById("ck-interact-style")?.textContent;
+    expect(css).toContain("var(--ck-tip-bg,var(--ck-surface,light-dark(#ffffff,#2c2c2e)))");
+    expect(css).toContain("var(--ck-xhair,light-dark(#1d1d1f4a,#f5f5f768))");
+    expect(css).toContain("prefers-reduced-motion:reduce");
     expect(tip.textContent).toContain("$14");
     expect(tip.textContent).toContain("80");
     expect(svg.querySelector("[data-ck-crosshair]")).toBeTruthy();
@@ -346,7 +357,7 @@ describe("attach", () => {
       expect(revenue).not.toContain("transparent");
       expect(row("region")?.textContent).toMatch(/NA|EU/);
       if (theme === "midnight") expect(revenue).toContain("#22c55e");
-      if (theme === "soft") expect(revenue).toContain("#2f6fe4");
+      if (theme === "soft") expect(revenue).toContain(firstSoftSeries);
       if (theme === "refined") expect(revenue).toContain("#3b82f6");
       if (theme === "editorial") expect(revenue).toContain("#4f46e5");
       ctl.destroy();
@@ -364,10 +375,8 @@ describe("attach", () => {
     const x = Number(plot.getAttribute("x")) + Number(plot.getAttribute("width")) * 0.875;
     svg.dispatchEvent(new PointerEvent("pointermove", { clientX: x, clientY: 80, bubbles: true }));
     const tip = host.querySelector("[data-ck-tip]") as HTMLElement;
-    expect(tip.innerHTML).toContain("ck-row");
-    expect(tip.innerHTML).toContain(swatches[0].getAttribute("fill"));
-    expect(tip.innerHTML).toContain(swatches[1].getAttribute("fill"));
-    expect(tip.innerHTML).not.toContain("var(--ck-series-1, light-dark(#007aff,#0a84ff))");
+    const paints = Array.from(tip.querySelectorAll(".ck-row i"), (node) => node.getAttribute("style"));
+    expect(paints).toEqual(swatches.map((node) => `background:${node.getAttribute("fill")}`));
     const dots = svg.querySelectorAll("[data-ck-dot]");
     expect(dots.length).toBe(2);
     expect(dots[0].getAttribute("fill")).toBe(swatches[0].getAttribute("fill"));
@@ -491,7 +500,7 @@ describe("attach", () => {
     const lineCtl = attach(lineHost, line, { render });
     const sheet = document.getElementById("ck-interact-style")?.textContent ?? "";
     expect(sheet).toContain("[data-ck-tip]{transition:left 160ms ease-out,top 160ms ease-out}");
-    expect(sheet).toContain("@media (prefers-reduced-motion:reduce){[data-ck-tip]{transition:none}}");
+    expect(sheet).toContain("@media (prefers-reduced-motion:reduce){[data-ck-tip],.ck-bar-on,[data-ck-bar-dim]{transition:none}}");
     const lineSvg = lineHost.querySelector("svg")!;
     const lineBox = laid(720, 280);
     lineHost.getBoundingClientRect = () => lineBox;
@@ -931,7 +940,9 @@ describe("attach", () => {
 
     svg.dispatchEvent(new PointerEvent("pointerdown", { clientX: 120, clientY: 100, bubbles: true, button: 0, shiftKey: true }));
     svg.dispatchEvent(new PointerEvent("pointermove", { clientX: 420, clientY: 100, bubbles: true, shiftKey: true }));
-    expect(svg.querySelector("[data-ck-brush]")?.getAttribute("fill")).toBe("rgba(47, 111, 228, 0.16)");
+    const brush = svg.querySelector("[data-ck-brush]");
+    expect(brush?.getAttribute("fill")).toBe(firstSoftSeries);
+    expect(brush?.getAttribute("fill-opacity")).toBe("0.16");
     svg.dispatchEvent(new PointerEvent("pointerup", { clientX: 420, clientY: 100, bubbles: true, button: 0 }));
     expect(ranges.length).toBeGreaterThan(1);
 
@@ -1039,6 +1050,7 @@ describe("attach", () => {
     expect(live?.textContent).toContain("Feb");
     expect(live?.textContent).toContain("revenue");
     expect(svg.querySelector("[data-ck-xlabel]")?.textContent).toBe("Feb");
+    expect(document.getElementById("ck-interact-table-style")?.textContent).toContain(`var(--ck-focus,${firstSoftSeries})`);
     const table = host.querySelector("[data-ck-table]") as HTMLElement;
     expect(table.classList.contains("ck-clip")).toBe(true);
     expect(table.textContent).toContain("110");
@@ -1063,11 +1075,12 @@ describe("attach", () => {
     attach(host, spec, { render });
     const path = host.querySelector("path")!;
     path.dispatchEvent(new PointerEvent("pointermove", { clientX: 40, clientY: 40, bubbles: true }));
-    expect(host.querySelector("[data-ck-tip]")?.textContent).toContain("Oak");
+    expect(host.querySelector("[data-ck-tip]")?.textContent?.match(/Oak/g)).toHaveLength(1);
     const oak = Array.from(host.querySelectorAll("text")).find((node) => node.textContent === "Oak");
     oak?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     const dimmed = Array.from(host.querySelectorAll("text")).find((node) => node.textContent === "Oak");
     expect(dimmed?.getAttribute("opacity")).toBe("0.35");
+    expect(dimmed?.getAttribute("fill")).toContain("--ck-text");
     expect(host.querySelectorAll("path").length).toBe(2);
   });
 

@@ -1,10 +1,23 @@
+import { isRecord } from "./spec";
 import type { ColorScaleName } from "./types";
 
 /** Low end clears 3:1 on white. #edf8e9 was about 1.1:1 and disappeared into the page. */
 const SEQUENTIAL = ["#43a047", "#238b45", "#006d2c"];
 const DIVERGING = ["#b2182b", "#f7f7f7", "#2166ac"];
-/** Soft negative, surface, and accent. Dark middle is surface #2c2c2e. */
-export const SOFT_DIVERGING = ["light-dark(#be123c, #ff453a)", "light-dark(#f5f5f7, #2c2c2e)", "light-dark(#2f6fe4, #4a8ff0)"];
+/** Same order as Soft in core. Maps can be installed without the core package. */
+export const SOFT_POINTS = [
+  "light-dark(#2386fe, #58a9ff)",
+  "light-dark(#fa4c62, #fa6e72)",
+  "light-dark(#229b80, #45dbb7)",
+  "light-dark(#8568de, #ba8de2)",
+  "light-dark(#dd6e18, #fca540)",
+  "light-dark(#3280b2, #98d0ef)",
+  "light-dark(#c7237f, #f376c0)",
+  "light-dark(#584fb9, #8c6def)",
+] as const;
+export const SOFT_SURFACE = "light-dark(#ffffff, #2c2c2e)";
+export const SOFT_SEQUENTIAL = ["light-dark(#518beb, #4685d3)", "light-dark(#153d91, #cde8ff)"];
+export const SOFT_DIVERGING = ["light-dark(#2662cb, #71b7ff)", "light-dark(#89898e, #8e8e93)", "light-dark(#c35219, #ffb65a)"];
 const THRESHOLD = ["#f7f7f7", "#c7e9c0", "#74c476", "#238b45", "#00441b"];
 
 function channel(hex: string, index: number): number {
@@ -24,7 +37,7 @@ function pair(color: string): [string, string] {
   return match ? [match[1] ?? color, match[2] ?? color] : [color, color];
 }
 
-function mixHex(a: string, b: string, t: number): string {
+export function mixHex(a: string, b: string, t: number): string {
   const mix = (index: number) => Math.round(channel(a, index) + (channel(b, index) - channel(a, index)) * t);
   const hex = (n: number) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, "0");
   return `#${hex(mix(0))}${hex(mix(1))}${hex(mix(2))}`;
@@ -61,10 +74,6 @@ export interface PaintScale {
   domain: [number, number];
   /** Bubble legend when size, not colour, is the key. */
   sizes: SizeStop[] | null;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return !!value && typeof value === "object" && !Array.isArray(value);
 }
 
 /** `%` and `percent-raw` both mean the number is already a percent. `compact` uses short notation. */
@@ -144,15 +153,18 @@ export function sizeStops(values: number[], format: ScaleFormat): SizeStop[] {
   return picked.map((value) => ({ value, label: formatNumber(value, format) }));
 }
 
-const HEX6 = /^#[0-9a-fA-F]{6}$/;
+export function hex(value: unknown): value is string {
+  return typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value);
+}
 
 /** Two or more #rrggbb stops. Anything else leaves the built-in ramp. */
 export function hexRange(value: unknown): readonly string[] | undefined {
   if (!Array.isArray(value)) return undefined;
-  const stops = value.filter((item): item is string => typeof item === "string" && HEX6.test(item));
+  const stops = value.filter(hex);
   return stops.length >= 2 ? stops : undefined;
 }
 
+/** Map colours follow Soft unless a fixed-scheme map preset supplies its original ramps. */
 export function paintScale(
   kind: ColorScaleName,
   values: number[],
@@ -161,16 +173,19 @@ export function paintScale(
   title = "",
   sequential?: readonly string[],
   diverging?: readonly string[],
+  fixedPreset = false,
 ): PaintScale {
   const finite = values.filter((value) => Number.isFinite(value));
   const dataLo = finite.length ? Math.min(...finite) : 0;
   const dataHi = finite.length ? Math.max(...finite) : 1;
   const label = (value: number) => formatNumber(value, format);
+  const custom = hexRange(sequential);
+  const colors = custom ?? (fixedPreset ? SEQUENTIAL : SOFT_SEQUENTIAL);
   if (kind === "threshold") {
     const cuts = (thresholds ?? []).filter((value) => Number.isFinite(value)).slice().sort((a, b) => a - b);
     const breaks = cuts.length ? cuts : [dataLo + (dataHi - dataLo) / 3, dataLo + (2 * (dataHi - dataLo)) / 3];
-    const colors = breaks.length + 1 <= THRESHOLD.length ? THRESHOLD.slice(0, breaks.length + 1) : Array.from({ length: breaks.length + 1 }, (_, i) => ramp(SEQUENTIAL, i / breaks.length));
-    const swatches = colors.map((color, index) => {
+    const swatches = Array.from({ length: breaks.length + 1 }, (_, index) => {
+      const color = colors === SEQUENTIAL && breaks.length < THRESHOLD.length ? THRESHOLD[index]! : ramp(colors, index / breaks.length);
       const a = index === 0 ? null : breaks[index - 1];
       const b = breaks[index];
       const text = a == null ? `< ${label(b ?? dataHi)}` : b == null ? `≥ ${label(a)}` : `${label(a)}–${label(b)}`;
@@ -180,8 +195,7 @@ export function paintScale(
       kind,
       fill: (value) => {
         let index = breaks.findIndex((cut) => value < cut);
-        if (index < 0) index = colors.length - 1;
-        return colors[index] ?? colors[colors.length - 1] ?? "#999999";
+        return swatches[index < 0 ? breaks.length : index]!.color;
       },
       stops: [],
       swatches,
@@ -193,20 +207,13 @@ export function paintScale(
   const nice = niceTicks(dataLo, dataHi, 5);
   const lo = nice.lo;
   const hi = nice.hi;
-  const custom = kind === "sequential" ? hexRange(sequential) : undefined;
-  const rampStops = kind === "diverging" ? (diverging && diverging.length >= 3 ? diverging : DIVERGING) : custom ?? SEQUENTIAL;
+  const rampStops = diverging && diverging.length >= 3 ? diverging : custom ?? (fixedPreset ? DIVERGING : SOFT_DIVERGING);
   const pivot = kind === "diverging" && lo < 0 && hi > 0 ? 0 : (lo + hi) / 2;
   const span = Math.max(hi - lo, 1e-9);
   const fill = (value: number) => {
-    if (kind === "diverging") {
-      if (value <= pivot) {
-        const t = pivot === lo ? 1 : (value - lo) / (pivot - lo);
-        return ramp([rampStops[0] ?? "#b2182b", rampStops[1] ?? "#f7f7f7"], t);
-      }
-      const t = hi === pivot ? 1 : (value - pivot) / (hi - pivot);
-      return ramp([rampStops[1] ?? "#f7f7f7", rampStops[2] ?? "#2166ac"], t);
-    }
-    return ramp(rampStops, (value - lo) / span);
+    if (kind !== "diverging") return ramp(colors, (value - lo) / span);
+    const half = value <= pivot ? pivot - lo : hi - pivot;
+    return ramp(rampStops, 0.5 + 0.5 * (value - pivot) / half);
   };
   const stops = nice.ticks.map((value) => ({
     offset: (value - lo) / span,

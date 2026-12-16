@@ -249,7 +249,9 @@ function appendLinear(
 }
 
 export function strokeOf(series: Series, model: PlotModel): string {
-  return lineStroke(series.color, model.strokeWidth, model.preset.lines);
+  // Soft keeps the existing line token for its slightly heavier default stroke.
+  const useToken = model.soft && model.strokePaint.startsWith("var(");
+  return lineStroke(series.color, model.strokeWidth, model.preset.lines, useToken);
 }
 
 /** Crisp stroke, and a blurred copy under it when mark.glow is set. */

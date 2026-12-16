@@ -36,9 +36,14 @@ export function font(): string {
   return FONT_INHERIT;
 }
 
+/** Final SVG text size, also used when fitting labels into a fixed area. */
+export function scaledFontSize(size: number, base = 11): number {
+  return base === 11 || size === base ? size : Math.max(6, Math.round((size * base) / 11));
+}
+
 /** Root SVG style. `family` is written as --ck-font-family so a host variable can still be overridden by the spec. */
-export function fontStyle(family?: string): string {
-  const base = `font-family:${FONT_INHERIT};font-variant-numeric:tabular-nums;font-feature-settings:'tnum'`;
+export function fontStyle(family?: string, scheme?: "light" | "dark"): string {
+  const base = `font-family:${FONT_INHERIT};font-variant-numeric:tabular-nums;font-feature-settings:'tnum'` + (scheme ? `;color-scheme:${scheme}` : "");
   return family ? `${base};--ck-font-family:${family}` : base;
 }
 

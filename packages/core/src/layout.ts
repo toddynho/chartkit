@@ -3,6 +3,7 @@
  * `render()` calls `arrange` before the chart renderer. A spec with none of
  * these returns null and the chart draws unchanged.
  */
+import { softAccent } from "./themes/soft-colors";
 import { chartSize, readTable } from "./frame";
 import type { DataTable } from "./data";
 import { installLayout, installPaint, directionOf, type Draw } from "./layout-hook";
@@ -698,7 +699,7 @@ function sharedLegend(names: string[], inks: string[], x: number, y: number, wid
   const bits: string[] = [];
   for (let i = 0; i < names.length; i++) {
     const name = names[i] ?? "";
-    const ink = inks[i] || `var(--ck-series-${i + 1}, #2f6fe4)`;
+    const ink = inks[i] || `var(--ck-series-${i + 1}, ${softAccent})`;
     const need = 22 + ch(name.length, 6.6);
     if (cx > x && cx + need > x + width) {
       cx = x;

@@ -1,3 +1,5 @@
+import { badgeInk } from "./badge-ink";
+import { scaledFontSize } from "../../font";
 import { cssVar } from "../../theme";
 import { n } from "../../svg";
 import { channel, cells, rowAt, splitList, tableOf, textAt } from "./fields";
@@ -96,7 +98,8 @@ export function renderGantt(spec: Record<string, unknown>): string | null {
   const view = viewOf(spec, "gantt", 760, natural);
   if (!view) return null;
   const { frame, parts } = view;
-  const range = domainOf(tasks, readToday(spec));
+  const today = readToday(spec);
+  const range = domainOf(tasks, today);
   if (!range) return null;
   const [min, max] = range;
   const hasSection = groups.some((group) => group.section);
@@ -106,8 +109,10 @@ export function renderGantt(spec: Record<string, unknown>): string | null {
   const plotRight = frame.width - 20;
   const legend = legendBand(frame);
   parts.push(legend.markup);
-  const top = Math.max(frame.title ? 52 : 28, legend.bottom + 16);
   const xAt = (time: number) => plotLeft + ((time - min) / (max - min || 1)) * (plotRight - plotLeft);
+  const todayX = today == null ? null : xAt(today);
+  const badgeSize = todayX == null ? 10 : Math.max(10, scaledFontSize(10, frame.preset.fontSize));
+  const top = Math.max(frame.title ? 52 : 28, legend.bottom + 16) + (badgeSize - 10);
   const withYear = max - min > 340 * DAY;
   const sections = groups.reduce((count, group) => count + (group.section ? 1 : 0), 0);
   const room = frame.height - top - 18 - sections * header;
@@ -182,21 +187,21 @@ export function renderGantt(spec: Record<string, unknown>): string | null {
     }
   }
 
-  const today = readToday(spec);
-  if (today != null && today >= min && today <= max) {
-    const x = xAt(today);
-    parts.push(openMark("line", "today", `Today, ${formatDay(today)}`, `x1="${n(x)}" y1="${n(top - 6)}" x2="${n(x)}" y2="${n(y - 8)}" stroke="${cssVar("accent", frame.preset.accent)}" stroke-width="1.25" stroke-dasharray="3 3"`));
+  if (today != null && todayX != null) {
+    const accent = cssVar("accent", frame.preset.accent);
+    const width = 12 + 3.2 * badgeSize;
+    const height = badgeSize + 6;
+    parts.push(openMark("line", "today", `Today, ${formatDay(today)}`, `x1="${n(todayX)}" y1="${n(top - 6)}" x2="${n(todayX)}" y2="${n(y - 8)}" stroke="${accent}" stroke-width="1.25" stroke-dasharray="3 3"`));
     parts.push("</line>");
-    parts.push(`<rect x="${n(x - 22)}" y="${n(top - 22)}" width="44" height="16" rx="8" fill="${cssVar("accent", frame.preset.accent)}" />`);
-    parts.push(text(x, top - 11, "Today", "#fff", 10, "650", "middle"));
+    parts.push(`<rect x="${n(todayX - width / 2)}" y="${n(top - 6 - height)}" width="${n(width)}" height="${height}" rx="${height / 2}" fill="${accent}" />`);
+    parts.push(text(todayX, top - 9 - badgeSize * 0.2, "Today", badgeInk(frame.preset.accent), 10, "650", "middle"));
   }
 
   parts.push(`<line x1="${n(plotLeft)}" y1="${n(top)}" x2="${n(plotRight)}" y2="${n(top)}" stroke="${cssVar("axis", frame.preset.axis)}" />`);
-  const todayX = today != null && today >= min && today <= max ? xAt(today) : null;
   for (const tick of axisTicks(min, max)) {
     if (tick < min || tick > max) continue;
     const x = xAt(tick);
-    if (todayX != null && Math.abs(x - todayX) < 36) continue;
+    if (todayX != null && Math.abs(x - todayX) < 3.6 * badgeSize) continue;
     parts.push(`<line x1="${n(x)}" y1="${n(top)}" x2="${n(x)}" y2="${n(top + 5)}" stroke="${cssVar("axis", frame.preset.axis)}" />`);
     parts.push(text(x, top - 6, tickLabel(tick, max - min, withYear), cssVar("muted", frame.preset.muted), 11, "500", "middle"));
   }
@@ -237,16 +242,12 @@ function legendBand(frame: Frame): { markup: string; bottom: number } {
 }
 
 function groupTasks(tasks: GanttTask[]): { section: string; tasks: GanttTask[] }[] {
-  const order: string[] = [];
   const map = new Map<string, GanttTask[]>();
   for (const task of tasks) {
-    if (!map.has(task.section)) {
-      map.set(task.section, []);
-      order.push(task.section);
-    }
+    if (!map.has(task.section)) map.set(task.section, []);
     map.get(task.section)?.push(task);
   }
-  return order.map((section) => ({ section, tasks: map.get(section) ?? [] }));
+  return Array.from(map, ([section, tasks]) => ({ section, tasks }));
 }
 
 function domainOf(tasks: GanttTask[], today: number | null): [number, number] | null {

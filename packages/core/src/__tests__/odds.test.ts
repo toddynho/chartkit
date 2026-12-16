@@ -1,8 +1,25 @@
 import { describe, expect, it } from "vitest";
 import { createOddsReplay, oddsFromCsv } from "../odds";
 import { electionOddsCsv, electionOddsReplay, matchOddsCsv, matchOddsReplay } from "../odds-sample";
+import { inkContrast } from "../ink";
+import { softDark, softLight } from "../themes/soft-colors";
 
 describe("odds replay", () => {
+  it.each(["light", "dark"] as const)("uses Soft strokes and readable labels in %s mode", (theme) => {
+    const palette = theme === "dark" ? softDark : softLight;
+    const options = oddsFromCsv("date,A,B,C\n2026-01-01,25,33,42\n2026-01-02,40,25,35", { theme, legend: true });
+    expect(options.series?.map((series) => series.color)).toEqual(palette.slice(0, 3));
+    for (const series of [options.series, undefined]) {
+      const replay = createOddsReplay({ ...options, series });
+      const frame = replay.frame(1);
+      const strokes = [...frame.matchAll(/data-ck-series="([^"]+)"[^>]*stroke="([^"]+)"/g)];
+      expect(Object.fromEntries(strokes.map(([, name, color]) => [name, color]))).toEqual({ A: palette[0], B: palette[1], C: palette[2] });
+      const labels = [...frame.matchAll(/<text [^>]*fill="([^"]+)"/g)];
+      expect(labels.length).toBeGreaterThan(6);
+      for (const [, ink] of labels) expect(inkContrast(ink, replay.background)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it("draws steps on a fitted scale and keeps that scale still", () => {
     const chart = createOddsReplay(matchOddsReplay());
     const early = chart.state(0.2);
@@ -56,7 +73,8 @@ describe("odds replay", () => {
     const end = election.state(1);
     expect(end.theme).toBe("dark");
     expect(end.yMax - end.yMin).toBeLessThan(40);
-    expect(election.frame(1)).toContain('fill="#17202b"');
+    expect(election.frame(1)).toContain('fill="#1c1c1e"');
+    expect(election.frame(1)).toMatch(/data-ck-series="Crimson"[^>]*stroke="#f07167"/);
     expect(election.frame(1)).toContain("data-ck-legend");
     expect(election.frame(1)).toContain("Crimson");
     const unit = createOddsReplay({ ...matchOddsReplay(), scale: "unit" });

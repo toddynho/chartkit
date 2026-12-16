@@ -27,4 +27,6 @@ const result = validate(spec);
 const svg = await render(spec);
 ```
 
+Maps follow the page’s light or dark scheme by default. For a fixed appearance, use `theme: { preset: "soft", mode: "dark" }` or set `mode` to `"light"`. Soft uses the same category colours as ChartKit charts, a blue ramp for numeric values and a blue–grey–orange ramp for diverging scales. To set your own colours, pass two or more six-digit hex colours in `encoding.color.range`.
+
 Core `validate()` reports CK3057 for a map spec and leaves atlas, region, latitude, and `encoding.tooltip` to this package. `validate()` here reports CK3050–CK3056.

@@ -254,10 +254,17 @@ describe("visual axes", () => {
       size: { width: 420, height: 240 },
     });
     expect(bins).toContain('data-ck-scale="threshold"');
-    const thresholdFills = [...bins.matchAll(/<rect[^>]*fill="(#[0-9a-f]{6})"[^>]*data-ck-scale="bin"/g)].map((mark) => mark[1]);
-    expect(new Set(thresholdFills).size).toBe(3);
+    const thresholdFills = [...bins.matchAll(/<rect[^>]*fill="light-dark\((#[0-9a-f]{6}), (#[0-9a-f]{6})\)"[^>]*data-ck-scale="bin"/g)];
+    const light = thresholdFills.map((mark) => mark[1]!);
+    const dark = thresholdFills.map((mark) => mark[2]!);
+    expect(new Set(light).size).toBe(3);
+    expect(new Set(dark).size).toBe(3);
     const channel = (hex: string, index: number) => Number.parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16);
-    expect(channel(thresholdFills[0] ?? "#000", 2)).toBeGreaterThan(channel(thresholdFills[2] ?? "#fff", 2));
+    const lum = (hex: string) => channel(hex, 0) + channel(hex, 1) + channel(hex, 2);
+    for (const i of [1, 2]) {
+      expect(lum(light[i - 1]!)).toBeGreaterThan(lum(light[i]!));
+      expect(lum(dark[i - 1]!)).toBeLessThan(lum(dark[i]!));
+    }
     const quant = render({
       version: "1",
       type: "heatmap",
@@ -279,7 +286,6 @@ describe("visual axes", () => {
     expect(group).toContain("860");
     const quantFills = [...group.matchAll(/<rect[^>]*fill="(#[0-9a-f]{6})"/g)].map((mark) => mark[1]);
     expect(new Set(quantFills).size).toBe(4);
-    const lum = (hex: string) => channel(hex, 0) + channel(hex, 1) + channel(hex, 2);
     expect(quantFills.every((hex) => channel(hex, 2) > channel(hex, 0))).toBe(true);
     expect(lum(quantFills[0] ?? "#000")).toBeGreaterThan(lum(quantFills[3] ?? "#fff"));
     const zero = validate(line({ axes: { x: { position: "zero" } } }));

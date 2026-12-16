@@ -14,13 +14,27 @@ export interface PngOptions {
   background?: string;
 }
 
+/** A detached SVG no longer inherits the host’s scheme or chart variables. */
+export function exportScheme(chart: SVGElement): "dark" | "light" {
+  const scheme = getComputedStyle(chart).colorScheme || chart.style.colorScheme || "";
+  const modes = scheme.split(/\s+/);
+  return modes.includes("dark") && (!modes.includes("light") || window.matchMedia?.("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+}
+
 export function toSVG(chart: SVGElement | string): string {
   if (typeof chart === "string") {
     const withNs = chart.includes("xmlns=") ? chart : chart.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
     return bakeFontFallback(withNs);
   }
   const clone = chart.cloneNode(true) as SVGElement;
-  if (!clone.getAttribute("xmlns")) clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  // XMLSerializer supplies the SVG namespace on HTML-parsed charts.
+  clone.style.colorScheme = exportScheme(chart);
+  const style = getComputedStyle(chart);
+  const used = new Set(chart.outerHTML.match(/--(?:ck-|chart-)[\w-]+/g));
+  for (const key of used) {
+    const value = style.getPropertyValue(key);
+    if (value && !/url\(/i.test(value)) clone.style.setProperty(key, value);
+  }
   copyFonts(chart, clone);
   embedFaces(clone);
   return bakeFontFallback(new XMLSerializer().serializeToString(clone));

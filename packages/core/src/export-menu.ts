@@ -1,4 +1,5 @@
-import { saveBlob, toCSV, toPNG, toSVG } from "./export";
+import { cardBorder, cardSurface, cardText } from "./interact/card";
+import { exportScheme, saveBlob, toCSV, toPNG, toSVG } from "./export";
 
 /**
  * Keyboard menu beside the SVG. Loaded only when `interaction.export` is set,
@@ -9,18 +10,21 @@ export function armExport(svg: SVGElement, readSpec: () => { data?: unknown }, f
   if (!host || formats.length === 0) return () => {};
   const wrap = document.createElement("div");
   wrap.className = "ck-export-menu";
-  wrap.style.cssText = "position:relative;display:flex;justify-content:flex-end;font:12px/1.2 sans-serif;font-family:var(--ck-font-family, inherit)";
+  wrap.style.cssText = `position:relative;display:flex;justify-content:flex-end;font:500 12px/1.35 var(--ck-font-family,system-ui,sans-serif);color:${cardText}`;
+  wrap.style.colorScheme = svg.style.colorScheme;
+  const surface = `color:inherit;background:${cardSurface};border:${cardBorder};`;
   const button = document.createElement("button");
   button.type = "button";
   button.className = "ck-export";
   button.textContent = "Export";
   button.setAttribute("aria-haspopup", "menu");
   button.setAttribute("aria-expanded", "false");
-  button.style.cssText = "border:1px solid #c7c7cc;background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer";
+  button.style.cssText = surface + "font:inherit;border-radius:8px;padding:6px 10px;cursor:pointer";
   const menu = document.createElement("div");
   menu.setAttribute("role", "menu");
   menu.hidden = true;
-  menu.style.cssText = "position:absolute;top:100%;right:0;z-index:3;min-width:96px;margin-top:4px;padding:4px;background:#fff;border:1px solid #d2d2d7;border-radius:8px";
+  menu.setAttribute("aria-label", "Export format");
+  menu.style.cssText = surface + "position:absolute;top:100%;right:0;z-index:6;min-width:106px;margin-top:4px;padding:4px;border-radius:11px;box-shadow:0 8px 24px #0002";
   const items: HTMLButtonElement[] = [];
   for (const format of formats) {
     const item = document.createElement("button");
@@ -28,7 +32,10 @@ export function armExport(svg: SVGElement, readSpec: () => { data?: unknown }, f
     item.setAttribute("role", "menuitem");
     item.dataset.format = format;
     item.textContent = format.toUpperCase();
-    item.style.cssText = "display:block;width:100%;text-align:left;border:0;background:transparent;padding:6px 8px;cursor:pointer";
+    item.tabIndex = -1;
+    item.style.cssText = "display:block;width:100%;text-align:left;font:inherit;color:inherit;border:0;border-radius:7px;background:transparent;padding:7px 9px;cursor:pointer";
+    item.onfocus = () => { item.style.background = "light-dark(#0000000d,#ffffff1a)"; };
+    item.onblur = () => { item.style.background = "transparent"; };
     items.push(item);
     menu.append(item);
   }
@@ -62,7 +69,8 @@ export function armExport(svg: SVGElement, readSpec: () => { data?: unknown }, f
       done();
       return;
     }
-    void toPNG(svg, { scale: 2, background: "#ffffff" }).then((url) => {
+    const background = exportScheme(svg) === "dark" ? "#1c1c1e" : "#ffffff";
+    void toPNG(svg, { scale: 2, background }).then((url) => {
       const link = document.createElement("a");
       link.href = url;
       link.download = "chart.png";
@@ -114,10 +122,15 @@ export function armExport(svg: SVGElement, readSpec: () => { data?: unknown }, f
     const item = target?.closest?.("[role='menuitem']") as HTMLButtonElement | null;
     if (item && menu.contains(item) && item.dataset.format) run(item.dataset.format);
   };
+  const closeOnExit = (event: FocusEvent) => {
+    if (!wrap.contains(event.relatedTarget as Node | null)) setOpen(false);
+  };
+  wrap.addEventListener("focusout", closeOnExit);
   button.addEventListener("keydown", onButtonKey);
   menu.addEventListener("keydown", onMenuKey);
   wrap.addEventListener("click", onClick);
   return () => {
+    wrap.removeEventListener("focusout", closeOnExit);
     button.removeEventListener("keydown", onButtonKey);
     menu.removeEventListener("keydown", onMenuKey);
     wrap.removeEventListener("click", onClick);

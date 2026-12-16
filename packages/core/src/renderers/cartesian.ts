@@ -151,7 +151,7 @@ export function renderPlotted(spec: Record<string, unknown>): string | null {
 }
 
 function modelToSvg(model: PlotModel, draw: MarkDraw): string {
-  setLabelPx(model.preset.fontSize ?? 11);
+  setLabelPx(model.preset.fontSize ?? (model.soft && model.width >= 480 && model.height >= 240 ? 11.5 : 11));
   const tScale = performance.now();
   const horizontal = model.orientation === "horizontal" && model.type === "bar";
   const yDomain = domain(model, "y");
@@ -207,7 +207,7 @@ function modelToSvg(model: PlotModel, draw: MarkDraw): string {
   const titleX = paint ? paint.titleX(Boolean(model.rtl), model.width, pad.left) : pad.left;
   const titleAnchor = paint ? paint.titleAttr(Boolean(model.rtl)) : "";
   if (model.title) {
-    parts.push(`<text x="${n(titleX)}" y="${CHROME_TOP}"${titleAnchor} fill="${cssVar("text", model.preset.text)}" font-size="15" font-weight="650">${esc(model.title)}</text>`);
+    parts.push(`<text x="${n(titleX)}" y="${CHROME_TOP}"${titleAnchor} fill="${cssVar("text", model.preset.text)}" font-size="15" font-weight="650"${model.soft ? ' letter-spacing="-.025em"' : ""}>${esc(model.title)}</text>`);
   }
   if (model.subtitle) {
     parts.push(`<text x="${n(titleX)}" y="${model.title ? 40 : 18}"${titleAnchor} fill="${cssVar("muted", model.preset.muted)}" font-size="12" font-weight="400">${esc(model.subtitle)}</text>`);

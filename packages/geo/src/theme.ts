@@ -1,3 +1,6 @@
+import { hex, mixHex as mix, SOFT_POINTS, SOFT_SURFACE } from "./color";
+import { isRecord } from "./spec";
+
 export interface Chrome {
   water: string;
   /** Neutral land for a points map. Choropleth no-data stays the hatch. */
@@ -30,14 +33,7 @@ const NAMED: Record<string, [string, string, string]> = {
   sunset: ["#ffffff", "#111827", "#6b7280"],
 };
 
-const DARK = new Set(["midnight", "obsidian", "neon", "mocha", "slate", "owl", "retro", "mono", "arctic", "copper", "emerald", "orchid", "rose"]);
-
-function mix(a: string, b: string, t: number): string {
-  const channel = (hex: string, index: number) => Number.parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16);
-  const hex = (n: number) => Math.round(n).toString(16).padStart(2, "0");
-  const c = (index: number) => channel(a, index) + (channel(b, index) - channel(a, index)) * t;
-  return `#${hex(c(0))}${hex(c(1))}${hex(c(2))}`;
-}
+const LIGHT = new Set(["latte", "pearl", "silver", "sunset"]);
 
 function solid(bg: string, text: string, muted: string, dark: boolean): Chrome {
   return {
@@ -53,40 +49,31 @@ function solid(bg: string, text: string, muted: string, dark: boolean): Chrome {
 }
 
 const SOFT: Chrome = {
-  water: "light-dark(#e8eef2, #243038)",
-  land: "light-dark(#f5f5f7, #2c2c2e)",
-  nodata: "light-dark(#d9d4cb, #3a342c)",
-  border: "light-dark(#8e8e93, #636366)",
-  text: "light-dark(#050507, #f5f5f7)",
-  muted: "light-dark(#6e6e73, #98989d)",
-  accent: "light-dark(#2f6fe4, #4a8ff0)",
+  water: "light-dark(#f5f5f7, #1c1c1e)",
+  land: SOFT_SURFACE,
+  nodata: "light-dark(#d1d1d6, #3a3a3c)",
+  border: "light-dark(#848489, #7c7c80)",
+  text: "light-dark(#1d1d1f, #f5f5f7)",
+  muted: "light-dark(#6e6e73, #a1a1a6)",
+  accent: SOFT_POINTS[0],
   scheme: "",
 };
 
-export function chromeFor(theme: unknown): Chrome {
-  return applyAccent(chromeOf(theme), theme);
+export function presetName(theme: unknown): string {
+  const name = isRecord(theme) ? theme.preset : theme;
+  return typeof name === "string" ? name.toLowerCase() : "soft";
 }
 
-function chromeOf(theme: unknown): Chrome {
-  const name = typeof theme === "string" ? theme.toLowerCase() : "soft";
-  if (name === "" || name === "soft" || name === "auto" || name === "refined" || name === "editorial") return SOFT;
+export function chromeFor(theme: unknown): Chrome {
+  const name = presetName(theme);
   const named = NAMED[name];
-  if (!named) return SOFT;
-  const chrome = solid(named[0], named[1], named[2], DARK.has(name));
+  const chrome = Array.isArray(named) ? solid(...named, !LIGHT.has(name)) : SOFT;
   // Midnight water is the theme background token, the same #0c0c0c as the chart card.
   // Land stays a cool slate; the warm paper mix reads as taupe on that black.
   if (name === "midnight") {
     chrome.water = named[0];
     chrome.land = "#3e5264";
   }
-  return chrome;
-}
-
-/** Hero maps pass theme.tokens.accent. A string preset is unchanged. */
-function applyAccent(chrome: Chrome, theme: unknown): Chrome {
-  if (!theme || typeof theme !== "object" || !("tokens" in theme)) return chrome;
-  const tokens = (theme as { tokens?: { accent?: unknown } }).tokens;
-  const accent = tokens && typeof tokens.accent === "string" ? tokens.accent : "";
-  if (!/^#[0-9a-fA-F]{6}$/.test(accent)) return chrome;
-  return { ...chrome, accent };
+  const accent = isRecord(theme) && isRecord(theme.tokens) && theme.tokens.accent;
+  return hex(accent) ? { ...chrome, accent } : chrome;
 }

@@ -4,6 +4,7 @@
  * A static render stays a string: adapters call `attach` after the SVG is in the DOM.
  */
 
+import { cardCss, clipCss } from "./interact/card";
 import { readTooltip } from "./tooltip-slot";
 
 const EXTRA = new Set(["histogram", "boxplot", "radar", "funnel", "treemap", "sankey", "bullet", "waterfall", "gantt", "timeline", "quadrant", "venn", "journey", "radial-bar", "rose", "strip", "streamgraph", "density", "tree", "gauge", "kpi", "progress-ring"]);
@@ -21,6 +22,12 @@ export interface TipController {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Flip at the viewport edge. On very narrow screens, use the side with more space. */
+function tipOffset(point: number, size: number, limit: number): number {
+  const before = point + size + 24 > limit && point > limit / 2;
+  return Math.max(8, Math.min(limit - size - 8, before ? point - size - 16 : point + 16));
 }
 
 /**
@@ -41,23 +48,25 @@ export function attach(host: EventTarget & { querySelector?(selector: string): E
   const chartType = root.querySelector("svg")?.getAttribute("data-ck-type") ?? (isRecord(spec) && typeof spec.type === "string" ? spec.type : "");
   const keys = !(isRecord(spec) && isRecord(spec.a11y) && spec.a11y.keyboard === false) && (chartType === "streamgraph" || chartType === "tree");
   if (quiet && !keys) return { destroy() {} };
-  // Keep position off the shared `.ck-tip` class. Interact places that card with host-relative coordinates.
+  // Only this card is portaled. The main interaction card stays relative to its chart.
   if (!document.getElementById("ck-extra-tip-style")) {
     const style = document.createElement("style");
     style.id = "ck-extra-tip-style";
-    style.textContent =
-      "[data-ck-extra-tip].ck-tip{position:fixed}.ck-tip{z-index:5;pointer-events:none;padding:8px 10px;border-radius:10px;font:12px/1.35 sans-serif;font-family:var(--ck-font-family, inherit);background:light-dark(#fff,#2c2c2e);color:light-dark(#1d1d1f,#f5f5f7);box-shadow:0 8px 24px #0003;font-variant-numeric:tabular-nums;max-width:280px}";
+    style.textContent = `[data-ck-extra-tip].ck-tip{${cardCss}max-width:min(280px,100vw - 16px)}` + clipCss;
     document.head.append(style);
   }
   const tip = document.createElement("div");
   tip.className = "ck-tip";
   tip.setAttribute("data-ck-extra-tip", "");
+  tip.setAttribute("role", "tooltip");
+  tip.style.position = "fixed";
   tip.style.display = "none";
   document.body.append(tip);
   const move = (event: Event) => {
     const pointer = event as PointerEvent;
     const target = pointer.target instanceof Element ? pointer.target : null;
-    const type = root.querySelector("svg")?.getAttribute("data-ck-type") ?? "";
+    const svg = root.querySelector("svg");
+    const type = svg?.getAttribute("data-ck-type") ?? "";
     const mark = EXTRA.has(type) ? target?.closest?.("[data-ck-mark]") : null;
     if (type === "streamgraph") {
       const series = mark?.getAttribute("data-ck-series") ?? "";
@@ -68,7 +77,7 @@ export function attach(host: EventTarget & { querySelector?(selector: string): E
       });
     }
     const label = mark?.getAttribute("aria-label");
-    if (!mark || !label) {
+    if (!svg || !mark || !label) {
       tip.style.display = "none";
       return;
     }
@@ -82,10 +91,22 @@ export function attach(host: EventTarget & { querySelector?(selector: string): E
       }
       if (typeof body === "string") tip.innerHTML = body;
       else tip.append(body);
-    } else tip.textContent = label;
-    tip.style.display = "block";
-    tip.style.left = `${pointer.clientX + 12}px`;
-    tip.style.top = `${pointer.clientY + 12}px`;
+    } else if (tip.textContent !== label || tip.childElementCount) tip.textContent = label;
+    if (tip.style.display === "none") {
+      const style = getComputedStyle(svg);
+      tip.style.colorScheme = style.colorScheme;
+      for (const name of ["--ck-font-family", "--ck-surface", "--ck-text", "--ck-tip-bg", "--ck-tip-radius", "--ck-tip-shadow"]) {
+        tip.style.setProperty(name, style.getPropertyValue(name));
+      }
+      tip.style.display = "block";
+    }
+    const box = event.type === "focusin" ? mark.getBoundingClientRect() : null;
+    const x = box ? box.left + box.width / 2 : pointer.clientX;
+    const y = box ? box.top + box.height / 2 : pointer.clientY;
+    const left = tipOffset(x, tip.offsetWidth, window.innerWidth);
+    const top = tipOffset(y, tip.offsetHeight, window.innerHeight);
+    tip.style.left = `${left}px`;
+    tip.style.top = `${top}px`;
   };
   const hide = () => {
     tip.style.display = "none";
@@ -165,6 +186,10 @@ export function attach(host: EventTarget & { querySelector?(selector: string): E
   if (!quiet) {
     root.addEventListener("pointermove", move);
     root.addEventListener("pointerleave", hide);
+    if (keys) {
+      root.addEventListener("focusin", move);
+      root.addEventListener("focusout", hide);
+    }
   }
   if (keys) root.addEventListener("keydown", onKey, true);
   if (tree && !quiet) root.addEventListener("click", onClick);
@@ -172,6 +197,8 @@ export function attach(host: EventTarget & { querySelector?(selector: string): E
     destroy() {
       root.removeEventListener("pointermove", move);
       root.removeEventListener("pointerleave", hide);
+      root.removeEventListener("focusin", move);
+      root.removeEventListener("focusout", hide);
       if (keys) root.removeEventListener("keydown", onKey, true);
       if (tree) root.removeEventListener("click", onClick);
       tip.remove();

@@ -10,7 +10,7 @@ import { bottomLegendFoot, colorLegendFoot } from "./chrome";
 
 /** Set for one draw when the layout chunk is mounted and the chart is rtl. */
 let textDir = "";
-/** Tick and axis-title size. 11 unless theme.tokens.fontSize is set. */
+/** Tick and axis-title size. Uses the chart default unless theme.tokens.fontSize is set. */
 let labelPx = 11;
 
 /** Written once per draw by `modelToSvg`, which lives in another module. */

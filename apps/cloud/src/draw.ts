@@ -264,7 +264,8 @@ function withFrame(spec: unknown, frame: Frame): unknown {
  */
 function applyCloudPlate(spec: unknown, frame: Frame): unknown {
   if (!isRecord(spec)) return spec;
-  const color = frame.background ?? (explicitBackground(spec.theme) ? undefined : transparentPreset(spec.theme) ? CLOUD_PLATE : undefined);
+  if (frame.background === undefined && explicitBackground(spec.theme)) return spec;
+  const color = frame.background ?? (resolvePreset(spec.theme).scheme === "dark" ? "#1c1c1e" : transparentPreset(spec.theme) ? CLOUD_PLATE : undefined);
   if (!color) return spec;
   return { ...spec, theme: themeWithBackground(spec.theme, color) };
 }
@@ -275,7 +276,7 @@ function explicitBackground(theme: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
 }
 
-/** Mirrors resolvePreset: unknown names and mode "dark" use midnight, which is already opaque. */
+/** Named Soft dark gets its own plate above. The dark shortcut already has Midnight’s opaque background. */
 function transparentPreset(theme: unknown): boolean {
   const name = presetName(theme);
   const mode = isRecord(theme) && (theme.mode === "dark" || theme.mode === "light") ? theme.mode : "auto";
@@ -296,8 +297,7 @@ function themeWithBackground(theme: unknown, color: string): Record<string, unkn
   if (typeof theme === "string" && theme) return { preset: theme, tokens: { background: color } };
   if (!isRecord(theme)) return { preset: "soft", tokens: { background: color } };
   const tokens = isRecord(theme.tokens) ? { ...theme.tokens, background: color } : { background: color };
-  const preset = typeof theme.preset === "string" && theme.preset ? theme.preset : "soft";
-  return { ...theme, preset, tokens };
+  return { ...theme, tokens };
 }
 
 /** Same colors core will keep on theme.tokens.background. Named colors such as white are rejected. */

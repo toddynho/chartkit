@@ -40,6 +40,26 @@ describe("Chart", () => {
     expect(container.querySelector("svg")?.getAttribute("aria-label")).toBe(histogram.a11y.alt);
   });
 
+  it("respects a tree's keyboard opt-out while keeping pointer tooltips", async () => {
+    const { container } = render(<Chart spec={{
+      version: "1",
+      type: "tree",
+      data: [{ id: "Support", parent: "" }, { id: "Inbox", parent: "Support" }],
+      encoding: { id: "id", parent: "parent" },
+      a11y: { alt: "Support includes Inbox.", keyboard: false },
+    }} />);
+    const tip = await waitFor(() => {
+      const node = document.querySelector<HTMLElement>("[data-ck-extra-tip]");
+      expect(node).toBeTruthy();
+      return node!;
+    });
+    const mark = container.querySelector('[data-ck-id="Support"]')!;
+    mark.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+    expect(tip.style.display).toBe("none");
+    mark.dispatchEvent(new MouseEvent("pointermove", { bubbles: true }));
+    expect(tip.style.display).toBe("block");
+  });
+
   it("sends a waterfall click through onPointClick after the chart loads", async () => {
     const onPointClick = vi.fn();
     const waterfall = {

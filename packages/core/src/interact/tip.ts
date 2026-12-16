@@ -1,4 +1,4 @@
-
+import { cardBorder, cardCss, cardMuted, cardSurface, cardText, clipCss } from "./card";
 
 export function esc(value: string): string {
   return value.replace(/[&<>"]/g, (ch) => (ch === "&" ? "&amp;" : ch === "<" ? "&lt;" : ch === ">" ? "&gt;" : "&quot;"));
@@ -21,7 +21,20 @@ export function ensureCss(): void {
   const style = document.createElement("style");
   style.id = "ck-interact-style";
   style.textContent =
-    ".ck-tip{position:absolute;z-index:5;pointer-events:none;padding:8px 10px;border-radius:var(--ck-tip-radius,10px);font:12px/1.35 sans-serif;font-family:var(--ck-font-family, inherit);background:var(--ck-tip-bg,var(--ck-surface, light-dark(#fff,#2c2c2e)));color:var(--ck-text, light-dark(#1d1d1f,#f5f5f7));box-shadow:var(--ck-tip-shadow,0 8px 24px #0003);font-variant-numeric:tabular-nums}.ck-row{display:flex;align-items:center;gap:6px}.ck-tip b{margin-left:auto;padding-left:12px}.ck-tip i{width:8px;height:8px;border-radius:2px;flex:none}.ck-xhair{stroke:var(--ck-xhair,light-dark(#0006,#fff8));stroke-dasharray:3 3}.ck-xlabel{font-size:11px;font-family:var(--ck-font-family, inherit);fill:light-dark(#1d1d1f,#f5f5f7);stroke:light-dark(#fff,#1c1c1e);stroke-width:3px;paint-order:stroke;pointer-events:none}.ck-pick{stroke:var(--ck-selected,light-dark(#1d1d1f,#f5f5f7));stroke-width:2}[data-ck-dim]{opacity:var(--ck-dim,.32)}.ck-clip{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.ck-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font:12px/1.3 sans-serif;font-family:var(--ck-font-family, inherit);color:light-dark(#1d1d1f,#f5f5f7)}.ck-crumb button{font:inherit;color:inherit;background:transparent;border:1px solid light-dark(#0002,#fff3);border-radius:8px;padding:4px 8px;cursor:pointer}.ck-crumb [aria-current]{font-weight:650}.ck-bar-on{filter:brightness(1.18)}[data-ck-bar-dim]{opacity:.42}[data-ck-tip]{transition:left 160ms ease-out,top 160ms ease-out}@media (prefers-reduced-motion:reduce){[data-ck-tip]{transition:none}}";
+    `[data-ck-tip]{position:absolute;${cardCss}max-width:min(320px,100%)}` +
+    `.ck-tip-head{padding-bottom:7px;margin-bottom:7px;border-bottom:${cardBorder};font-weight:600}` +
+    `.ck-row{display:flex;align-items:center;gap:7px;color:${cardMuted}}.ck-row+.ck-row{margin-top:4px}` +
+    `.ck-row b{margin-left:auto;padding-left:12px;font-size:14px;font-weight:600;color:${cardText}}` +
+    ".ck-row i{width:8px;height:8px;border-radius:50%;flex:none}" +
+    ".ck-xhair{stroke:var(--ck-xhair,light-dark(#1d1d1f4a,#f5f5f768));vector-effect:non-scaling-stroke;pointer-events:none}" +
+    `.ck-xlabel{font-size:11px;font-family:var(--ck-font-family, inherit);fill:${cardText};stroke:${cardSurface};stroke-width:3px;paint-order:stroke;pointer-events:none}` +
+    `.ck-pick{stroke:var(--ck-selected,${cardText});stroke-width:2}[data-ck-dim]{opacity:var(--ck-dim,.32)}` +
+    clipCss +
+    `.ck-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font:12px/1.3 sans-serif;font-family:var(--ck-font-family, inherit);color:${cardText}}` +
+    `.ck-crumb button{font:inherit;color:inherit;background:transparent;border:${cardBorder};border-radius:8px;padding:4px 8px;cursor:pointer}.ck-crumb [aria-current]{font-weight:650}` +
+    "[data-ck-bar-dim]{opacity:.58}.ck-bar-on,[data-ck-bar-dim]{transition:opacity 100ms}" +
+    "[data-ck-tip]{transition:left 160ms ease-out,top 160ms ease-out}" +
+    "@media (prefers-reduced-motion:reduce){[data-ck-tip],.ck-bar-on,[data-ck-bar-dim]{transition:none}}";
   document.head.append(style);
 }
 

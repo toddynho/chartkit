@@ -12040,10 +12040,8 @@
     "group": "Colors & theme",
     "docs": "/docs/options#theme.tokens.lines",
     "label": "Lines",
-    "control": "color",
-    "storage": "scalar",
-    "arrayAlt": true,
-    "slider": false
+    "control": "json",
+    "storage": "scalar"
   },
   {
     "path": "size.width",

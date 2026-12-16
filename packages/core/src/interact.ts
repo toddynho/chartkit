@@ -3,6 +3,8 @@
  * `@chartkitdev/core/all` does not import this module, so a static render stays the same string.
  * Adapters call `attach` after the SVG is mounted and `patchSvg` when the spec changes.
  */
+import { softAccent } from "./themes/soft-colors";
+import { cardSurface, cardText } from "./interact/card";
 import { dataHit, paintScene } from "./canvas/hit-state";
 import { formatValue } from "./format";
 import { refreshNavigator, unbindNavigator } from "./nav-hook";
@@ -203,9 +205,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
 
   function inkAt(name: string, index: number): string | null {
     for (const node of marksAt(name, index)) {
-      const fill = node.getAttribute("fill");
-      const stroke = node.getAttribute("stroke");
-      const ink = fill && fill !== "none" ? fill : stroke && stroke !== "none" ? stroke : "";
+      const ink = nodeInk(node);
       if (ink) return legendPaint(ink, 0);
     }
     return null;
@@ -218,7 +218,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
     const yFormat = axisFormat(base, "y");
     const push = (name: string, raw: unknown, color: string, format?: unknown, unit = "") => {
       if (raw == null || raw === "") return;
-      const num = typeof raw === "number" ? raw : Number(raw);
+      const num = Number(raw);
       rows.push({
         name,
         text: fmt(raw, format ?? series.find((s) => s.name === name)?.format ?? yFormat, locale()),
@@ -228,8 +228,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
       });
     };
     if (chosen) {
-      for (let i = 0; i < chosen.length; i++) {
-        const item = chosen[i];
+      for (const item of chosen) {
         const known = series.find((s) => s.field === item.field || s.name === item.field);
         if (known && hidden.has(known.name)) continue;
         push(
@@ -285,8 +284,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
     list: { name: string; text: string; color: string; raw: number }[],
     index: number,
   ): { name: string; text: string; color: string; raw: number }[] {
-    for (let i = 0; i < list.length; i++) {
-      const row = list[i];
+    for (const row of list) {
       if (!row) continue;
       const ink = inkAt(row.name, index);
       if (ink) row.color = ink;
@@ -310,25 +308,21 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
 
   /** Mark stroke or bar fill. Used when the chart has no legend swatch to copy. */
   function markPaint(index: number): string {
-    const strokes: string[] = [];
-    const paths = svg.querySelectorAll("path");
-    for (let i = 0; i < paths.length; i++) {
-      const path = paths[i];
-      if (path.getAttribute("filter")) continue;
+    const paints: string[] = [];
+    svg.querySelectorAll("path").forEach((path) => {
+      if (path.getAttribute("filter")) return;
       const stroke = path.getAttribute("stroke");
-      if (stroke && stroke !== "none" && path.getAttribute("fill") === "none") strokes.push(stroke);
+      if (stroke && stroke !== "none" && path.getAttribute("fill") === "none") paints.push(stroke);
+    });
+    if (!paints.length) {
+      svg.querySelectorAll("rect").forEach((rect) => {
+        if (!(Number(rect.getAttribute("width")) > 8)) return;
+        const fill = rect.getAttribute("fill");
+        if (!fill || fill === "none" || fill.startsWith("url(") || paints[paints.length - 1] === fill) return;
+        paints.push(fill);
+      });
     }
-    if (strokes.length) return strokes[Math.min(index, strokes.length - 1)] || strokes[0];
-    const fills: string[] = [];
-    const rects = svg.querySelectorAll("rect");
-    for (let i = 0; i < rects.length; i++) {
-      if (!(Number(rects[i].getAttribute("width")) > 8)) continue;
-      const fill = rects[i].getAttribute("fill");
-      if (!fill || fill === "none" || fill.startsWith("url(") || fills[fills.length - 1] === fill) continue;
-      fills.push(fill);
-    }
-    if (fills.length) return fills[Math.min(index, fills.length - 1)] || fills[0];
-    return "light-dark(#2f6fe4,#4a8ff0)";
+    return paints[Math.min(index, paints.length - 1)] || paints[0] || softAccent;
   }
 
   function paintAt(index: number): string {
@@ -342,8 +336,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
     for (const fill of colors.values()) if (fill === paint) return fill;
     const id = /--ck-(line|series)-(\d+)/.exec(paint);
     if (id) {
-      const want = `--ck-${id[1]}-${id[2]}`;
-      for (const fill of colors.values()) if (fill.includes(want)) return fill;
+      for (const fill of colors.values()) if (fill.includes(id[0])) return fill;
       if (id[1] === "line") return paint;
     } else return paint;
     if (colors.size === 0) return paint;
@@ -377,18 +370,12 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
     }
     const hop = !snap && !reducedMotion() && index >= 0 && tipIndex >= 0 && index !== tipIndex;
     tipIndex = index;
-    if (hop) {
-      // Retarget from the in-flight box. A later move on this datum must not cancel it.
-      tip.style.removeProperty("transition");
-      tip.style.left = `${left}px`;
-      tip.style.top = `${top}px`;
-      tip.setAttribute("data-ck-tip-motion", "ease");
-      return;
-    }
-    tip.style.transition = "none";
+    if (hop) tip.style.removeProperty("transition");
+    else tip.style.transition = "none";
     tip.style.left = `${left}px`;
     tip.style.top = `${top}px`;
-    tip.setAttribute("data-ck-tip-motion", "snap");
+    tip.setAttribute("data-ck-tip-motion", hop ? "ease" : "snap");
+    if (hop) return;
     // Pointer-follow charts have no datum index. Leave the snap in place so the tip sticks to the cursor.
     if (reducedMotion() || index < 0) return;
     // Commit the snap so the next datum eases from here, not from 0,0.
@@ -409,7 +396,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
     rows: { name: string; text: string; color: string }[],
     marks: { x: number; y: number }[],
     index = -1,
-    commit = true,
+    bars = false,
   ): void {
     if (!showTip) return;
     const snap = tip.hidden || reducedMotion();
@@ -443,16 +430,16 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
         });
         return `<div class="ck-row"><i style="background:${row.color}"></i>${esc(filled)}</div>`;
       };
-      tip.innerHTML = (title && !template ? `<div>${esc(title)}</div>` : "") + rows.map((row) => rowHtml(row)).join("");
+      const heading = title && !template && !(rows.length === 1 && title === rows[0].name);
+      tip.innerHTML = (heading ? `<div class="ck-tip-head">${esc(title)}</div>` : "") + rows.map((row) => rowHtml(row)).join("");
     }
     tip.hidden = false;
-    if (!commit) return;
     const { bounds, rect, sx, sy } = frame();
     const cluster = marks.length > 0 ? marks : [viewPoint(svg, clientX, clientY)];
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (let i = 0; i < cluster.length; i++) {
-      const lx = rect.left + cluster[i].x * sx - bounds.left;
-      const ly = rect.top + cluster[i].y * sy - bounds.top;
+    for (const { x, y } of cluster) {
+      const lx = rect.left + x * sx - bounds.left;
+      const ly = rect.top + y * sy - bounds.top;
       if (lx < minX) minX = lx;
       if (lx > maxX) maxX = lx;
       if (ly < minY) minY = ly;
@@ -463,6 +450,18 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
     const gap = 14;
     const midX = (minX + maxX) / 2;
     const midY = (minY + maxY) / 2;
+    if (bars && marks.length) {
+      const flat = horizontal();
+      let left = midX - width / 2;
+      let top = minY - height - 8;
+      if (flat) {
+        left = maxX + 8;
+        top = midY - height / 2;
+        if (left + width > bounds.width - 4) left = minX - width - 8;
+      } else if (top < 4) top = minY + 6;
+      pinTip(clamp(left, bounds.width - width), clamp(top, bounds.height - height), snap, index);
+      return;
+    }
     const place = tipSide(base);
     const plot = plotBox(svg);
     const plotLeft = rect.left + plot.l * sx - bounds.left;
@@ -484,7 +483,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
         const flipped = midX - width - gap;
         left = onRight && flipped >= 4 ? flipped : midX + gap;
         if (left + width > bounds.width - 4) left = Math.max(4, flipped);
-        if (left < 4) left = Math.max(4, Math.min(midX + gap, bounds.width - width - 4));
+        if (left < 4) left = clamp(midX + gap, bounds.width - width);
       }
     } else if (!parked) {
       if (place === 2) top = maxY + gap;
@@ -493,14 +492,14 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
         top = midY - height / 2;
       }
       if (bounds.width > width + 8 && bounds.height > height + 8) {
-        left = Math.max(4, Math.min(left, bounds.width - width - 4));
-        top = Math.max(4, Math.min(top, bounds.height - height - 4));
+        left = clamp(left, bounds.width - width);
+        top = clamp(top, bounds.height - height);
       }
       const card = { l: left, t: top, r: left + width, b: top + height };
       if (tipOverlap(card, anchor)) {
         const side = maxX + gap + width < bounds.width - 4 ? maxX + gap : minX - width - gap;
-        left = Math.max(4, Math.min(side, bounds.width - width - 4));
-        top = Math.max(4, Math.min(minY, bounds.height - height - 4));
+        left = clamp(side, bounds.width - width);
+        top = clamp(minY, bounds.height - height);
       }
     }
     pinTip(left, top, snap, index);
@@ -554,84 +553,30 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
     svg.querySelectorAll("[data-ck-bar-dim]").forEach((node) => node.removeAttribute("data-ck-bar-dim"));
   }
 
-  function isBar(node: Element): boolean {
-    // Legend swatches are rects too, and sit within reach of the first category. So is the keyboard's category band.
-    if (node.localName !== "rect" || node.closest("defs,clipPath") || node.matches('[data-ck-dot],[data-ck-key^="leg:"]')) return false;
-    const fill = node.getAttribute("fill") || "";
-    if (!fill || fill === "none" || fill.startsWith("url(")) return false;
-    const w = +(node.getAttribute("width") || 0);
-    const h = +(node.getAttribute("height") || 0);
-    return w > 8 && h > 4 && w < box.w * 0.9;
-  }
-
-  /** Light the bars at a category and dim the rest. Returns the lit ones. */
-  function barsNear(snapped: number, horizontal: boolean): Element[] {
+  /** Light the bars at a category and return the two corners of each hit. */
+  function barsNear(snapped: number, horizontal: boolean): { x: number; y: number }[] {
     const tol = Math.max(hitPx(base), (hover.width / Math.max(1, hover.count)) * 0.49);
-    const hits: Element[] = [];
-    const rects = svg.querySelectorAll("rect");
-    for (let i = 0; i < rects.length; i++) {
-      const rect = rects[i];
-      if (!isBar(rect)) continue;
-      const x = +(rect.getAttribute("x") || 0);
-      const y = +(rect.getAttribute("y") || 0);
-      const w = +(rect.getAttribute("width") || 0);
-      const h = +(rect.getAttribute("height") || 0);
+    const hits: { x: number; y: number }[] = [];
+    svg.querySelectorAll("rect").forEach((rect) => {
+      // Skip legend swatches, clip rectangles and the keyboard's category band.
+      if (rect.closest("defs,clipPath") || rect.matches('[data-ck-dot],[data-ck-key^="leg:"]')) return;
+      const fill = rect.getAttribute("fill");
+      if (!fill || fill === "none" || fill.startsWith("url(")) return;
+      const w = Number(rect.getAttribute("width"));
+      const h = Number(rect.getAttribute("height"));
+      if (!(w > 8 && h > 4 && w < box.w * 0.9)) return;
+      const x = Number(rect.getAttribute("x"));
+      const y = Number(rect.getAttribute("y"));
       const hot = Math.abs((horizontal ? y + h / 2 : x + w / 2) - snapped) <= tol;
-      if (hot) hits.push(rect);
+      if (hot) hits.push({ x, y }, { x: x + w, y: y + h });
       rect.classList.toggle("ck-bar-on", hot);
       rect.toggleAttribute("data-ck-bar-dim", !hot);
-    }
+    });
     return hits;
   }
 
-  function placeBarTip(
-    clientX: number,
-    clientY: number,
-    title: string,
-    rows: { name: string; text: string; color: string }[],
-    hits: Element[],
-    index: number,
-  ): void {
-    const snap = tip.hidden || reducedMotion();
-    if (!hits.length) {
-      placeTip(clientX, clientY, title, rows, [], index);
-      return;
-    }
-    placeTip(clientX, clientY, title, rows, [], index, false);
-    if (tip.hidden) return;
-    let x0 = Infinity;
-    let y0 = Infinity;
-    let x1 = -Infinity;
-    let y1 = -Infinity;
-    for (const node of hits) {
-      const x = +(node.getAttribute("x") || 0);
-      const y = +(node.getAttribute("y") || 0);
-      const w = +(node.getAttribute("width") || 0);
-      const h = +(node.getAttribute("height") || 0);
-      if (x < x0) x0 = x;
-      if (y < y0) y0 = y;
-      if (x + w > x1) x1 = x + w;
-      if (y + h > y1) y1 = y + h;
-    }
-    const { bounds, rect, sx, sy } = frame();
-    const width = tip.offsetWidth || 160;
-    const height = tip.offsetHeight || 48;
-    const cx = rect.left + ((x0 + x1) / 2) * sx - bounds.left;
-    const topEdge = rect.top + y0 * sy - bounds.top;
-    const bottomEdge = rect.top + y1 * sy - bounds.top;
-    let left = cx - width / 2;
-    let top = topEdge - height - 8;
-    if (horizontal()) {
-      const end = rect.left + x1 * sx - bounds.left;
-      left = end + 8;
-      top = (rect.top + ((y0 + y1) / 2) * sy - bounds.top) - height / 2;
-      if (left + width > bounds.width - 4) left = rect.left + x0 * sx - bounds.left - width - 8;
-    } else if (top < 4) {
-      top = topEdge + 6;
-    }
-    left = Math.max(4, Math.min(left, Math.max(4, bounds.width - width - 4)));
-    top = Math.max(4, Math.min(top, Math.max(4, bounds.height - height - 4)));
-    pinTip(left, top, snap, index);
+  function clamp(offset: number, room: number): number {
+    return Math.max(4, Math.min(offset, room - 4));
   }
 
   function xNum(index: number): number | null {
@@ -699,12 +644,11 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
     const px = crossX(Math.max(0, index - lo));
     const flat = horizontal();
     const bars = barChart(base) && !showCross;
-    const hits = bars ? barsNear(px, flat) : [];
-    let marks: { x: number; y: number }[] = [];
+    let marks = bars ? barsNear(px, flat) : [];
     if (bars) {
       drop("[data-ck-dot],[data-ck-crosshair]");
       // No rect to light (canvas bars, a bar of zero length): the keyboard shades the category band instead.
-      if (keyed && !hits.length) {
+      if (keyed && !marks.length) {
         const slot = hover.width / Math.max(1, hover.count);
         const at = px - slot / 2;
         svg.insertAdjacentHTML(
@@ -721,8 +665,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
     const vw = viewBox(svg)[2] || rect.width || 1;
     const clientX = rect.left + (px / vw) * (rect.width || vw);
     const clientY = rect.top + (rect.height || 1) / 2;
-    if (bars) placeBarTip(clientX, clientY, xText(index), entriesAt(index, null), hits, index);
-    else placeTip(clientX, clientY, xText(index), entriesAt(index, null), marks, index);
+    placeTip(clientX, clientY, xText(index), entriesAt(index, null), marks, index, bars);
   }
 
   const member: SyncMember = {
@@ -791,7 +734,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
   function addDot(x: number, y: number, fill: string): { x: number; y: number } {
     const cx = String(Math.round(x * 100) / 100);
     const cy = String(Math.round(y * 100) / 100);
-    svg.insertAdjacentHTML("beforeend", `<circle data-ck-dot cx="${cx}" cy="${cy}" r="3.5" fill="${esc(fill)}" stroke="light-dark(#fff,#1c1c1e)" stroke-width="1.5" pointer-events="none"/>`);
+    svg.insertAdjacentHTML("beforeend", `<circle data-ck-dot cx="${cx}" cy="${cy}" r="4.75" fill="${esc(fill)}" stroke="${cardSurface}" stroke-width="2" pointer-events="none"/>`);
     return { x, y };
   }
 
@@ -836,15 +779,12 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
     const hit = dataHit(svg);
     if (hit && hit.kind !== "scatter") {
       const dots = hit.dots?.(index) ?? [];
-      const marks: { x: number; y: number }[] = [];
-      for (let i = 0; i < dots.length; i++) marks.push(addDot(dots[i].x, dots[i].y, legendPaint(dots[i].color, i)));
-      return marks;
+      return dots.map(({ x, y, color }, i) => addDot(x, y, legendPaint(color, i)));
     }
     if (arcChart(base.type) || base.type === "heatmap") return [];
     const marks: { x: number; y: number }[] = [];
     if (!horizontal) {
       const paths = svg.querySelectorAll("path");
-      let seen = 0;
       for (let i = 0; i < paths.length; i++) {
         const path = paths[i];
         if (path.closest("defs,clipPath")) continue;
@@ -854,8 +794,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
         if (!d) continue;
         const y = dataDotY(path, index) ?? yOnPath(path, snapped);
         if (y == null) continue;
-        marks.push(addDot(snapped, y, legendPaint(stroke, seen)));
-        seen += 1;
+        marks.push(addDot(snapped, y, legendPaint(stroke, marks.length)));
       }
     }
     const slot = hover.uniform ? hover.width / Math.max(1, hover.count) : Math.max(24, box.w / 8);
@@ -866,10 +805,10 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
     for (let i = 0; i < rects.length; i++) {
       const rect = rects[i];
       if (rect.closest("defs,clipPath")) continue;
-      const x = +(rect.getAttribute("x") || 0);
-      const y = +(rect.getAttribute("y") || 0);
-      const w = +(rect.getAttribute("width") || 0);
-      const h = +(rect.getAttribute("height") || 0);
+      const x = Number(rect.getAttribute("x"));
+      const y = Number(rect.getAttribute("y"));
+      const w = Number(rect.getAttribute("width"));
+      const h = Number(rect.getAttribute("height"));
       if (!(w > 12) || !(h > 0) || w > box.w * 0.85) continue;
       const dist = Math.abs((horizontal ? y + h / 2 : x + w / 2) - snapped);
       if (dist > tol) continue;
@@ -880,7 +819,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
       }
       if (dist <= best + 0.5) hits.push(dot);
     }
-    for (let i = 0; i < hits.length; i++) marks.push(addDot(hits[i].x, hits[i].y, legendPaint(hits[i].fill, marks.length)));
+    for (const hit of hits) marks.push(addDot(hit.x, hit.y, legendPaint(hit.fill, marks.length)));
     if (marks.length === 0) {
       const circles = svg.querySelectorAll("circle");
       const nearest = new Map<string, { x: number; y: number; dist: number; fill: string }>();
@@ -895,10 +834,8 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
         const prev = nearest.get(fill);
         if (!prev || dist < prev.dist) nearest.set(fill, { x: cx, y: cy, dist, fill });
       }
-      let seen = 0;
       for (const point of nearest.values()) {
-        marks.push(addDot(point.x, point.y, legendPaint(point.fill, seen)));
-        seen += 1;
+        marks.push(addDot(point.x, point.y, legendPaint(point.fill, marks.length)));
       }
     }
     return marks;
@@ -1035,7 +972,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
     for (const item of series) {
       if (!hidden.has(item.name) || visible.has(item.name)) continue;
       const name = esc(item.name);
-      svg.insertAdjacentHTML("beforeend", `<rect data-ck-hidden-key="${name}" x="${x}" y="${y - 9}" width="10" height="10" rx="2" fill="var(--ck-series-1, #2f6fe4)" opacity="0.35"/><text data-ck-hidden-key="${name}" x="${x + 16}" y="${y}" font-size="12" opacity="0.35">${name}</text>`);
+      svg.insertAdjacentHTML("beforeend", `<rect data-ck-hidden-key="${name}" x="${x}" y="${y - 9}" width="10" height="10" rx="2" fill="var(--ck-series-1, ${softAccent})" opacity="0.35"/><text data-ck-hidden-key="${name}" x="${x + 16}" y="${y}" font-size="12" fill="${cardText}" opacity="0.35">${name}</text>`);
       (svg.lastElementChild as SVGTextElement).style.cursor = "pointer";
       y += 20;
     }
@@ -1217,8 +1154,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
     for (const [name, fill] of colors) if (fill === paint) return name;
     const id = /--ck-(line|series)-(\d+)/.exec(paint);
     if (!id) return "";
-    const want = `--ck-${id[1]}-${id[2]}`;
-    for (const [name, fill] of colors) if (fill.includes(want)) return name;
+    for (const [name, fill] of colors) if (fill.includes(id[0])) return name;
     if (id[1] === "line") {
       const seriesToken = `--ck-series-${id[2]}`;
       for (const [name, fill] of colors) if (fill.includes(seriesToken)) return name;
@@ -1411,53 +1347,36 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
   function hoverMove(event: PointerEvent | MouseEvent): void {
     if (pinned) return;
     arm(1);
-    if (base.type === "waterfall") {
-      const mark = (event.target as Element | null)?.closest?.("[data-ck-mark]");
-      if (!mark || mark.getAttribute("data-ck-mark") === "connector") {
+    const waterfall = base.type === "waterfall";
+    if (waterfall || arcChart(base.type)) {
+      const target = waterfall ? "[data-ck-mark]" : "path[aria-label]";
+      const mark = (event.target as Element | null)?.closest?.(target);
+      if (!mark || (waterfall && mark.getAttribute("data-ck-mark") === "connector")) {
         hideHover();
         return;
       }
       const label = mark.getAttribute("aria-label") || "";
       const cut = label.indexOf(": ");
-      const name = mark.getAttribute("data-ck-name") || (cut >= 0 ? label.slice(0, cut) : label).trim();
+      const name = (waterfall && mark.getAttribute("data-ck-name")) || (cut >= 0 ? label.slice(0, cut) : label).trim();
       const text = cut >= 0 ? label.slice(cut + 2) : label;
-      placeTip(event.clientX, event.clientY, name, [{ name, text, color: legendPaint(mark.getAttribute("fill"), 0) }], [viewPoint(svg, event.clientX, event.clientY)]);
-      return;
-    }
-    if (arcChart(base.type)) {
-      const path = (event.target as Element | null)?.closest?.("path[aria-label]");
-      if (!path) {
-        hideHover();
-        return;
-      }
-      const label = path.getAttribute("aria-label") || "";
-      const cut = label.indexOf(": ");
-      const name = (cut >= 0 ? label.slice(0, cut) : label).trim();
-      const text = cut >= 0 ? label.slice(cut + 2) : label;
-      let rows = [{ name, text, color: legendPaint(path.getAttribute("fill"), 0) }];
-      if (tipFields(base)) {
-        const slices = svg.querySelectorAll("path[aria-label]");
-        let index = 0;
-        for (let i = 0; i < slices.length; i++) if (slices[i] === path) index = i;
-        rows = entriesAt(index, null);
-      }
+      const rows = !waterfall && tipFields(base)
+        ? entriesAt(Math.max(0, Array.prototype.indexOf.call(svg.querySelectorAll(target), mark)), null)
+        : [{ name, text, color: legendPaint(mark.getAttribute("fill"), 0) }];
       placeTip(event.clientX, event.clientY, name, rows, [viewPoint(svg, event.clientX, event.clientY)]);
       return;
     }
+    if (!showTip && !showCross && !keys) return;
+    const point = viewPoint(svg, event.clientX, event.clientY);
     if (barChart(base) && !showCross) {
-      if (!showTip && !keys) return;
-      const point = viewPoint(svg, event.clientX, event.clientY);
       const flat = horizontal();
       const index = rowAtPoint(point);
       focus = index;
       const hits = barsNear(crossX(index - lo), flat);
       drop("[data-ck-dot],[data-ck-crosshair],[data-ck-xlabel]");
-      if (showTip) placeBarTip(event.clientX, event.clientY, xText(index), entriesAt(index, point.y), hits, index);
+      if (showTip) placeTip(event.clientX, event.clientY, xText(index), entriesAt(index, point.y), hits, index, true);
       publishHover();
       return;
     }
-    if (!showTip && !showCross && !keys) return;
-    const point = viewPoint(svg, event.clientX, event.clientY);
     const sceneHit = dataHit(svg);
     if (sceneHit?.kind === "scatter" && sceneHit.nearest) {
       const nearest = sceneHit.nearest(point.x, point.y);

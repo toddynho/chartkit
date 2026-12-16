@@ -1,4 +1,4 @@
-import { FONT_FALLBACK } from "./png.ts";
+import { FONT_FALLBACK, svgScheme } from "./png.ts";
 
 /** Server-only mark. The open-source library does not draw this. */
 
@@ -37,6 +37,8 @@ export function cardDrawingSize(watermark: boolean): { width: number; height: nu
 const LIGHT = new Set(["", "auto", "soft", "refined", "editorial"]);
 
 export function themeIsDark(theme: string | undefined, svg: string): boolean {
+  const scheme = svgScheme(svg);
+  if (scheme) return scheme === "dark";
   if (theme && !LIGHT.has(theme)) return true;
   return svg.includes("var(--ck-background, #0c0c0c)") || svg.includes("var(--ck-text, #ffffff)");
 }
