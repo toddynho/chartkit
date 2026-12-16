@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Smaller install: 2.8 MB packed, 12.1 MB unpacked (was 3.7 MB and 15.7 MB). The ESM `charts/*`, `themes/*` and helper entries share code through `dist/chunk-*.js`. Import paths, types and the CJS files are unchanged. Two things follow for ESM: chart entries loaded on demand no longer each carry a renderer, and `fromMermaidAsync` from `@chartkitdev/core/mermaid` now returns gantt, timeline, journey, venn and quadrant specs (the built `mermaid/phase4` entry used to register into its own copy of the parser; the CJS build still does).
+## 0.5.1
+
 - Soft, the default theme, now starts with blue, coral and mint. All eight series keep their order across lines, fills and map markers in light and dark mode. Each solid colour clears 3:1 on both Soft backgrounds in its scheme. The plot stays transparent. Use `--ck-series-N`, `--ck-line-N` or `theme.tokens` to override the defaults.
 - Light and dark Soft colours now carry through Canvas mini-areas, numeric maps, replay charts and downloads. To lock a chart to Soft dark, use `theme: { preset: "soft", mode: "dark" }`. The existing `theme: { mode: "dark" }` Midnight shortcut still works when Midnight is registered.
 - KPI cards show unchanged values without an arrow. Labels and deltas adapt to threshold fills. Journey scores keep their expressions readable in dark mode.
@@ -14,7 +15,11 @@
 - A line with a single point, or a point between two gaps, draws as a dot.
 - A value label past the tip of a stacked bar segment takes its ink from the segment it lands on. Inside labels on pie and donut slices take the slice ink.
 - Soft heatmaps use a blue gradient. Higher values darken in light mode and brighten in dark mode. Diverging scales run from blue through neutral grey to orange. Empty cells and sunburst outside labels follow dark mode.
+- Race counters display numeric years without thousands separators.
 
+## 0.5.0
+
+- Smaller install: 2.8 MB packed, 12.1 MB unpacked (was 3.7 MB and 15.7 MB). The ESM `charts/*`, `themes/*` and helper entries share code through `dist/chunk-*.js`. Import paths, types and the CJS files are unchanged. Two things follow for ESM: chart entries loaded on demand no longer each carry a renderer, and `fromMermaidAsync` from `@chartkitdev/core/mermaid` now returns gantt, timeline, journey, venn and quadrant specs (the built `mermaid/phase4` entry used to register into its own copy of the parser; the CJS build still does).
 - Odds replay, prototype. `createOddsReplay` draws step lines for a two-outcome market and replays them with `frame(t)`. The y axis fits the series (`scale: "fit"`) or locks to 0–100 (`"unit"`). `theme` is `light` or `dark`. `exportLineRace` records it. The builder switch is on `/race`.
 - Line chart race, prototype. `@chartkitdev/core/race` exports `createLineRace` and `frame(t)`. `t` runs from 0 to 1 and each call returns one SVG, so playback and export share a frame. It is not a spec `type` and it is not in the line bundle. `exportLineRace` writes an MP4 in browsers that can encode H.264, otherwise WebM. The builder is at `/race` on the site.
 - Presets `tape`, `kite`, `mustard`, and `violet`. Tape and Kite are the named ideas. Mustard (`#ca8a04`) and Violet (`#6d28d9`) freeze the light and dark output of `createTheme`. Import them from `@chartkitdev/core/themes/<name>` or `@chartkitdev/core/themes/all`. They are not in the line bundle.

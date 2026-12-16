@@ -1,6 +1,6 @@
 {
   "name": "@chartkitdev/markdown",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "remark and rehype plugins that render ChartKit and supported Mermaid fences to SVG.",
   "keywords": [
     "chartkit",
@@ -44,7 +44,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@chartkitdev/core": "^0.5.0"
+    "@chartkitdev/core": "^0.5.1"
   },
   "devDependencies": {
     "tsup": "^8.0.1",
