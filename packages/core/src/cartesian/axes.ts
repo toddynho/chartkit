@@ -294,7 +294,12 @@ function band(
       }
     }
     out += tickInk(side, edge, scale(values[i]), axis, ink);
-    out += axText(at[0], at[1], at[2], label, fill, family, angle, "", rows, idPrefix ? idPrefix + numKey(values[i] ?? 0) : "");
+    const key = idPrefix ? idPrefix + numKey(values[i] ?? 0) : "";
+    // Horizontal bars put the value axis along the top or bottom. Give its
+    // end labels the same edge protection as numeric x ticks.
+    out += side >= 2 && !angle
+      ? alongOne(label, at[0], at[1], 0, plot, 0, fill, family, -Infinity, rows, model.width, key)
+      : axText(at[0], at[1], at[2], label, fill, family, angle, "", rows, key);
   }
   return out;
 }

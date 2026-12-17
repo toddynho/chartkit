@@ -30,6 +30,23 @@ function axisY(svg: string): number | null {
 }
 
 describe("visual axes", () => {
+  it("keeps a grouped value inside the right edge of a horizontal bar chart", () => {
+    const host = document.createElement("div");
+    host.innerHTML = render(line({
+      type: "bar",
+      locale: "de-DE",
+      mark: { orientation: "horizontal" },
+      data: [{ bell: "Dawn", load: 8420 }, { bell: "Noon", load: 14320 }],
+      encoding: { x: "bell", y: "load" },
+      size: { width: 560, height: 280 },
+    }));
+    const tick = host.querySelector('[data-ck-key="y:15000"]')!;
+    expect(tick.textContent).toBe("15.000");
+    expect(tick.getAttribute("text-anchor")).toBe("end");
+    expect(Number(tick.getAttribute("x"))).toBeLessThan(560);
+    expect(host.querySelector('[data-ck-key="y:5000"]')?.getAttribute("text-anchor")).toBe("middle");
+  });
+
   it("formats d3-style specifiers", () => {
     expect(parseSpecifier(".2f")).toMatchObject({ style: "number", decimals: 2 });
     expect(formatValue(1234.5, { specifier: ".2f" }, "en-US")).toBe("1234.50");
