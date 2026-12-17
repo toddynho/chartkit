@@ -117,7 +117,6 @@ if (root) {
       for (const button of root.querySelectorAll<HTMLButtonElement>("[data-kind]")) {
         const on = button.dataset.kind === next;
         button.setAttribute("aria-pressed", on ? "true" : "false");
-        button.className = on ? "btn btn-primary" : "btn btn-secondary";
       }
     };
 

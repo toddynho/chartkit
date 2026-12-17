@@ -3,7 +3,7 @@ import "../styles/v2.css";
 import "../styles/ck.css";
 import Base from "../layouts/Base.astro";
 import { chartByType } from "../data/chart-types";
-import { chartPage, coreRegistryCount, galleryChartCount, geoRegistryTypes, sidebarChartGroups } from "../data/docs-catalog";
+import { chartPage, galleryChartCount, sidebarChartGroups } from "../data/docs-catalog";
 import { HERO_TYPE_COUNT, heroTypes } from "../data/hero-catalog";
 import { docsSpecForType } from "../data/live-specs";
 import { galleryThumb } from "../data/marketing-charts";
@@ -28,7 +28,6 @@ function tile(type: string, title: string) {
   const summary = chartByType(type)?.summary ?? heroByType.get(type)?.subtitle ?? chartPage(type).lede;
   const spec = geoSpec[type] ?? docsSpecForType(type);
   return {
-    id: type,
     title,
     summary,
     svg: geoSvg[type] ?? galleryThumb(type),
@@ -60,12 +59,12 @@ const filters = [{ id: "all", label: "All", n: count }, ...groups.map((group) =>
       <p class="ck-eye">Gallery · {count} charts</p>
       <h1 class="ck-h1">Every chart. One spec shape.</h1>
       <p class="ck-lede">
-        One card per chart type in the registry: {coreRegistryCount} in core, {geoRegistryTypes.length} in geo. Open a card for the docs, or open the same spec in the playground.
+        Pick a chart to read its docs or try the example in the Playground.
       </p>
-      <div class="filter-track" role="tablist" aria-label="Chart groups">
+      <div class="filter-track" role="group" aria-label="Chart groups">
         {
           filters.map((filter, index) => (
-            <button type="button" data-filter={filter.id} class:list={[index === 0 && "is-on"]} aria-pressed={index === 0 ? "true" : "false"}>
+            <button type="button" data-filter={filter.id} aria-pressed={index === 0 ? "true" : "false"}>
               {filter.label} <small>{filter.n}</small>
             </button>
           ))
@@ -83,17 +82,16 @@ const filters = [{ id: "all", label: "All", n: count }, ...groups.map((group) =>
           <div class="g-grid">
             {group.charts.map((chart) => (
               <article class="ck-panel g-card">
-                <a class="g-card__open" href={chart.href}>
-                  <div class="g-thumb" set:html={chart.svg} />
+                <a class="g-card__open" href={chart.href} aria-label={`${chart.title} documentation`}>
+                  <div class="g-thumb" aria-hidden="true" set:html={chart.svg} />
                   <div class="g-body">
-                    <header>
-                      <h3>{chart.title}</h3>
-                      <span>{chart.id}</span>
-                    </header>
+                    <h3>{chart.title}</h3>
                     <p>{chart.summary}</p>
                   </div>
                 </a>
-                <a class="g-play" href={chart.play}>Open in playground</a>
+                <a class="g-play" href={chart.play} aria-label={`Try in Playground · ${chart.title}`}>
+                  Try in Playground <span aria-hidden="true">→</span>
+                </a>
               </article>
             ))}
           </div>
@@ -112,7 +110,6 @@ const filters = [{ id: "all", label: "All", n: count }, ...groups.map((group) =>
       const id = button.dataset.filter ?? "all";
       buttons.forEach((item) => {
         const on = item === button;
-        item.classList.toggle("is-on", on);
         item.setAttribute("aria-pressed", on ? "true" : "false");
       });
       blocks.forEach((block) => {

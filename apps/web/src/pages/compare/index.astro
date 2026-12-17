@@ -57,7 +57,7 @@ const description = `ChartKit against ${count} libraries. Median per library: ${
 
 <Base title="Compare" description={description} tone="light">
   <div class="ck ck-wrap">
-    <section class="cmp-hero">
+    <section class="ck-hero">
       <div class="cmp-copy">
         <p class="ck-eye">Compare</p>
         <h1 class="ck-h1">{countWord} libraries. One ledger.</h1>
@@ -112,9 +112,9 @@ const description = `ChartKit against ${count} libraries. Median per library: ${
         <div class="ck-bar ck-bar--light">
           <span>features.json · {page.dateChecked} · {count} libraries</span>
           <span class="cmp-sort" role="group" aria-label="Sort">
-            <button type="button" class="cmp-sort is-on" data-sort="ahead">ahead</button>
-            <button type="button" class="cmp-sort" data-sort="behind">behind</button>
-            <button type="button" class="cmp-sort" data-sort="name">a–z</button>
+            <button type="button" class="cmp-sort is-on" data-sort="ahead" aria-pressed="true">ahead</button>
+            <button type="button" class="cmp-sort" data-sort="behind" aria-pressed="false">behind</button>
+            <button type="button" class="cmp-sort" data-sort="name" aria-pressed="false">a–z</button>
           </span>
         </div>
         <div class="cmp-cols" aria-hidden="true">
@@ -137,10 +137,10 @@ const description = `ChartKit against ${count} libraries. Median per library: ${
                   <span class="cmp-div__line"></span>
                   <span class="cmp-div__behind" style={`width:${(row.loss / scale) * 50}%`}></span>
                 </span>
-                <span class="cmp-num is-ahead">{row.win}</span>
-                <span class="cmp-num">{row.loss}</span>
-                <span class="cmp-num">{row.tie}</span>
-                <span class="cmp-num is-unknown">{row.unknown}</span>
+                <span class="cmp-num is-ahead"><span class="sr">Ahead </span>{row.win}</span>
+                <span class="cmp-num"><span class="sr">Behind </span>{row.loss}</span>
+                <span class="cmp-num"><span class="sr">Same </span>{row.tie}</span>
+                <span class="cmp-num is-unknown"><span class="sr">Unknown </span>{row.unknown}</span>
               </a>
             ))
           }
@@ -233,7 +233,7 @@ const description = `ChartKit against ${count} libraries. Median per library: ${
       </div>
     </section>
 
-    <section class="ck-section cmp-end">
+    <section class="ck-section">
       <div class="cmp-close">
         <div>
           <p class="ck-eye">Convert</p>
@@ -251,7 +251,7 @@ const description = `ChartKit against ${count} libraries. Median per library: ${
           </div>
           <div>
             <div class="ck-bar ck-bar--light"><span style="color:#1a7f4b">● spec.json</span><span>converted</span></div>
-            <pre style="color:#3a3b40">{teaser.spec ? JSON.stringify(teaser.spec, null, 2) : ""}</pre>
+            <pre>{teaser.spec ? JSON.stringify(teaser.spec, null, 2) : ""}</pre>
           </div>
         </div>
       </div>
@@ -270,7 +270,11 @@ const description = `ChartKit against ${count} libraries. Median per library: ${
       });
       const host = root?.querySelector("[data-rows]");
       next.forEach((row) => host?.append(row));
-      buttons.forEach((button) => button.classList.toggle("is-on", button.dataset.sort === mode));
+      buttons.forEach((button) => {
+        const selected = button.dataset.sort === mode;
+        button.classList.toggle("is-on", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
     };
     buttons.forEach((button) => button.addEventListener("click", () => order(button.dataset.sort ?? "ahead")));
     order("ahead");

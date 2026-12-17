@@ -81,7 +81,7 @@ const description = `ChartKit vs ${library.name}. ${page.counts.win} ahead, ${pa
 
 <Base title={`ChartKit vs ${library.name}`} description={description} tone="light">
   <div class="ck ck-wrap" data-pair data-source={library.id} data-sample={sample?.source ?? ""}>
-    <section class="cmp-hero">
+    <section class="ck-hero">
       <div class="cmp-copy">
         <p class="cmp-crumb"><a href="/compare">Compare</a> / {library.name}</p>
         <h1 class="ck-h1">ChartKit vs {library.name}</h1>
@@ -102,7 +102,7 @@ const description = `ChartKit vs ${library.name}. ${page.counts.win} ahead, ${pa
           ChartKit rechecked {page.chartkitRechecked} on {page.chartkitCommit.slice(0, 8)}. Losses stay in the table. They are not the default tab.
         </p>
       </div>
-      <div class="ck-panel cmp-card cmp-hero__card">
+      <div class="ck-panel cmp-card">
         <div class="ck-bar ck-bar--light">
           <span>chartkit vs {library.id} · {total} rows</span>
           <span>{library.name} {library.version} · {library.license}</span>
@@ -138,7 +138,7 @@ const description = `ChartKit vs ${library.name}. ${page.counts.win} ahead, ${pa
         <div class="ck-tabs cmp-tabs">
           {
             groups.map((group) => (
-              <button type="button" class:list={["ck-tab", group.id === "win" && "is-on"]} data-bucket={group.id} role="tab">
+              <button type="button" class:list={["ck-tab", group.id === "win" && "is-on"]} data-bucket={group.id} aria-pressed={group.id === "win"}>
                 {group.label} <span class="ck-badge">{group.rows.length}</span>
               </button>
             ))
@@ -221,7 +221,7 @@ const description = `ChartKit vs ${library.name}. ${page.counts.win} ahead, ${pa
 
     {
       hasConverter && sample ? (
-        <section class="ck-section cmp-end" id="convert">
+        <section class="ck-section" id="convert">
           <div class="ck-head">
             <p class="ck-eye">Convert</p>
             <h2 class="ck-h2">Bring the {library.name} chart you already have.</h2>
@@ -248,7 +248,7 @@ const description = `ChartKit vs ${library.name}. ${page.counts.win} ahead, ${pa
           </div>
         </section>
       ) : (
-        <section class="ck-section cmp-end">
+        <section class="ck-section">
           <div class="cmp-close">
             <div>
               <p class="ck-eye">Switch</p>

@@ -1,3 +1,4 @@
+import { softLight } from "@chartkitdev/core/themes/soft";
 import articlesJson from "./mock-articles.json";
 import chartsJson from "./mock-charts.json";
 import { articleSections } from "./article-copy";
@@ -257,7 +258,7 @@ const themeChips: ChipGroup = {
   label: "Theme",
   key: "theme",
   options: [
-    { label: "Soft", value: "soft", swatch: "#0a63e6" },
+    { label: "Soft", value: "soft", swatch: softLight[0] },
     { label: "Refined", value: "refined", swatch: "#17181a" },
     { label: "Midnight", value: "midnight", swatch: "#9ecbff" },
     { label: "Emerald", value: "emerald", swatch: "#137333" },

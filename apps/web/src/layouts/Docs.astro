@@ -40,20 +40,23 @@ const crumbs = crumbsFor(href);
   <div class="docs-frame">
     <DocsNav />
     <article class:list={["docs-main", browse && "docs-main--browse"]}>
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        {
-          crumbs.map((crumb, index) => (
-            <>
-              {index > 0 ? <span class="breadcrumb__sep" aria-hidden="true">/</span> : null}
-              {index === crumbs.length - 1 || !crumb.href ? (
-                <span class={index === crumbs.length - 1 ? "breadcrumb__current" : undefined}>{crumb.label}</span>
-              ) : (
-                <a href={crumb.href}>{crumb.label}</a>
-              )}
-            </>
-          ))
-        }
-      </nav>
+      <div class="docs-context">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          {
+            crumbs.map((crumb, index) => (
+              <>
+                {index > 0 ? <span class="breadcrumb__sep" aria-hidden="true">/</span> : null}
+                {index === crumbs.length - 1 || !crumb.href ? (
+                  <span class={index === crumbs.length - 1 ? "breadcrumb__current" : undefined}>{crumb.label}</span>
+                ) : (
+                  <a href={crumb.href}>{crumb.label}</a>
+                )}
+              </>
+            ))
+          }
+        </nav>
+        {Astro.slots.has("rail") && <a class="docs-try-link" href="#docs-rail">Try it <span aria-hidden="true">↓</span></a>}
+      </div>
       <h1>{title}</h1>
       {!browse && lede ? <p class="lede"><Prose text={lede} /></p> : null}
       <slot />

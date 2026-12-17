@@ -6,7 +6,7 @@ export function mountComparePair(): void {
   const root = document.querySelector<HTMLElement>("[data-pair]");
   if (!root) return;
   const rows = [...root.querySelectorAll<HTMLElement>("[data-row]")];
-  const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-bucket]")];
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>("button[data-bucket]")];
   const jumps = [...root.querySelectorAll<HTMLButtonElement>("[data-jump]")];
   const filter = root.querySelector<HTMLInputElement>("[data-filter]");
   const empty = root.querySelector<HTMLElement>("[data-empty]");
@@ -31,7 +31,11 @@ export function mountComparePair(): void {
     });
     if (empty) empty.hidden = shown !== 0;
     if (showing) showing.textContent = `Showing ${shown} of ${inBucket} · ${notes[bucket] ?? ""}`;
-    tabs.forEach((tab) => tab.classList.toggle("is-on", tab.dataset.bucket === bucket));
+    tabs.forEach((tab) => {
+      const selected = tab.dataset.bucket === bucket;
+      tab.classList.toggle("is-on", selected);
+      tab.setAttribute("aria-pressed", String(selected));
+    });
     jumps.forEach((button) => button.classList.toggle("is-on", button.dataset.jump === bucket));
   };
 

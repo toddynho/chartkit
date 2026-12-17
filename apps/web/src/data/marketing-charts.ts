@@ -3,7 +3,7 @@ import { loadMaps } from "../lib/batch3";
 import { chartTypes } from "./chart-types";
 import { chartDocs } from "./docs-catalog";
 import { carouselSpecForType, docsSpecForType } from "./live-specs";
-import { brandTheme, galleryTheme, SERIES } from "./marketing-theme";
+import { brandTheme, SERIES } from "./marketing-theme";
 
 export type Slide = {
   label: string;
@@ -217,7 +217,7 @@ export function showcaseSvgs() {
   };
 }
 
-/** Gallery thumb. Real render. Stays on the blue gallery ramp. */
+/** Gallery thumbnails keep the theme of the example opened in Playground. */
 export function galleryThumb(type: string): string {
   const spec = docsSpecForType(type);
   delete spec.title;
@@ -230,7 +230,6 @@ export function galleryThumb(type: string): string {
       encoding.y = { ...(y as Record<string, unknown>), title: "Revenue" };
     }
   }
-  spec.theme = galleryTheme;
   spec.legend = false;
   if (type === "bar-list" || type === "strip") spec.size = { width: 480, height: type === "strip" ? 240 : 200 };
   else if (type === "sparkline" || type === "mini-area") spec.size = { width: 480, height: 88 };
