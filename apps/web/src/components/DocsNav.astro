@@ -35,6 +35,10 @@ function selected(href: string): boolean {
 <div class="docs-backdrop" id="docs-backdrop" hidden></div>
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation">
   <div class="docs-sidebar__sticky">
+    <div class="docs-results" id="docs-results" hidden>
+      <p role="status"></p>
+      <ul class="side-nav"></ul>
+    </div>
     <div class="docs-tabs" role="tablist" aria-label="Doc sections">
       {
         docsNav.map((group) => (
@@ -95,6 +99,57 @@ function selected(href: string): boolean {
   mountFrameworkMenu();
 
   const sidebar = document.getElementById("docs-sidebar");
+  // Search all sections, including collapsed chart types, without changing the current tab.
+  const search = document.querySelector<HTMLInputElement>("[data-docs-search]");
+  const results = document.getElementById("docs-results");
+  const list = results?.querySelector("ul");
+  const count = results?.querySelector('[role="status"]');
+  if (search && results && list && count && sidebar) {
+    const links = [...sidebar.querySelectorAll<HTMLAnchorElement>("[data-docs-panel] .side-nav a")];
+    const desktop = matchMedia("(min-width: 981px)");
+    const scroller = results.parentElement;
+    let previousScroll = 0;
+    const filter = () => {
+      const query = desktop.matches ? search.value.trim().toLowerCase() : "";
+      if (results.hidden && !query) return;
+      if (results.hidden) previousScroll = scroller?.scrollTop ?? 0;
+      results.hidden = !query;
+      list.replaceChildren();
+      if (scroller) scroller.scrollTop = query ? 0 : previousScroll;
+      if (!query) return;
+      const matches = links.filter((link) => link.textContent?.toLowerCase().includes(query));
+      count.textContent = matches.length === 0 ? "No matching pages" : matches.length === 1 ? "1 page" : `${matches.length} pages`;
+      for (const link of matches) {
+        const item = document.createElement("li");
+        item.append(link.cloneNode(true));
+        list.append(item);
+      }
+    };
+    search.addEventListener("input", filter);
+    desktop.addEventListener("change", filter);
+    search.form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      list.querySelector("a")?.click();
+    });
+    search.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown" || results.hidden) return;
+      event.preventDefault();
+      list.querySelector("a")?.focus();
+    });
+    window.addEventListener("keydown", (event) => {
+      if (!desktop.matches) return;
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        search.focus();
+        search.select();
+      } else if (event.key === "Escape" && !results.hidden && (event.target === search || results.contains(document.activeElement))) {
+        event.preventDefault();
+        search.value = "";
+        filter();
+        search.focus();
+      }
+    });
+  }
   const sectionTabs = [...(sidebar?.querySelectorAll<HTMLButtonElement>("[data-docs-section]") ?? [])];
   const sectionPanels = sidebar?.querySelectorAll<HTMLElement>("[data-docs-panel]") ?? [];
   const showSection = (name: string) => {
@@ -132,5 +187,10 @@ function selected(href: string): boolean {
 
   toggle?.addEventListener("click", () => setOpen(!sidebar?.classList.contains("is-open")));
   backdrop?.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || event.defaultPrevented || !sidebar?.classList.contains("is-open")) return;
+    setOpen(false);
+    toggle?.focus();
+  });
   sidebar?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
 </script>

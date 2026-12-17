@@ -1,3 +1,4 @@
+import { badgeInk } from "./badge-ink";
 import type { Frame } from "../../frame";
 import { cssVar } from "../../theme";
 import { n, ch } from "../../svg";
@@ -112,7 +113,9 @@ function drawScale(parts: string[], frame: Frame, left: number, right: number, c
   for (let mark = 1; mark <= 5; mark++) {
     const x = left + ((mark - 1) / 4) * span;
     if (score === mark) {
-      parts.push(face(x, cy, 12, mark, scorePaint(frame, mark), label));
+      const tone = mark <= 2 ? "negative" : mark === 3 ? "muted" : "positive";
+      const fill = frame.preset[tone];
+      parts.push(face(x, cy, 12, mark, cssVar(tone, fill), badgeInk(fill), label));
     } else {
       parts.push(`<circle cx="${n(x)}" cy="${n(cy)}" r="3.5" fill="${cssVar("track", frame.preset.track)}" />`);
     }
@@ -120,7 +123,7 @@ function drawScale(parts: string[], frame: Frame, left: number, right: number, c
   }
 }
 
-function face(cx: number, cy: number, radius: number, score: number, color: string, label: string): string {
+function face(cx: number, cy: number, radius: number, score: number, color: string, ink: string, label: string): string {
   const eye = radius * 0.09;
   const eyeY = cy - radius * 0.16;
   const eyeX = radius * 0.32;
@@ -131,9 +134,9 @@ function face(cx: number, cy: number, radius: number, score: number, color: stri
   return (
     openMark("g", "face", label, "") +
     `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(radius)}" fill="${color}" />` +
-    `<circle cx="${n(cx - eyeX)}" cy="${n(eyeY)}" r="${n(eye)}" fill="#fff" />` +
-    `<circle cx="${n(cx + eyeX)}" cy="${n(eyeY)}" r="${n(eye)}" fill="#fff" />` +
-    `<path d="${mouth}" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" />` +
+    `<circle cx="${n(cx - eyeX)}" cy="${n(eyeY)}" r="${n(eye)}" fill="${ink}" />` +
+    `<circle cx="${n(cx + eyeX)}" cy="${n(eyeY)}" r="${n(eye)}" fill="${ink}" />` +
+    `<path d="${mouth}" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linecap="round" />` +
     "</g>"
   );
 }
@@ -150,12 +153,6 @@ function chip(x: number, y: number, width: number, actor: string, color: string,
     text(x + 18, y + 13, actor, cssVar("text", frame.preset.text), 11, "500") +
     "</g>"
   );
-}
-
-function scorePaint(frame: Frame, score: number): string {
-  if (score <= 2) return cssVar("negative", frame.preset.negative);
-  if (score === 3) return cssVar("muted", frame.preset.muted);
-  return cssVar("positive", frame.preset.positive);
 }
 
 function actorOrder(steps: JourneyStep[]): string[] {

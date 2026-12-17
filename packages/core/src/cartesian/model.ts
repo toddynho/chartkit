@@ -11,7 +11,7 @@ import { chartSize, exportList } from "../frame";
 import { legendPinned, readLegend } from "../legend";
 import { clamp, hash, isRecord, n, pointRadius, scaleClamp, scalePad } from "../svg";
 import { revision, slots } from "../feature-hooks";
-import { paint, resolveGeometry, resolvePreset, type PresetTokens } from "../theme";
+import { isSoftGeometry, paint, resolveGeometry, resolvePreset, type PresetTokens } from "../theme";
 import type { ChartShell, Curve, Headline, PlotModel, Series, TipChrome, YChannel } from "./types";
 import { hooks } from "./hooks";
 import { asNumbers, channelField, columnNumeric, columnTemporal, indexAxis, mapNumbers, numericColumn, readYChannels, stringLabels, toNumber } from "./data";
@@ -85,6 +85,7 @@ function shellFor(spec: Record<string, unknown>): ChartShell {
     stamp,
     type,
     preset,
+    soft: isSoftGeometry(geometry),
     channels,
     xField: channelField(encoding.x),
     xIsTemporal: isRecord(encoding.x) && encoding.x.type === "temporal",

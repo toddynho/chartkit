@@ -22,11 +22,11 @@
     "test:social": "node --test scripts/social-meta.test.mjs"
   },
   "dependencies": {
-    "@chartkitdev/astro": "^0.5.0",
+    "@chartkitdev/astro": "^0.5.1",
     "@chartkitdev/convert": "^0.5.0",
-    "@chartkitdev/core": "^0.5.0",
-    "@chartkitdev/geo": "^0.5.0",
-    "@chartkitdev/vanilla": "^0.5.0",
+    "@chartkitdev/core": "^0.5.1",
+    "@chartkitdev/geo": "^0.5.1",
+    "@chartkitdev/vanilla": "^0.5.1",
     "@fontsource/geist": "^5.3.0",
     "@fontsource/geist-mono": "^5.3.0",
     "@fontsource/inter": "^5.3.0",

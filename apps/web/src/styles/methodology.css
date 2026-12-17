@@ -5,7 +5,7 @@
   do not match the eyebrow, the title, or the lede.
 */
 
-.method { max-width: none; }
+.method { max-width: none; padding-block: clamp(44px, 5vw, 72px) clamp(56px, 7vw, 88px); overflow-wrap: anywhere; }
 
 .method > p:not(.ck-eye):not(.ck-lede):not(.method-meta),
 .method section > p {
@@ -15,7 +15,7 @@
 p.method-meta {
   margin: 22px 0 28px;
   max-width: 68ch;
-  color: var(--ink);
+  color: var(--muted);
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 400;
@@ -25,8 +25,27 @@ p.method-meta {
 
 .method p.ck-lede { max-width: 68ch; }
 
-.method h2.ck-h2 { margin: 48px 0 12px; }
+.method h2.ck-h2 { margin: clamp(36px, 5vw, 56px) 0 12px; }
 .caveat h2.ck-h2 { margin-top: 0; }
+
+.method :is(.caveat, .method-chart, .compare-table-wrap) {
+  border-color: var(--panel-border);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
+}
+.method .compare-table-wrap { margin-block: 20px 24px; }
+.method .compare-table { font-size: 14px; }
+.method .compare-table th {
+  background: var(--bg);
+  color: var(--ink-2);
+  font: 500 12px/1.4 var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.method .compare-table th[scope="row"] { background: var(--bg-elev); font-size: 14px; color: var(--ink); }
+.method .compare-table tbody tr:hover > * { background: var(--bg); }
+.method .scoreboard .us { color: var(--selection-ink); }
+.method .scoreboard th:first-child { position: sticky; left: 0; }
 
 .method code {
   font-family: var(--mono);
@@ -38,4 +57,6 @@ p.method-meta {
 
 .method-docs li { margin: 0 0 8px; }
 
-.caveat-list h3 { margin: 0 0 4px; }
+.method .caveat { padding: clamp(18px, 3vw, 32px); }
+.caveat-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 22px 36px; margin-top: 24px; }
+.caveat-list h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.3; }

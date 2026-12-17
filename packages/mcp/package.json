@@ -1,6 +1,6 @@
 {
   "name": "@chartkitdev/mcp",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "MCP server for ChartKit. validate, repair, and render a JSON spec, and look up feature support from the published matrix.",
   "keywords": [
     "chartkit",
@@ -45,7 +45,7 @@
     "clean": "rm -rf dist data"
   },
   "dependencies": {
-    "@chartkitdev/core": "^0.5.0",
+    "@chartkitdev/core": "^0.5.1",
     "@modelcontextprotocol/sdk": "^1.32.1",
     "zod": "^3.25.76"
   },

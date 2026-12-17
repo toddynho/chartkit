@@ -34,7 +34,7 @@ export const heroGroups: { id: HeroGroupId; label: string; kicker: string; types
     label: "Basics",
     kicker: "Basics",
     types: [
-      { type: "line", label: "Line", group: "basics", slide: "line", title: "Latency, p50 vs p95", subtitle: "Milliseconds, rolling 8 weeks" },
+      { type: "line", label: "Line", group: "basics", slide: "line", title: "API response time", subtitle: "Daily latency · May 1–28" },
       { type: "bar", label: "Bar", group: "basics", slide: "bar", title: "Signups by month", subtitle: "Monthly, 2026" },
       { type: "pie", label: "Pie", group: "basics", slide: "pie", title: "Plan mix", subtitle: "Active accounts" },
       { type: "donut", label: "Donut", group: "basics", slide: "donut", title: "Traffic by source", subtitle: "Last 30 days" },

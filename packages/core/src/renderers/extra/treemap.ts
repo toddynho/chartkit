@@ -1,4 +1,5 @@
 import { colorLegendHeight, readColorScale, scaleLabel } from "../../color-scale";
+import { scaledFontSize } from "../../font";
 import { legendAt, legendPinned, legendShownValue, legendSpace, paintLegend, type LegendBox, type LegendItem } from "../../legend";
 import { asNumber, column, fieldOf } from "../../frame";
 import { limitDepth, readHierarchy, type HNode } from "../../hierarchy";
@@ -119,6 +120,10 @@ export function renderTreemap(spec: Record<string, unknown>): string | null {
   const placed = reserveLegend(spec, frame, legendItems, categorical);
   if (ramp && frame.legend !== false) placed.plot.bottom -= colorLegendHeight;
   parts.push(mat(frame, placed.plot));
+  const nameSize = scaledFontSize(13, frame.preset.fontSize);
+  const valueSize = scaledFontSize(11, frame.preset.fontSize);
+  const nameY = nameSize + 5;
+  const valueY = nameY + valueSize + 5;
   const outer = squarify(grouped, placed.plot.left, placed.plot.top, Math.max(1, placed.plot.right - placed.plot.left), Math.max(1, placed.plot.bottom - placed.plot.top));
   for (const block of outer) {
     const inner = block.kids.length > 1
@@ -135,11 +140,11 @@ export function renderTreemap(spec: Record<string, unknown>): string | null {
       const paint = shade(tile.fill, ranked.get(tile) ?? 0, inner.length);
       parts.push(openMark("rect", "tile", label, `x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="2" fill="${paint}"`, tile.label, ranked.get(tile) ?? 0));
       parts.push("</rect>");
-      if (w > 36 && h > 22) {
-        const name = fullName(tile.label, w - 12, 13);
-        if (name) parts.push(inkText(x + 8, y + 18, name, paint, 13));
+      if (w > 36 && h > nameY + 4) {
+        const name = fullName(tile.label, w - 12, nameSize);
+        if (name) parts.push(inkText(x + 8, y + nameY, name, paint, 13));
         const value = fmt(tile.value, frame.locale, shown);
-        if (h > 40 && fits(value, w - 12, 11)) parts.push(inkText(x + 8, y + 34, value, paint, 11, "500"));
+        if (h > valueY + 6 && fits(value, w - 12, valueSize)) parts.push(inkText(x + 8, y + valueY, value, paint, 11, "500"));
       }
     });
   }

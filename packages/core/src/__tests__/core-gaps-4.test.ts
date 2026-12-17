@@ -252,6 +252,12 @@ describe("threshold points beside bars", () => {
 });
 
 describe("line swatch and points", () => {
+  it.each(["center", "inside"])("separates %s labels from thin lines with a surface outline", (labelPosition) => {
+    const svg = line([{ x: "A", y: 43 }, { x: "B", y: 57 }], { mark: { labelPosition } });
+    const labels = svg.match(/<g stroke="var\(--ck-surface,[^>]+paint-order="stroke">(.+?)<\/g>/)?.[1];
+    expect(labels).toMatch(/fill="var\(--ck-text,[^>]+>43<\/text>/);
+  });
+
   it("uses the drawn line token for the swatch and the points", () => {
     const spec = {
       version: "1",
@@ -281,11 +287,12 @@ describe("line swatch and points", () => {
     const swatch = svg.match(/<circle\b[^>]*fill="([^"]+)"[^>]*\/>\s*<text[^>]*>Three<\/text>/)?.[1] ?? "";
     const circles = [...svg.matchAll(/<circle\b[^>]*fill="([^"]+)"/g)].map((match) => match[1] ?? "");
     expect(third).toContain("--ck-line-3");
-    expect(third).toContain("#0f9d83");
+    expect(third).toContain("#229b80");
     expect(swatch).toBe(third);
     expect(circles.filter((fill) => fill === third).length).toBeGreaterThanOrEqual(4);
     const visible = svg.replace(/<defs>[\s\S]*?<\/defs>/, "");
-    expect(visible).not.toContain("--ck-series-3");
+    expect(third).toContain("var(--ck-line-3, var(--ck-series-3,");
+    expect(visible).not.toMatch(/(?:fill|stroke)="var\(--ck-series-3,/);
     expect(visible).not.toContain("#ff9500");
   });
 });

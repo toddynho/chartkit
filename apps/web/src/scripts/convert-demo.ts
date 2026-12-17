@@ -44,6 +44,7 @@ if (root && sourceEl && original && chartHost && kitHost && warningsEl && specEl
   const setTabs = () => {
     root.querySelectorAll<HTMLButtonElement>("[data-sample]").forEach((button) => {
       button.classList.toggle("is-on", button.dataset.sample === sourceId);
+      button.setAttribute("aria-pressed", String(button.dataset.sample === sourceId));
     });
   };
 
@@ -105,7 +106,7 @@ if (root && sourceEl && original && chartHost && kitHost && warningsEl && specEl
         const bound = parsed.root.props.data;
         const missing = bound == null || (typeof bound === "object" && "__dropped" in bound);
         if (missing && Array.isArray(parsed.bindings.data)) parsed.root.props.data = parsed.bindings.data;
-        const width = Math.max(280, host.clientWidth || 320);
+        const width = host.clientWidth || 320;
         const height = 300;
         reactRoot = createRoot(host);
         reactRoot.render(jsxToElement(parsed.root, lib, { width, height }));
@@ -167,7 +168,7 @@ if (root && sourceEl && original && chartHost && kitHost && warningsEl && specEl
       state.style.color = result.spec ? "#1a7f4b" : "#9a5b00";
     }
     const meta = root.querySelector("[data-paste-meta]");
-    if (meta) meta.textContent = `${text.split("\n").length} lines · runs in your browser, nothing is uploaded`;
+    if (meta) meta.textContent = `${text.split("\n").length} lines`;
     const summary = root.querySelector("[data-summary]");
     if (summary) summary.textContent = result.spec ? `${result.warnings.length} warning${result.warnings.length === 1 ? "" : "s"}` : "No spec";
     const play = root.querySelector<HTMLAnchorElement>("[data-play]");
@@ -188,7 +189,10 @@ if (root && sourceEl && original && chartHost && kitHost && warningsEl && specEl
   root.querySelectorAll<HTMLButtonElement>("[data-view]").forEach((button) => {
     button.addEventListener("click", () => {
       const view = button.dataset.view;
-      root.querySelectorAll<HTMLButtonElement>("[data-view]").forEach((item) => item.classList.toggle("is-on", item === button));
+      root.querySelectorAll<HTMLButtonElement>("[data-view]").forEach((item) => {
+        item.classList.toggle("is-on", item === button);
+        item.setAttribute("aria-pressed", String(item === button));
+      });
       root.querySelectorAll<HTMLElement>("[data-panel]").forEach((panel) => {
         panel.hidden = panel.dataset.panel !== view;
       });

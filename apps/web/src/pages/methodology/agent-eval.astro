@@ -67,8 +67,7 @@ const description = `How the agent token test was run. ChartKit ${run.chartkitVe
         ChartKit {run.chartkitVersion} · {published} · {TOKEN_EVAL.tasks} tasks · {finished.length} models · with docs
       </p>
       <p>
-        {versionLine} The package version is still {run.chartkitVersion}, and the library has changed since that day, so
-        today's package is not this run. {run.docDrift} The cap is {formatTokens(run.docCapBytes)} bytes.
+        {versionLine} The library has changed since that run. These results describe the version tested on {published}. {run.docDrift} The cap is {formatTokens(run.docCapBytes)} bytes.
       </p>
 
       <section class="caveat" id="caveats" aria-labelledby="caveats-title">

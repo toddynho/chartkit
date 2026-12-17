@@ -19,6 +19,8 @@ export { SEED };
 const VERY_LARGE = 1_000_000;
 
 const SKIP_PATHS = new Set(["type"]);
+// Palette controls accept lists. Exercise both a repeated colour and distinct series.
+const PALETTE_PATHS = new Set(["theme.tokens.series", "theme.tokens.lines"]);
 
 export function loadStatus() {
   return JSON.parse(readFileSync(statusPath, "utf8"));
@@ -53,7 +55,7 @@ export function buildCases(runtime, examples, { mode = "full" } = {}) {
         cases.push(noteCase(example, field.path, null, "unsampled", "type selects the chart and is not varied inside one type"));
         continue;
       }
-      if (field.control === "json") {
+      if (field.control === "json" && !PALETTE_PATHS.has(field.path)) {
         cases.push(noteCase(example, field.path, null, "unsampled", "JSON control has no discrete values"));
         continue;
       }
@@ -86,6 +88,7 @@ function fastValues(field) {
 }
 
 export function valuesFor(field) {
+  if (PALETTE_PATHS.has(field.path)) return [["#397ab5"], ["#397ab5", "#c35564", "#228872"]];
   if (field.control === "boolean" || field.storage === "union-boolean") return [true, false];
   if (field.control === "enum" && field.enumValues?.length) return [...field.enumValues];
   if (field.control === "number") return numberValues(field);

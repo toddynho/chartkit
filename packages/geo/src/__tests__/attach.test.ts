@@ -59,4 +59,30 @@ describe("attach", () => {
     expect(document.querySelector("[data-ck-geo-tip]")).toBeNull();
     detach();
   });
+
+  it("flips the card at the viewport edge and uses the map scheme on keyboard focus", () => {
+    document.body.innerHTML = '<svg style="color-scheme:dark"><circle data-ck-name="Oslo" aria-label="Oslo, 42"/></svg>';
+    const svg = document.querySelector("svg")!;
+    const point = svg.querySelector("circle")!;
+    const detach = attach(svg);
+    const tip = document.querySelector<HTMLElement>("[data-ck-geo-tip]")!;
+    Object.defineProperties(tip, { offsetWidth: { value: 180 }, offsetHeight: { value: 54 } });
+    try {
+      point.dispatchEvent(new MouseEvent("mousemove", { bubbles: true, clientX: innerWidth - 1, clientY: innerHeight - 1 }));
+      expect(tip.textContent).toBe("Oslo, 42");
+      expect(Number.parseInt(tip.style.left) + tip.offsetWidth).toBeLessThanOrEqual(innerWidth - 8);
+      expect(Number.parseInt(tip.style.top) + tip.offsetHeight).toBeLessThanOrEqual(innerHeight - 8);
+      svg.dispatchEvent(new MouseEvent("mouseleave"));
+      expect(tip.style.display).toBe("none");
+      point.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+      expect(tip.style.display).toBe("block");
+      expect(tip.style.colorScheme).toBe("dark");
+      expect(Number.parseInt(tip.style.top)).toBeGreaterThanOrEqual(8);
+      point.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+      expect(tip.style.display).toBe("none");
+    } finally {
+      detach();
+    }
+    expect(tip.isConnected).toBe(false);
+  });
 });

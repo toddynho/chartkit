@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { auto, paint, resolveGeometry, resolvePreset } from "../theme";
 import { midnight } from "../themes/midnight";
 import { candidates } from "../themes/candidates";
+import { softLabelDark, softLabelLight } from "../themes/soft-labels";
+import { contrast, delta, minPair, simulate } from "../themes/color-math";
 import { emerald } from "../themes/emerald";
 import { latte } from "../themes/latte";
 import { retro } from "../themes/retro";
@@ -16,12 +18,35 @@ describe("theme presets", () => {
     expect(resolvePreset("soft")).toBe(auto);
     expect(resolvePreset({ tokens: { background: "transparent", surface: "transparent" } }).surface).toBe("transparent");
     expect(auto.background).toBe("transparent");
-    expect(auto.series[0]).toContain("light-dark(#2f6fe4,");
+    expect(auto.accent).toBe(auto.series[0]);
     expect(resolveGeometry(undefined).cornerRadius).toBe(8);
     expect(resolveGeometry(undefined).gap).toBe(0.34);
     expect(resolveGeometry(undefined).points).toBe("none");
     expect(resolveGeometry("midnight").cornerRadius).toBe(3);
     expect(resolveGeometry("editorial").points).toBe("always");
+  });
+
+  it.each(["light", "dark"] as const)("keeps Soft series distinct on the %s card and surface", (scheme) => {
+    const { background, surface, muted, positive, negative, series, lines } = candidates.find((look) => look.id === "soft")![scheme];
+    expect(lines).toEqual(series);
+    for (const page of [background, surface]) {
+      const labels = scheme === "light" ? softLabelLight : softLabelDark;
+      expect(labels).toHaveLength(series.length);
+      for (const ink of [muted, positive, negative, ...labels]) expect(contrast(ink, page)).toBeGreaterThanOrEqual(4.5);
+      for (const color of series) expect(contrast(color, page)).toBeGreaterThanOrEqual(3);
+    }
+    for (const [i, color] of series.entries()) {
+      for (const other of series.slice(i + 1)) expect(delta(color, other)).toBeGreaterThanOrEqual(0.1);
+    }
+    // Use the brand generator's OKLab distance floor for every pair. Adjacent
+    // series need more separation, including the closing edge of a full ring.
+    for (const kind of ["protan", "deutan", "tritan"] as const) {
+      expect(minPair(series, kind).min).toBeGreaterThanOrEqual(0.05);
+      const colors = series.map((color) => simulate(color, kind));
+      for (const [i, color] of colors.entries()) {
+        expect(delta(color, colors[(i + 1) % colors.length])).toBeGreaterThanOrEqual(0.09);
+      }
+    }
   });
 
   it("registers soft, refined, and editorial instead of falling through to midnight", () => {

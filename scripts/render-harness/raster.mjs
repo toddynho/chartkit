@@ -26,8 +26,9 @@ function loadWasm() {
   return wasmReady;
 }
 
-export function svgDigest(svg) {
-  return createHash("sha1").update(svg).digest("hex");
+/** Identical SVG can paint differently when light-dark() resolves on another page. */
+export function svgDigest(svg, spec) {
+  return createHash("sha1").update(rasterDark(spec) ? "dark" : "light").update(svg).digest("hex");
 }
 
 export async function rasterCase(spec, svg, { png = false, width = RASTER_WIDTH } = {}) {

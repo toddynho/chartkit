@@ -1,6 +1,6 @@
 # Chart render sweep
 
-Seed `20261105`. Mode `full`. 34731 cases, 27319 rendered, 38.9s.
+Seed `20261105`. Mode `full`. 34733 cases, 27323 rendered, 45.8s.
 
 ChartKit does not rewrite or shorten labels. An overlap is a layout bug. Spec-set sizes are left as the example wrote them, except when the sweep itself sets `size`.
 
@@ -8,17 +8,17 @@ ChartKit does not rewrite or shorten labels. An overlap is a layout bug. Spec-se
 
 Baselines are committed dHash values, not PNGs, so the repo does not carry a render of every option.
 
-Compared 27317. Changed 0. Missing baseline 0. Tolerance 8 bits on a 64-bit dHash.
+Compared 27321. Changed 0. Missing baseline 0. Tolerance 8 bits on a 64-bit dHash.
 
 ## Timing
 
-Render p50 0.1 ms, p95 1.1 ms, max 1063.7 ms.
+Render p50 0.1 ms, p95 1.3 ms, max 1202.8 ms.
 
 ## Findings by check
 
 | Check | Count |
 | --- | ---: |
-| contrast | 561 |
+| contrast | 320 |
 | text-outside | 189 |
 | text-overlap | 183 |
 | mark-outside | 33 |
@@ -29,68 +29,52 @@ Render p50 0.1 ms, p95 1.1 ms, max 1063.7 ms.
 
 | Type | Count |
 | --- | ---: |
-| combo | 258 |
-| line | 136 |
-| strip | 134 |
+| combo | 150 |
+| strip | 132 |
+| line | 117 |
 | spike | 74 |
-| journey | 60 |
-| heatmap | 47 |
-| bar | 36 |
-| stacked-area | 36 |
-| pie | 28 |
-| gantt | 25 |
-| donut | 24 |
+| journey | 59 |
+| bar | 34 |
+| heatmap | 22 |
+| gantt | 20 |
+| pie | 16 |
 | waterfall | 16 |
-| timeline | 13 |
-| treemap | 12 |
 | candlestick | 11 |
+| timeline | 10 |
 | quadrant | 9 |
+| treemap | 9 |
 | bar-list | 8 |
 | choropleth | 8 |
-| kpi | 7 |
-| sunburst | 7 |
+| kpi | 6 |
 | map-points | 6 |
+| stacked-area | 6 |
 | streamgraph | 6 |
 | radar | 5 |
 | area-range | 3 |
 | scatter | 3 |
 | density | 2 |
 | sankey | 1 |
+| sunburst | 1 |
 | venn | 1 |
 
 ## Root-cause groups
 
 A group is one check failing the same way. Counts are findings, not chart types.
 
-### 1. contrast · label (356)
+### 1. contrast · label (197)
 
-Types: bar, bar-list, combo, gantt, line, pie, stacked-area, strip
+Types: bar, bar-list, combo, line, pie, strip
 
-Options: axes.x.offset, headline.tone, legend.anchor, legend.position, legend.position×title, mark.labelEnds, mark.labelFormat, mark.labelFormat.decimals
+Options: axes.x.offset, legend.anchor, legend.position, legend.position×title, mark.labelEnds, mark.labelFormat, mark.labelFormat.decimals, mark.labelFormat.signed
 
 - `bar` / `signups-plan-region` / `mark.labelFormat` = "bytes"
-  Label “430 B” is 3.07:1 on #e06a35 in dark mode. Minimum is 4.5:1.
+  Label “430 B” is 2.56:1 on #fa6e72 in dark mode. Minimum is 4.5:1.
 - `bar` / `signups-plan-region` / `mark.labelFormat` = "currency"
-  Label “$430.00” is 3.07:1 on #e06a35 in dark mode. Minimum is 4.5:1.
+  Label “$430.00” is 2.56:1 on #fa6e72 in dark mode. Minimum is 4.5:1.
 - `bar` / `signups-plan-region` / `mark.labelFormat` = "date"
-  Label “Jan 1, 1970” is 3.07:1 on #e06a35 in dark mode. Minimum is 4.5:1.
+  Label “Jan 1, 1970” is 2.56:1 on #fa6e72 in dark mode. Minimum is 4.5:1.
 
-### 2. contrast · mark (172)
-
-Types: bar, candlestick, choropleth, combo, density, donut, gantt, heatmap, journey, line, map-points, pie, quadrant, stacked-area, streamgraph, strip, timeline, treemap, waterfall
-
-Options: encoding.color, encoding.color.scale.bins, encoding.color.scale.type, encoding.color.value, encoding.y.color, theme, theme.tokens.accent, theme.tokens.negative
-
-- `bar` / `03-bar` / `encoding.color.value` = "#111111"
-  Mark #111111 is 1.04:1 on #0c0c0c in dark mode. Minimum for a graphic is 3:1.
-- `bar` / `03-bar` / `encoding.color.value` = "#f5f5f7"
-  Mark #f5f5f7 is 1.09:1 on #ffffff in light mode. Minimum for a graphic is 3:1.
-- `bar` / `03-bar` / `encoding.y.color` = "#111111"
-  Mark #111111 is 1.04:1 on #0c0c0c in dark mode. Minimum for a graphic is 3:1.
-
-![contrast · mark](examples/01-contrast-mark.png)
-
-### 3. text-outside · label (160)
+### 2. text-outside · label (160)
 
 Types: combo, gantt, heatmap, journey, line, radar, scatter, spike, strip
 
@@ -102,6 +86,21 @@ Options: axes.x.offset, axes.y.offset, axes.y.position, axes.y.titleRotate, axes
   Label “Margin” extends outside the viewBox. ChartKit does not rewrite or shorten labels. Overlap is a layout bug. The spec size wins.
 - `combo` / `07-combo` / `axes.y2.titleRotate` = 360
   Label “Margin” extends outside the viewBox. ChartKit does not rewrite or shorten labels. Overlap is a layout bug. The spec size wins.
+
+### 3. contrast · mark (114)
+
+Types: bar, candlestick, choropleth, combo, density, gantt, heatmap, journey, line, map-points, quadrant, stacked-area, streamgraph, strip, timeline, treemap, waterfall
+
+Options: encoding.color.value, encoding.y.color, theme, theme.tokens.accent, theme.tokens.negative, theme.tokens.positive
+
+- `bar` / `03-bar` / `encoding.color.value` = "#111111"
+  Mark #111111 is 1.04:1 on #0c0c0c in dark mode. Minimum for a graphic is 3:1.
+- `bar` / `03-bar` / `encoding.color.value` = "#f5f5f7"
+  Mark #f5f5f7 is 1.09:1 on #ffffff in light mode. Minimum for a graphic is 3:1.
+- `bar` / `03-bar` / `encoding.y.color` = "#111111"
+  Mark #111111 is 1.04:1 on #0c0c0c in dark mode. Minimum for a graphic is 3:1.
+
+![contrast · mark](examples/01-contrast-mark.png)
 
 ### 4. text-overlap · label × label (90)
 
@@ -168,20 +167,7 @@ Options: axes.x.position, encoding.x.type, mark.layout, mark.orientation
 - `heatmap` / `activity-calendar` / `mark.layout` = "grid"
   Tick label “2026-03-29” extends outside the viewBox. ChartKit does not rewrite or shorten labels. Overlap is a layout bug. The spec size wins.
 
-### 9. contrast · tick (18)
-
-Types: bar, gantt, line, sunburst, timeline
-
-Options: legend.position×title, mark.labelPosition, title
-
-- `bar` / `regions-bar` / `mark.labelPosition` = "center"
-  Tick label “82” is 1.16:1 on #0c0c0c in dark mode. Minimum is 4.5:1.
-- `bar` / `regions-bar` / `mark.labelPosition` = "inside"
-  Tick label “82” is 1.16:1 on #0c0c0c in dark mode. Minimum is 4.5:1.
-- `gantt` / `launch-gantt` / ``
-  Tick label “Today” is 1.00:1 on #ffffff in light mode. Minimum is 4.5:1.
-
-### 10. text-overlap · label × legend (14)
+### 9. text-overlap · label × legend (14)
 
 Types: area-range, pie, radar, strip, sunburst
 
@@ -196,20 +182,7 @@ Options: legend.anchor, legend.position, legend.position×title, size.width, siz
 
 ![text-overlap · label × legend](examples/02-text-overlap-label-legend.png)
 
-### 11. contrast · title (10)
-
-Types: kpi, treemap
-
-Options: metric.delta, theme.tokens.fontSize, theme.tokens.positive
-
-- `kpi` / `10-kpi` / `theme.tokens.positive` = "#111111"
-  Title “↗ +12.5%” is 1.35:1 on #2c2c2e in dark mode. Minimum is 4.5:1.
-- `kpi` / `10-kpi` / `theme.tokens.positive` = "#f5f5f7"
-  Title “↗ +12.5%” is 1.09:1 on #ffffff in light mode. Minimum is 4.5:1.
-- `kpi` / `error-kpi` / `metric.delta` = 0
-  Title “↗ 0%” is 4.09:1 on #2c2c2e in dark mode. Minimum is 4.5:1.
-
-### 12. text-clipped · tick (8)
+### 10. text-clipped · tick (8)
 
 Types: waterfall
 
@@ -222,7 +195,20 @@ Options: axes.x.offset, encoding.y.scale.padding.min, size.width×legend.positio
 - `waterfall` / `23-waterfall` / `size.width×legend.position` = {"size.width":"240","legend.position":"top","size.height":"160"}
   Tick label “22” is clipped by the plot. ChartKit does not rewrite or shorten labels. Overlap is a layout bug. The spec size wins.
 
-### 13. text-outside · title (6)
+### 11. contrast · title (6)
+
+Types: kpi
+
+Options: theme.tokens.positive
+
+- `kpi` / `10-kpi` / `theme.tokens.positive` = "#111111"
+  Title “↗ +12.5%” is 1.35:1 on #2c2c2e in dark mode. Minimum is 4.5:1.
+- `kpi` / `10-kpi` / `theme.tokens.positive` = "#f5f5f7"
+  Title “↗ +12.5%” is 1.09:1 on #ffffff in light mode. Minimum is 4.5:1.
+- `kpi` / `error-kpi` / `theme.tokens.positive` = "#111111"
+  Title “↘ -18%” is 1.35:1 on #2c2c2e in dark mode. Minimum is 4.5:1.
+
+### 12. text-outside · title (6)
 
 Types: bar, line, strip, venn
 
@@ -235,20 +221,7 @@ Options: size.width, size.width×legend.position
 - `strip` / `36-strip` / `size.width` = "240"
   Title “Output tokens per working chart” extends outside the viewBox. ChartKit does not rewrite or shorten labels. Overlap is a layout bug. The spec size wins.
 
-### 14. contrast · legend (5)
-
-Types: combo, line
-
-Options: mark.pointSize, mark.stack
-
-- `combo` / `orders-combo` / `mark.stack` = "percent"
-  Legend item “Orders” is 2.98:1 on #4a8ff0 in dark mode. Minimum is 4.5:1.
-- `combo` / `orders-combo` / `mark.stack` = "percent"
-  Legend item “Fill rate” is 2.98:1 on #4a8ff0 in dark mode. Minimum is 4.5:1.
-- `combo` / `orders-combo` / `mark.stack` = "percent"
-  Legend item “Orders” is 3.62:1 on #2f6fe4 in light mode. Minimum is 4.5:1.
-
-### 15. text-overlap · legend × legend (5)
+### 13. text-overlap · legend × legend (5)
 
 Types: pie
 
@@ -261,7 +234,20 @@ Options: legend.position, legend.position×title
 - `pie` / `29-pie` / `legend.position×title` = {"legend.position":"inside","title":""}
   Legend item “4%” overlaps Legend item “Search”. ChartKit does not rewrite or shorten labels. Overlap is a layout bug. The spec size wins.
 
-### 16. legend-overlap · legend × tick (2)
+### 14. contrast · legend (3)
+
+Types: combo, line
+
+Options: mark.pointSize, mark.stack
+
+- `combo` / `orders-combo` / `mark.stack` = "percent"
+  Legend item “Orders” is 2.26:1 on #58a9ff in dark mode. Minimum is 4.5:1.
+- `combo` / `orders-combo` / `mark.stack` = "percent"
+  Legend item “Fill rate” is 2.26:1 on #58a9ff in dark mode. Minimum is 4.5:1.
+- `line` / `throughput-latency` / `mark.pointSize` = 40
+  Legend item “p95 latency” is 2.56:1 on #fa6e72 in dark mode. Minimum is 4.5:1.
+
+### 15. legend-overlap · legend × tick (2)
 
 Types: strip
 
@@ -272,7 +258,7 @@ Options: axes.x.position
 - `strip` / `38-strip-vertical` / `axes.x.position` = "top"
   Legend overlaps the axis labels. ChartKit does not rewrite or shorten labels. Overlap is a layout bug. The spec size wins.
 
-### 17. text-overlap · legend × tick (2)
+### 16. text-overlap · legend × tick (2)
 
 Types: strip
 
@@ -285,7 +271,7 @@ Options: axes.x.position
 
 ![text-overlap · legend × tick](examples/gantt-no-title.png)
 
-### 18. text-overlap · tick × title (2)
+### 17. text-overlap · tick × title (2)
 
 Types: radar
 
@@ -296,7 +282,7 @@ Options: size.width×legend.position
 - `radar` / `18-radar` / `size.width×legend.position` = {"size.width":"240","legend.position":"top","size.height":"160"}
   Title “Model comparison” overlaps Tick label “Speed”. ChartKit does not rewrite or shorten labels. Overlap is a layout bug. The spec size wins.
 
-### 19. text-overlap · label × title (1)
+### 18. text-overlap · label × title (1)
 
 Types: pie
 
@@ -307,7 +293,7 @@ Options: size.width×legend.position
 
 ## Recorded, not failed
 
-Not yet supported: 599 options. Needs data: 2478. Unsampled (JSON, or the type field): 136.
+Not yet supported: 599 options. Needs data: 2478. Unsampled (JSON, or the type field): 134.
 
 An option the playground marks “Not yet supported” is listed and not rendered. A needs-data option is the same: the example cannot exercise it, so a failure there would be the fixture, not the chart.
 

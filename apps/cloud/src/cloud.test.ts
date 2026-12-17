@@ -9,7 +9,7 @@ import { chartBody, EMBED_PAD_BOTTOM, EMBED_PAD_TOP, EMBED_PAD_X, presentSvg } f
 import { kvCharts, memoryCharts } from "./charts.ts";
 import { kvKeys, memoryKeys } from "./keys.ts";
 import { memoryLimiter } from "./limit.ts";
-import { auto } from "../../packages/core/src/theme.ts";
+import { auto } from "../../../packages/core/src/theme.js";
 import { forRaster, rasterFace, rasterize } from "./png.ts";
 import type { StripeConfig } from "./stripe.ts";
 
@@ -747,6 +747,47 @@ function u32(buf: Uint8Array, offset: number): number {
 }
 
 describe("png", () => {
+  it("carries forced Soft through the host plate, SVG and actual PNG pixels", async () => {
+    const { app } = appFor();
+    const spec = { ...bar, theme: { preset: "soft", mode: "dark" } };
+    const svg = await (await app.handle(get(spec))).text();
+    expect(svg).toContain("color-scheme:dark");
+    expect(svg).toContain("var(--ck-background, #1c1c1e)");
+    const png = decodePng(await rasterize(svg, 1));
+    expect(sample(png, 2, 2)).toEqual([28, 28, 30, 255]);
+    const ink = Buffer.from(png.data);
+    expect(ink.includes(Buffer.from([88, 169, 255, 255]))).toBe(true);
+    const custom = await (await app.handle(get(spec, { background: "#23232b" }))).text();
+    expect(custom).toContain("var(--ck-background, #23232b)");
+  });
+
+  it("fades the area continuously in a raster export", async () => {
+    const svg = render({ ...bar, type: "line", mark: { area: true } });
+    const gradient = svg.match(/<linearGradient[^>]*>[\s\S]*?<\/linearGradient>/)?.[0];
+    expect(gradient).toBeTruthy();
+    const strip = `<svg width="10" height="100" xmlns="http://www.w3.org/2000/svg">
+      <defs>${gradient}</defs><rect width="10" height="100" fill="url(#${gradient!.match(/id="([^"]+)"/)![1]})"/></svg>`;
+    const png = decodePng(await rasterize(strip, 1));
+    const opacity = (y: number) => sample(png, 5, y)[3] / 255;
+    expect(opacity(0)).toBeCloseTo(0.15, 2);
+    expect(opacity(62)).toBeCloseTo(0.15 * 0.35, 2);
+    expect(opacity(99)).toBeLessThan(0.01);
+  });
+
+  it("preserves rounded bar tips without rounding the base in PNGs", async () => {
+    const svg = render(bar);
+    const prepared = forRaster(svg, false);
+    expect(prepared).not.toContain("clip-path:inset(");
+    const rect = /<rect x="([.\d]+)" y="([.\d]+)" width="([.\d]+)" height="([.\d]+)" [^>]*clip-path:inset/.exec(svg);
+    expect(rect).toBeTruthy();
+    const [, x, y, , h] = rect!.map(Number);
+    const png = decodePng(await rasterize(svg, 1));
+    expect(sample(png, Math.ceil(x) + 1, Math.ceil(y))[3]).toBe(0);
+    expect(sample(png, Math.ceil(x) + 1, Math.floor(y + h) - 2)[3]).toBe(255);
+    expect(forRaster(render({ ...bar, mark: { cornerRadius: 0 } }), false)).not.toContain("A8 8");
+  });
+
+
   it("resolves rgba() inside light-dark() and keeps the grid and track off black", async () => {
     const lightToken = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
       <rect width="32" height="32" fill="#f5f5f7"/>
@@ -754,7 +795,7 @@ describe("png", () => {
       <rect x="2" y="2" width="12" height="10" fill="var(--ck-track, ${auto.track})" shape-rendering="crispEdges"/>
     </svg>`;
     const lightBaked = forRaster(lightToken, false);
-    expect(lightBaked).toContain("rgba(0, 0, 0, 0.09)");
+    expect(lightBaked).toContain("rgba(0, 0, 0, 0.08)");
     expect(lightBaked).toContain("rgba(0, 0, 0, 0.10)");
     expect(lightBaked).not.toContain("light-dark(");
     expect(lightBaked).not.toMatch(/(?:rgb|hsl)\(\s*[0-9.]+(?:\s+[0-9.]+){2}/);
@@ -774,8 +815,8 @@ describe("png", () => {
       <rect x="2" y="2" width="20" height="10" fill="var(--ck-track, ${auto.track})" shape-rendering="crispEdges"/>
     </svg>`;
     const darkBaked = forRaster(darkToken, true);
-    expect(darkBaked).toContain("rgba(245, 245, 247, 0.12)");
-    expect(darkBaked).toContain("rgba(245, 245, 247, 0.16)");
+    expect(darkBaked).toContain("rgba(255, 255, 255, 0.11)");
+    expect(darkBaked).toContain("rgba(255, 255, 255, 0.16)");
     expect(darkBaked).not.toContain("light-dark(");
     const dark = decodePng(await rasterize(darkBaked, 1));
     const page = sample(dark, 28, 8);

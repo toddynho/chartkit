@@ -1,5 +1,6 @@
 ---
 import type { ChartSpec } from "@chartkitdev/core";
+import { softLight } from "@chartkitdev/core/themes/soft";
 import { Chart } from "@chartkitdev/astro";
 import { chartIcon, mapIcon } from "../data/chart-icons";
 import { heroGroups, heroTypes } from "../data/hero-catalog";
@@ -7,7 +8,25 @@ import { heroCharts } from "../data/home-hero";
 import { SITE } from "../data/site";
 import { scriptJson } from "../lib/spec-text";
 
+const [blue, coral, mint, violet, orange, ocean] = softLight;
+const featured = new Map([
+  ["line", blue],
+  ["bar", ocean],
+  ["donut", violet],
+  ["scatter", mint],
+  ["stacked-area", orange],
+  ["heatmap", blue],
+  ["sankey", violet],
+  ["candlestick", mint],
+  ["map-points", ocean],
+]);
+
 function typeIcon(type: string): string {
+  if (type === "donut") {
+    return `<circle cx="12" cy="10" r="7.1" stroke="${coral}" stroke-width="4.2"/>
+      <circle cx="12" cy="10" r="7.1" stroke="${blue}" stroke-width="4.2" stroke-dasharray="25 20" transform="rotate(-90 12 10)"/>
+      <circle cx="12" cy="10" r="7.1" stroke="${mint}" stroke-width="4.2" stroke-dasharray="8 38" transform="rotate(205 12 10)"/>`;
+  }
   if (type === "choropleth" || type === "map-points") return mapIcon;
   return chartIcon(type);
 }
@@ -15,7 +34,15 @@ function typeIcon(type: string): string {
 const charts = heroCharts;
 const first = charts.find((chart) => chart.id === "line") ?? charts[0];
 if (!first) throw new Error("Homepage hero has no charts");
-const tiles = heroGroups.flatMap((group) => group.types.map((type) => ({ ...type, category: group.kicker })));
+const catalog = heroGroups.flatMap((group) => group.types.map((type) => ({ ...type, category: group.kicker })));
+const tiles = [
+  ...Array.from(featured.keys(), (name) => {
+    const tile = catalog.find((item) => item.type === name);
+    if (!tile) throw new Error(`Missing featured chart: ${name}`);
+    return tile;
+  }),
+  ...catalog.filter((tile) => !featured.has(tile.type)),
+];
 const payload = charts.map((chart) => ({
   id: chart.id,
   title: chart.title,
@@ -30,18 +57,18 @@ const payload = charts.map((chart) => ({
 
 <section class="hh" aria-labelledby="home-title" data-hero>
   <div class="hh-copy">
-    <p class="eyebrow eyebrow--blue">ChartKit {SITE.version} · MIT</p>
+    <p class="eyebrow">v{SITE.version} · MIT licensed</p>
     <h1 id="home-title"><span>Charts an agent</span><span>can write and a</span><span>server can render.</span></h1>
     <p class="hh-lead">
       One JSON spec, validated and repaired locally, drawn as SVG in any framework or none.
     </p>
     <div class="hh-actions">
       <a class="btn-lg" href="/docs">Get started</a>
-      <a class="btn-text" href="/cloud">Cloud →</a>
+      <a class="btn-text" href="/cloud">Explore Cloud →</a>
     </div>
   </div>
   <div class="hh-side">
-    <div class="hh-panel">
+    <div class="hh-panel" id="hero-preview" role="region" aria-labelledby="hero-chart-title" tabindex="-1">
       <div class="hh-head">
         <div>
           <h2 class="hh-title" id="hero-chart-title" data-hero-title>{first.title}</h2>
@@ -54,11 +81,7 @@ const payload = charts.map((chart) => ({
       </div>
       <div class="hh-stage">
         <div class="hh-chart" data-hero-chart>
-          <div
-            class="hh-chart__host"
-            data-hero-host
-            style="--ck-text:#17181a;--ck-muted:#8b8d93;--ck-grid:#dedee2;--ck-axis:#dedee2;--ck-background:transparent;--ck-surface:#ffffff"
-          >
+          <div class="hh-chart__host" data-hero-host>
             <Chart spec={first.drawn as ChartSpec} />
           </div>
         </div>
@@ -71,25 +94,24 @@ const payload = charts.map((chart) => ({
 
 <section class="hh-catalog" aria-label="Chart types">
   <div class="hh-catalog__head">
-    <div class="hh-catalog__countline">
-      <span class="hh-catalog__count">{heroTypes.length}</span>
-      <span>chart types, one spec shape. Click any to render it above.</span>
-    </div>
-    <a href="/gallery">Open the gallery →</a>
+    <h2>Try a chart</h2>
+    <a href="/gallery">View gallery →</a>
   </div>
-  <div class="hh-catalog__grid" role="tablist" aria-label="Chart type">
+  <div class="hh-catalog__grid" id="hero-picker" role="group" aria-label="Chart type" style={`--hh-blue:${blue};--hh-coral:${coral}`}>
     {
-      tiles.map((type) => (
+      tiles.map((type, index) => (
         <button
           type="button"
-          class:list={["hh-catalog__tile", type.slide === first.id && "is-on"]}
+          class="hh-catalog__tile"
+          style={featured.has(type.type) ? `--hh-icon:${featured.get(type.type)}` : undefined}
+          hidden={index >= featured.size}
           data-hero-pill
           data-hero-type={type.type}
           data-hero-slide={type.slide}
           data-hero-title={type.title}
           data-hero-sub={type.subtitle}
-          role="tab"
-          aria-selected={type.slide === first.id ? "true" : "false"}
+          aria-controls="hero-preview"
+          aria-pressed={type.slide === first.id ? "true" : "false"}
           title={`${type.label} · ${type.category}`}
         >
           <svg viewBox="0 0 24 20" width="22" height="22" fill="none" aria-hidden="true" set:html={typeIcon(type.type)} />
@@ -97,6 +119,14 @@ const payload = charts.map((chart) => ({
         </button>
       ))
     }
+    <button class="hh-catalog__tile hh-catalog__more" type="button" data-hero-more aria-expanded="false" aria-controls="hero-picker">
+      <svg viewBox="0 0 24 20" width="22" height="22" fill="currentColor" aria-hidden="true">
+        <g><circle cx="5" cy="10" r="1.6" /><circle cx="12" cy="10" r="1.6" /><circle cx="19" cy="10" r="1.6" /></g>
+        <path d="m6 13 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+      </svg>
+      <span>All {heroTypes.length}</span>
+      <span>Fewer</span>
+    </button>
   </div>
 </section>
 

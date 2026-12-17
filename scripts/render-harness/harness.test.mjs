@@ -7,12 +7,19 @@ import { checkSvg, textBoxes } from "./geometry.mjs";
 import { buildCases } from "./generate.mjs";
 import { loadExamples } from "./examples.mjs";
 import { loadRuntime } from "./load.mjs";
+import { svgDigest } from "./raster.mjs";
 import { examplesDir } from "./paths.mjs";
 import { judgeSubtitle, readClaimAllowlist, runClaims } from "./claims.mjs";
 import { treemapShadeProblems } from "./treemap-shade.mjs";
 import { isStressValue, sweep } from "./run.mjs";
 
 const overlapSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="200" viewBox="0 0 760 200"><rect width="100%" height="100%" fill="#ffffff"/><rect x="510" y="16" width="8" height="8" fill="#15803d"/><text x="522" y="24" text-anchor="start" fill="#6e6e73" font-size="11">Done</text><text x="522.18" y="22" text-anchor="middle" fill="#6e6e73" font-size="11">Mar 29</text></svg>`;
+
+test("the raster cache separates light and dark paints of the same SVG", () => {
+  const svg = '<svg><rect fill="light-dark(#111111, #ffffff)"/></svg>';
+  assert.equal(svgDigest(svg, {}), svgDigest(svg, { theme: { mode: "light" } }));
+  assert.notEqual(svgDigest(svg, {}), svgDigest(svg, { theme: { mode: "dark" } }));
+});
 
 test("map label boxes use the stylesheet size", () => {
   const label = (size) =>
@@ -49,9 +56,90 @@ test("text in a donut hole is scored against the page, text on a slice against t
   assert.equal(centre(runtime.render(spec)).length, 0);
   // A label drawn on the slice in the slice's own colour has to be caught.
   const inside = runtime.render({ ...spec, mark: { padAngle: 0, labelPosition: "inside" } });
-  const painted = inside.replace(/(<text\b[^>]*?)fill="[^"]*"([^>]*>70%<)/, '$1fill="#2f6fe4"$2');
+  const painted = inside.replace(/(<text\b[^>]*?)fill="[^"]*"([^>]*>70%<)/, '$1fill="#2386fe"$2');
   assert.notEqual(painted, inside);
   assert.equal(checkSvg(painted, spec).some((item) => item.check === "contrast" && item.detail.includes("70%")), true);
+});
+
+test("a seam between matching slices must contrast with the slices", async () => {
+  const runtime = await loadRuntime();
+  for (const color of ["#111111", "#f5f5f7"]) {
+    const spec = {
+      version: "1",
+      type: "pie",
+      data: [{ name: "A", y: 6 }, { name: "B", y: 4 }],
+      encoding: { x: "name", y: "y", color: { value: color } },
+      a11y: { alt: "A accounts for 60 percent." },
+    };
+    const svg = runtime.render(spec);
+    const seams = (image) => checkSvg(image, spec).filter((item) => item.check === "contrast" && item.detail.startsWith("Line "));
+    assert.deepEqual(seams(svg), []);
+    const hidden = svg.replaceAll(/stroke="var\(--ck-background,[^"]+"/g, 'stroke="var(--ck-background, ' + color + ')"');
+    assert.ok(seams(hidden).some((item) => item.detail.includes('1.00:1 on ' + color)));
+  }
+});
+
+test("line label contrast accounts for the outline painted below the text", () => {
+  const svg = '<svg width="100" height="80"><circle cx="50" cy="40" r="9" fill="#111"/><g paint-order="stroke" stroke="#fff" stroke-width="3"><text x="50" y="43" text-anchor="middle" fill="#111" font-size="10">42</text></g></svg>';
+  const contrast = (image) => checkSvg(image, { type: "line" }).filter((item) => item.check === "contrast" && item.detail.includes("42"));
+  assert.deepEqual(contrast(svg), []);
+  assert.ok(contrast(svg.replace('stroke="#fff"', 'stroke="#111"')).length > 0);
+});
+
+test("an untitled timeline scores period captions against their bars", async () => {
+  const runtime = await loadRuntime();
+  const spec = JSON.parse(readFileSync(join(examplesDir, "25-timeline.json"), "utf8"));
+  spec.title = "";
+  const svg = runtime.render(spec);
+  const captions = (image) => checkSvg(image, spec).filter((item) => item.check === "contrast" && /Series A|Remote years|Platform/.test(item.detail));
+  assert.deepEqual(captions(svg), []);
+
+  const fill = svg.match(/<rect\b(?=[^>]*data-ck-mark="period")[^>]*\bfill="([^"]+)"/)?.[1];
+  assert.ok(fill);
+  const unreadable = svg.replace(/(<text\b[^>]*?)fill="[^"]*"([^>]*>Series A<\/text>)/, '$1fill="' + fill + '"$2');
+  assert.deepEqual(captions(unreadable).map((item) => item.signature).sort(), ["dark:label:Series A", "light:label:Series A"]);
+});
+
+test("a horizontal bar's first inside label is scored against the bar", async () => {
+  const runtime = await loadRuntime();
+  const { spec } = loadExamples(runtime).find((row) => row.slug === "regions-bar");
+  for (const labelPosition of ["inside", "center"]) {
+    const svg = runtime.render({ ...spec, mark: { ...spec.mark, labelPosition } });
+    assert.match(svg, />82<\/text>/);
+    assert.deepEqual(checkSvg(svg, spec).filter((item) => item.check === "contrast"), []);
+  }
+});
+
+test("the eyes and mouth contrast with each journey score in both modes", async () => {
+  const runtime = await loadRuntime();
+  const spec = JSON.parse(readFileSync(join(examplesDir, "28-journey.json"), "utf8"));
+  const svg = runtime.render(spec);
+  const issues = (image) => checkSvg(image, spec).filter((item) => item.check === "contrast" && item.signature.startsWith("graphic:"));
+  assert.deepEqual(issues(svg), []);
+  assert.ok(issues(svg.replaceAll("light-dark(#fff, #000)", "#fff")).some((issue) => issue.signature.startsWith("graphic:dark:")));
+});
+
+test("the Gantt Today badge fits and contrasts with its caption at both font sizes", async () => {
+  const runtime = await loadRuntime();
+  const spec = JSON.parse(readFileSync(join(examplesDir, "24-gantt.json"), "utf8"));
+  for (const tokens of [{}, { fontSize: 32 }, { accent: "#111111" }, { accent: "#f5f5f7" }]) {
+    const svg = runtime.render({ ...spec, theme: { tokens } });
+    const caption = textBoxes(svg).find((item) => item.snippet === "Today");
+    const badge = svg.match(/<rect [^>]*width="([\d.]+)" height="([\d.]+)"[^>]*\/>\s*<text [^>]*>Today<\/text>/);
+    assert.ok(caption && badge);
+    assert.ok(caption.bbox.w <= Number(badge[1]) && caption.bbox.h <= Number(badge[2]));
+    assert.deepEqual(checkSvg(svg, spec).filter((item) => item.check === "contrast" && item.detail.includes("Today")), []);
+  }
+});
+
+test("large treemap captions keep whole names on tiles that fit", async () => {
+  const runtime = await loadRuntime();
+  const spec = JSON.parse(readFileSync(join(examplesDir, "20-treemap.json"), "utf8"));
+  const svg = runtime.render({ ...spec, theme: { tokens: { fontSize: 32 } } });
+  assert.match(svg, />Oak<\/text>/);
+  assert.match(svg, /data-ck-name="Aluminum"/);
+  assert.doesNotMatch(svg, />(Aluminum|Mirror)<\/text>/);
+  assert.deepEqual(checkSvg(svg, spec).filter((item) => item.check === "contrast"), []);
 });
 
 test("legend text overlapping a date label is a layout finding", () => {

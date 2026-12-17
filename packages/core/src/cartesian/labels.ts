@@ -109,7 +109,6 @@ export function placeLineLabels(
   if (!wantLabels(model)) return "";
   const pos = model.labelAt || "top";
   const pageInk = cssVar("text", model.preset.text);
-  const onMark = pos === "center" || pos === "inside";
   let out = "";
   model.series.forEach((series, index) => {
     if (series.mark === "bar") return;
@@ -122,10 +121,13 @@ export function placeLineLabels(
       if (typeof value !== "number" || !labelIndex(model.labelEnds, i, first, last)) continue;
       const plotted = layerOn(layers, index) ? layers!.top[index]?.[i] : value;
       if (typeof plotted !== "number") continue;
-      const ink = onMark ? labelInk(series.color) : pageInk;
-      out += held.put(labelText(model, series, value), xScale.center(i) + shift[0], scale(plotted) + shift[1], shift[2], ink);
+      out += held.put(labelText(model, series, value), xScale.center(i) + shift[0], scale(plotted) + shift[1], shift[2], pageInk);
     }
   });
+  // A line is thinner than the text. Keep the page ink and mask the line behind each glyph.
+  if (out && (pos === "center" || pos === "inside")) {
+    return `<g stroke="${cssVar("surface", model.preset.surface)}" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${out}</g>`;
+  }
   return out;
 }
 

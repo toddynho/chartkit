@@ -40,6 +40,7 @@ describe("strip", () => {
     expect(svg.match(/data-ck-mark="band"/g)?.length).toBe(5);
     expect(svg).toContain('data-ck-mark="compare"');
     expect(svg).toContain("3.5× fewer than Plot, next best");
+    expect(svg).toContain("var(--ck-accent-text, var(--ck-accent, light-dark(#0066cc, #58a9ff)))");
     expect(svg).toContain("ChartKit");
     expect(svg).toContain("Claude Haiku 4.5, ChartKit, 133");
     const points = [...svg.matchAll(/data-ck-mark="point"/g)].map((match) => match.index ?? 0);
@@ -48,6 +49,14 @@ describe("strip", () => {
     const plot = svg.indexOf('data-ck-group="Plot"');
     expect(chartkit).toBeGreaterThan(-1);
     expect(chartkit).toBeLessThan(plot);
+  });
+
+  it("deepens series labels on Soft while preserving custom series inks", () => {
+    const spec = load("37-strip-dot.json");
+    const series = { ...spec, mark: { ...(spec.mark as object), labelColor: "series" } };
+    expect(render(series)).toMatch(/fill="light-dark\(#0066cc, #58a9ff\)"[^>]*>42<\/text>/);
+    const custom = render({ ...series, theme: { tokens: { lines: ["#8c3a5a"] } } });
+    expect(custom).toMatch(/fill="#8c3a5a"[^>]*>42<\/text>/);
   });
 
   it("hides the summary and the band when every group has one point, and repair says so", () => {

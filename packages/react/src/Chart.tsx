@@ -113,7 +113,7 @@ export function Chart({ spec, className, style, render, onPointClick, onSeriesCl
     let tip: { destroy(): void } | undefined;
     let alive = true;
     void import("@chartkitdev/core/extra-tip").then(({ attach: attachTip }) => {
-      if (alive) tip = attachTip(el);
+      if (alive) tip = attachTip(el, spec);
     });
     return () => {
       alive = false;

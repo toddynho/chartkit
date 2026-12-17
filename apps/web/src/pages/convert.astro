@@ -22,34 +22,35 @@ const description = "Paste a Chart.js config, Recharts JSX, or an ECharts option
       <p class="cvt-crumb"><a href="/compare">Compare</a> / Convert</p>
       <h1 class="ck-h1">Paste a chart. Get the spec.</h1>
       <p class="ck-lede">
-        Chart.js, Recharts, or ECharts. The result is a ChartKit spec after validate() and repair(), plus a warning for each unmapped key. Those three libraries load on this page only. @chartkitdev/convert is unpublished.
+        Paste a Chart.js config, Recharts JSX, or an ECharts option. ChartKit checks the spec and flags any keys it can’t map. Your code stays in your browser.
       </p>
     </div>
 
     <div class="ck-split cvt-tool">
       <div class="ck-panel ck-panel--dark cvt-paste">
-        <div class="ck-tabs ck-tabs--dark" role="tablist" aria-label="Source library">
+        <div class="ck-tabs ck-tabs--dark" role="group" aria-label="Source library">
           {
             page.samples.map((item) => (
-              <button type="button" class:list={["ck-tab", item.id === starter.id && "is-on"]} data-sample={item.id} role="tab">
+              <button type="button" class:list={["ck-tab", item.id === starter.id && "is-on"]} data-sample={item.id} aria-pressed={item.id === starter.id}>
                 {item.label}
               </button>
             ))
           }
-          <span data-detected style="margin-left:auto;align-self:center;font-family:var(--mono);font-size:11px;color:#8b8d93">detected · {starter.label}</span>
         </div>
         <textarea id="convert-source" spellcheck="false" aria-label="Chart to convert">{starter.source}</textarea>
         <div class="ck-foot">
-          <span data-paste-meta>{starter.source.split("\n").length} lines · runs in your browser, nothing is uploaded</span>
-          <button type="button" class="cmp-load" data-load style="color:#d9dadd;border-color:#3a3b40">Load sample</button>
+          <div class="cvt-meta">
+            <span data-detected>detected · {starter.label}</span>
+            <span data-paste-meta>{starter.source.split("\n").length} lines</span>
+          </div>
+          <button type="button" class="ck-btn" data-load>Load sample</button>
         </div>
       </div>
       <div class="ck-panel">
-        <div class="ck-tabs" role="tablist" aria-label="Result">
-          <button type="button" class="ck-tab is-on" data-view="chart">Chart</button>
-          <button type="button" class="ck-tab" data-view="spec">Spec</button>
-          <button type="button" class="ck-tab" data-view="warnings">Warnings <span class="ck-badge" data-warn-count>{starter.warnings.length}</span></button>
-          <span data-state style="margin-left:auto;align-self:center;font-family:var(--mono);font-size:11px;color:#1a7f4b">● valid</span>
+        <div class="ck-tabs" role="group" aria-label="Result">
+          <button type="button" class="ck-tab is-on" data-view="chart" aria-pressed="true">Chart</button>
+          <button type="button" class="ck-tab" data-view="spec" aria-pressed="false">Spec</button>
+          <button type="button" class="ck-tab" data-view="warnings" aria-pressed="false">Warnings <span class="ck-badge" data-warn-count>{starter.warnings.length}</span></button>
         </div>
         <div data-panel="chart" class="cvt-chart">
           <div data-convert-chart set:html={starter.svg}></div>
@@ -70,8 +71,11 @@ const description = "Paste a Chart.js config, Recharts JSX, or an ECharts option
           }
         </div>
         <div class="ck-foot">
-          <span data-summary></span>
-          <span>
+          <div class="cvt-meta" role="status">
+            <span data-state>● valid</span>
+            <span data-summary></span>
+          </div>
+          <span class="cvt-actions">
             <button type="button" class="ck-btn" data-copy>Copy spec</button>
             <a class="ck-link" data-play href="/playground">Open in Playground</a>
           </span>
@@ -87,7 +91,7 @@ const description = "Paste a Chart.js config, Recharts JSX, or an ECharts option
       </div>
       <div class="ck-split cvt-side">
         <figure class="ck-panel">
-          <div class="ck-bar ck-bar--light"><span data-original-label>original · {starter.label}</span><span>{starter.id}</span></div>
+          <div class="ck-bar ck-bar--light"><span data-original-label>original · {starter.label}</span></div>
           <div class="cvt-original" data-original-host></div>
           <p class="cvt-caption" data-original-error hidden></p>
           <figcaption class="cvt-caption">Rendered by the vendor library from the paste.</figcaption>
@@ -104,7 +108,7 @@ const description = "Paste a Chart.js config, Recharts JSX, or an ECharts option
       <div class="ck-head">
         <p class="ck-eye">Coverage</p>
         <h2 class="ck-h2">What maps, what warns.</h2>
-        <p class="ck-sub">These lists are what @chartkitdev/convert actually maps. A warning code is CK81xx, not a draft CV code.</p>
+        <p class="ck-sub">Amber labels mark options that trigger a CK81xx warning. The converter runs validate() and repair() in your browser. The @chartkitdev/convert package is unpublished.</p>
       </div>
       <div class="cvt-metrics">
         {

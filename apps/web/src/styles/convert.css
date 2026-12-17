@@ -1,6 +1,28 @@
 /* /convert layout. Tabs, panels, and the split live in ck.css. */
 
-.cvt-tool { align-items: stretch; }
+.cvt-copy { padding: clamp(36px, 5vw, 68px) 0 36px; }
+.cvt-copy .cvt-crumb { margin-bottom: 16px; font-size: 13px; color: var(--muted); }
+.cvt-crumb a { color: inherit; }
+.cvt-copy p.ck-lede { max-width: 640px; margin-bottom: 0; }
+.cvt-tool { margin-bottom: clamp(64px, 8vw, 108px); }
+.cvt-tool .ck-tabs { flex: none; }
+.cvt-tool .ck-tab:focus-visible { outline-offset: -3px; }
+.cvt-tool .ck-foot, .cvt-metrics .ck-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  font-size: 13px;
+}
+.cvt-meta, .cvt-actions { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; }
+.cvt-meta { flex-direction: column; align-items: flex-start; gap: 2px; font: 11px/1.5 var(--mono); }
+.cvt-tool .ck-link, .cvt-tool .ck-btn { font-size: 13px; padding: 9px 14px; }
+.cvt-tool .ck-link { padding-inline: 0; }
+.cvt-paste .ck-btn { background: var(--ck-chip); color: var(--ck-code-text); border: 1px solid #484a50; }
+.cvt-paste .ck-btn:hover { background: #43454b; color: #fff; }
+
 .cvt-paste textarea,
 .cvt-spec,
 .cvt-chart {
@@ -8,7 +30,8 @@
   box-sizing: border-box;
 }
 .cvt-paste textarea {
-  min-height: 360px;
+  flex: 1 1 auto;
+  min-height: clamp(240px, 42vh, 360px);
   border: 0;
   resize: vertical;
   background: transparent;
@@ -18,7 +41,7 @@
   line-height: 1.65;
   padding: 14px 16px;
 }
-.cvt-paste textarea:focus { outline: none; }
+.cvt-paste textarea:focus-visible { outline: 2px solid var(--selection-border); outline-offset: -2px; }
 .cvt-spec {
   margin: 0;
   max-height: 420px;
@@ -34,9 +57,18 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.cvt-chart { min-height: 240px; padding: 16px 18px; }
-.cvt-chart svg { display: block; width: 100%; height: auto; }
-.cvt-alt { margin: 8px 0 0; font-size: 13px; color: #55575c; }
+.cvt-chart, .cvt-kit {
+  --ck-muted: initial;
+  --ck-accent: initial;
+  min-height: 240px;
+  padding: 16px 18px;
+  flex: 1;
+  align-content: center;
+}
+.cvt-chart svg, .cvt-kit svg { display: block; width: 100%; height: auto; }
+.cvt-alt { padding: 16px 18px; font-size: 13px; color: var(--ck-ink-2); }
+.cvt-alt:empty { display: none; }
+.cvt-tool [data-panel="warnings"] { max-height: 420px; overflow: auto; overflow-wrap: anywhere; }
 .cvt-warns { list-style: none; margin: 0; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
 .cvt-warns li { font-size: 14px; line-height: 1.45; color: #55575c; }
 .cvt-warns code {
@@ -47,25 +79,29 @@
   padding: 1px 6px;
   border-radius: 4px;
 }
-.cvt-side { align-items: start; }
-.cvt-original, .cvt-kit { min-height: 240px; padding: 12px; }
-.cvt-original { height: 320px; }
-.cvt-caption { margin: 0; padding: 0 16px 14px; font-size: 12px; color: #8b8d93; }
+.cvt-side figure { margin: 0; }
+.cvt-original { position: relative; height: 300px; margin: 12px; }
+.cvt-caption { margin: 0; padding: 0 16px 14px; font-size: 12px; color: var(--muted); }
 .cvt-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 16px; }
 .cvt-chip {
   font-size: 12.5px;
-  background: #f1f1ee;
+  background: var(--bg);
   color: #55575c;
   border-radius: 999px;
   padding: 3px 8px;
 }
-.cvt-chip.is-warn { background: #fdf3e1; color: #9a5b00; }
-.cvt-crumb { margin: 0 0 12px; font-family: var(--mono); font-size: 12px; color: #8b8d93; }
-.cvt-crumb a { color: #8b8d93; }
-.cvt-copy p.ck-lede { max-width: 560px; margin-bottom: 40px; }
-.cvt-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
-.cvt-end.ck-section { padding-bottom: 144px; }
+.cvt-chip.is-warn { background: #fdf3e1; color: #8b5200; }
+.cvt-chip.is-warn::before { content: "! "; font-weight: 600; }
+.cvt-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 
 @media (max-width: 860px) {
   .cvt-metrics { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .cvt-tool .ck-tabs { padding-inline: 6px; }
+  .cvt-tool .ck-tab { padding-inline: 8px; font-size: 13px; }
+  .cvt-tool .ck-foot { padding-inline: 12px; }
+  .cvt-chart, .cvt-kit { min-height: 0; padding-inline: 12px; }
+  .cvt-meta { flex-direction: row; column-gap: 10px; }
 }

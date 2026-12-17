@@ -194,6 +194,7 @@ export interface PlotModel {
   swatches?: { name: string; color: string }[];
   zero: boolean;
   preset: PresetTokens;
+  soft: boolean;
   id: string;
   xTemporal: boolean;
   xFormat: unknown;
@@ -237,6 +238,7 @@ export interface ChartShell {
   stamp: string;
   type: string;
   preset: PresetTokens;
+  soft: boolean;
   channels: YChannel[];
   xField?: string;
   xIsTemporal: boolean;

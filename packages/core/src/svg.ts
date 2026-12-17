@@ -1,6 +1,7 @@
 /** Shared SVG primitives. Renderers import this module, not each other. */
 import { capturing } from "./canvas/scene-hook";
 import { fontStyle } from "./font";
+import { auto, cssVar, type PresetTokens } from "./theme";
 
 export { bakeFontFallback, ch, FONT_FALLBACK, font, fontStyle } from "./font";
 
@@ -436,6 +437,7 @@ export interface ChartOpen {
   exportMark?: string;
   /** Marks will hydrate onto a canvas. Chrome in this SVG stays the accessible picture. */
   canvas?: boolean;
+  preset?: PresetTokens;
   /** Spec or preset family. Omitted inherits the page font. */
   fontFamily?: string;
   /** Longer description. Linked with aria-describedby when set. */
@@ -463,27 +465,23 @@ export function headlineBand(head: Headline | undefined): number {
 
 const headlineStack: boolean[] = [];
 
-function toneFill(tone: Headline["tone"]): string {
-  if (tone === "negative") return "var(--ck-negative, #be123c)";
-  if (tone === "neutral") return "var(--ck-muted, #6e6e73)";
-  return "var(--ck-positive, #15803d)";
-}
-
-function headlineMarkup(head: Headline): string {
+function headlineMarkup(head: Headline, preset = auto): string {
+  const ink = (key: "positive" | "negative" | "muted" | "text") => esc(cssVar(key, preset[key]));
+  const tone = ink(head.tone === "neutral" ? "muted" : head.tone || "positive");
   if (!head.label && !head.value && !head.compare && !head.delta) {
-    return `<rect data-ck-headline="1" x="12" y="8" width="12" height="12" rx="6" fill="${toneFill(head.tone)}" />`;
+    return `<rect data-ck-headline="1" x="12" y="8" width="12" height="12" rx="6" fill="${tone}" />`;
   }
   let y = 16;
   let out = "";
   if (head.label) {
-    out += `<text data-ck-headline="1" x="12" y="${y}" fill="var(--ck-muted, #6e6e73)" font-size="12" font-weight="500">${esc(head.label)}</text>`;
+    out += `<text data-ck-headline="1" x="12" y="${y}" fill="${ink("muted")}" font-size="12" font-weight="500">${esc(head.label)}</text>`;
     y += 16;
   }
   if (head.value || head.compare || head.delta) {
-    const text = "var(--ck-text, #1d1d1f)";
+    const text = ink("text");
     if (head.value) out += `<text data-ck-headline="1" x="12" y="${y + 12}" fill="${text}" font-size="18" font-weight="650">${esc(head.value)}</text>`;
-    if (head.compare) out += `<text x="120" y="${y + 12}" fill="var(--ck-muted, #6e6e73)" font-size="12">${esc(head.compare)}</text>`;
-    if (head.delta) out += `<text x="200" y="${y + 12}" fill="${toneFill(head.tone)}" font-size="12" font-weight="650">${esc(head.delta)}</text>`;
+    if (head.compare) out += `<text x="120" y="${y + 12}" fill="${ink("muted")}" font-size="12">${esc(head.compare)}</text>`;
+    if (head.delta) out += `<text x="200" y="${y + 12}" fill="${tone}" font-size="12" font-weight="650">${esc(head.delta)}</text>`;
   }
   return out;
 }
@@ -533,10 +531,10 @@ export function openChart(chart: ChartOpen): string {
   padStack.push(Boolean(pad));
   headlineStack.push(band > 0);
   let svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${n(chart.width)} ${n(height)}" role="img" aria-label="${esc(label)}"${described} class="ck-chart" data-ck-type="${esc(chart.type)}" data-ck-renderer="${esc(chart.renderer)}" data-ck-id="${chart.id}"${exported}${canvas}${scene} style="${fontStyle(familyOf(chart))}">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${n(chart.width)} ${n(height)}" role="img" aria-label="${esc(label)}"${described} class="ck-chart" data-ck-type="${esc(chart.type)}" data-ck-renderer="${esc(chart.renderer)}" data-ck-id="${chart.id}"${exported}${canvas}${scene} style="${fontStyle(chart.fontFamily || chart.preset?.fontFamily, chart.preset?.scheme)}">` +
     `<title>${esc(chart.title || chart.alt)}</title>${desc}`;
   if (chart.headline && band) {
-    svg += headlineMarkup(chart.headline);
+    svg += headlineMarkup(chart.headline, chart.preset);
     svg += `<g transform="translate(0 ${n(band)})">`;
   }
   if (pad) {
@@ -547,12 +545,6 @@ export function openChart(chart: ChartOpen): string {
     svg += `<svg data-ck-pad="1" x="${n(l)}" y="${n(t)}" width="${n(iw)}" height="${n(ih)}" viewBox="0 0 ${n(chart.width)} ${n(chart.height)}" preserveAspectRatio="none">`;
   }
   return svg;
-}
-
-function familyOf(chart: ChartOpen): string | undefined {
-  if (chart.fontFamily) return chart.fontFamily;
-  const preset = (chart as { preset?: { fontFamily?: string } }).preset;
-  return preset?.fontFamily;
 }
 
 export function closeChart(): string {

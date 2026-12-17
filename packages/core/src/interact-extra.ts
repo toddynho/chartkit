@@ -4,7 +4,11 @@
  * `@chartkitdev/core/interact` stays smaller. Keyboard and the table are on by default,
  * so most client mounts fetch it.
  */
+import { softAccent } from "./themes/soft-colors";
+import { cardBorder, cardMuted, cardSurface, cardText } from "./interact/card";
 import { bindNavigator } from "./nav-hook";
+
+const panel = "var(--ck-background,light-dark(#f5f5f7,#1c1c1e))";
 
 type On = (target: EventTarget, type: string, fn: EventListener, opts?: AddEventListenerOptions) => void;
 type TipRow = { name: string; text: string; color: string };
@@ -55,7 +59,13 @@ function ensureTableCss(): void {
   const style = document.createElement("style");
   style.id = "ck-interact-table-style";
   style.textContent =
-    ".ck-chart:focus-visible{outline:2px solid var(--ck-focus,light-dark(#0b57d0,#8ab4f8));outline-offset:2px}[data-ck-kf]{stroke:light-dark(#1d1d1f,#f5f5f7);stroke-width:2.5}.ck-table{border-collapse:collapse;font:12px/1.4 sans-serif;font-family:var(--ck-font-family, inherit)}.ck-table td,.ck-table th{border:1px solid #0002;padding:2px 6px;text-align:right}.ck-table td:first-child,.ck-table th:first-child{text-align:left}";
+    `.ck-chart:focus-visible,[data-ck-table-btn]:focus-visible{outline:2px solid var(--ck-focus,${softAccent});outline-offset:2px}` +
+    `[data-ck-kf]{stroke:${cardText};stroke-width:2.5}` +
+    `.ck-table,[data-ck-table-btn]{color:${cardText};font:12px/1.4 sans-serif;font-family:var(--ck-font-family, inherit)}` +
+    `[data-ck-table-btn]{border:${cardBorder};border-radius:8px;padding:4px 8px;cursor:pointer}` +
+    `.ck-table{border-collapse:collapse;background:${cardSurface};font-variant-numeric:tabular-nums}` +
+    `.ck-table th,[data-ck-table-btn]{background:${panel}}.ck-table caption{color:${cardMuted}}` +
+    `.ck-table td,.ck-table th{border:${cardBorder};padding:2px 6px;text-align:right}.ck-table td:first-child,.ck-table th:first-child{text-align:left}`;
   document.head.append(style);
 }
 
@@ -294,8 +304,9 @@ on(svg, "pointermove", ((event: PointerEvent) => {
         if (!mark) {
           mark = document.createElementNS("http://www.w3.org/2000/svg", "rect");
           mark.setAttribute("data-ck-brush", "");
-          mark.setAttribute("fill", "rgba(47, 111, 228, 0.16)");
-          mark.setAttribute("stroke", "#2f6fe4");
+          mark.setAttribute("fill", softAccent);
+          mark.setAttribute("fill-opacity", "0.16");
+          mark.setAttribute("stroke", softAccent);
           svg.append(mark);
         }
         const left = Math.min(drag.x, x);
@@ -376,7 +387,11 @@ function ensureNavCss(): void {
   const style = document.createElement("style");
   style.id = "ck-interact-nav-style";
   style.textContent =
-    ".ck-navigator{position:relative;margin-top:8px;touch-action:none}.ck-navigator svg{display:block;width:100%;background:light-dark(rgba(0, 0, 0, 0.04),rgba(255, 255, 255, 0.06));border-radius:8px}.ck-nav-shade{position:absolute;top:0;bottom:0;background:light-dark(rgba(255, 255, 255, 0.62),rgba(0, 0, 0, 0.45));pointer-events:none}.ck-navigator [role=slider]{position:absolute;top:0;bottom:0;box-sizing:border-box;border:0;background:color-mix(in srgb,var(--ck-nav,#2f6fe4) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ck-nav,#2f6fe4) 50%,transparent);border-radius:6px;cursor:ew-resize;touch-action:none}.ck-navigator [role=slider]:focus-visible{outline:2px solid var(--ck-nav,#2f6fe4);outline-offset:2px}.ck-nav-handle{position:absolute;top:18%;bottom:18%;width:4px;border-radius:2px;background:var(--ck-nav,#2f6fe4)}.ck-nav-handle[data-ck-edge=lo]{left:0}.ck-nav-handle[data-ck-edge=hi]{right:0}";
+    `.ck-navigator{position:relative;margin-top:8px;touch-action:none}.ck-navigator svg{display:block;width:100%;background:${panel};border-radius:8px}` +
+    `.ck-nav-shade{position:absolute;top:0;bottom:0;background:light-dark(#ffffff9e,#1c1c1e73);pointer-events:none}` +
+    `.ck-navigator [role=slider]{position:absolute;top:0;bottom:0;box-sizing:border-box;border:0;background:color-mix(in srgb,var(--ck-nav,${softAccent}) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ck-nav,${softAccent}) 50%,transparent);border-radius:6px;cursor:ew-resize;touch-action:none}` +
+    `.ck-navigator [role=slider]:focus-visible{outline:2px solid var(--ck-nav,${softAccent});outline-offset:2px}` +
+    `.ck-nav-handle{position:absolute;top:18%;bottom:18%;width:4px;border-radius:2px;background:var(--ck-nav,${softAccent})}.ck-nav-handle[data-ck-edge=lo]{left:0}.ck-nav-handle[data-ck-edge=hi]{right:0}`;
   document.head.append(style);
 }
 
@@ -395,7 +410,7 @@ function seriesColor(svg: SVGSVGElement): string {
     const fill = rects[i].getAttribute("fill");
     if (fill && fill !== "none" && !fill.startsWith("url(")) return fill;
   }
-  return "var(--ck-series-1, var(--chart-1, #2f6fe4))";
+  return `var(--ck-series-1, var(--chart-1, ${softAccent}))`;
 }
 
 function spark(samples: number[], width: number, height: number): string {
