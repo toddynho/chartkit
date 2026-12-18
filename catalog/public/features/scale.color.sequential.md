@@ -54,27 +54,27 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | unknown | — | conflict (unknown) | — |
-| Recharts | unknown | — | conflict (unknown) | — |
+| Chart.js | none | — | probe-review (absence) | — Hits are point and line interpolation helpers. |
+| Recharts | none | — | probe-review (absence) | — Hits are animation interpolators. The sequential entry in RechartsScaleType is an axis scale; there is no colour scale. Hits not read one by one. |
 | Apache ECharts | native | visualMap.inRange | dts-path (strong) | echarts/types/dist/shared.d.ts:5807 continuous visualMap |
 | Highcharts | native | colorAxis.stops | dts-path (strong) | highcharts/highcharts.d.ts:8692 |
 | Plotly.js | native | trace.colorscale | dts-path (strong) | plot-schema.json#traces.{choropleth,choroplethmap,cone,contour,contourcarpet,densitymap,…}.attributes.colorscale |
-| Nivo | native | ~colors\|scheme | dts-grep (weak) | @nivo/tree/package.json:33 |
-| Victory | unknown | — | conflict (unknown) | — |
-| visx | native | ~scaleLinear | dts-grep (weak) | @visx/scale/lib/index.d.ts:3 with colour range |
-| ApexCharts | native | plotOptions.heatmap.colorScale | dts-path (strong) | apexcharts/types/apexcharts.d.ts:3433 |
+| Nivo | native | SequentialColorScaleBaseConfig.type=sequential | dts-path (strong) | @nivo/colors/dist/types/scales/sequentialColorScale.d.ts:3 |
+| Victory | none | — | probe-review (absence) | — Hits are the line interpolation prop. |
+| visx | native | createLinearScale | dts-indirect (weak) | @visx/scale/lib/scales/linear.d.ts:4 with colour range. Indirect source: the linear scale factory; you build the colour scale or drawing code yourself. |
+| ApexCharts | native | plotOptions.heatmap.colorScale | dts-path (strong) | apexcharts/types/apexcharts.d.ts:3721 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~scheme\|interpolate | dts-grep (weak) | @observablehq/plot/src/scales.d.ts:7 |
-| Vega-Lite | native | ~scheme | dts-grep (weak) | 4935:    "ColorScheme" |
-| AG Charts | native (ent) | AgHeatmapSeriesOptions.colorKey, ~gradientLegend | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/heatmapOptions.d.ts:66, ag-charts-types/dist/types/src/main.d.ts:26 heatmap colorScale + gradient legend |
-| amCharts 5 | native | ~heatRules | dts-grep (weak) | @amcharts/amcharts5/examples/xy-bubble/config.json:549 |
+| Observable Plot | native | ScaleOptions.scheme | dts-path (strong) | @observablehq/plot/src/scales.d.ts:467 |
+| Vega-Lite | native | Scale.scheme | dts-path (strong) | vega-lite/build/scale.d.ts:409 |
+| AG Charts | native (ent) | AgHeatmapSeriesOptions.colorKey, AgBaseThemeableChartOptions.gradientLegend | dts-path (strong) | ag-charts-types/dist/types/src/series/cartesian/heatmapOptions.d.ts:66, ag-charts-types/dist/types/src/chart/chartOptions.d.ts:266 heatmap colorScale + gradient legend |
+| amCharts 5 | native | ISeriesSettings.heatRules | dts-path (strong) | @amcharts/amcharts5/.internal/core/render/Series.d.ts:288 |
 | Google Charts | native | ~colorAxis | dts-grep (weak) | @types/google.visualization/index.d.ts:373 |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | native | ~continuous | dts-grep (weak) | @mui/x-charts-pro/Heatmap/Heatmap.d.ts:24 colorMap type 'continuous' |
-| Mermaid (chart-ish diagrams only) | unknown | — | conflict (unknown) | — |
-| AntV G2 | native | ~palette\|interpolate | dts-grep (weak) | @antv/g2/lib/index.d.ts:89 |
+| MUI X Charts | native | ContinuousColorConfig.type=continuous | dts-path (strong) | @mui/x-charts/models/colorMapping.d.ts:2 colorMap type 'continuous' |
+| Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — Hits are flowchart edge interpolate options. |
+| AntV G2 | native | ~sequential | dts-grep (weak) | @antv/g2/lib/index.d.ts:103 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

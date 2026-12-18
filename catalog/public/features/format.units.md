@@ -66,14 +66,14 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Observable Plot | none | — | dts-absence (absence) | — |
 | Vega-Lite | none | — | dts-absence (absence) | — |
 | AG Charts | none | — | dts-absence (absence) | — |
-| amCharts 5 | native | ~DurationFormatter | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Classes.d.ts:83 |
+| amCharts 5 | native | DurationFormatter | dts-path (strong) | @amcharts/amcharts5/.internal/core/util/DurationFormatter.d.ts:46 |
 | Google Charts | none | — | dts-absence (absence) | — |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | dts-absence (absence) | — |
-| Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
+| Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — Hits are router memory counters (estimatedBytes). |
 | AntV G2 | none | — | dts-absence (absence) | — |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

@@ -12,8 +12,8 @@ No spec snippet. This ChartKit cell is unknown.
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~layout | dts-grep (weak) | chart.js/dist/types/layout.d.ts:3 automatic layout of boxes |
-| Recharts | partial | YAxis.width | dts-path (strong) | @types/react/index.d.ts:3710 fixed by default; 'auto' in v3 |
+| Chart.js | native | LayoutItem | dts-indirect (weak) | chart.js/dist/types/layout.d.ts:5 automatic layout of boxes. Indirect source: LayoutItem is the box-layout interface legends and scales implement; there is no option to cite. |
+| Recharts | partial | YAxis.width | dts-path (strong) | @types/react/index.d.ts:3718 fixed by default; 'auto' in v3 |
 | Apache ECharts | native | grid.containLabel | dts-path (strong) | echarts/types/dist/shared.d.ts:2945 |
 | Highcharts | native | chart.margin | dts-path (strong) | highcharts/highcharts.d.ts:6391 auto margins when unset |
 | Plotly.js | native | layout.xaxis.automargin | dts-path (strong) | plot-schema.json#layout.layoutAttributes.xaxis.automargin |
@@ -22,17 +22,17 @@ No spec snippet. This ChartKit cell is unknown.
 | visx | none | — | dts-absence (absence) | — |
 | ApexCharts | none | — | dts-absence (absence) | — |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~marginLeft | dts-grep (weak) | @observablehq/plot/src/plot.d.ts:42 auto margins from tick labels |
-| Vega-Lite | native | ~autosize | dts-grep (weak) | 1015:    "AutoSizeParams" |
-| AG Charts | native | ~padding | dts-grep (weak) | ag-charts-types/dist/types/src/presets/sparkline/sparklineAxisOptions.d.ts:15 automatic layout |
-| amCharts 5 | native | ~layout | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/json/Classes.d.ts:112 |
-| Google Charts | native | ~chartArea | dts-grep (weak) | @types/google.visualization/index.d.ts:493 |
+| Observable Plot | native | PlotOptions.marginLeft | dts-indirect (weak) | @observablehq/plot/src/plot.d.ts:76 auto margins from tick labels. Indirect source: margins are options; automatic fitting is behaviour the types do not declare. |
+| Vega-Lite | native | TopLevelProperties.autosize | dts-path (strong) | vega-lite/build/spec/toplevel.d.ts:64 |
+| AG Charts | native | — | doc-cited (weak) | — Page describes the layout engine reserving space for padding, title, legend, navigator and axes first, with the series area taking what remains and shrinking or growing with the container. |
+| amCharts 5 | native | IContainerSettings.layout | dts-indirect (weak) | @amcharts/amcharts5/.internal/core/render/Container.d.ts:41 Indirect source: the container layout setting; automatic fitting is behaviour the types do not declare. |
+| Google Charts | native | — | doc-cited (weak) | — page documents chartArea.left, top, width and height with default 'auto' (plot area placed and sized automatically, excluding axes and legend); it does not spell out the fitting rule |
 | uPlot | partial | Options.axes.size | dts-path (strong) | uplot/dist/uPlot.d.ts:1069 |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | native | ~margin | dts-grep (weak) | @mui/x-charts/SparkLineChart/SparkLineChart.d.ts:13 |
+| MUI X Charts | native | XAxis.height | dts-path (strong) | @mui/x-charts/models/axis.d.ts:172 |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | native | ~autoFit | dts-grep (weak) | @antv/g2/lib/component/slider.d.ts:7 |
+| AntV G2 | native | Padding=auto | dts-path (strong) | @antv/g2/lib/spec/utils.d.ts:12 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

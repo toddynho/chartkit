@@ -55,27 +55,27 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | native | ~offset\|position | dts-grep (weak) | chart.js/dist/types/layout.d.ts:3 position: {y: 0} |
-| Recharts | native | YAxis.mirror, XAxis.y | dts-path (strong) | recharts/types/cartesian/YAxis.d.ts:112, @types/react/index.d.ts:3984 |
+| Chart.js | native | CartesianScaleOptions.position | dts-path (strong) | chart.js/dist/types/index.d.ts:3276 position: {y: 0} |
+| Recharts | native | YAxis.mirror, XAxis.y | dts-path (strong) | recharts/types/cartesian/YAxis.d.ts:118, @types/react/index.d.ts:3992 |
 | Apache ECharts | native | xAxis.axisLine.onZero, xAxis.offset | dts-path (strong) | echarts/types/dist/shared.d.ts:2753, echarts/types/dist/shared.d.ts:2993 |
-| Highcharts | native | xAxis.offset, ~crossing | dts-path (strong) | highcharts/highcharts.d.ts:108503, highcharts/highcharts.src.d.ts:7095 |
+| Highcharts | native | xAxis.offset, XAxisOptions.crossing | dts-path (strong) | highcharts/highcharts.d.ts:108503, highcharts/highcharts.d.ts:108197 |
 | Plotly.js | native | layout.xaxis.anchor, layout.xaxis.position | dts-path (strong) | plot-schema.json#layout.layoutAttributes.xaxis.anchor, plot-schema.json#layout.layoutAttributes.xaxis.position |
-| Nivo | native | ~tickPadding\|offset | dts-grep (weak) | @nivo/tree/dist/types/types.d.ts:194 |
-| Victory | native | VictoryAxis.offsetX, VictoryAxis.crossAxis | dts-path (strong) | victory-axis/lib/victory-axis.d.ts:8, victory-axis/lib/victory-axis.d.ts:5 |
+| Nivo | unknown | — | unverified (unknown) | — Not decided: no line in the 0.99.0 types and no docs page shows this (pointer review, 2026-12-03). Searched offset\|tickPadding\|position in @nivo/axes types (AxisProps, Axis component), @nivo/line props and the nivo.rocks axes guide: only legendOffset (title offset) and tickPadding (tick label gap) exist; axis position is fixed by axisTop/Right/Bottom/Left and nothing offsets the axis or makes it cross at zero |
+| Victory | native | VictoryAxis.offsetX, VictoryAxis.crossAxis | dts-path (strong) | victory-axis/dist/victory-axis.d.cts:8, victory-axis/dist/victory-axis.d.cts:5 |
 | visx | native | AxisBottom.top | dts-path (strong) | @visx/axis/lib/types.d.ts:116 |
-| ApexCharts | native | xaxis.offsetY | dts-path (strong) | apexcharts/types/apexcharts.d.ts:4905 |
+| ApexCharts | native | xaxis.offsetY | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5290 |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | native | ~insetTop\|anchor | dts-grep (weak) | @observablehq/plot/src/scales.d.ts:314 |
-| Vega-Lite | native | ~offset\|translate | dts-grep (weak) | 350:              "description" |
-| AG Charts | native | ~crossAt | dts-grep (weak) | ag-charts-types/dist/types/src/presets/quadrant/quadrantOptions.d.ts:2 |
-| amCharts 5 | partial | ~x\?:\|y\?: | dts-grep (weak) | @amcharts/amcharts5/.internal/plugins/exporting/ExportingCSS.d.ts:6 |
-| Google Charts | unknown | — | conflict (unknown) | — |
-| uPlot | unknown | — | conflict (unknown) | — |
-| TradingView Lightweight Charts | unknown | — | conflict (unknown) | — |
-| MUI X Charts | native | ~offset\|position | dts-grep (weak) | @mui/x-charts/SparkLineChart/SparkLineChart.d.ts:106 |
-| Mermaid (chart-ish diagrams only) | unknown | — | conflict (unknown) | — |
-| AntV G2 | native | ~position | dts-grep (weak) | @antv/g2/lib/index.d.ts:2 |
+| Observable Plot | native | AxisXOptions.dy | dts-indirect (weak) | @observablehq/plot/src/mark.d.ts:324 Indirect source: dy offsets an axis from the plot; no cross-at-zero option was found. |
+| Vega-Lite | native | ~offset\|translate | dts-grep (weak) | vega-lite/build/vega-lite-schema.json:1555 |
+| AG Charts | native | ~crossAt | dts-grep (weak) | ag-charts-types/dist/types/src/chart/cartesianOptions.d.ts:20 |
+| amCharts 5 | unknown | — | unverified (unknown) | — Not decided: no line in the 5.24.1 types and no docs page shows this (pointer review, 2026-12-03). No axis-crossing or axis-offset option found: grepped offset, cross, zero, crossAt, axisAtZero in charts/xy/axes/*.d.ts (only tooltipIntervalOffset, syncZeros, treatZeroAs; renderers have opposite and inside) and read the docs page charts/xy-chart/axes (Axis position section covers opposite only). |
+| Google Charts | native | ChartAxis.baseline | dts-path (strong) | @types/google.visualization/index.d.ts:526 The axis crossing value on a continuous axis. The one offset hit is a gantt shadow option. |
+| uPlot | none | — | probe-review (absence) | — The one hit is a parameter of the ValToPos callback type. |
+| TradingView Lightweight Charts | none | — | probe-review (absence) | — Both hits are the time-scale rightOffset margin. |
+| MUI X Charts | native | XAxis.offset | dts-path (strong) | @mui/x-charts/models/axis.d.ts:583 |
+| Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | mermaid/dist/config.type.d.ts:1502 No axis offset or crossing option. Hits are label and line offsets in other diagrams. |
+| AntV G2 | unknown | — | unverified (unknown) | — Not decided: no line in the 5.4.8 types and no docs page shows this (pointer review, 2026-12-03). Searched offset, position, cross, zero in spec/component.d.ts (AxisComponent) and the docs axis page: only title/label offsets and side position, nothing for crossing at zero or offsetting the axis. |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json
