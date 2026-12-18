@@ -1,0 +1,157 @@
+---
+import "../styles/ck.css";
+import "../styles/surfaces.css";
+import Base from "../layouts/Base.astro";
+import ChartMount from "../components/ChartMount.astro";
+import { galleryThumb } from "../data/marketing-charts";
+import { SITE } from "../data/site";
+import { renderChart } from "../lib/paint-chart";
+
+// Keep the theme and size unset so the example uses ChartKit's defaults.
+const orders = {
+  version: "1",
+  type: "line",
+  data: {
+    columns: {
+      month: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      Web: [42, 54, 49, 66, 71, 62, 73, 70, 82, 78, 91, 98],
+      Mobile: [28, 34, 44, 40, 52, 55, 47, 56, 63, 59, 72, 81],
+      Store: [21, 26, 23, 30, 32, 28, 39, 44, 38, 43, 48, 57],
+    },
+  },
+  encoding: { x: "month", y: [{ field: "Web", area: true }, { field: "Mobile" }, { field: "Store" }] },
+  mark: { curve: "monotone", points: "none" },
+  legend: { position: "top" },
+  a11y: { alt: "Example monthly orders. Web leads all year, followed by mobile and in-store orders. All three peak in December." },
+};
+---
+
+<Base title="Changelog" description="What’s new in ChartKit, with release notes, chart examples and upgrade guides.">
+  <div class="ck ck-wrap changelog">
+    <h1 class="ck-h1">Changelog</h1>
+    <article id="v0-5-1" aria-labelledby="release-051">
+      <header>
+        <a href="#v0-5-1" aria-label="Link to ChartKit 0.5.1">v0.5.1</a>
+        <time datetime="2026-12-18">December 18, 2026</time>
+      </header>
+      <div class="notes">
+        <h2 id="release-051">Bug fixes and cleaner default colors</h2>
+        <p>
+          Some charts skipped every other month label, even when all twelve would fit.
+          ChartKit now shows the full year when there’s room.
+        </p>
+        <ul>
+          <li>Line charts now draw isolated data points as dots.</li>
+          <li>KPI cards no longer show a trend arrow when the value hasn’t changed.</li>
+          <li>Tooltips skip duplicate headings and line up numbers for easier comparison.</li>
+          <li>Pie and donut legends show each percentage next to its label.</li>
+        </ul>
+        <p>
+          We also cleaned up the palette in <a href="/docs/theming">Soft</a>, the default theme.
+          Blue, coral and mint now come first. Lines, fills and map markers use the same
+          color order in light and dark mode.
+        </p>
+        <figure>
+          <figcaption>
+            Monthly orders
+            <span role="group" aria-label="Chart appearance">
+              <label><input class="sr" type="radio" name="orders-mode" value="light" checked />Light</label>
+              <label><input class="sr" type="radio" name="orders-mode" value="dark" />Dark</label>
+            </span>
+          </figcaption>
+          <ChartMount spec={orders} svg={renderChart(orders)} alt={orders.a11y.alt} preset edit={false} />
+        </figure>
+        <a class="details" href={`${SITE.github}/blob/main/packages/core/CHANGELOG.md#051`}>Full release notes on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article id="v0-5-0" aria-labelledby="release-050">
+      <header>
+        <a href="#v0-5-0" aria-label="Link to ChartKit 0.5.0">v0.5.0</a>
+        <time datetime="2026-11-18">November 18, 2026</time>
+      </header>
+      <div class="notes">
+        <h2 id="release-050">ChartKit goes beyond React</h2>
+        <p>
+          We rebuilt ChartKit around a single <a href="/docs/spec">JSON spec</a>.
+          Use it for an interactive chart in your dashboard, then render the same chart
+          as an SVG in Node for your weekly report.
+        </p>
+        <p>
+          We shipped <a href="/gallery">41 chart types</a> and nine adapters, including
+          React, Vue, Svelte and plain JavaScript. The core renderer has zero runtime dependencies.
+        </p>
+        <div class="examples ck-panel">
+          {["Sankey", "Sunburst", "Heatmap"].map((name) => (
+            <a href={`/docs/charts/${name.toLowerCase()}`}>
+              <span aria-hidden="true" set:html={galleryThumb(name.toLowerCase())} />
+              {name}
+            </a>
+          ))}
+        </div>
+        <ul>
+          <li>With <code>validate()</code> and <code>repair()</code>, <a href="/agents">AI agents</a> can catch and fix common mistakes locally without another model call.</li>
+          <li><a href="/cloud">ChartKit Cloud</a> turns the same spec into an SVG or PNG with one HTTP request.</li>
+        </ul>
+        <p>
+          Already using ChartKit in React? Your existing components keep their props
+          in <code>@chartkitdev/react/legacy</code>, so you can
+          <a href="/docs/migrate">migrate one chart at a time</a>.
+        </p>
+      </div>
+    </article>
+  </div>
+</Base>
+
+<script>
+  import "../scripts/mount-charts";
+</script>
+
+<style>
+  .changelog { max-width: 976px; padding-block: clamp(40px, 6vw, 76px); }
+  .changelog h1 { margin-bottom: clamp(24px, 4vw, 40px); }
+  article {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 688px);
+    gap: 28px;
+    padding-block: clamp(24px, 4vw, 44px);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: var(--header);
+  }
+  header { display: flex; flex-direction: column; align-items: start; gap: 6px; padding-top: 4px; }
+  header a { font: 500 15px/1.5 var(--mono); }
+  time { color: var(--muted); font-size: 14px; }
+  .notes { min-width: 0; font-size: 17px; line-height: 1.6; color: var(--ink-2); letter-spacing: -.01em; }
+  .notes h2 { font-size: clamp(25px, 3vw, 31px); letter-spacing: -.035em; color: var(--ink); text-wrap: balance; }
+  .notes p, .notes ul { margin: 18px 0 0; text-wrap: pretty; }
+  .notes li { padding-left: 4px; margin-block: 6px; }
+  .notes li::marker { color: var(--muted); }
+  .notes code { font-size: .86em; }
+  .examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; background: var(--bg-elev); }
+  .examples a { padding: clamp(8px, 2vw, 16px); text-align: center; font-size: 14px; font-weight: 500; }
+  .examples a + a { border-left: 1px solid var(--line); }
+  .examples a:focus-visible { outline-offset: -3px; }
+  .examples span { display: block; margin-bottom: 8px; --ck-muted: initial; --ck-accent: initial; }
+  .examples :global(svg) { display: block; width: 100%; height: auto; }
+  .details { font-size: 15px; font-weight: 500; }
+  figure {
+    color-scheme: light;
+    margin: 24px 0 16px;
+    padding: clamp(12px, 2.5vw, 23px);
+    border-radius: var(--panel-radius);
+    border: 1px solid var(--panel-border);
+    background: light-dark(#fff, #1c1c1e);
+    color: light-dark(#191a1e, #f5f5f7);
+    box-shadow: var(--panel-shadow);
+  }
+  figure:has(input[value="dark"]:checked) { color-scheme: dark; }
+  figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 16px; font-weight: 600; }
+  figcaption span { display: flex; padding: 3px; border-radius: 99px; background: light-dark(#eeeef1, #333337); }
+  label { cursor: pointer; border-radius: inherit; font-size: 13px; font-weight: 500; padding: 3px 12px; }
+  label:has(:checked) { background: light-dark(#fff, #545458); box-shadow: 0 1px 3px #0002; }
+  label:has(:focus-visible) { outline: 2px solid var(--accent); }
+  @media (max-width: 820px) {
+    article { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    header { flex-direction: row; align-items: center; gap: 16px; padding: 0; }
+    .notes { font-size: 16px; }
+  }
+</style>
