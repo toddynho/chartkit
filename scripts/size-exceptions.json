@@ -508,5 +508,53 @@
     "cap": 14390,
     "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
     "pr": "0.5.2"
+  },
+  {
+    "key": "all",
+    "cap": 94758,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
+  },
+  {
+    "key": "interact",
+    "cap": 25722,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
+  },
+  {
+    "key": "treemap",
+    "cap": 20193,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
+  },
+  {
+    "key": "vanillaAuto",
+    "cap": 2871,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
+  },
+  {
+    "key": "markdown",
+    "cap": 1585,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
+  },
+  {
+    "key": "global",
+    "cap": 185084,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
+  },
+  {
+    "key": "globalAuto",
+    "cap": 129991,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
+  },
+  {
+    "key": "geo",
+    "cap": 21764,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
   }
 ]

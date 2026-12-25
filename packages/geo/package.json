@@ -1,6 +1,6 @@
 {
   "name": "@chartkitdev/geo",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Choropleth and point maps for ChartKit. Not part of the line or all bundles. Each atlas is its own chunk. No tile layer.",
   "keywords": [
     "chartkit",

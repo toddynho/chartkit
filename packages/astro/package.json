@@ -1,6 +1,6 @@
 {
   "name": "@chartkitdev/astro",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Astro component for the ChartKit JSON spec. Validates and renders static SVG at build time. Zero client JS unless client is set.",
   "keywords": [
     "chart",
@@ -40,8 +40,8 @@
     "clean": "node -e \"process.exit(0)\""
   },
   "dependencies": {
-    "@chartkitdev/core": "^0.5.2",
-    "@chartkitdev/vanilla": "^0.5.2"
+    "@chartkitdev/core": "^0.5.3",
+    "@chartkitdev/vanilla": "^0.5.3"
   },
   "peerDependencies": {
     "astro": ">=4.0.0"

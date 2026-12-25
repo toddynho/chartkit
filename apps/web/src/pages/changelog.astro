@@ -29,6 +29,27 @@ const orders = {
 <Base title="Changelog" description="What’s new in ChartKit, with release notes, chart examples and upgrade guides.">
   <div class="ck ck-wrap changelog">
     <h1 class="ck-h1">Changelog</h1>
+    <article id="v0-5-3" aria-labelledby="release-053">
+      <header>
+        <a href="#v0-5-3" aria-label="Link to ChartKit 0.5.3">v0.5.3</a>
+        <time datetime="2026-12-24">December 24, 2026</time>
+      </header>
+      <div class="notes">
+        <h2 id="release-053">Comprehensive security hardening</h2>
+        <p>
+          This release remediates every finding from our full-repository security audit across the
+          core renderer, parser, interactive runtime, adapters, MCP server, ChartKit Cloud, and
+          chartkit.dev.
+        </p>
+        <ul>
+          <li>Blocked prototype-pollution keys in <code>repair()</code>, RFC 6901-escaped JSON Patch paths, capped transform chains, eliminated ReDoS/quadratic parsing in Mermaid and loose-JSON parsers, and hardened <code>@chartkitdev/convert</code>.</li>
+          <li>Hardened treemap color rendering, font-family validation, race/odds icons and CSV exports, and added DoS caps across heatmaps, annotations, ticks, layouts, SVG frames, and GeoJSON/TopoJSON decoding.</li>
+          <li>Switched <code>paintPick()</code> to DOM APIs, validated tooltip chrome and <code>patchRoot()</code> attributes, capped scatter hit grids, and added strict <code>isSafeSvg()</code> guards in <code>@chartkitdev/markdown</code> and <code>@chartkitdev/vanilla</code>.</li>
+          <li>Tightened Stripe webhook checks, race icon validation, checkout/MCP rate limits and origin checks, CSP and framing headers on ChartKit Cloud, and added global security headers plus converter sandboxing on chartkit.dev.</li>
+        </ul>
+        <a class="details" href={`${SITE.github}/blob/main/packages/core/CHANGELOG.md#053`}>Full release notes on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
     <article id="v0-5-2" aria-labelledby="release-052">
       <header>
         <a href="#v0-5-2" aria-label="Link to ChartKit 0.5.2">v0.5.2</a>

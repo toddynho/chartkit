@@ -29,7 +29,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@chartkitdev/core": "^0.5.2"
+    "@chartkitdev/core": "^0.5.3"
   },
   "devDependencies": {
     "tsup": "^8.0.1",
