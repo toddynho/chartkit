@@ -24,9 +24,30 @@ export interface RenderChartResult {
   spec?: unknown;
 }
 
+const REQUEST_TIMEOUT_MS = 30_000;
+
+function validateOrigin(raw: string): string | null {
+  let parsed: URL;
+  try {
+    parsed = new URL(raw);
+  } catch {
+    return null;
+  }
+  if (parsed.username || parsed.password) return null;
+  if (parsed.protocol === "https:") return (parsed.origin + parsed.pathname).replace(/\/+$/, "");
+  if (parsed.protocol === "http:" && (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1")) {
+    return (parsed.origin + parsed.pathname).replace(/\/+$/, "");
+  }
+  return null;
+}
+
 /** Calls ChartKit Cloud. The other MCP tools stay local. */
 export async function renderChart(input: RenderChartInput): Promise<RenderChartResult | { error: string }> {
-  const origin = (input.origin || process.env.CHARTKIT_CLOUD_URL || DEFAULT_ORIGIN).replace(/\/$/, "");
+  const rawOrigin = input.origin || process.env.CHARTKIT_CLOUD_URL || DEFAULT_ORIGIN;
+  const origin = validateOrigin(rawOrigin);
+  if (!origin) {
+    return { error: "Invalid ChartKit Cloud origin: must use https: (or http: for localhost/127.0.0.1)." };
+  }
   const format = input.format ?? "svg";
   const fetcher = input.fetch ?? fetch;
   const key = input.key || process.env.CHARTKIT_CLOUD_KEY;
@@ -37,6 +58,7 @@ export async function renderChart(input: RenderChartInput): Promise<RenderChartR
     response = await fetcher(`${origin}/render`, {
       method: "POST",
       headers,
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       body: JSON.stringify({
         spec: input.spec,
         format,

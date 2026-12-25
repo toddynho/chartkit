@@ -16,6 +16,81 @@ interface Node {
   properties?: { className?: string | string[] };
 }
 
+const BAD_TAG = /^(?:script|foreignobject|iframe|object|embed)$/i;
+const BAD_URI = /(?:javascript:|data:text\/html)/i;
+
+function decodeUri(value: string): string {
+  return value
+    .replace(/&#x([0-9a-f]+);?/gi, (_, h) => {
+      const cp = Number.parseInt(h, 16);
+      return cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : "";
+    })
+    .replace(/&#(\d+);?/g, (_, d) => {
+      const cp = Number(d);
+      return cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : "";
+    })
+    .replace(/[\x00-\x20]+/g, "");
+}
+
+function isSafeSvg(svg: string): boolean {
+  const s = svg.trimStart();
+  if (!s.startsWith("<svg") || !/^<svg[\s>]/.test(s)) return false;
+  let i = 0;
+  const len = s.length;
+  while (i < len) {
+    const lt = s.indexOf("<", i);
+    if (lt < 0) break;
+    if (s.startsWith("<!--", lt)) {
+      const end = s.indexOf("-->", lt + 4);
+      if (end < 0) return false;
+      i = end + 3;
+      continue;
+    }
+    i = lt + 1;
+    if (s[i] === "/" || s[i] === "!" || s[i] === "?") i++;
+    const nameStart = i;
+    while (i < len && !/[\s/>]/.test(s[i])) i++;
+    const tag = s.slice(nameStart, i);
+    if (BAD_TAG.test(tag)) return false;
+    while (i < len && s[i] !== ">") {
+      while (i < len && /[\s/]/.test(s[i])) i++;
+      if (i >= len || s[i] === ">") break;
+      const attrStart = i;
+      while (i < len && !/[\s=/>]/.test(s[i])) i++;
+      const attr = s.slice(attrStart, i);
+      while (i < len && /\s/.test(s[i])) i++;
+      if (s[i] === "=") {
+        if (/^on[a-z]+$/i.test(attr)) return false;
+        i++;
+        while (i < len && /\s/.test(s[i])) i++;
+        const q = s[i];
+        let val = "";
+        if (q === '"' || q === "'") {
+          const start = ++i;
+          const end = s.indexOf(q, start);
+          if (end < 0) return false;
+          val = s.slice(start, end);
+          i = end + 1;
+        } else {
+          const start = i;
+          while (i < len && !/[\s>]/.test(s[i])) i++;
+          val = s.slice(start, i);
+        }
+        if (BAD_URI.test(decodeUri(val))) return false;
+      } else if (attrStart === i) {
+        i++;
+      }
+    }
+    if (i >= len) return false;
+    i++;
+    if (tag.toLowerCase() === "style") {
+      const close = s.indexOf("</", i);
+      if (close >= 0 && BAD_URI.test(decodeUri(s.slice(i, close)))) return false;
+    }
+  }
+  return true;
+}
+
 /**
  * Server SVG for one fence, or null when the fence should stay as source.
  * Text is escaped by the chart renderer. Mermaid click and href lines are dropped, not written as links.
@@ -28,14 +103,21 @@ export function renderFence(source: string, lang: string | null | undefined, opt
   if (!result.spec) return null;
   try {
     const svg = render(result.spec as ChartSpec);
-    if (!svg.includes("<svg") || /<script/i.test(svg)) return null;
+    if (!isSafeSvg(svg)) return null;
     return svg;
   } catch {
     return null;
   }
 }
 
-/** Replace ```chartkit and supported ```mermaid code nodes with an HTML node of server SVG. remark-rehype needs allowDangerousHtml. */
+/**
+ * Replace ```chartkit and supported ```mermaid code nodes with an HTML node of server SVG.
+ *
+ * Security warning: enabling `allowDangerousHtml` in `remark-rehype` (or using `rehype-raw`)
+ * passes ALL raw HTML from the Markdown document through to the output, not just ChartKit SVGs.
+ * For untrusted Markdown, you MUST pair `allowDangerousHtml` / `rehype-raw` with `rehype-sanitize`
+ * (or only run this pipeline on trusted Markdown).
+ */
 export function remarkChartkit(options: FenceOptions = {}) {
   return (tree: Node) => {
     walk(tree, (node, parent, index) => {
@@ -47,7 +129,13 @@ export function remarkChartkit(options: FenceOptions = {}) {
   };
 }
 
-/** Replace chartkit and mermaid code elements with a raw SVG node. */
+/**
+ * Replace chartkit and mermaid code elements with a raw SVG node.
+ *
+ * Security warning: serializing `raw` HAST nodes (via `rehype-raw` or `allowDangerousHtml`)
+ * also passes through any other raw HTML in the document. For untrusted Markdown, pair it
+ * with `rehype-sanitize` configured with an SVG allowlist.
+ */
 export function rehypeChartkit(options: FenceOptions = {}) {
   return (tree: Node) => {
     walk(tree, (node, parent, index) => {

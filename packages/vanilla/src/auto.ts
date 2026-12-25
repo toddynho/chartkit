@@ -2,6 +2,7 @@ import type { ChartSpec } from "@chartkitdev/core";
 import { render } from "@chartkitdev/core/extra";
 import { fromMermaid, toSpec, type ImportOptions } from "@chartkitdev/core/mermaid/phase4";
 import { mount } from "./index";
+import { isSafeSvg } from "./mount-fences";
 
 export interface AutoRenderOptions extends ImportOptions {
   /** Also mount supported `pre.mermaid` and `code.language-mermaid` blocks. */
@@ -32,7 +33,7 @@ export function autoRender(root: ParentNode = document, options: AutoRenderOptio
     block.replaceWith(host);
     try {
       const markup = render(result.spec as ChartSpec);
-      if (!markup.includes("<svg") || /<script/i.test(markup)) {
+      if (!isSafeSvg(markup)) {
         host.replaceWith(block);
         continue;
       }

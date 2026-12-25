@@ -9,12 +9,16 @@ export interface TransformIssue {
   message: string;
 }
 
+const MAX_TRANSFORMS = 20;
+
 function columnOf(table: DataTable, field: unknown): Column | null {
-  return typeof field === "string" && field.length > 0 ? table.columns[field] ?? null : null;
+  return typeof field === "string" && field.length > 0 && Object.prototype.hasOwnProperty.call(table.columns, field)
+    ? table.columns[field]
+    : null;
 }
 
 function hasTest(step: Record<string, unknown>): boolean {
-  return "eq" in step || typeof step.gt === "number" || typeof step.gte === "number" || typeof step.lt === "number" || typeof step.lte === "number";
+  return Object.prototype.hasOwnProperty.call(step, "eq") || typeof step.gt === "number" || typeof step.gte === "number" || typeof step.lt === "number" || typeof step.lte === "number";
 }
 
 function issueOf(step: unknown, table: DataTable): string | null {
@@ -44,6 +48,7 @@ function issueOf(step: unknown, table: DataTable): string | null {
 export function transformIssues(steps: unknown, table: DataTable): TransformIssue[] {
   if (steps === undefined) return [];
   if (!Array.isArray(steps)) return [{ index: -1, message: "transform must be an array" }];
+  if (steps.length > MAX_TRANSFORMS) return [{ index: -1, message: `transform cannot exceed ${MAX_TRANSFORMS} steps` }];
   const out: TransformIssue[] = [];
   for (let i = 0; i < steps.length; i++) {
     const message = issueOf(steps[i], table);
@@ -53,8 +58,9 @@ export function transformIssues(steps: unknown, table: DataTable): TransformIssu
 }
 
 function pick(table: DataTable, index: number[]): DataTable {
-  const columns: Record<string, Column> = {};
+  const columns: Record<string, Column> = Object.create(null);
   for (const field of table.fields) {
+    if (!Object.prototype.hasOwnProperty.call(table.columns, field)) continue;
     const src = table.columns[field];
     const col = new Array<unknown>(index.length);
     for (let i = 0; i < index.length; i++) col[i] = src[index[i]];
@@ -68,7 +74,7 @@ function num(value: unknown): number | null {
 }
 
 function pass(value: unknown, step: Record<string, unknown>): boolean {
-  if ("eq" in step && value !== step.eq) return false;
+  if (Object.prototype.hasOwnProperty.call(step, "eq") && value !== step.eq) return false;
   if (typeof step.gt !== "number" && typeof step.gte !== "number" && typeof step.lt !== "number" && typeof step.lte !== "number") return true;
   const n = typeof value === "number" ? value : Number(value);
   if (!Number.isFinite(n)) return false;
@@ -103,14 +109,16 @@ function applyOne(table: DataTable, step: Record<string, unknown>): DataTable {
       out[i] = !full || (op !== "count" && count < size) ? null : op === "count" ? count : op === "sum" ? sum : count ? sum / count : null;
     }
     const fields = table.fields.includes(step.as as string) ? table.fields.slice() : table.fields.concat(step.as as string);
-    return { kind: "rows", fields, length: table.length, columns: { ...table.columns, [step.as as string]: out } };
+    const columns: Record<string, Column> = Object.assign(Object.create(null), table.columns);
+    columns[step.as as string] = out;
+    return { kind: "rows", fields, length: table.length, columns };
   }
   const group = step.group as string;
   const op = step.op as string;
   const field = typeof step.field === "string" ? step.field : "";
   const as = typeof step.as === "string" && step.as.length > 0 ? step.as : op === "count" ? "count" : field;
   const keys = table.columns[group];
-  const values = field ? table.columns[field] : null;
+  const values = field && Object.prototype.hasOwnProperty.call(table.columns, field) ? table.columns[field] : null;
   const order: string[] = [];
   const bins = new Map<string, { key: unknown; sum: number; count: number; rows: number }>();
   for (let i = 0; i < table.length; i++) {
@@ -134,14 +142,18 @@ function applyOne(table: DataTable, step: Record<string, unknown>): DataTable {
     totals[i] = op === "count" ? bin.rows : op === "sum" ? bin.sum : bin.count ? bin.sum / bin.count : null;
   }
   const fields = group === as ? [group] : [group, as];
-  return { kind: "rows", fields, length: order.length, columns: { [group]: labels, [as]: totals } };
+  const columns: Record<string, Column> = Object.create(null);
+  columns[group] = labels;
+  columns[as] = totals;
+  return { kind: "rows", fields, length: order.length, columns };
 }
 
-/** Apply valid steps in order. Invalid steps are left for the validator. */
+/** Apply valid steps in order (capped at MAX_TRANSFORMS). Invalid steps are left for the validator. */
 export function applyTransforms(table: DataTable, steps: unknown): DataTable {
   if (!Array.isArray(steps) || steps.length === 0) return table;
   let current = table;
-  for (let i = 0; i < steps.length; i++) {
+  const limit = Math.min(steps.length, MAX_TRANSFORMS);
+  for (let i = 0; i < limit; i++) {
     const step = steps[i];
     if (!issueOf(step, current)) current = applyOne(current, step as Record<string, unknown>);
   }

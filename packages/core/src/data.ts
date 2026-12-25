@@ -35,13 +35,15 @@ export function readData(data: unknown): ReadResult {
     const allScalarNumbers = everyItem(list, (item) => item === null || typeof item === "number");
     const allObjects = everyItem(list, (item) => isPlainObject(item));
     if (allScalarNumbers && !allObjects) {
+      const columns: Record<string, Column> = Object.create(null);
+      columns.value = list;
       return {
         ok: true,
         table: {
           kind: "numbers",
           fields: ["value"],
           length: list.length,
-          columns: { value: list },
+          columns,
         },
       };
     }
@@ -61,7 +63,7 @@ export function readData(data: unknown): ReadResult {
     if (entries.length === 0) return { ok: false, reason: "invalid" };
     let length: number | null = null;
     let a = "";
-    const columns: Record<string, Column> = {};
+    const columns: Record<string, Column> = Object.create(null);
     for (const [name, raw] of entries) {
       const values = toValues(raw);
       if (!values) return { ok: false, reason: "invalid" };
@@ -114,6 +116,7 @@ function uniformColumns(rows: Record<string, unknown>[]): { fields: string[]; co
     const row = rows[i];
     let count = 0;
     for (const key in row) {
+      if (!Object.prototype.hasOwnProperty.call(row, key)) continue;
       count += 1;
       if (!known.has(key)) return null;
     }
@@ -134,7 +137,7 @@ function uniformColumns(rows: Record<string, unknown>[]): { fields: string[]; co
       } else (cols[k] as unknown[])[i] = value;
     }
   }
-  const columns: Record<string, Column> = {};
+  const columns: Record<string, Column> = Object.create(null);
   for (let k = 0; k < width; k++) columns[fields[k]] = cols[k] as Column;
   return { fields, columns };
 }
@@ -155,11 +158,13 @@ function collectFields(rows: Record<string, unknown>[]): string[] {
 }
 
 function columnsFrom(rows: Record<string, unknown>[], fields: string[]): Record<string, Column> {
-  const columns: Record<string, Column> = {};
+  const columns: Record<string, Column> = Object.create(null);
   for (let k = 0; k < fields.length; k++) {
     const field = fields[k];
     const column = new Array<unknown>(rows.length);
-    for (let i = 0; i < rows.length; i++) column[i] = rows[i][field];
+    for (let i = 0; i < rows.length; i++) {
+      column[i] = Object.prototype.hasOwnProperty.call(rows[i], field) ? rows[i][field] : undefined;
+    }
     columns[field] = column;
   }
   return columns;

@@ -94,6 +94,14 @@ function checks(spec: Record<string, unknown>, type: string): Diagnostic[] {
   return journeyChecks(spec);
 }
 
+function dataPath(index: number, field: string): string {
+  return `/data/${index}/${field.replace(/~/g, "~0").replace(/\//g, "~1")}`;
+}
+
+function own(row: Record<string, unknown> | undefined, field: string): unknown {
+  return row && Object.prototype.hasOwnProperty.call(row, field) ? row[field] : undefined;
+}
+
 function ganttChecks(spec: Record<string, unknown>): Diagnostic[] {
   const tasks = readGantt(spec);
   if (!tasks) return [];
@@ -104,7 +112,7 @@ function ganttChecks(spec: Record<string, unknown>): Diagnostic[] {
     const row = ganttRow(spec, task.index);
     if (task.explicitId) {
       if (seen.has(task.id)) {
-        const path = `/data/${task.index}/${task.fields.id}`;
+        const path = dataPath(task.index, task.fields.id);
         out.push(error("CK1411", path, `gantt id ${quote(task.id)} is used more than once`, "Ids have to be unique so a dependency can name one task.", [
           writeOp(row, task.fields.id, path, `${task.id}-${task.index + 1}`),
         ]));
@@ -112,26 +120,26 @@ function ganttChecks(spec: Record<string, unknown>): Diagnostic[] {
       seen.add(task.id);
     }
     if (task.startMs == null) {
-      const path = `/data/${task.index}/${task.fields.start}`;
+      const path = dataPath(task.index, task.fields.start);
       const fix = task.endMs != null && task.durationDays != null ? [writeOp(row, task.fields.start, path, formatGanttDay(task.endMs - task.durationDays * DAY))] : undefined;
       out.push(error("CK1401", path, `gantt row ${task.index} (${task.task}) is missing a start date`, "Use YYYY-MM-DD.", fix));
     }
     if (task.endMs == null && !task.milestone) {
-      const path = `/data/${task.index}/${task.fields.end}`;
+      const path = dataPath(task.index, task.fields.end);
       const fix = task.startMs != null && task.durationDays != null ? [writeOp(row, task.fields.end, path, formatGanttDay(task.startMs + task.durationDays * DAY))] : undefined;
       out.push(error("CK1402", path, `gantt row ${task.index} (${task.task}) needs an end, a duration, or milestone: true`, "end is YYYY-MM-DD. duration is a number of days, or a string like 5d or 2w.", fix));
     }
     if (!task.milestone && task.startMs != null && task.endMs != null && task.endMs < task.startMs) {
-      const startPath = `/data/${task.index}/${task.fields.start}`;
-      const endPath = `/data/${task.index}/${task.fields.end}`;
+      const startPath = dataPath(task.index, task.fields.start);
+      const endPath = dataPath(task.index, task.fields.end);
       out.push(error("CK1403", endPath, `gantt row ${task.index} (${task.task}) ends before it starts`, "Swap start and end.", [
-        { op: "replace", path: startPath, value: row?.[task.fields.end] },
-        { op: "replace", path: endPath, value: row?.[task.fields.start] },
+        { op: "replace", path: startPath, value: own(row, task.fields.end) },
+        { op: "replace", path: endPath, value: own(row, task.fields.start) },
       ]));
     }
     const bad = task.depends.filter((id) => id === task.id || !ids.has(id));
     if (bad.length) {
-      const path = `/data/${task.index}/${task.fields.depends}`;
+      const path = dataPath(task.index, task.fields.depends);
       const kept = task.depends.filter((id) => id !== task.id && ids.has(id));
       out.push(error("CK1404", path, `gantt row ${task.index} depends on ${bad.map(quote).join(", ")}, which is not a task id`, "depends is a comma-separated list of task ids.", [
         writeOp(row, task.fields.depends, path, kept.join(", ")),
@@ -149,22 +157,22 @@ function timelineChecks(spec: Record<string, unknown>): Diagnostic[] {
     const row = timelineRow(spec, item.index);
     if (item.kind === "period") {
       if (item.startMs == null) {
-        const path = `/data/${item.index}/${item.fields.start}`;
+        const path = dataPath(item.index, item.fields.start);
         out.push(error("CK1405", path, `timeline period ${quote(item.label)} is missing a start`, "Use start as YYYY-MM-DD."));
       }
       if (item.endMs == null) {
-        const path = `/data/${item.index}/${item.fields.end}`;
+        const path = dataPath(item.index, item.fields.end);
         out.push(error("CK1405", path, `timeline period ${quote(item.label)} is missing an end`, "Use end as YYYY-MM-DD."));
       } else if (item.startMs != null && item.endMs < item.startMs) {
-        const startPath = `/data/${item.index}/${item.fields.start}`;
-        const endPath = `/data/${item.index}/${item.fields.end}`;
+        const startPath = dataPath(item.index, item.fields.start);
+        const endPath = dataPath(item.index, item.fields.end);
         out.push(error("CK1405", endPath, `timeline period ${quote(item.label)} ends before it starts`, "Swap start and end.", [
-          { op: "replace", path: startPath, value: row?.[item.fields.end] },
-          { op: "replace", path: endPath, value: row?.[item.fields.start] },
+          { op: "replace", path: startPath, value: own(row, item.fields.end) },
+          { op: "replace", path: endPath, value: own(row, item.fields.start) },
         ]));
       }
     } else if (item.startMs == null) {
-      const path = `/data/${item.index}/${item.fields.date}`;
+      const path = dataPath(item.index, item.fields.date);
       out.push(error("CK1405", path, `timeline event ${quote(item.label)} is missing a date`, "Use date or start as YYYY-MM-DD."));
     }
   }
@@ -227,7 +235,7 @@ function quadrantChecks(spec: Record<string, unknown>): Diagnostic[] {
 }
 
 function rangeCheck(row: Record<string, unknown> | undefined, index: number, field: string, value: number | null, domain: [number, number], axis: string): Diagnostic[] {
-  const path = `/data/${index}/${field}`;
+  const path = dataPath(index, field);
   if (value == null) {
     return [error("CK1406", path, `quadrant point ${index} is missing ${axis}`, `Add a number in the ${axis} domain (${domain[0]} to ${domain[1]}).`)];
   }
@@ -261,7 +269,7 @@ function vennChecks(spec: Record<string, unknown>): Diagnostic[] {
     const cap = Math.min(...region.sets.map((name) => sizes.get(name) ?? region.size ?? 0));
     if (region.size > cap) {
       const row = vennRow(spec, region.index);
-      const path = `/data/${region.index}/${region.field}`;
+      const path = dataPath(region.index, region.field);
       out.push(error("CK1408", path, `intersection ${region.sets.join(" + ")} is larger than its smallest set`, "An overlap cannot be larger than either set. 3-set areas stay approximate after this.", [writeOp(row, region.field, path, cap)]));
     }
   }
@@ -276,10 +284,10 @@ function journeyChecks(spec: Record<string, unknown>): Diagnostic[] {
     const row = journeyRow(spec, step.index);
     if (!step.section) {
       const previous = steps.slice(0, step.index).reverse().find((item) => item.section)?.section ?? "Journey";
-      const path = `/data/${step.index}/${step.fields.section}`;
+      const path = dataPath(step.index, step.fields.section);
       out.push(error("CK1410", path, `journey step ${quote(step.step)} is missing a section`, "Sections group the steps, the way a Mermaid journey does.", [writeOp(row, step.fields.section, path, previous)]));
     }
-    const path = `/data/${step.index}/${step.fields.score}`;
+    const path = dataPath(step.index, step.fields.score);
     if (step.score == null) {
       out.push(error("CK1409", path, `journey step ${quote(step.step)} is missing a score`, "3 is the neutral score. Replace it with the real rating from 1 to 5.", [writeOp(row, step.fields.score, path, 3)]));
     } else if (step.score < 1 || step.score > 5) {
@@ -293,7 +301,8 @@ function journeyChecks(spec: Record<string, unknown>): Diagnostic[] {
 function phase4Type(spec: unknown): string | undefined {
   if (!isRecord(spec) || typeof spec.type !== "string") return undefined;
   if (PHASE4.has(spec.type)) return spec.type;
-  return ALIASES[spec.type.toLowerCase()];
+  const lower = spec.type.toLowerCase();
+  return Object.prototype.hasOwnProperty.call(ALIASES, lower) ? ALIASES[lower] : undefined;
 }
 
 function error(code: string, path: string, message: string, hint: string, fix?: JsonPatchOperation[]): Diagnostic {

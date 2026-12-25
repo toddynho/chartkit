@@ -1,5 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+let mockSvg: string | null = null;
+vi.mock("@chartkitdev/core/extra", async () => {
+  const actual = await vi.importActual<typeof import("@chartkitdev/core/extra")>("@chartkitdev/core/extra");
+  return {
+    ...actual,
+    render: (spec: Parameters<typeof actual.render>[0]) => mockSvg ?? actual.render(spec),
+  };
+});
+
 import { rehypeChartkit, remarkChartkit, renderFence } from "./index";
+
+afterEach(() => {
+  mockSvg = null;
+});
 
 const pie = `pie
     title Share of workshop hours
@@ -90,5 +104,33 @@ describe("markdown fences", () => {
       const markupOnly = svg.replace(/>[^<]*</g, "><").replace(/="[^"]*"/g, '=""').replace(/='[^']*'/g, "=''");
       expect(markupOnly).not.toMatch(/\bon[a-z]+\s*=/i);
     }
+  });
+
+  it("rejects unsafe SVG outputs in renderFence while keeping safe escaped SVGs", () => {
+    const validSpec = '{"version":"1","type":"bar","data":[{"x":"A","y":1}],"encoding":{"x":"x","y":"y"},"a11y":{"alt":"Test bar."}}';
+    const unsafePayloads = [
+      "<div>prefix</div><svg></svg>",
+      "<svg><script>alert(1)</script></svg>",
+      "<svg><foreignObject><body onload=alert(1)></body></foreignObject></svg>",
+      '<svg><iframe src="https://evil.example"></iframe></svg>',
+      '<svg><object data="x"></object></svg>',
+      '<svg><embed src="x"></svg>',
+      "<svg onload=alert(1)></svg>",
+      '<svg><rect fill="#" onclick="alert(1)"/></svg>',
+      '<svg><a href="javascript:alert(1)">click</a></svg>',
+      '<svg><a xlink:href="  JavaScript:alert(1)">click</a></svg>',
+      '<svg><a href="&#106;avascript:alert(1)">click</a></svg>',
+      '<svg><a href="data:text/html,<script>alert(1)</script>">click</a></svg>',
+      "<svg><style>a{background:url(javascript:alert(1))}</style></svg>",
+    ];
+
+    for (const payload of unsafePayloads) {
+      mockSvg = payload;
+      expect(renderFence(validSpec, "chartkit")).toBeNull();
+    }
+
+    // Safe SVG with onerror= inside quoted attribute value and text node must still pass
+    mockSvg = '<svg viewBox="0 0 10 10"><rect data-ck-label="x onerror=alert(1)" /><text>onclick=1</text></svg>';
+    expect(renderFence(validSpec, "chartkit")).toBe(mockSvg);
   });
 });

@@ -68,21 +68,31 @@ export interface JsxParse {
   warnings: ConvertWarning[];
 }
 
+const MAX_DEPTH = 32;
+const MAX_STEPS = 50_000;
+const MAX_WARNINGS = 64;
+
+function isUnsafeKey(key: string): boolean {
+  return key === "__proto__" || key === "constructor" || key === "prototype";
+}
+
 /** A constrained JSX reader: tags, literal attributes, and const bindings of literals. */
 export function parseJsx(source: string): JsxParse {
   const warnings: ConvertWarning[] = [];
   const cleaned = stripComments(source);
-  const bindings: Record<string, unknown> = {};
+  const bindings: Record<string, unknown> = Object.create(null);
   const binding = /(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*/g;
+  let count = 0;
   for (const match of cleaned.matchAll(binding)) {
+    if (++count > MAX_STEPS) break;
     const name = match[1];
-    if (!name || match.index === undefined) continue;
+    if (!name || match.index === undefined || isUnsafeKey(name)) continue;
     const p = new Parser(cleaned, warnings);
     p.i = match.index + match[0].length;
     try {
       bindings[name] = p.value();
     } catch {
-      warnings.push(warn("CK8103", `Could not read the binding ${name}.`, name));
+      if (warnings.length < MAX_WARNINGS) warnings.push(warn("CK8103", `Could not read the binding ${name}.`, name));
     }
   }
   const tagAt = cleaned.search(/<[A-Z]/);
@@ -95,10 +105,28 @@ export function parseJsx(source: string): JsxParse {
 
 class Parser {
   i = 0;
+  depth = 0;
+  steps = 0;
+  aborted = false;
   constructor(
     readonly src: string,
     readonly warnings: ConvertWarning[],
   ) {}
+
+  addWarn(item: ConvertWarning): void {
+    if (this.warnings.length < MAX_WARNINGS) this.warnings.push(item);
+  }
+
+  tick(): boolean {
+    if (this.aborted) return false;
+    if (++this.steps > MAX_STEPS) {
+      this.aborted = true;
+      this.addWarn(warn("CK8103", "Input exceeded parser iteration limit.", ""));
+      this.i = this.src.length;
+      return false;
+    }
+    return true;
+  }
 
   done(): boolean {
     return this.i >= this.src.length;
@@ -126,46 +154,77 @@ class Parser {
   }
 
   value(): unknown {
+    if (!this.tick()) return dropped("unparsed");
     this.skip();
-    const c = this.peek();
-    if (c === "{") return this.object();
-    if (c === "[") return this.array();
-    if (c === '"' || c === "'") return this.string();
-    if (c === "`") return this.template();
-    if (c === "-" || c === "+" || /[0-9]/.test(c)) return this.number();
-    if (this.startsWith("function") || this.startsWith("async ") || this.startsWith("() =>") || this.startsWith("async(")) {
-      return this.skipFn("function");
+    if (this.done()) return dropped("unparsed");
+    if (this.depth >= MAX_DEPTH) {
+      this.addWarn(warn("CK8103", "Input exceeded maximum nesting depth.", ""));
+      this.aborted = true;
+      this.i = this.src.length;
+      return dropped("depth");
     }
-    if (/[A-Za-z_$]/.test(c)) {
-      const ident = this.readIdent();
-      this.skip();
-      if (this.startsWith("=>")) return this.skipFn("function");
-      if (ident === "true") return true;
-      if (ident === "false") return false;
-      if (ident === "null") return null;
-      if (ident === "undefined") return dropped("undefined");
-      if (ident === "new") return this.skipFn("constructor");
-      return { __ident: ident };
+    this.depth += 1;
+    try {
+      const c = this.peek();
+      if (c === "{") return this.object();
+      if (c === "[") return this.array();
+      if (c === '"' || c === "'") return this.string();
+      if (c === "`") return this.template();
+      if (c === "-" || c === "+" || /[0-9]/.test(c)) return this.number();
+      if (this.startsWith("function") || this.startsWith("async ") || this.startsWith("() =>") || this.startsWith("async(")) {
+        return this.skipFn("function");
+      }
+      if (/[A-Za-z_$]/.test(c)) {
+        const ident = this.readIdent();
+        this.skip();
+        if (this.startsWith("=>")) return this.skipFn("function");
+        if (ident === "true") return true;
+        if (ident === "false") return false;
+        if (ident === "null") return null;
+        if (ident === "undefined") return dropped("undefined");
+        if (ident === "new") return this.skipFn("constructor");
+        return { __ident: ident };
+      }
+      if (c === "(") return this.groupOrArrow();
+      this.addWarn(warn("CK8103", `Stopped at “${this.src.slice(this.i, this.i + 12)}”.`, ""));
+      if (!this.done() && c !== "}" && c !== "]" && c !== ")" && c !== ",") this.i += 1;
+      return dropped("unparsed");
+    } finally {
+      this.depth -= 1;
     }
-    if (c === "(") return this.groupOrArrow();
-    this.warnings.push(warn("CK8103", `Stopped at “${this.src.slice(this.i, this.i + 12)}”.`, ""));
-    return dropped("unparsed");
   }
 
   object(): Record<string, unknown> {
-    const out: Record<string, unknown> = {};
+    const out: Record<string, unknown> = Object.create(null);
     this.i += 1;
     this.skip();
-    while (!this.done() && this.peek() !== "}") {
+    while (!this.done() && !this.aborted && this.peek() !== "}") {
+      if (!this.tick()) break;
+      const before = this.i;
       let key = "";
       if (this.peek() === '"' || this.peek() === "'") key = String(this.string());
       else key = this.readIdent();
       this.skip();
-      if (this.peek() === ":") this.i += 1;
-      out[key] = this.value();
+      if (!key) {
+        this.addWarn(warn("CK8103", `Stopped at “${this.src.slice(this.i, this.i + 12)}”.`, ""));
+        while (!this.done() && this.peek() !== "," && this.peek() !== "}") this.i += 1;
+        if (this.peek() === ",") this.i += 1;
+        this.skip();
+        if (this.i === before) this.i += 1;
+        continue;
+      }
+      if (this.peek() === ":") {
+        this.i += 1;
+        const val = this.value();
+        if (!isUnsafeKey(key)) out[key] = val;
+      } else if (this.peek() !== "," && this.peek() !== "}") {
+        const val = this.value();
+        if (!isUnsafeKey(key)) out[key] = val;
+      }
       this.skip();
       if (this.peek() === ",") this.i += 1;
       this.skip();
+      if (this.i === before) this.i += 1;
     }
     if (this.peek() === "}") this.i += 1;
     return out;
@@ -175,11 +234,14 @@ class Parser {
     const out: unknown[] = [];
     this.i += 1;
     this.skip();
-    while (!this.done() && this.peek() !== "]") {
+    while (!this.done() && !this.aborted && this.peek() !== "]") {
+      if (!this.tick()) break;
+      const before = this.i;
       out.push(this.value());
       this.skip();
       if (this.peek() === ",") this.i += 1;
       this.skip();
+      if (this.i === before) this.i += 1;
     }
     if (this.peek() === "]") this.i += 1;
     return out;
@@ -250,7 +312,7 @@ class Parser {
     else {
       while (!this.done() && this.peek() !== "," && this.peek() !== "}" && this.peek() !== "]" && this.peek() !== "\n") this.i += 1;
     }
-    this.warnings.push(warn("CK8102", `Dropped a ${reason}.`, ""));
+    this.addWarn(warn("CK8102", `Dropped a ${reason}.`, ""));
     return dropped(reason);
   }
 
@@ -287,73 +349,95 @@ class Parser {
   }
 
   jsx(bindings: Record<string, unknown>): JsxNode | null {
-    this.skip();
-    if (this.peek() !== "<") return null;
-    this.i += 1;
-    const name = this.readIdent();
-    const props: Record<string, unknown> = {};
-    this.skip();
-    while (!this.done() && this.peek() !== ">" && !this.startsWith("/>")) {
-      if (this.peek() === "{") {
-        this.warnings.push(warn("CK8102", "Dropped a JSX spread.", ""));
-        this.skipBalanced();
-        this.skip();
-        continue;
-      }
-      const key = this.readIdent();
-      this.skip();
-      if (!key) break;
-      if (this.peek() !== "=") {
-        props[key] = true;
-        this.skip();
-        continue;
-      }
-      this.i += 1;
-      this.skip();
-      if (this.peek() === '"' || this.peek() === "'") props[key] = this.string();
-      else if (this.peek() === "{") {
-        this.i += 1;
-        const inner = this.value();
-        this.skip();
-        if (this.peek() === "}") this.i += 1;
-        props[key] = resolve(inner, bindings, this.warnings, key);
-      }
-      this.skip();
+    if (!this.tick()) return null;
+    if (this.depth >= MAX_DEPTH) {
+      this.addWarn(warn("CK8103", "Input exceeded maximum nesting depth.", ""));
+      this.aborted = true;
+      this.i = this.src.length;
+      return null;
     }
-    const self = this.startsWith("/>");
-    if (self) this.i += 2;
-    else if (this.peek() === ">") this.i += 1;
-    const children: JsxNode[] = [];
-    if (!self) {
-      while (!this.done() && !this.startsWith(`</${name}`)) {
+    this.depth += 1;
+    try {
+      this.skip();
+      if (this.peek() !== "<") return null;
+      this.i += 1;
+      const name = this.readIdent();
+      const props: Record<string, unknown> = Object.create(null);
+      this.skip();
+      while (!this.done() && !this.aborted && this.peek() !== ">" && !this.startsWith("/>")) {
+        if (!this.tick()) break;
+        const before = this.i;
+        if (this.peek() === "{") {
+          this.addWarn(warn("CK8102", "Dropped a JSX spread.", ""));
+          this.skipBalanced();
+          this.skip();
+          if (this.i === before) this.i += 1;
+          continue;
+        }
+        const key = this.readIdent();
         this.skip();
-        if (this.startsWith(`</${name}`)) break;
-        if (this.peek() === "<") {
-          const child = this.jsx(bindings);
-          if (child) children.push(child);
-          else break;
+        if (!key) break;
+        if (this.peek() !== "=") {
+          if (!isUnsafeKey(key)) props[key] = true;
+          this.skip();
+          continue;
+        }
+        this.i += 1;
+        this.skip();
+        if (this.peek() === '"' || this.peek() === "'") {
+          const val = this.string();
+          if (!isUnsafeKey(key)) props[key] = val;
         } else if (this.peek() === "{") {
           this.i += 1;
-          this.value();
+          const inner = this.value();
           this.skip();
           if (this.peek() === "}") this.i += 1;
-          this.warnings.push(warn("CK8102", "Dropped a JSX child expression.", name));
-        } else {
-          this.i += 1;
+          const val = resolve(inner, bindings, this.warnings, key);
+          if (!isUnsafeKey(key)) props[key] = val;
         }
+        this.skip();
+        if (this.i === before) this.i += 1;
       }
-      const close = this.src.indexOf(">", this.i);
-      if (this.startsWith(`</${name}`) && close >= 0) this.i = close + 1;
+      const self = this.startsWith("/>");
+      if (self) this.i += 2;
+      else if (this.peek() === ">") this.i += 1;
+      const children: JsxNode[] = [];
+      if (!self) {
+        while (!this.done() && !this.aborted && !this.startsWith(`</${name}`)) {
+          if (!this.tick()) break;
+          const before = this.i;
+          this.skip();
+          if (this.startsWith(`</${name}`)) break;
+          if (this.peek() === "<") {
+            const child = this.jsx(bindings);
+            if (child) children.push(child);
+            else break;
+          } else if (this.peek() === "{") {
+            this.i += 1;
+            this.value();
+            this.skip();
+            if (this.peek() === "}") this.i += 1;
+            this.addWarn(warn("CK8102", "Dropped a JSX child expression.", name));
+          } else {
+            this.i += 1;
+          }
+          if (this.i === before) this.i += 1;
+        }
+        const close = this.src.indexOf(">", this.i);
+        if (this.startsWith(`</${name}`) && close >= 0) this.i = close + 1;
+      }
+      return { name, props, children };
+    } finally {
+      this.depth -= 1;
     }
-    return { name, props, children };
   }
 }
 
 function resolve(value: unknown, bindings: Record<string, unknown>, warnings: ConvertWarning[], path: string): unknown {
   if (value && typeof value === "object" && "__ident" in value) {
     const name = String((value as { __ident: string }).__ident);
-    if (name in bindings) return bindings[name];
-    warnings.push(warn("CK8102", `No literal binding for ${name}.`, path));
+    if (!isUnsafeKey(name) && Object.prototype.hasOwnProperty.call(bindings, name)) return bindings[name];
+    if (warnings.length < MAX_WARNINGS) warnings.push(warn("CK8102", `No literal binding for ${name}.`, path));
     return dropped("binding");
   }
   return value;
