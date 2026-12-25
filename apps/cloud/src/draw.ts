@@ -4,7 +4,7 @@ import { renderBarList } from "@chartkitdev/core/charts/bar-list";
 import { repair, type RepairResult } from "@chartkitdev/core/validate";
 import { repairPhase4 } from "@chartkitdev/core/validate/phase4";
 import { bakeFontFallback } from "../../../packages/core/src/font.ts";
-import { resolvePreset } from "../../../packages/core/src/theme.ts";
+import { isCssColor, resolvePreset } from "../../../packages/core/src/theme.ts";
 import { canonical } from "./charts.ts";
 import { applyHeading, cardTextOnly, cardZoom, insideCard, planHeading } from "./card.ts";
 import { FONT_FALLBACK, inkBox, rasterize } from "./png.ts";
@@ -47,6 +47,8 @@ export const MAX_SIDE = 4096;
 export const MAX_PNG_PIXELS = 4_000_000;
 /** Most rows in `spec.data`. The 1 MB body cap alone still lets through enough rows to take seconds to draw. */
 export const MAX_ROWS = 20_000;
+/** Most steps in `spec.transform`. */
+export const MAX_TRANSFORMS = 20;
 
 const TRANSPARENT_PRESETS = new Set(["auto", "soft", "refined", "editorial"]);
 
@@ -105,11 +107,17 @@ interface Composed {
  */
 function compose(input: unknown, frame: Frame, redraw?: (drawn: string) => string): Composed {
   const framed = withFrame(input, frame);
-  const checked = check(framed);
-  const spec = applyCloudPlate(checked.spec, frame);
-  let result = spec === checked.spec ? checked : { ...checked, spec };
-  const tooBig = result.ok ? overLimit(result.spec) : null;
-  if (tooBig) result = failResult(result, tooBig);
+  const preLimit = overLimit(framed);
+  let result: RepairResult;
+  if (preLimit) {
+    result = { ok: false, spec: framed, applied: [], warnings: [], errors: [preLimit], diagnostics: [preLimit] };
+  } else {
+    const checked = check(framed);
+    const spec = applyCloudPlate(checked.spec, frame);
+    result = spec === checked.spec ? checked : { ...checked, spec };
+    const tooBig = result.ok ? overLimit(result.spec) : null;
+    if (tooBig) result = failResult(result, tooBig);
+  }
   let drawn = "";
   if (result.ok) {
     try {
@@ -120,13 +128,13 @@ function compose(input: unknown, frame: Frame, redraw?: (drawn: string) => strin
   }
   const failure = result.ok ? drawFailure(result.spec, drawn) ?? pngOverLimit(drawn, frame) : null;
   if (failure) result = failResult(result, failure);
-  const failed = !result.ok;
+  let failed = !result.ok;
   if (!failed && redraw) drawn = redraw(drawn);
   const dark = failed ? false : themeIsDark(frame.theme, drawn);
   const theme = isRecord(result.spec) ? result.spec.theme : undefined;
   const plate = failed ? CLOUD_PLATE : explicitBackground(theme) ?? (dark ? "#0c0c0c" : CLOUD_PLATE);
-  const family = failed || !isRecord(result.spec) ? "" : resolvePreset(result.spec.theme).fontFamily ?? "";
-  const svg = bakeFontFallback(
+  let family = failed || !isRecord(result.spec) ? "" : resolvePreset(result.spec.theme).fontFamily ?? "";
+  let svg = bakeFontFallback(
     presentSvg(failed ? errorPicture(result) : drawn, {
       watermark: failed || frame.watermark,
       dark,
@@ -134,6 +142,16 @@ function compose(input: unknown, frame: Frame, redraw?: (drawn: string) => strin
     }),
     family,
   );
+  if (!failed) {
+    // The Cloud margin and mark add to the drawing, so the pixel limit is checked again on the padded size.
+    const paddedOver = pngOverLimit(svg, frame);
+    if (paddedOver) {
+      result = failResult(result, paddedOver);
+      failed = true;
+      family = "";
+      svg = bakeFontFallback(presentSvg(errorPicture(result), { watermark: true, dark: false, plate: CLOUD_PLATE }), "");
+    }
+  }
   return { svg, drawn: failed ? "" : drawn, result, failed, family };
 }
 
@@ -269,8 +287,32 @@ function fitCard(svg: string): string {
 }
 
 function check(spec: unknown): RepairResult {
+  if (exceedsDepth(spec, 64)) {
+    const err = cloudError("", "spec nesting exceeds maximum depth of 64");
+    return { ok: false, spec: {}, applied: [], warnings: [], errors: [err], diagnostics: [err] };
+  }
   const type = isRecord(spec) && typeof spec.type === "string" ? spec.type : "";
   return PHASE4.has(type) ? repairPhase4(spec) : repair(spec);
+}
+
+function exceedsDepth(root: unknown, maxDepth: number): boolean {
+  const stack: Array<{ value: unknown; depth: number }> = [{ value: root, depth: 0 }];
+  while (stack.length > 0) {
+    const item = stack.pop()!;
+    if (item.depth > maxDepth) return true;
+    const value = item.value;
+    if (Array.isArray(value)) {
+      for (let i = 0; i < value.length; i++) {
+        const child = value[i];
+        if (child !== null && typeof child === "object") stack.push({ value: child, depth: item.depth + 1 });
+      }
+    } else if (isRecord(value)) {
+      for (const child of Object.values(value)) {
+        if (child !== null && typeof child === "object") stack.push({ value: child, depth: item.depth + 1 });
+      }
+    }
+  }
+  return false;
 }
 
 /**
@@ -301,7 +343,7 @@ function cloudError(path: string, message: string, hint?: string): RepairResult[
   return { code: "CK1006", severity: "error", path, message, hint };
 }
 
-/** Limits that are known before drawing: the frame and the row count. */
+/** Limits that are known before drawing: the frame, the row count, and transform steps. */
 function overLimit(spec: unknown): RepairResult["errors"][number] | null {
   if (!isRecord(spec)) return null;
   if (isRecord(spec.size)) {
@@ -312,10 +354,32 @@ function overLimit(spec: unknown): RepairResult["errors"][number] | null {
       }
     }
   }
-  if (Array.isArray(spec.data) && spec.data.length > MAX_ROWS) {
-    return cloudError("/data", `data has ${spec.data.length} rows; Cloud draws at most ${MAX_ROWS}`, "Aggregate or sample the rows before sending them.");
+  const rows = dataRowCount(spec.data);
+  if (rows > MAX_ROWS) {
+    return cloudError("/data", `data has ${rows} rows; Cloud draws at most ${MAX_ROWS}`, "Aggregate or sample the rows before sending them.");
+  }
+  if (Array.isArray(spec.transform) && spec.transform.length > MAX_TRANSFORMS) {
+    return cloudError(
+      "/transform",
+      `transform has ${spec.transform.length} steps; Cloud runs at most ${MAX_TRANSFORMS}`,
+      `Reduce spec.transform to ${MAX_TRANSFORMS} steps or fewer.`,
+    );
   }
   return null;
+}
+
+function dataRowCount(data: unknown): number {
+  if (Array.isArray(data)) return data.length;
+  if (ArrayBuffer.isView(data) && !(data instanceof DataView)) return (data as unknown as ArrayLike<unknown>).length;
+  if (isRecord(data) && isRecord(data.columns)) {
+    let max = 0;
+    for (const col of Object.values(data.columns)) {
+      if (Array.isArray(col)) max = Math.max(max, col.length);
+      else if (ArrayBuffer.isView(col) && !(col instanceof DataView)) max = Math.max(max, (col as unknown as ArrayLike<unknown>).length);
+    }
+    return max;
+  }
+  return 0;
 }
 
 /** A PNG holds width x height x scale squared pixels in memory. Checked against the drawn size, not the request. */
@@ -364,7 +428,8 @@ function withFrame(spec: unknown, frame: Frame): unknown {
  */
 function applyCloudPlate(spec: unknown, frame: Frame): unknown {
   if (!isRecord(spec)) return spec;
-  const color = frame.background ?? (explicitBackground(spec.theme) ? undefined : transparentPreset(spec.theme) ? CLOUD_PLATE : undefined);
+  if (frame.background === undefined && explicitBackground(spec.theme)) return spec;
+  const color = frame.background ?? (resolvePreset(spec.theme).scheme === "dark" ? "#1c1c1e" : transparentPreset(spec.theme) ? CLOUD_PLATE : undefined);
   if (!color) return spec;
   return { ...spec, theme: themeWithBackground(spec.theme, color) };
 }
@@ -372,10 +437,12 @@ function applyCloudPlate(spec: unknown, frame: Frame): unknown {
 function explicitBackground(theme: unknown): string | undefined {
   if (!isRecord(theme) || !isRecord(theme.tokens)) return undefined;
   const value = theme.tokens.background;
-  return typeof value === "string" && value.trim() ? value.trim() : undefined;
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  return trimmed && isCssColor(trimmed) ? trimmed : undefined;
 }
 
-/** Mirrors resolvePreset: unknown names and mode "dark" use midnight, which is already opaque. */
+/** Named Soft dark gets its own plate above. The dark shortcut already has Midnight’s opaque background. */
 function transparentPreset(theme: unknown): boolean {
   const name = presetName(theme);
   const mode = isRecord(theme) && (theme.mode === "dark" || theme.mode === "light") ? theme.mode : "auto";
@@ -396,15 +463,14 @@ function themeWithBackground(theme: unknown, color: string): Record<string, unkn
   if (typeof theme === "string" && theme) return { preset: theme, tokens: { background: color } };
   if (!isRecord(theme)) return { preset: "soft", tokens: { background: color } };
   const tokens = isRecord(theme.tokens) ? { ...theme.tokens, background: color } : { background: color };
-  const preset = typeof theme.preset === "string" && theme.preset ? theme.preset : "soft";
-  return { ...theme, preset, tokens };
+  return { ...theme, tokens };
 }
 
 /** Same colors core will keep on theme.tokens.background. Named colors such as white are rejected. */
 function readBackground(value: string | null): string | undefined | "bad" {
   if (value == null || value === "") return undefined;
   const color = value.trim();
-  if (color.length > 80 || !/^(?:var\(|#|rgb|hsl|oklch|transparent$)/.test(color)) return "bad";
+  if (color.length > 80 || !isCssColor(color)) return "bad";
   return color;
 }
 

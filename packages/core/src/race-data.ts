@@ -4,6 +4,8 @@
  * The v1 chart spec does not grow a `race` key (`additionalProperties` is false,
  * and `render()` would still be a single settled frame). This options object is the API.
  */
+import { inkContrast, labelInk } from "./ink.js";
+import { softDark, softLight } from "./themes/soft-colors.js";
 
 export interface LineRaceSeries {
   /** Column name. Defaults to `name`. */
@@ -54,24 +56,40 @@ const NAMED_COLORS: Record<string, string> = {
   meta: "#4A90E2",
 };
 
-const PALETTE = [
-  "#2D3A8C",
-  "#C77A29",
-  "#3B824B",
-  "#8A3E98",
-  "#333333",
-  "#C4A035",
-  "#4A90E2",
-  "#0F766E",
-  "#B4534A",
-  "#5B6470",
-  "#1D4E89",
-  "#7C3AED",
-];
+/** Exported frames need concrete colours even without a page's color-scheme. */
+export const replayThemes = {
+  light: {
+    bg: "#ffffff",
+    ink: "#1d1d1f",
+    muted: "#6e6e73",
+    grid: "rgba(0, 0, 0, 0.08)",
+    leader: "rgba(0, 0, 0, 0.2)",
+    series: softLight,
+  },
+  dark: {
+    bg: "#1c1c1e",
+    ink: "#f5f5f7",
+    muted: "#a1a1a6",
+    grid: "rgba(255, 255, 255, 0.11)",
+    leader: "rgba(255, 255, 255, 0.24)",
+    series: softDark,
+  },
+};
+
+export function raceTheme(background?: string) {
+  const bg = background?.trim();
+  if (!bg || !/^#(?:[0-9a-f]{3}){1,2}$/i.test(bg)) return replayThemes.light;
+  const theme = inkContrast("#fff", bg) > inkContrast("#000", bg) ? replayThemes.dark : replayThemes.light;
+  const ink = labelInk(bg);
+  return { ...theme, bg, ink, muted: inkContrast(theme.muted, bg) >= 4.5 ? theme.muted : ink };
+}
+
+const NUMERIC_CSV = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?$/;
 
 export function csvEscape(value: string): string {
-  if (/[",\n]/.test(value)) return `"${value.replace(/"/g, '""')}"`;
-  return value;
+  const safe = /^[=+\-@\t\r]/.test(value) && !NUMERIC_CSV.test(value) ? `'${value}` : value;
+  if (/[",\n\r]/.test(safe)) return `"${safe.replace(/"/g, '""')}"`;
+  return safe;
 }
 
 export function parseCsv(text: string): string[][] {
@@ -114,40 +132,42 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
-function paintColor(name: string, index: number, used: Set<string>, explicit?: string): string {
+export function raceColor(name: string, index: number, used: Set<string>, palette: readonly string[], explicit?: string): string {
   if (explicit && /^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(explicit)) {
     used.add(explicit.toLowerCase());
     return explicit;
   }
   const named = NAMED_COLORS[name.trim().toLowerCase()];
-  if (named && !used.has(named.toLowerCase())) {
+  if (typeof named === "string" && !used.has(named.toLowerCase())) {
     used.add(named.toLowerCase());
     return named;
   }
-  for (let step = 0; step < PALETTE.length; step++) {
-    const color = PALETTE[(index + step) % PALETTE.length] ?? PALETTE[0];
+  for (let step = 0; step < palette.length; step++) {
+    const color = palette[(index + step) % palette.length];
     if (!used.has(color.toLowerCase())) {
       used.add(color.toLowerCase());
       return color;
     }
   }
-  return PALETTE[index % PALETTE.length] ?? "#2D3A8C";
+  return palette[index % palette.length];
 }
 
-function seriesFromHeaders(headers: string[], xField: string, override?: LineRaceSeries[]): LineRaceSeries[] {
+function fromRows(data: LineRaceOptions["data"], x: string, fields: string[], options?: Partial<LineRaceOptions>): LineRaceOptions {
   const used = new Set<string>();
-  return headers
-    .filter((header) => header !== xField && header.trim() !== "")
+  const palette = raceTheme(options?.background).series;
+  const series = fields
+    .filter((header) => header !== x && header.trim() !== "")
     .map((header, index) => {
-      const match = override?.find((series) => (series.field ?? series.name) === header || series.name === header);
+      const match = options?.series?.find((series) => (series.field ?? series.name) === header || series.name === header);
       const name = match?.name || header;
       return {
         name,
         field: header,
-        color: paintColor(name, index, used, match?.color),
+        color: raceColor(name, index, used, palette, match?.color),
         icon: match?.icon,
       };
     });
+  return { ...options, title: options?.title || "Line chart race", x, data, series };
 }
 
 function rowsFromMatrix(matrix: string[][]): { x: string; series: string[]; data: Array<Record<string, string | number | null>> } {
@@ -179,34 +199,11 @@ function rowsFromMatrix(matrix: string[][]): { x: string; series: string[]; data
   return { x, series: fields, data };
 }
 
-function withOverride(base: LineRaceOptions, override?: Partial<LineRaceOptions>): LineRaceOptions {
-  if (!override) return base;
-  const series = seriesFromHeaders(
-    [base.x ?? "x", ...(base.series ?? []).map((item) => item.field ?? item.name)],
-    base.x ?? "x",
-    override.series ?? base.series,
-  );
-  return {
-    ...base,
-    ...override,
-    x: base.x,
-    data: base.data,
-    series,
-    title: override.title ?? base.title,
-  };
-}
-
 /** First column is the date. Remaining columns are series. */
 export function lineRaceFromCsv(csv: string, override?: Partial<LineRaceOptions>): LineRaceOptions {
   const matrix = parseCsv(csv);
   const table = rowsFromMatrix(matrix);
-  const base: LineRaceOptions = {
-    title: override?.title || "Line chart race",
-    x: table.x,
-    data: table.data,
-    series: seriesFromHeaders([table.x, ...table.series], table.x, override?.series),
-  };
-  return withOverride(base, override);
+  return fromRows(table.data, table.x, table.series, override);
 }
 
 /** A JSON options object, or a bare array of wide rows. */
@@ -225,15 +222,7 @@ export function lineRaceFromJson(text: string, override?: Partial<LineRaceOption
     const x = override?.x || Object.keys(rows[0] ?? {})[0];
     if (!x) throw new Error("The rows need a date field.");
     const fields = Object.keys(rows[0] ?? {}).filter((field) => field !== x);
-    return withOverride(
-      {
-        title: override?.title || "Line chart race",
-        x,
-        data: rows,
-        series: seriesFromHeaders([x, ...fields], x, override?.series),
-      },
-      override,
-    );
+    return fromRows(rows, x, fields, override);
   }
   if (!parsed || typeof parsed !== "object" || !Array.isArray((parsed as LineRaceOptions).data)) {
     throw new Error("JSON should be a race options object or an array of rows.");
@@ -244,13 +233,5 @@ export function lineRaceFromJson(text: string, override?: Partial<LineRaceOption
   const fields =
     options.series?.map((series) => series.field ?? series.name) ??
     Object.keys(options.data[0] ?? {}).filter((field) => field !== x);
-  return withOverride(
-    {
-      ...options,
-      title: options.title || override?.title || "Line chart race",
-      x,
-      series: seriesFromHeaders([x, ...fields], x, options.series ?? override?.series),
-    },
-    override,
-  );
+  return fromRows(options.data, x, fields, { ...options, ...override, series: override?.series ?? options.series });
 }

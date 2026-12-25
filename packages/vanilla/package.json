@@ -1,6 +1,6 @@
 {
   "name": "@chartkitdev/vanilla",
-  "version": "0.5.0",
+  "version": "0.5.3",
   "description": "Mount a ChartKit JSON spec into an element, or render it to an SVG string in Node. No framework.",
   "keywords": [
     "chart",
@@ -63,7 +63,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@chartkitdev/core": "^0.5.0"
+    "@chartkitdev/core": "^0.5.3"
   },
   "devDependencies": {
     "jsdom": "^27.0.1",

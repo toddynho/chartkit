@@ -316,5 +316,245 @@
     "cap": 181245,
     "reason": "Hover reads the drawn SVG once per draw and not on every pointer move. bench/browser/hover.mjs, handler median of 15 runs, alternated with main: on five lines of 1,000 points steady hover 5.1 to 0.8 ms and first hover 12.6 to 2.9 ms; on a 100,000-point line steady 0.7 to 0.3 ms and first 3.7 to 2.1 ms. interact grows 24,638 to 24,909 B and stays inside its own cap (its minified size fell 428 B). global had 2 B of headroom and cannot carry the 235 B. Measured 179450 + 1%.",
     "pr": "#183"
+  },
+  {
+    "key": "line",
+    "cap": 35759,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "vueLine",
+    "cap": 36502,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "svelteLine",
+    "cap": 36673,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "vanillaLine",
+    "cap": 37146,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "elementLine",
+    "cap": 37517,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "extra",
+    "cap": 145339,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "canvas",
+    "cap": 73823,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "globalAuto",
+    "cap": 127888,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "histogram",
+    "cap": 20662,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "boxplot",
+    "cap": 20764,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "radar",
+    "cap": 11428,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "funnel",
+    "cap": 10860,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "treemap",
+    "cap": 19837,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "sankey",
+    "cap": 10877,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "bullet",
+    "cap": 10132,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "waterfall",
+    "cap": 20304,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "gantt",
+    "cap": 10997,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "timeline",
+    "cap": 10986,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "quadrant",
+    "cap": 9223,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "venn",
+    "cap": 11242,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "journey",
+    "cap": 9220,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "area-range",
+    "cap": 23650,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "bar-range",
+    "cap": 20227,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "errorbar",
+    "cap": 20557,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "sunburst",
+    "cap": 16824,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "bar-list",
+    "cap": 10280,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "radial-bar",
+    "cap": 14633,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "rose",
+    "cap": 15456,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "strip",
+    "cap": 20840,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "streamgraph",
+    "cap": 25413,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "density",
+    "cap": 22797,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "tree",
+    "cap": 14390,
+    "reason": "Full CSS color validation (isCssColor/isSafePaint) and attribute escaping in theme.ts for 0.5.2 XSS security fix.",
+    "pr": "0.5.2"
+  },
+  {
+    "key": "all",
+    "cap": 94758,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
+  },
+  {
+    "key": "interact",
+    "cap": 25722,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
+  },
+  {
+    "key": "treemap",
+    "cap": 20193,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
+  },
+  {
+    "key": "vanillaAuto",
+    "cap": 2871,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
+  },
+  {
+    "key": "markdown",
+    "cap": 1585,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
+  },
+  {
+    "key": "global",
+    "cap": 185084,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
+  },
+  {
+    "key": "globalAuto",
+    "cap": 129991,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
+  },
+  {
+    "key": "geo",
+    "cap": 21764,
+    "reason": "Security audit remediation (prototype pollution, treemap XSS, paintPick/tooltip/SVG guards, DoS caps) for 0.5.3.",
+    "pr": "0.5.3"
   }
 ]

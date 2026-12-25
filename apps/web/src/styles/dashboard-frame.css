@@ -183,13 +183,24 @@ body {
 .dash-summary span.is-down { color: var(--d-down); }
 .dash-chart { flex: 1; min-height: 0; min-width: 0; max-width: 100%; position: relative; overflow: hidden; }
 .dash-chart svg, .dash-chart canvas { width: 100%; max-width: 100%; min-width: 0; height: 100%; display: block; }
+.dash-about {
+  border-top: 1px solid var(--d-border);
+  padding: 24px var(--d-pad) 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--d-muted);
+}
+.dash-about h2 { margin: 0 0 6px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--d-text); }
+.dash-about p { margin: 0; max-width: 64ch; }
+.dash-about p + p { margin-top: 4px; }
+.dash-about a { color: var(--d-text); }
 .dash-spacer { height: 148px; }
 
 /* Floating bar */
 .dash-float {
   position: fixed;
   left: 50%;
-  bottom: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
   z-index: 50;
   display: flex;
   flex-direction: column;
@@ -197,14 +208,14 @@ body {
   gap: 8px;
   max-width: calc(100vw - 32px);
   animation: ck-rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-  --bar-bg: #17181a;
+  --bar-bg: #191a1e;
   --bar-fg: #fff;
   --bar-muted: #a3a5ab;
   --bar-line: #34353a;
   --bar-hover: rgba(255, 255, 255, 0.1);
 }
 .dash-float[data-invert] {
-  --bar-bg: #f7f7f8;
+  --bar-bg: #f8f8fa;
   --bar-fg: #17181a;
   --bar-muted: #55575c;
   --bar-line: #dcdcd8;
@@ -227,7 +238,7 @@ body {
   color: var(--bar-fg);
   border: 1px solid var(--bar-line);
   border-radius: 999px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  box-shadow: 0 12px 32px -8px #13182740, 0 2px 4px #13182710, inset 0 1px #ffffff0f;
   font-size: 13px;
   white-space: nowrap;
 }
@@ -312,8 +323,15 @@ body {
 }
 .dash-play:hover { text-decoration: none; opacity: 0.9; }
 
+.dash-float :focus-visible, .dash-drawer :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
 .dash-pop {
   width: min(300px, 100%);
+  max-height: calc(100dvh - max(20px, env(safe-area-inset-bottom)) - 72px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bar-bg);
   color: var(--bar-fg);
   border: 1px solid var(--bar-line);
@@ -336,11 +354,11 @@ body {
   width: 100%;
   padding: 7px 10px;
   border-radius: 8px;
-  font-size: 13px;
   color: var(--bar-fg);
   background: transparent;
   border: 0;
   font: inherit;
+  font-size: 14px;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
@@ -444,11 +462,13 @@ body {
 .dash-drawer__foot a { margin-left: auto; color: #7fb0f5; }
 
 html.is-cover .dash-float,
+html.is-cover .dash-about,
 html.is-cover .dash-spacer,
 html.is-cover .dash-scrim,
 html.is-cover .dash-drawer { display: none !important; }
 html.is-bare .dash-side,
-html.is-bare .dash-top { display: none !important; }
+html.is-bare .dash-top,
+html.is-bare .dash-about { display: none !important; }
 
 @media (max-width: 1099px) and (min-width: 768px) {
   .dash-side { width: 56px; padding: 18px 8px; }
@@ -485,9 +505,11 @@ html.is-bare .dash-top { display: none !important; }
   .dash-top { overflow-x: auto; max-width: 100%; }
   .dash-desk { display: none; }
   .dash-pop__extra { display: block; }
+  .dash-pop a, .dash-pop button { min-height: 40px; }
   .dash-name em { max-width: 28vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
   .dash-page, .dash-float, .dash-scrim, .dash-drawer { animation: none; }
 }

@@ -516,9 +516,9 @@ function buildPie(headerRest: string, body: string[], meta: Meta, maxPoints: num
       diagramTitle = title;
       continue;
     }
-    const row = trimmed.match(/^(?:"([^"]*)"|'([^']*)'|(.+?))\s*:\s*([+-]?(?:\d+\.?\d*|\.\d+))\s*$/);
+    const row = parsePieRow(trimmed);
     if (row) {
-      slices.push({ name: (row[1] ?? row[2] ?? row[3] ?? "").trim(), value: Number(row[4]) });
+      slices.push(row);
       continue;
     }
     if (dropDirective(trimmed, warnings)) continue;
@@ -724,14 +724,12 @@ function buildTreemap(headerRest: string, body: string[], meta: Meta, maxPoints:
     if (dropDirective(line.trim(), warnings)) continue;
     const indent = line.match(/^[ \t]*/)?.[0].replace(/\t/g, "  ").length ?? 0;
     const trimmed = line.trim();
-    const parsed = trimmed.match(/^(?:"([^"]*)"|'([^']*)'|([^:]+?))(?:\s*:\s*([+-]?(?:\d+\.?\d*|\.\d+)))?\s*$/);
+    const parsed = parseTreemapLine(trimmed);
     if (!parsed) {
       warnings.push(warn("CK8004", `Unsupported treemap line "${clipText(trimmed)}".`, "/data"));
       continue;
     }
-    const name = (parsed[1] ?? parsed[2] ?? parsed[3] ?? "").trim();
-    const value = parsed[4] === undefined ? undefined : Number(parsed[4]);
-    items.push({ indent, name, value });
+    items.push({ indent, name: parsed.name, value: parsed.value });
   }
   const leaves: { name: string; value: number; group?: string }[] = [];
   const stack: { indent: number; name: string }[] = [];
@@ -800,12 +798,69 @@ function parseAxis(rest: string): { title?: string; categories: string[] | null;
     if (!list.ok) return null;
     return { title, categories: list.items, range: null };
   }
-  const arrow = body.match(/^(.*?)\s+([+-]?(?:\d+\.?\d*|\.\d+))\s*-->\s*([+-]?(?:\d+\.?\d*|\.\d+))\s*$/);
+  const arrow = parseAxisArrow(body);
   if (arrow) {
-    return { title: title ?? arrow[1].trim(), categories: null, range: { min: Number(arrow[2]), max: Number(arrow[3]) } };
+    return { title: title ?? arrow.title, categories: null, range: { min: arrow.min, max: arrow.max } };
   }
   if (body.includes(",")) return { title, categories: splitList(body), range: null };
   return body ? null : { title, categories: null, range: null };
+}
+
+const MERMAID_NUM = /^[+-]?(?:\d+\.?\d*|\.\d+)$/;
+
+function parsePieRow(trimmed: string): { name: string; value: number } | null {
+  const q = trimmed[0];
+  if (q === '"' || q === "'") {
+    const end = trimmed.indexOf(q, 1);
+    if (end > 0) {
+      const rest = trimmed.slice(end + 1).trim();
+      if (rest.startsWith(":")) {
+        const raw = rest.slice(1).trim();
+        if (MERMAID_NUM.test(raw)) return { name: trimmed.slice(1, end).trim(), value: Number(raw) };
+      }
+    }
+  }
+  const colon = trimmed.lastIndexOf(":");
+  if (colon <= 0) return null;
+  const raw = trimmed.slice(colon + 1).trim();
+  if (!MERMAID_NUM.test(raw)) return null;
+  const name = trimmed.slice(0, colon).trim();
+  return name ? { name, value: Number(raw) } : null;
+}
+
+function parseTreemapLine(trimmed: string): { name: string; value?: number } | null {
+  const q = trimmed[0];
+  if (q === '"' || q === "'") {
+    const end = trimmed.indexOf(q, 1);
+    if (end > 0) {
+      const rest = trimmed.slice(end + 1).trim();
+      if (!rest) return { name: trimmed.slice(1, end).trim() };
+      if (rest.startsWith(":")) {
+        const raw = rest.slice(1).trim();
+        if (MERMAID_NUM.test(raw)) return { name: trimmed.slice(1, end).trim(), value: Number(raw) };
+        return null;
+      }
+    }
+  }
+  const colon = trimmed.indexOf(":");
+  if (colon < 0) return { name: trimmed };
+  const name = trimmed.slice(0, colon).trim();
+  const raw = trimmed.slice(colon + 1).trim();
+  return name && MERMAID_NUM.test(raw) ? { name, value: Number(raw) } : null;
+}
+
+function parseAxisArrow(body: string): { title: string; min: number; max: number } | null {
+  const arrow = body.lastIndexOf("-->");
+  if (arrow <= 0) return null;
+  const right = body.slice(arrow + 3).trim();
+  if (!MERMAID_NUM.test(right)) return null;
+  const left = body.slice(0, arrow).trimEnd();
+  let k = left.length;
+  while (k > 0 && !/\s/.test(left[k - 1])) k--;
+  if (k === 0) return null;
+  const minStr = left.slice(k);
+  if (!MERMAID_NUM.test(minStr)) return null;
+  return { title: left.slice(0, k).trim(), min: Number(minStr), max: Number(right) };
 }
 
 function parseSeries(rest: string): { name?: string; values: number[] } | null {

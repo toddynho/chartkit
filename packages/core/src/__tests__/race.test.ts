@@ -2,12 +2,35 @@ import { describe, expect, it } from "vitest";
 import { createLineRace, lineRaceFromCsv, lineRaceFromJson } from "../race";
 import { muxAvcMp4 } from "../race-export";
 import { podcastMentionsCsv, podcastMentionsRace } from "../race-sample";
+import { inkContrast } from "../ink";
+import { softDark, softLight } from "../themes/soft-colors";
 
 function race() {
   return createLineRace(podcastMentionsRace());
 }
 
 describe("line chart race", () => {
+  it.each(["#ffffff", "#1c1c1e"])("shares Soft colours across race inputs on %s, with readable monograms", (background) => {
+    const palette = background === "#ffffff" ? softLight : softDark;
+    const fields = palette.map((_, i) => `Group ${i}`);
+    const data = [1, 2].map((year) => Object.fromEntries([["year", year], ...fields.map((field, i) => [field, year + i])]));
+    const csv = ["year," + fields.join(","), ...data.map((row) => Object.values(row).join(","))].join("\n");
+    const options = { background, title: "Groups" };
+    expect(lineRaceFromCsv(csv, options).series?.map((series) => series.color)).toEqual(palette);
+    expect(lineRaceFromJson(JSON.stringify(data), options).series?.map((series) => series.color)).toEqual(palette);
+    const frame = createLineRace({ ...options, data }).frame(1);
+    const badges = [...frame.matchAll(/data-ck-tip="[^"]+"><circle [^>]*fill="(#[\da-f]+)"\/><text [^>]*fill="(#[\da-f]+)"/gi)];
+    expect(badges.map((badge) => badge[1])).toEqual(palette);
+    for (const [, fill, ink] of badges) expect(inkContrast(ink, fill)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("preserves named and explicit race colours", () => {
+    const table = lineRaceFromCsv("year,OpenAI,Google\n2025,1,2\n2026,2,3", { series: [{ name: "Google", color: "#773377" }] });
+    const frame = createLineRace(lineRaceFromJson(JSON.stringify(table))).frame(1);
+    expect(frame).toMatch(/data-ck-series="OpenAI"[^>]*stroke="#2D3A8C"/);
+    expect(frame).toMatch(/data-ck-series="Google"[^>]*stroke="#773377"/);
+  });
+
   it("draws straight segments on a white field", () => {
     const svg = race().frame(0.45);
     expect(svg).toContain('fill="#ffffff"');

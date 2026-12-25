@@ -203,7 +203,7 @@ describe("phase 3 charts", () => {
     const waterfall = render(load("23-waterfall.json"));
     expect(waterfall).toContain('data-ck-mark="total"');
     expect(waterfall).toContain('data-ck-mark="delta"');
-    expect(waterfall).toContain("var(--ck-positive, light-dark(#15803d, #30d158))");
-    expect(waterfall).toContain("var(--ck-negative, light-dark(#be123c, #ff453a))");
+    expect(waterfall).toContain("var(--ck-positive, light-dark(#087950, #45d38a))");
+    expect(waterfall).toContain("var(--ck-negative, light-dark(#ce334e, #ff737c))");
   });
 });

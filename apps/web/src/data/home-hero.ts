@@ -189,21 +189,28 @@ export const heroCharts: HeroChart[] = [
     size: SIZE,
     a11y: { alt: "Signups rise from 72 in January to 189 in August." },
   }),
-  chart("line", "Line", "Latency, p50 vs p95", "Milliseconds, rolling 8 weeks", "line", "line", {
+  chart("line", "Line", "API response time", "Daily latency · May 1–28", "line", "line", {
     version: "1",
     type: "line",
-    title: "Latency, p50 vs p95",
-    subtitle: "Milliseconds, rolling 8 weeks",
-    data: [40, 44, 38, 50, 46, 55, 52, 60].map((p50, i) => ({
-      week: i + 1,
-      p50,
-      p95: [62, 70, 66, 80, 74, 88, 82, 92][i],
+    title: "API response time",
+    subtitle: "Daily latency · May 1–28",
+    data: [58, 60, 57, 54, 63, 72, 70, 65, 59, 64, 60, 54, 50, 51, 57, 72, 90, 83, 71, 68, 62, 61, 65, 74, 79, 73, 69, 78].map((p95, i) => ({
+      day: `May ${i + 1}`,
+      p95,
+      p50: [26, 28, 27, 24, 31, 35, 30, 35, 31, 28, 27, 23, 21, 26, 25, 31, 38, 42, 36, 30, 27, 30, 29, 33, 37, 35, 32, 34][i],
     })),
-    encoding: { x: "week", y: ["p50", "p95"] },
+    encoding: {
+      x: "day",
+      y: [
+        { field: "p95", title: "95th percentile", format: { suffix: " ms" } },
+        { field: "p50", title: "Median", format: { suffix: " ms" } },
+      ],
+    },
+    axes: { y: { title: "" } },
     mark: { points: "none" },
     legend: { position: "bottom" },
     size: SIZE,
-    a11y: { alt: "p50 stays near 50 milliseconds while p95 climbs from 62 to 92." },
+    a11y: { alt: "95th percentile response time peaks at 90 ms on May 17. The median stays below 45 ms." },
   }),
   chart("area", "Area", "Monthly recurring revenue", "USD, thousands", "area", "area", {
     version: "1",

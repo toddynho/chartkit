@@ -1,6 +1,7 @@
 import { formatValue } from "./format";
 import type { PresetTokens } from "./theme";
-import { cssVar } from "./theme";
+import { cssVar, isSafePaint } from "./theme";
+import { presets } from "./feature-hooks";
 import { ch, esc, font, hash, isRecord, n } from "./svg";
 
 /** Continuous colour. Position scales stay on `$defs/scale`; these types are colour-only. */
@@ -226,9 +227,11 @@ export function readColorScale(channel: unknown, preset: PresetTokens, values: A
   if (!(max > min)) max = min + 1;
   const reverse = scale?.reverse === true;
   const midpoint = scale && typeof scale.midpoint === "number" ? scale.midpoint : (min + max) / 2;
-  const scheme = scale && typeof scale.scheme === "string" ? scale.scheme : "blue";
-  const custom = record && Array.isArray(record.range) ? record.range.filter((item): item is string => typeof item === "string" && item.length > 0) : [];
-  const schemeColors = schemeStops(scheme, preset, kind === "diverging");
+  const scheme = scale && typeof scale.scheme === "string" ? scale.scheme : "";
+  const custom = record && Array.isArray(record.range) ? record.range.filter((item): item is string => typeof item === "string" && isSafePaint(item)) : [];
+  // The active Soft palette may have been registered by a different entry point.
+  const useDefaultScale = !scheme && preset.series === presets.get("soft")?.series;
+  const schemeColors = useDefaultScale ? (kind === "diverging" ? DEFAULT_DIV : DEFAULT_SEQ) : schemeStops(scheme, preset, kind === "diverging");
   // A range set on the spec is painted as given. Named schemes are moved
   // the minimum amount so every stop clears 3:1 on the card.
   const stops = custom.length >= 2 ? custom : tuneStops(schemeColors, cardOf(preset));
@@ -241,7 +244,7 @@ export function readColorScale(channel: unknown, preset: PresetTokens, values: A
           ? record.field
           : "";
   const bins = scale && typeof scale.bins === "number" && scale.bins >= 2 ? Math.min(12, Math.round(scale.bins)) : 5;
-  const edges = numbers(scale, "thresholds").sort((a, b) => a - b);
+  const edges = numbers(scale, "thresholds").slice(0, 32).sort((a, b) => a - b);
   const cuts = kind === "threshold" ? (edges.length ? edges : [min + (max - min) / 3, min + (2 * (max - min)) / 3]) : [];
 
   const unit = (value: number) => {
@@ -257,10 +260,10 @@ export function readColorScale(channel: unknown, preset: PresetTokens, values: A
   let paint: (value: number) => string;
   let swatches: string[] = [];
   if (kind === "quantize") {
-    swatches = binSwatches(bins, preset, 0);
+    swatches = binSwatches(bins, preset, 0, useDefaultScale);
     paint = (value) => swatches[Math.min(bins - 1, Math.floor(unit(value) * bins))] ?? swatches[0] ?? "#2f6fe4";
   } else if (kind === "threshold") {
-    swatches = binSwatches(cuts.length + 1, preset, coolBins(min, max, cuts.length + 1, cuts));
+    swatches = binSwatches(cuts.length + 1, preset, coolBins(min, max, cuts.length + 1, cuts), useDefaultScale);
     paint = (value) => {
       const index = cuts.findIndex((edge) => value < edge);
       return swatches[index < 0 ? cuts.length : index] ?? swatches[0] ?? "#2f6fe4";
@@ -305,7 +308,7 @@ export function readColorScale(channel: unknown, preset: PresetTokens, values: A
       }
       const gradient =
         `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0">` +
-        stops.map((color, index) => `<stop offset="${n((index / Math.max(1, stops.length - 1)) * 100)}%" stop-color="${color}" />`).join("") +
+        stops.map((color, index) => `<stop offset="${n((index / Math.max(1, stops.length - 1)) * 100)}%" stop-color="${esc(color)}" />`).join("") +
         `</linearGradient>`;
       const mid =
         kind === "diverging" || (scale && typeof scale.midpoint === "number")
@@ -315,6 +318,10 @@ export function readColorScale(channel: unknown, preset: PresetTokens, values: A
     },
   };
 }
+
+/** Higher values carry more contrast in each scheme. The midpoint is neutral on a signed scale. */
+const DEFAULT_SEQ = ["light-dark(#518beb, #4685d3)", "light-dark(#153d91, #cde8ff)"];
+const DEFAULT_DIV = ["light-dark(#2662cb, #71b7ff)", "light-dark(#89898e, #8e8e93)", "light-dark(#c35219, #ffb65a)"];
 
 /** Light to dark. Steps are far enough apart that neighbouring bins do not collapse. */
 const SOFT_SEQ = ["#93c5fd", "#3b82f6", "#1d4ed8", "#1e3a8a", "#172554"];
@@ -344,22 +351,24 @@ function coolBins(min: number, max: number, count: number, cuts: number[]): numb
   return Math.min(count - 1, Math.max(1, below));
 }
 
+/** These fixed palettes all have at least three stops. Take the second for a single bin. */
 function pickStops(palette: string[], count: number): string[] {
-  if (count <= 0) return [];
-  if (count === 1) return [palette[Math.min(palette.length - 1, 1)] ?? palette[0] ?? "#1d4ed8"];
-  const out: string[] = [];
-  for (let i = 0; i < count; i++) {
-    const index = Math.round((i / (count - 1)) * (palette.length - 1));
-    out.push(palette[index] ?? palette[palette.length - 1] ?? "#1d4ed8");
-  }
-  return out;
+  return Array.from({ length: count }, (_, i) => palette[count === 1 ? 1 : Math.round((i / (count - 1)) * (palette.length - 1))]!);
 }
 
 /**
  * Ordered bins. A domain that crosses zero diverges: cool on the negative side,
  * warm light-to-dark on the positive side. Otherwise one sequential ramp.
  */
-function binSwatches(count: number, preset: PresetTokens, coolCount: number): string[] {
+function binSwatches(count: number, preset: PresetTokens, coolCount: number, useDefaultScale: boolean): string[] {
+  if (useDefaultScale) {
+    // Sample every bin, including scales with more bins than fixed stops.
+    return Array.from({ length: count }, (_, i) => {
+      if (!coolCount) return sample(DEFAULT_SEQ, i / (count - 1));
+      const t = i < coolCount ? i / coolCount : 1 + (i + 1 - coolCount) / (count - coolCount);
+      return sample(DEFAULT_DIV, t / 2);
+    });
+  }
   const night = dark(preset);
   if (coolCount > 0 && coolCount < count) {
     const cool = pickStops(night ? NIGHT_COOL : SOFT_COOL, coolCount).reverse();

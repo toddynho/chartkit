@@ -1,5 +1,5 @@
 import type { Diagnostic } from "./diagnostics";
-import { armFontMeasure, noteFontRedraw } from "./font";
+import { armFontMeasure, noteFontRedraw, scaledFontSize } from "./font";
 import { arrangeNow, type Draw } from "./layout-hook";
 import { cssVar, resolvePreset } from "./theme";
 import { esc, font, isRecord } from "./svg";
@@ -130,7 +130,7 @@ function scaleFontSize(svg: string, spec: unknown): string {
   return sized.replace(/font-size="(\d+(?:\.\d+)?)"/g, (match, text: string) => {
     const size = Number(text);
     if (size === px) return match;
-    return `font-size="${Math.max(6, Math.round((size * px) / 11))}"`;
+    return `font-size="${scaledFontSize(size, px)}"`;
   });
 }
 

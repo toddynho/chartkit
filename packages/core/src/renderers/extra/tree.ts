@@ -2,7 +2,7 @@ import { limitDepth, readHierarchy, type HNode } from "../../hierarchy";
 import { fieldOf } from "../../frame";
 import { legendSpace, paintLegend, readLegend, type LegendItem } from "../../legend";
 import { cssVar } from "../../theme";
-import { ch, clientIntent, isRecord, n } from "../../svg";
+import { ch, clientIntent, esc, isRecord, n } from "../../svg";
 import { fill, openMark, text, viewOf } from "./plot";
 
 interface LNode {
@@ -116,7 +116,7 @@ export function renderTree(spec: Record<string, unknown>): string | null {
     const to = placed.get(item);
     if (!from || !to) continue;
     const d = linkPath(from, to, orient, radial, step);
-    parts.push(`<path data-ck-link="${escapeAttr(item.id)}" d="${d}" fill="none" stroke="${muted}" stroke-opacity="0.7" stroke-width="1.25" />`);
+    parts.push(`<path data-ck-link="${esc(item.id)}" d="${d}" fill="none" stroke="${muted}" stroke-opacity="0.7" stroke-width="1.25" />`);
   }
   parts.push(`</g>`);
 
@@ -141,7 +141,7 @@ export function renderTree(spec: Record<string, unknown>): string | null {
         "circle",
         "point",
         label,
-        `data-ck-id="${escapeAttr(item.id)}" data-ck-parent="${escapeAttr(item.parent?.id ?? "")}" data-ck-path="${escapeAttr(itemPath(item))}" cx="${n(at.x)}" cy="${n(at.y)}" r="${n(at.r)}" fill="${color}" stroke="${surface}" stroke-width="1" tabindex="0"`,
+        `data-ck-id="${esc(item.id)}" data-ck-parent="${esc(item.parent?.id ?? "")}" data-ck-path="${esc(itemPath(item))}" cx="${n(at.x)}" cy="${n(at.y)}" r="${n(at.r)}" fill="${color}" stroke="${surface}" stroke-width="1" tabindex="0"`,
         item.name,
       ),
     );
@@ -153,7 +153,7 @@ export function renderTree(spec: Record<string, unknown>): string | null {
     parts.push(paintLegend(legend, items, { plot: { left: box.left, right: box.right, top: box.top, bottom: box.bottom }, width: frame.width, height: frame.height, preset: frame.preset }));
   }
   const intent = clientIntent(spec);
-  if (intent && parts[0]?.startsWith("<svg ")) parts[0] = parts[0].replace("<svg ", `<svg data-ck-intent="${intent}" `);
+  if (intent && parts[0]?.startsWith("<svg ")) parts[0] = parts[0].replace("<svg ", `<svg data-ck-intent="${esc(intent)}" `);
   return view.done();
 }
 
@@ -373,6 +373,3 @@ function itemPath(node: LNode): string {
   return names.reverse().join("/");
 }
 
-function escapeAttr(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-}

@@ -83,7 +83,7 @@ export async function sweep({ mode = "fast", update = false, type = "", raster =
       const known = inherited.get(inheritKey);
       if (known) visual = visual.filter((item) => !known.has(`${item.check}|${item.signature}`));
     }
-    const digest = svgDigest(drawn.svg);
+    const digest = svgDigest(drawn.svg, spec);
     let hash = seenSvg.get(digest);
     const save = wantPng(row, visual, pngBudget, pngs);
     if (raster && (!hash || save)) {

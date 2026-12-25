@@ -28,6 +28,12 @@ describe("bar list", () => {
     expect(render(spec)).toContain("ck-chart-error");
   });
 
+  it("keeps Soft row labels legible and preserves custom row tints", () => {
+    const rows = { ...spec, mark: { track: "row" } };
+    expect(renderBarList(rows)).toContain('fill-opacity="0.5"');
+    expect(renderBarList({ ...rows, theme: { tokens: { series: ["#000099"] } } })).toContain('fill-opacity="0.72"');
+  });
+
   it("formats the value from encoding.y.format without a style", () => {
     const svg = renderBarList({
       ...spec,

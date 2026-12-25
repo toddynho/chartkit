@@ -1,8 +1,8 @@
 import { isPaintColumn, matchRule, readRules, resolveColors, withPalette } from "../color";
 import { legendPinned, paintLegend, readLegend } from "../legend";
 import { legendSpace } from "../legend";
-import { cssVar, paint } from "../theme";
-import { labelInk } from "../ink";
+import { auto, cssVar, isSoftGeometry, paint } from "../theme";
+import { inkContrast, labelInk } from "../ink";
 import { formatValue } from "../format";
 import { bag, named } from "../glyphs";
 import {
@@ -46,11 +46,8 @@ interface Drawn {
   percent: number;
 }
 
-const SLICE_COLORS = ["#4f46e5", "#f97316", "#059669", "#fbbf24", "#e11d48", "#22d3ee", "#a855f7", "#ec4899"];
-
 function sliceFill(index: number): string {
-  const slot = (index % SLICE_COLORS.length) + 1;
-  return `var(--ck-series-${slot}, var(--chart-${slot}, ${SLICE_COLORS[index % SLICE_COLORS.length]}))`;
+  return paint(undefined, auto, index % auto.series.length);
 }
 
 function plainPercent(part: number, total: number): string {
@@ -122,7 +119,7 @@ function simpleArc(spec: Record<string, unknown>, kind: "pie" | "donut"): string
   }
   if (inner > 8) {
     const shown = Number.isInteger(total) ? String(total) : String(Math.round(total * 10) / 10);
-    parts.push(`<text x="${n(cx)}" y="${n(cy + 1)}" text-anchor="middle" dominant-baseline="middle" fill="var(--ck-text, #111)" font-size="20" font-weight="700">${esc(shown)}</text>`);
+    parts.push(`<text x="${n(cx)}" y="${n(cy + 1)}" text-anchor="middle" dominant-baseline="middle" fill="${cssVar("text", auto.text)}" font-size="20" font-weight="700">${esc(shown)}</text>`);
   }
   const legendY = pieY + pieSize + 8;
   const valueX = width - 16;
@@ -131,9 +128,9 @@ function simpleArc(spec: Record<string, unknown>, kind: "pie" | "donut"): string
     const y = legendY + i * 22;
     const color = sliceFill(i);
     parts.push(
-      `<rect x="16" y="${n(y)}" width="10" height="10" rx="2" fill="${color}" />` +
-        `<text x="32" y="${n(y + 11)}" fill="var(--ck-muted, #666)" font-size="14">${esc(slice.label)}</text>` +
-        `<text x="${n(valueX)}" y="${n(y + 11)}" text-anchor="end" fill="var(--ck-text, #111)" font-size="14" font-weight="600">${plainPercent(slice.value, total)}</text>`,
+      `<rect x="16" y="${n(y)}" width="10" height="10" rx="5" fill="${color}" />` +
+        `<text x="32" y="${n(y + 11)}" fill="${cssVar("muted", auto.muted)}" font-size="14">${esc(slice.label)}</text>` +
+        `<text x="${n(valueX)}" y="${n(y + 11)}" text-anchor="end" fill="${cssVar("text", auto.text)}" font-size="14" font-weight="600">${plainPercent(slice.value, total)}</text>`,
     );
   }
   parts.push(closeChart());
@@ -345,7 +342,7 @@ function renderArc(spec: Record<string, unknown>, kind: "pie" | "donut"): string
     const radius = corner > 0
       ? ` stroke="${arc.color}" stroke-width="${n(Math.min(corner, 8))}" stroke-linejoin="round"`
       : shares
-        ? ` stroke="${seamPaint(preset)}" stroke-width="3" stroke-linejoin="round"`
+        ? ` stroke="${seamPaint(preset, arc.color)}" stroke-width="3" stroke-linejoin="round"`
         : "";
     parts.push(
       `<path d="${path}" fill="${arc.color}" fill-rule="evenodd"${radius} data-ck-mark="slice" data-ck-name="${esc(arc.label)}" data-ck-i="${index}" data-ck-key="${esc(`s:${sliceIds[index] ?? arc.label}`)}" data-ck-value="${Number.isFinite(arc.value) ? arc.value : ""}" aria-label="${esc(label)}"><title>${esc(label)}</title></path>`,
@@ -395,12 +392,12 @@ function renderArc(spec: Record<string, unknown>, kind: "pie" | "donut"): string
     const big = Math.max(11, Math.min(28, Math.round(inner * 0.5), Math.floor((inner * 2 - 16) / (totalLabel.length * 0.62))));
     if (unit) {
       parts.push(
-        `<text x="${n(cx)}" y="${n(cy - big * 0.3)}" text-anchor="middle" dominant-baseline="middle" fill="${fill}" font-size="${big}" font-weight="700" aria-label="${esc(label)}">${esc(totalLabel)}</text>` +
+        `<text x="${n(cx)}" y="${n(cy - big * 0.3)}" text-anchor="middle" dominant-baseline="middle" fill="${fill}" font-size="${big}" font-weight="700"${isSoftGeometry(frame.geometry) ? ' letter-spacing="-.035em"' : ""} aria-label="${esc(label)}">${esc(totalLabel)}</text>` +
           `<text x="${n(cx)}" y="${n(cy + big * 0.55 + 2)}" text-anchor="middle" dominant-baseline="middle" fill="${cssVar("muted", frame.preset.muted)}" font-size="12">${esc(unit)}</text>`,
       );
     } else {
       parts.push(
-        `<text x="${n(cx)}" y="${n(cy + 1)}" text-anchor="middle" dominant-baseline="middle" fill="${fill}" font-size="${big}" font-weight="700" aria-label="${esc(label)}">${esc(totalLabel)}</text>`,
+        `<text x="${n(cx)}" y="${n(cy + 1)}" text-anchor="middle" dominant-baseline="middle" fill="${fill}" font-size="${big}" font-weight="700"${isSoftGeometry(frame.geometry) ? ' letter-spacing="-.035em"' : ""} aria-label="${esc(label)}">${esc(totalLabel)}</text>`,
       );
     }
   }
@@ -498,10 +495,10 @@ function layoutOutside(input: {
   return { cx, cy, outer, pieX, pieY, size, plotTop, plotBottom };
 }
 
-/** Shared fills need a seam in the chart background, or the surface when that background is clear. */
-function seamPaint(preset: { background: string; surface: string }): string {
+/** Separate matching slices even when their fill is close to the chart surface. */
+function seamPaint(preset: { background: string; surface: string }, fill: string): string {
   const fallback = !preset.background || preset.background === "transparent" ? preset.surface : preset.background;
-  return cssVar("background", fallback);
+  return cssVar("background", inkContrast(fallback, fill) >= 3 ? fallback : labelInk(fill));
 }
 
 /**
@@ -649,7 +646,7 @@ function legend(
       const labelX = x + 16;
       const label = fitLabel(slice.label, Math.max(12, valueRight - valueWidth - labelX));
       return (
-        `<rect x="${n(x)}" y="${n(dy)}" width="10" height="10" rx="2" fill="${slice.color}" />` +
+        `<rect x="${n(x)}" y="${n(dy)}" width="10" height="10" rx="${isSoftGeometry(frame.geometry) ? 5 : 2}" fill="${slice.color}" />` +
         text(labelX, dy + 9.5, label, cssVar("muted", frame.preset.muted), 12, "400", "start") +
         text(valueRight, dy + 9.5, `${pct}${extra}`, cssVar("text", frame.preset.text), 12, "600", "end")
       );

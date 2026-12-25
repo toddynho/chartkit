@@ -3,6 +3,9 @@
  * Loaded on demand. `createRenderer([line])` does not import this module.
  */
 import { canvasWanted } from "../render-mode";
+import { readFrame } from "../frame";
+import { closeChart, openChart } from "../svg";
+import { auto, cssVar, lineStroke, paint } from "../theme";
 import { bindSampling } from "../sampling-run";
 import { extendMinmax, notedDense, notedLinear, useSampler, type BucketMemo } from "../sampling";
 import { renderCartesianScene } from "./capture";
@@ -32,6 +35,7 @@ export interface PaintProfile {
 
 interface Live {
   key: string;
+  appearance: string;
   svg: SVGSVGElement;
   canvas: HTMLCanvasElement;
   frame: SceneFrame;
@@ -96,14 +100,16 @@ function tailInside(live: Live, xs: Float64Array | null, ys: Float64Array, from:
 
 /** Draw marks for a canvas spec. Returns false when this spec should stay on the SVG path. */
 export function paintSpec(host: Element, spec: unknown): boolean {
-  if (!isRecord(spec) || !canvasWanted(spec)) return false;
+  if (typeof document === "undefined" || !isRecord(spec) || !canvasWanted(spec)) return false;
   if (spec.type === "mini-area" && paintFastMini(host, spec)) return true;
   const type = spec.type;
   const cartesian = type === "line" || type === "stacked-area" || type === "bar" || type === "sparkline" || type === "mini-area" || type === "combo";
   const direct = type === "scatter" || type === "heatmap" || type === "candlestick";
   if (!cartesian && !direct) return false;
-  if (typeof document === "undefined") return false;
-  const live = lives.get(host);
+  // A forced scheme changes the SVG style even when the series paints are identical.
+  const appearance = JSON.stringify([type, spec.theme, spec.mark, spec.encoding, spec.size]);
+  const previous = lives.get(host);
+  const live = previous?.appearance === appearance ? previous : undefined;
   const cols = type === "line" ? typedLine(spec) : null;
   if (live && cols && live.memo && live.memo.buckets > 0 && live.ys && cols.ys.buffer === live.buffer && cols.ys.length > live.count && tailInside(live, cols.xs, cols.ys, live.count)) {
     const t0 = performance.now();
@@ -170,7 +176,7 @@ export function paintSpec(host: Element, spec: unknown): boolean {
   const built = cartesian ? renderCartesianScene(spec, live?.key ?? "") : renderDirectScene(spec, live?.key ?? "");
   if (!built) return false;
   const { frame } = built;
-  let svg = live?.svg ?? null;
+  let svg = previous?.svg ?? null;
   const tDom = performance.now();
   if (!frame.reused || !(svg instanceof SVGSVGElement) || !svg.isConnected) {
     svg = swapChrome(host, built.svg, svg);
@@ -188,6 +194,7 @@ export function paintSpec(host: Element, spec: unknown): boolean {
   const memo = mark && mark.memo && mark.memo.buckets > 0 ? copyMemo(mark.memo) : null;
   const stored: Live = {
     key: frame.key,
+    appearance,
     svg,
     canvas,
     frame,
@@ -371,9 +378,11 @@ function maxEdge(values: ArrayLike<number>, count: number, edge: Float64Array): 
  * The general renderer builds a large SVG path for the same pixels.
  */
 function paintFastMini(host: Element, spec: Record<string, unknown>): boolean {
-  if (spec.theme != null || spec.annotations != null || spec.title != null || spec.subtitle != null || spec.encoding != null || spec.transform != null || spec.sort != null) return false;
+  if (spec.theme != null || spec.annotations != null || spec.title != null || spec.subtitle != null || spec.encoding != null || spec.transform != null || spec.sort != null || spec.headline != null) return false;
   const mark = isRecord(spec.mark) ? spec.mark : undefined;
   if (mark) {
+    // The ordinary scene handles palettes and any explicit styling.
+    if (Object.keys(mark).some((key) => key !== "sampling" && key !== "curve")) return false;
     if (mark.sampling === "none" || mark.sampling === "lttb") return false;
     if (typeof mark.curve === "string" && mark.curve !== "linear") return false;
   }
@@ -381,10 +390,10 @@ function paintFastMini(host: Element, spec: Record<string, unknown>): boolean {
   if (!Array.isArray(data) && !(data instanceof Float64Array)) return false;
   const values = data as ArrayLike<number>;
   const count = values.length;
-  if (count < 64) return false;
-  const size = isRecord(spec.size) ? spec.size : undefined;
-  const width = size && typeof size.width === "number" ? size.width : 640;
-  const height = size && typeof size.height === "number" ? size.height : 360;
+  const frame = readFrame(spec, { width: 640, height: 40 });
+  const { width, height, responsive, preset } = frame;
+  // A one-pixel bucket only spans the plot when every column has data.
+  if (responsive || count < width - 4 || Object.values(frame.pad).some(Boolean)) return false;
   const left = 2;
   const top = 2;
   const right = Math.max(left + 1, width - 2);
@@ -423,11 +432,10 @@ function paintFastMini(host: Element, spec: Record<string, unknown>): boolean {
   const plotH = bottom - top;
   const yAt = (value: number) => bottom - ((value - ymin) / ySpan) * plotH;
   const base = yAt(0);
-  const alt = isRecord(spec.a11y) && typeof (spec.a11y as { alt?: unknown }).alt === "string" ? (spec.a11y as { alt: string }).alt : "Mini area";
-  const safe = alt.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  host.innerHTML =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${safe}" class="ck-chart" data-ck-type="mini-area" data-ck-renderer="mini-area" data-ck-render="canvas" style="font-family:var(--ck-font-family, inherit)">` +
-    `<title>${safe}</title><desc>${safe}</desc><rect width="100%" height="100%" fill="var(--ck-background, transparent)" /></svg>`;
+  const chrome = openChart({ ...frame, alt: frame.alt || "Mini area", renderer: "mini-area", canvas: true });
+  const svg = swapChrome(host, chrome + `<rect width="100%" height="100%" fill="${cssVar("background", preset.background)}" />` + closeChart(), null);
+  if (!svg) return false;
+  lives.delete(host);
   const canvas = ensureCanvas(host, width, height);
   const ctx = canvas.getContext("2d");
   if (!ctx) return false;
@@ -440,7 +448,11 @@ function paintFastMini(host: Element, spec: Record<string, unknown>): boolean {
   ctx.clearRect(0, 0, width, height);
   // One rectangle per column. A single alpha polygon of this silhouette
   // rasterizes on the following frame and loses the two-frame timer.
-  ctx.fillStyle = "rgba(79,70,229,0.28)";
+  const { compactStroke, fillOpacity } = frame.geometry;
+  const color = paint(undefined, preset);
+  const stroke = strokeWidthOf(svg, cssVar("line-width", String(compactStroke)), compactStroke);
+  ctx.fillStyle = areaGradient(ctx, top, bottom, paintOf(svg, color));
+  ctx.globalAlpha = fillAlpha(svg, cssVar("area-opacity", String(fillOpacity)), fillOpacity);
   let drawn = false;
   for (let k = 0; k < buckets; k++) {
     const y = edge[k];
@@ -451,12 +463,13 @@ function paintFastMini(host: Element, spec: Record<string, unknown>): boolean {
     if (h > 0) ctx.fillRect(left + k, y0, 1, h);
     drawn = true;
   }
+  ctx.globalAlpha = 1;
   if (!drawn) return false;
-  ctx.fillStyle = "#4f46e5";
+  ctx.fillStyle = paintOf(svg, lineStroke(color, compactStroke, preset.lines, true));
   for (let k = 0; k < buckets; k++) {
     const y = edge[k];
     if (!Number.isFinite(y)) continue;
-    ctx.fillRect(left + k, yAt(y) - 0.75, 1, 1.5);
+    ctx.fillRect(left + k, yAt(y) - stroke / 2, 1, stroke);
   }
   return true;
 }
@@ -473,6 +486,9 @@ function drawFrame(svg: SVGSVGElement, canvas: HTMLCanvasElement, frame: SceneFr
   const scaleY = pixelsH / frame.height;
   ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
   ctx.clearRect(0, 0, frame.width, frame.height);
+  // The same SVG can be repainted after the host changes scheme or tokens.
+  paintCache.delete(svg);
+  numberCache.delete(svg);
   const plot = frame.plot;
   ctx.save();
   ctx.beginPath();
@@ -481,6 +497,13 @@ function drawFrame(svg: SVGSVGElement, canvas: HTMLCanvasElement, frame: SceneFr
   for (let i = 0; i < frame.marks.length; i++) drawMark(svg, ctx, frame.marks[i], plot);
   ctx.restore();
   paintedSize.set(canvas, { w: cssW, h: cssH });
+}
+
+function areaGradient(ctx: CanvasRenderingContext2D, top: number, bottom: number, color: string): CanvasGradient {
+  const grad = ctx.createLinearGradient(0, top, 0, bottom);
+  grad.addColorStop(0, color);
+  grad.addColorStop(1, "transparent");
+  return grad;
 }
 
 function drawMark(svg: SVGSVGElement, ctx: CanvasRenderingContext2D, mark: SceneMark, plot: SceneFrame["plot"]): void {
@@ -503,7 +526,7 @@ function drawMark(svg: SVGSVGElement, ctx: CanvasRenderingContext2D, mark: Scene
   }
   if (mark.n < 1) return;
   const stroke = paintOf(svg, mark.stroke || mark.color);
-  const width = strokeWidthOf(svg, mark);
+  const width = strokeWidthOf(svg, mark.strokePaint, mark.strokeWidth);
   ctx.lineWidth = width;
   ctx.lineJoin = "round";
   ctx.lineCap = "round";
@@ -521,16 +544,9 @@ function drawMark(svg: SVGSVGElement, ctx: CanvasRenderingContext2D, mark: Scene
       ctx.lineTo(mark.x[0], mark.baseline);
     }
     ctx.closePath();
-    if (mark.gradient) {
-      const grad = ctx.createLinearGradient(0, plot.top, 0, plot.bottom);
-      const color = paintOf(svg, mark.color);
-      grad.addColorStop(0, color);
-      grad.addColorStop(1, "transparent");
-      ctx.fillStyle = grad;
-    } else {
-      ctx.fillStyle = paintOf(svg, mark.color);
-    }
-    ctx.globalAlpha = fillAlpha(svg, mark);
+    const color = paintOf(svg, mark.color);
+    ctx.fillStyle = mark.gradient ? areaGradient(ctx, plot.top, plot.bottom, color) : color;
+    ctx.globalAlpha = fillAlpha(svg, mark.fillPaint, mark.fillOpacity);
     ctx.fill();
     ctx.globalAlpha = 1;
   }
@@ -842,37 +858,37 @@ function dashOf(dash: string): number[] {
 }
 
 function paintOf(svg: SVGSVGElement, value: string): string {
-  if (!value || value === "none") return "#2563eb";
+  if (!value || value === "none") value = paint(undefined, auto);
   const hit = paintCache.get(svg)?.get(value);
   if (hit !== undefined) return hit;
   let resolved = value;
   if (value.includes("var(") || value.includes("light-dark")) {
     const stat = authorStyles() ? null : staticColor(value, svg);
     if (stat && !stat.includes("var(") && !stat.includes("light-dark")) resolved = stat;
-    else resolved = probeColor(svg, value) || value;
+    else resolved = probeColor(svg, value) || staticColor(value, svg) || value;
   }
   return remember(paintCache, svg, value, resolved);
 }
 
-function strokeWidthOf(svg: SVGSVGElement, mark: SceneMark): number {
-  const raw = Number(mark.strokePaint);
-  if (mark.strokePaint !== "" && Number.isFinite(raw) && !mark.strokePaint.includes("var(")) return raw;
-  const key = mark.strokePaint || String(mark.strokeWidth || 2);
+function strokeWidthOf(svg: SVGSVGElement, value: string, fallback: number): number {
+  const raw = Number(value);
+  if (value !== "" && Number.isFinite(raw)) return raw;
+  const key = value || String(fallback || 2);
   const hit = numberCache.get(svg)?.get(key);
   if (hit !== undefined) return hit;
   const stat = authorStyles() ? null : staticNumber(svg, key);
-  const parsed = stat ?? probeLength(svg, "line", "stroke-width", "strokeWidth", key, mark.strokeWidth || 2);
+  const parsed = stat ?? probeLength(svg, "line", "stroke-width", "strokeWidth", key, fallback || 2);
   return remember(numberCache, svg, key, parsed);
 }
 
-function fillAlpha(svg: SVGSVGElement, mark: SceneMark): number {
-  const raw = Number(mark.fillPaint);
-  if (Number.isFinite(raw) && !mark.fillPaint.includes("var(")) return raw;
-  const key = mark.fillPaint || String(mark.fillOpacity);
+function fillAlpha(svg: SVGSVGElement, value: string, fallback: number): number {
+  const raw = Number(value);
+  if (value !== "" && Number.isFinite(raw)) return raw;
+  const key = value || String(fallback);
   const hit = numberCache.get(svg)?.get(`fill:${key}`);
   if (hit !== undefined) return hit;
   const stat = authorStyles() ? null : staticNumber(svg, key);
-  const parsed = stat ?? probeLength(svg, "rect", "fill-opacity", "fillOpacity", key, mark.fillOpacity);
+  const parsed = stat ?? probeLength(svg, "rect", "fill-opacity", "fillOpacity", key, fallback);
   return remember(numberCache, svg, `fill:${key}`, parsed);
 }
 
@@ -894,9 +910,8 @@ function authorStyles(): boolean {
   return Array.isArray(adopted) && adopted.length > 0;
 }
 
-function schemeDark(): boolean {
-  if (typeof document === "undefined") return false;
-  const inline = document.documentElement?.style?.colorScheme;
+function schemeDark(el: Element): boolean {
+  const inline = inlineCustom(el, "color-scheme");
   if (inline === "dark") return true;
   if (inline === "light") return false;
   return typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches;
@@ -936,7 +951,7 @@ function staticColor(value: string, el: Element): string | null {
   if (trimmed.startsWith("light-dark(") && trimmed.endsWith(")")) {
     const inner = splitArgs(trimmed.slice("light-dark(".length, -1));
     if (inner.length !== 2) return null;
-    return staticColor(schemeDark() ? inner[1] : inner[0], el);
+    return staticColor(schemeDark(el) ? inner[1] : inner[0], el);
   }
   if (trimmed.startsWith("var(") && trimmed.endsWith(")")) {
     const inner = splitArgs(trimmed.slice(4, -1));
@@ -961,10 +976,10 @@ function staticNumber(el: Element, value: string): number | null {
 
 function probeColor(svg: SVGSVGElement, value: string): string {
   if (typeof document === "undefined") return "";
-  const parent = svg.parentElement ?? document.body;
-  const probe = document.createElement("span");
+  // Inherit any forced color-scheme and custom properties on the SVG itself.
+  const probe = document.createElementNS("http://www.w3.org/2000/svg", "g");
   probe.style.color = value;
-  parent.append(probe);
+  svg.append(probe);
   const got = getComputedStyle(probe).color;
   probe.remove();
   if (got && !got.includes("var(") && !got.includes("light-dark")) return got;

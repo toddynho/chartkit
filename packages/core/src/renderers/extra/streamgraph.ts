@@ -5,7 +5,7 @@ import { legendPinned, legendSpace, paintLegend, readLegend, type LegendBox, typ
 import { cssVar, paint } from "../../theme";
 import { formatZoned, instantOf, zoneOf } from "../../timezone";
 import { formatValue } from "../../format";
-import { clientIntent, n, readAxis } from "../../svg";
+import { clientIntent, esc, n, readAxis } from "../../svg";
 import {
   axisLine,
   clip,
@@ -114,7 +114,7 @@ export function renderStreamgraph(spec: Record<string, unknown>): string | null 
           "path",
           "area",
           label,
-          `data-ck-series="${escapeAttr(layer.name)}" tabindex="0" d="${d}" fill="${color}" fill-opacity="${n(opacity)}" stroke="${color}" stroke-width="${n(strokeWidth)}" stroke-linejoin="round"`,
+          `data-ck-series="${esc(layer.name)}" tabindex="0" d="${d}" fill="${color}" fill-opacity="${n(opacity)}" stroke="${color}" stroke-width="${n(strokeWidth)}" stroke-linejoin="round"`,
           layer.name,
         ),
       );
@@ -136,7 +136,7 @@ export function renderStreamgraph(spec: Record<string, unknown>): string | null 
     parts.push(paintLegend(legend, items, { plot: box, width: frame.width, height: frame.height, preset: frame.preset }));
   }
   const intent = clientIntent(spec);
-  if (intent && parts[0]?.startsWith("<svg ")) parts[0] = parts[0].replace("<svg ", `<svg data-ck-intent="${intent}" `);
+  if (intent && parts[0]?.startsWith("<svg ")) parts[0] = parts[0].replace("<svg ", `<svg data-ck-intent="${esc(intent)}" `);
   return view.done();
 }
 
@@ -764,6 +764,3 @@ function layerLabels(layers: Stacked[], xAt: (index: number) => number, yAt: (va
   return parts.join("");
 }
 
-function escapeAttr(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-}

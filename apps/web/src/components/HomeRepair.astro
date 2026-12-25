@@ -2,7 +2,7 @@
 import { repairReplay, replaySource } from "../data/repair-replay";
 
 const { cases, tally } = repairReplay();
-const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
+const plural = (count: number, word: string, many = word + "s") => `${count} ${count === 1 ? word : many}`;
 ---
 
 <section class="band band--repair" aria-labelledby="repair-title">
@@ -82,7 +82,7 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
               <li class="rp-step" data-rp-step="repair">
                 <div class="rp-step__head">
                   <code>repair(spec)</code>
-                  <span class="rp-step__out">{plural(item.patches.length, "fix")} · 0 model calls</span>
+                  <span class="rp-step__out">{plural(item.patches.length, "fix", "fixes")} · 0 model calls</span>
                 </div>
                 <ul class="rp-list rp-list--patch">
                   {item.patches.map((patch) => <li>{patch}</li>)}

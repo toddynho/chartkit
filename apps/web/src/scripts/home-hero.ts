@@ -1,7 +1,7 @@
 import { mount } from "@chartkitdev/vanilla";
 import type { ChartSpec } from "@chartkitdev/core";
 
-const INTERVAL_MS = 3200;
+const INTERVAL_MS = 6500;
 
 type Motion = "bar" | "hbar" | "line" | "area" | "fade";
 
@@ -32,10 +32,15 @@ if (root && raw) {
   const slides = JSON.parse(raw) as Slide[];
   const title = root.querySelector<HTMLElement>("[data-hero-title]");
   const sub = root.querySelector<HTMLElement>("[data-hero-sub]");
+  const panel = root.querySelector<HTMLElement>(".hh-panel");
   const specView = root.querySelector<HTMLElement>("[data-hero-spec]");
   const chartView = root.querySelector<HTMLElement>("[data-hero-chart]");
   const host = root.querySelector<HTMLElement>("[data-hero-host]");
   const pills = [...document.querySelectorAll<HTMLButtonElement>("[data-hero-pill]")];
+  const picker = document.getElementById("hero-picker");
+  const more = picker?.querySelector<HTMLButtonElement>("[data-hero-more]");
+  const featured = pills.filter((pill) => !pill.hidden);
+  const compact = window.matchMedia("(max-width: 640px)");
   const viewButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-hero-view]")];
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let rot = 0;
@@ -120,9 +125,7 @@ if (root && raw) {
 
   function mark(match: (pill: HTMLButtonElement) => boolean): void {
     pills.forEach((pill) => {
-      const on = match(pill);
-      pill.classList.toggle("is-on", on);
-      pill.setAttribute("aria-selected", on ? "true" : "false");
+      pill.setAttribute("aria-pressed", String(match(pill)));
     });
   }
 
@@ -143,6 +146,7 @@ if (root && raw) {
     specView.innerHTML = slide.preview;
     mark((pill) => pill.dataset.heroSlide === slide.id);
     release();
+    host.removeAttribute("aria-busy");
     host.innerHTML = slide.svg;
     if (!reduce && slide.extra) {
       watch = new MutationObserver(() => {
@@ -191,7 +195,10 @@ if (root && raw) {
     } catch (error) {
       if (token !== generation || !host) return;
       const message = error instanceof Error ? error.message : "This chart did not render.";
-      host.innerHTML = `<p class="hh-miss">${message}</p>`;
+      const note = document.createElement("p");
+      note.className = "hh-miss";
+      note.textContent = message;
+      host.replaceChildren(note);
     } finally {
       if (token === generation) host.removeAttribute("aria-busy");
     }
@@ -211,8 +218,50 @@ if (root && raw) {
     void showExtra(pill);
   }
 
+  function featuredCount(): number {
+    return compact.matches ? Math.min(7, featured.length) : featured.length;
+  }
+
+  function updatePicker(expanded: boolean): void {
+    if (!picker || !more) return;
+    const limit = featuredCount();
+    // Preserve a non-featured selection in the last slot when collapsing or resizing.
+    const count = rot >= limit ? limit - 1 : limit;
+    pills.forEach((pill, index) => {
+      pill.hidden = !expanded && index >= count && index !== rot;
+    });
+    const focused = document.activeElement === more;
+    // Keep the disclosure in the same row, just before the newly revealed buttons.
+    if (expanded) pills[limit]?.before(more);
+    else if (picker.lastElementChild !== more) picker.append(more);
+    more.setAttribute("aria-expanded", String(expanded));
+    if (focused && document.activeElement !== more) more.focus({ preventScroll: true });
+  }
+
+  updatePicker(false);
+  compact.addEventListener("change", () => updatePicker(more?.getAttribute("aria-expanded") === "true"));
+  more?.addEventListener("click", () => {
+    pinned = true;
+    updatePicker(more.getAttribute("aria-expanded") !== "true");
+  });
+  picker?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && more?.getAttribute("aria-expanded") === "true") {
+      updatePicker(false);
+      more.focus();
+    }
+  });
+
   pills.forEach((pill, index) => {
-    pill.addEventListener("click", () => openPill(index, false));
+    pill.addEventListener("click", (event) => {
+      openPill(index, false);
+      if (more?.getAttribute("aria-expanded") === "false") updatePicker(false);
+      if (!panel) return;
+      const bounds = panel.getBoundingClientRect();
+      const header = document.getElementById("site-header")?.getBoundingClientRect().bottom ?? 0;
+      if (bounds.top >= header && bounds.bottom <= window.innerHeight) return;
+      if (event.detail === 0) panel.focus({ preventScroll: true });
+      panel.scrollIntoView({ block: "start", behavior: reduce ? "instant" : "smooth" });
+    });
   });
 
   viewButtons.forEach((button) => {
@@ -230,11 +279,12 @@ if (root && raw) {
 
   if (pills.length > 0) openPill(0, true);
 
-  if (!reduce && pills.length > 1) {
+  if (!reduce && featured.length > 1) {
     window.setInterval(() => {
-      if (pinned || document.visibilityState === "hidden") return;
-      rot = (rot + 1) % pills.length;
+      if (pinned || document.hidden || panel?.matches(":hover, :focus-within") || picker?.matches(":hover, :focus-within") || specView?.hidden === false) return;
+      rot = (rot + 1) % featuredCount();
       openPill(rot, true);
+      updatePicker(false);
     }, INTERVAL_MS);
   }
 }

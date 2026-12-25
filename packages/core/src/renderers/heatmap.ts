@@ -248,7 +248,7 @@ function renderGrid(spec: Record<string, unknown>): string | null {
     const value = asNumber(cCol[i]);
     vOfRow[i] = value === null ? Number.NaN : value;
   }
-  if (xs.length === 0) return null;
+  if (xs.length === 0 || xs.length * ys.length > 25_000) return null;
   const grid = new Float64Array(xs.length * ys.length);
   grid.fill(Number.NaN);
   const nums: number[] = [];

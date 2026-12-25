@@ -60,11 +60,11 @@ function buildQuadrant(headerRest: string, body: string[], meta: Meta, maxPoints
       quadrant[Number(quad[1]) - 1] = unquote(quad[2].trim());
       continue;
     }
-    const point = trimmed.match(/^(.+?)\s*:\s*\[\s*([+-]?(?:\d+\.?\d*|\.\d+))\s*,\s*([+-]?(?:\d+\.?\d*|\.\d+))\s*\]\s*(.*)$/);
+    const point = parseQuadrantPoint(trimmed);
     if (point) {
-      if (point[4] && /radius/i.test(point[4])) warnings.push(warn("CK8004", "Quadrant point radius is not drawn.", "/mark"));
-      else if (point[4].trim()) warnings.push(warn("CK8004", `Unsupported quadrant point suffix "${clipText(point[4])}".`, "/data"));
-      points.push({ name: unquote(point[1].trim()), x: Number(point[2]), y: Number(point[3]) });
+      if (point.suffix && /radius/i.test(point.suffix)) warnings.push(warn("CK8004", "Quadrant point radius is not drawn.", "/mark"));
+      else if (point.suffix) warnings.push(warn("CK8004", `Unsupported quadrant point suffix "${clipText(point.suffix)}".`, "/data"));
+      points.push({ name: unquote(point.name), x: point.x, y: point.y });
       continue;
     }
     if (dropDirective(trimmed, warnings)) continue;
@@ -377,22 +377,61 @@ function durationDays(token: string): number {
   return match?.[2]?.toLowerCase() === "w" ? count * 7 : count;
 }
 
+const PHASE4_NUM = /^[+-]?(?:\d+\.?\d*|\.\d+)$/;
+
+function parseQuadrantPoint(trimmed: string): { name: string; x: number; y: number; suffix: string } | null {
+  for (let pos = trimmed.indexOf(":"); pos > 0; pos = trimmed.indexOf(":", pos + 1)) {
+    let i = pos + 1;
+    while (i < trimmed.length && /\s/.test(trimmed[i])) i++;
+    if (trimmed[i] !== "[") continue;
+    let j = i + 1;
+    while (j < trimmed.length && /[\s0-9.+,-]/.test(trimmed[j])) j++;
+    if (trimmed[j] !== "]") continue;
+    const coords = trimmed.slice(i + 1, j).split(",");
+    if (coords.length !== 2) continue;
+    const xs = coords[0].trim();
+    const ys = coords[1].trim();
+    if (!PHASE4_NUM.test(xs) || !PHASE4_NUM.test(ys)) continue;
+    const name = trimmed.slice(0, pos).trim();
+    if (!name) continue;
+    return { name, x: Number(xs), y: Number(ys), suffix: trimmed.slice(j + 1).trim() };
+  }
+  return null;
+}
+
 function shiftISO(iso: string, days: number): string {
   const [year, month, day] = iso.split("-").map(Number);
-  return new Date(Date.UTC(year, month - 1, day) + days * 86400000).toISOString().slice(0, 10);
+  const ms = Date.UTC(year, month - 1, day) + days * 86400000;
+  if (!Number.isFinite(ms) || Math.abs(ms) > 8.64e15) return "";
+  const d = new Date(ms);
+  const y = d.getUTCFullYear();
+  return Number.isNaN(y) || y < 0 || y > 9999 ? "" : d.toISOString().slice(0, 10);
 }
 
 function vennItem(rest: string): { id: string; ids: string[]; label: string; size: number | null } | null {
   let body = rest.trim();
   let size: number | null = null;
-  const sized = body.match(/:\s*([+-]?(?:\d+\.?\d*|\.\d+))\s*$/);
-  if (sized?.[1] && sized.index != null) {
-    size = Number(sized[1]);
-    body = body.slice(0, sized.index).trim();
+  const colon = body.lastIndexOf(":");
+  if (colon >= 0) {
+    const raw = body.slice(colon + 1).trim();
+    if (PHASE4_NUM.test(raw)) {
+      size = Number(raw);
+      body = body.slice(0, colon).trim();
+    }
   }
-  const bracket = body.match(/^(.*?)\s*\[\s*(?:"([^"]*)"|'([^']*)'|([^\]]+?))\s*\]\s*$/);
-  const label = bracket ? (bracket[2] ?? bracket[3] ?? bracket[4] ?? "").trim() : "";
-  if (bracket) body = bracket[1].trim().replace(/,\s*$/, "");
+  let label = "";
+  if (body.endsWith("]")) {
+    const open = body.indexOf("[");
+    if (open >= 0) {
+      const inner = body.slice(open + 1, -1).trim();
+      const q = inner[0];
+      const quoted = (q === '"' || q === "'") && inner.length >= 2 && inner.endsWith(q) && inner.indexOf(q, 1) === inner.length - 1;
+      if (quoted || (inner.length > 0 && !inner.includes("]"))) {
+        label = quoted ? inner.slice(1, -1).trim() : inner;
+        body = body.slice(0, open).trim().replace(/,\s*$/, "");
+      }
+    }
+  }
   const ids = body.split(",").map((part) => unquote(part.trim())).filter(Boolean);
   if (!ids.length) return null;
   return { id: ids[0], ids, label: label || ids[0], size };

@@ -1,8 +1,8 @@
-import { formatNumber, hexRange, paintScale, parseFormat, POINT_PALETTE, sizeStops, SOFT_DIVERGING, type PaintScale, type ScaleFormat } from "./color";
+import { formatNumber, hex, hexRange, paintScale, parseFormat, POINT_PALETTE, sizeStops, SOFT_POINTS, SOFT_SURFACE, type PaintScale, type ScaleFormat } from "./color";
 import { directoryIndex, matchRegion, type DirectoryEntry } from "./match";
 import { albersUsa, equalEarth, equirectangular, fitProject, mercator, type Box, type InsetFrame } from "./project";
 import { esc, fieldName, isRecord, mapKind, num, resolveEncoding, resolveMark, round, rowsOf, sizeOf, tooltipColumns, tooltipExtra } from "./spec";
-import { chromeFor, type Chrome } from "./theme";
+import { chromeFor, presetName, type Chrome } from "./theme";
 import { regionsFromGeoJSON, regionsFromTopology, type GeoRegion, type LonLat } from "./topo";
 import type { AtlasName, ColorScaleName } from "./types";
 
@@ -239,15 +239,16 @@ function legendMarkup(scale: PaintScale, x: number, y: number, height: number, i
 }
 
 function styleBlock(chrome: Chrome, id: string, nodata: "hatch" | "fill" | "off", labelPx: number): string {
-  const rim = chrome.scheme === "dark" ? "#141414" : "#ffffff";
+  // Soft point colors need full opacity to retain 3:1 contrast over land and water.
+  const rim = chrome.scheme === "dark" ? "#141414" : chrome.scheme ? "#ffffff" : SOFT_SURFACE;
   const nodataCss = nodata === "hatch" ? `.ck-geo-nodata{fill:url(#${id}nd)}` : nodata === "fill" ? `.ck-geo-nodata{fill:${chrome.land}}` : "";
   // A stylesheet fill beats the fill attribute. Land belongs on a points map, or on missing choropleth countries when nodata is fill.
   const regionFill = nodata === "off" ? `fill:${chrome.land};` : "";
-  return `<style>.ck-geo-water{fill:${chrome.water}}${nodataCss}.ck-geo-region{${regionFill}stroke:${chrome.border};stroke-width:.6px}.ck-geo-point{stroke:${rim};stroke-width:1.25px;fill-opacity:.82}.ck-geo-region:hover,.ck-geo-region:focus,.ck-geo-point:hover,.ck-geo-point:focus{stroke:${chrome.text};stroke-width:1.6px;outline:none}.ck-geo-graticule{fill:none;stroke:${chrome.border};stroke-width:.4;opacity:.45}.ck-geo-inset{fill:none;stroke:${chrome.border};stroke-width:.75}.ck-geo-leader{fill:none;stroke:${chrome.muted};stroke-width:.8}.ck-geo-label,.ck-geo-title{fill:${chrome.text};font-family:var(--ck-font-family, inherit)}.ck-geo-label{font-size:${labelPx}px}.ck-geo-legend-title{font-weight:650}.ck-geo-title{font-weight:600}.ck-geo-tag{fill:${chrome.text};font-size:${labelPx}px;font-family:var(--ck-font-family, inherit);paint-order:stroke;stroke:${chrome.water};stroke-width:3px;stroke-linejoin:round}.ck-geo-muted{fill:${chrome.muted};font-size:${labelPx}px;font-family:var(--ck-font-family, inherit)}</style>`;
+  return `<style>.ck-geo-water{fill:${chrome.water}}${nodataCss}.ck-geo-region{${regionFill}stroke:${chrome.border};stroke-width:.6px}.ck-geo-point{stroke:${rim};stroke-width:1.25px;fill-opacity:${chrome.scheme ? 0.82 : 1}}.ck-geo-region:hover,.ck-geo-region:focus,.ck-geo-point:hover,.ck-geo-point:focus{stroke:${chrome.text};stroke-width:1.6px;outline:none}.ck-geo-graticule{fill:none;stroke:${chrome.border};stroke-width:.4;opacity:.45}.ck-geo-inset{fill:none;stroke:${chrome.border};stroke-width:.75}.ck-geo-leader{fill:none;stroke:${chrome.muted};stroke-width:.8}.ck-geo-label,.ck-geo-title{fill:${chrome.text};font-family:var(--ck-font-family, inherit)}.ck-geo-label{font-size:${labelPx}px}.ck-geo-legend-title{font-weight:650}.ck-geo-title{font-weight:600}.ck-geo-tag{fill:${chrome.text};font-size:${labelPx}px;font-family:var(--ck-font-family, inherit);paint-order:stroke;stroke:${chrome.water};stroke-width:3px;stroke-linejoin:round}.ck-geo-muted{fill:${chrome.muted};font-size:${labelPx}px;font-family:var(--ck-font-family, inherit)}</style>`;
 }
 
 function patternDef(chrome: Chrome, id: string): string {
-  const ink = chrome.scheme === "dark" ? chrome.border : "#8d877c";
+  const ink = chrome.scheme === "light" ? "#8d877c" : chrome.border;
   return `<pattern id="${id}nd" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="${chrome.nodata}"/><path d="M0 6 L6 0 M-1 1 L1 -1 M5 7 L7 5" stroke="${ink}" stroke-width="0.8"/></pattern>`;
 }
 
@@ -259,9 +260,11 @@ export function tooltipQuiet(spec: Record<string, unknown>): boolean {
 function shell(spec: Record<string, unknown>, chrome: Chrome, body: string, patternId = "ckg", nodata: "hatch" | "fill" | "off" = "off", labelPx = 11): string {
   const { width, height } = sizeOf(spec);
   const alt = isRecord(spec.a11y) && typeof spec.a11y.alt === "string" ? spec.a11y.alt : typeof spec.title === "string" ? spec.title : "Map";
-  const theme = typeof spec.theme === "string" ? spec.theme : isRecord(spec.theme) && typeof spec.theme.preset === "string" ? spec.theme.preset : "soft";
-  const family = fontFamilyOf(spec.theme);
-  const style = `font-family:var(--ck-font-family, inherit)${family ? `;--ck-font-family:${family}` : ""}${chrome.scheme ? `;color-scheme:${chrome.scheme}` : ""}`;
+  const theme = presetName(spec.theme);
+  const mode = isRecord(spec.theme) ? spec.theme.mode : "";
+  const scheme = chrome.scheme || (mode === "dark" || mode === "light" ? mode : "");
+  const family = fontFamilyOf(spec.theme, theme, scheme);
+  const style = `font-family:var(--ck-font-family, inherit)${family ? `;--ck-font-family:${family}` : ""}${scheme ? `;color-scheme:${scheme}` : ""}`;
   const quiet = tooltipQuiet(spec);
   const tipAttr = quiet ? ` data-ck-tooltip="off"` : "";
   const title = quiet ? "" : `<title>${esc(alt)}</title>`;
@@ -281,12 +284,8 @@ const PRESET_FONT: Record<string, string> = {
 };
 
 /** theme preset family, then theme.tokens.fontFamily. inherit clears it. Invalid values are ignored, same as CK3086. */
-function fontFamilyOf(theme: unknown): string {
-  const name = typeof theme === "string" ? theme : isRecord(theme) && typeof theme.preset === "string" ? theme.preset : "";
-  const mode = isRecord(theme) && (theme.mode === "dark" || theme.mode === "light") ? theme.mode : "";
-  const darkBase = mode === "dark" && name !== "midnight";
-  const lightMidnight = mode === "light" && name === "midnight";
-  let family = darkBase || lightMidnight ? "" : PRESET_FONT[name] ?? "";
+function fontFamilyOf(theme: unknown, name: string, scheme: string): string {
+  const family = scheme === "dark" ? "" : PRESET_FONT[name] ?? "";
   if (!isRecord(theme) || !isRecord(theme.tokens) || !("fontFamily" in theme.tokens)) return family;
   const value = theme.tokens.fontFamily;
   if (typeof value !== "string") return family;
@@ -441,7 +440,10 @@ function dotsOf(rows: Record<string, unknown>[], encoding: Record<string, unknow
   const sameField = !!(sizeField && colorField && sizeField === colorField && numeric);
   const asked = isRecord(encoding.color) && isRecord(encoding.color.scale) && typeof encoding.color.scale.type === "string" ? encoding.color.scale.type : "sequential";
   const kindName = asked === "diverging" || asked === "threshold" ? asked : "sequential";
-  const scale = !sameField && colorField && numeric && colorValues.length ? paintScale(kindName, colorValues, undefined, colorChannel.format, colorChannel.title, colorChannel.range) : null;
+  const scale = !sameField && colorField && numeric && colorValues.length
+    ? paintScale(kindName, colorValues, undefined, colorChannel.format, colorChannel.title, colorChannel.range, undefined, !!chrome.scheme)
+    : null;
+  const palette = colorChannel.range ?? (chrome.scheme ? POINT_PALETTE : SOFT_POINTS);
   const categories = new Map<string, string>();
   const dots = draft.map((dot) => {
     let color = chrome.accent;
@@ -451,7 +453,7 @@ function dotsOf(rows: Record<string, unknown>[], encoding: Record<string, unknow
       if (value != null) color = scale.fill(value);
     } else if (dot.colorRaw != null && dot.colorRaw !== "") {
       const key = String(dot.colorRaw);
-      if (!categories.has(key)) categories.set(key, POINT_PALETTE[categories.size % POINT_PALETTE.length] ?? chrome.accent);
+      if (!categories.has(key)) categories.set(key, palette[categories.size % palette.length] ?? chrome.accent);
       color = categories.get(key) ?? chrome.accent;
       value = num(dot.colorRaw);
     }
@@ -618,7 +620,9 @@ export async function render(spec: unknown): Promise<string> {
   const hits = spec.type === "choropleth" ? regionHits(rows, regionField, valueField, loaded.atlas, loaded.entries) : new Map<string, Hit>();
   const kind: ColorScaleName = mark.scale === "diverging" || mark.scale === "threshold" ? mark.scale : "sequential";
   const thresholds = Array.isArray(mark.thresholds) ? mark.thresholds.filter((item): item is number => typeof item === "number") : undefined;
-  const choroplethScale = spec.type === "choropleth" && hits.size ? paintScale(kind, [...hits.values()].map((hit) => hit.value), thresholds, colorChannel.format, legendTitle, kind === "sequential" ? colorChannel.range : undefined, kind === "diverging" && chrome.scheme === "" ? SOFT_DIVERGING : undefined) : null;
+  const choroplethScale = spec.type === "choropleth" && hits.size
+    ? paintScale(kind, [...hits.values()].map((hit) => hit.value), thresholds, colorChannel.format, legendTitle, colorChannel.range, undefined, !!chrome.scheme)
+    : null;
   const tips = tooltipColumns(spec);
   const titles = !tooltipQuiet(spec);
   const points = dotsOf(rows, encoding, chrome, tips);
@@ -660,9 +664,6 @@ export async function render(spec: unknown): Promise<string> {
 }
 
 function paintChrome(chrome: Chrome, mark: Record<string, unknown>): Chrome {
-  const hex = (value: unknown) => (typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value) ? value : "");
-  const land = hex(mark.land);
-  const water = hex(mark.water);
-  if (!land && !water) return chrome;
-  return { ...chrome, ...(land ? { land } : {}), ...(water ? { water } : {}) };
+  const { land, water } = mark;
+  return { ...chrome, land: hex(land) ? land : chrome.land, water: hex(water) ? water : chrome.water };
 }

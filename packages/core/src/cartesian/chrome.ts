@@ -21,7 +21,7 @@ export function legendItems(model: PlotModel): LegendItem[] {
   return [...model.series.map((series) => {
     const shape = markerShape(model, series);
     const marked = shape && (explicitMark(model, series) || model.dots === "shown") ? shape : undefined;
-    const symbol = series.mark === "bar" ? "square" : marked;
+    const symbol = series.mark === "bar" ? "square" : marked ?? (model.soft && !model.legendBox?.symbol ? "circle" : undefined);
     return { name: legendName(model, series), color: legendColor(model, series), symbol };
   }), ...rules];
 }
@@ -65,7 +65,7 @@ function legendIcon(model: PlotModel, series: Series, x: number, y: number, key 
   if (shape && (explicitMark(model, series) || model.dots === "shown")) {
     return marker(x + 5, y + 5, 4.5, shape, color, series.hollow ?? model.pointHollow, id);
   }
-  return `<rect x="${n(x)}" y="${n(y)}" width="10" height="10" rx="2" fill="${color}"${id} />`;
+  return `<rect x="${n(x)}" y="${n(y)}" width="10" height="10" rx="${model.soft ? 5 : 2}" fill="${color}"${id} />`;
 }
 
 function legendSeries(model: PlotModel, x: number, y: number, maxRight: number): string {
@@ -79,7 +79,7 @@ function legendSeries(model: PlotModel, x: number, y: number, maxRight: number):
       cx = x;
       cy += 18;
     }
-    out.push(`${legendIcon(model, series, cx, cy, `leg:${name}`)}<text x="${n(cx + 16)}" y="${n(cy + 9)}" fill="${cssVar("text", model.preset.text)}" font-size="12" data-ck-key="${esc(`legt:${name}`)}">${esc(name)}</text>`);
+    out.push(`${legendIcon(model, series, cx, cy, `leg:${name}`)}<text x="${n(cx + 16)}" y="${n(cy + 9)}" fill="${cssVar("text", model.preset.text)}" font-size="12"${model.soft ? ' font-weight="500"' : ""} data-ck-key="${esc(`legt:${name}`)}">${esc(name)}</text>`);
     cx += width;
   }
   appendRules(out, model, cx, cy, x, maxRight);
@@ -153,7 +153,7 @@ export function headlineSvg(model: PlotModel): string {
 }
 
 function svgStyle(model: PlotModel): string {
-  return fontStyle(model.preset.fontFamily);
+  return fontStyle(model.preset.fontFamily, model.preset.scheme) + (model.soft ? ";letter-spacing:-.012em" : "");
 }
 
 export function tipAttrs(model: PlotModel): string {

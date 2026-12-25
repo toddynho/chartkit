@@ -303,7 +303,7 @@ export class ChartKitElement extends ElementBase {
     const { attach: tip } = await import("@chartkitdev/core/extra-tip");
     if (!this.#alive || token !== this.#job) return;
     this.#tip?.destroy();
-    this.#tip = tip(this);
+    this.#tip = tip(this, spec);
   }
 }
 

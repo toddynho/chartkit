@@ -3,6 +3,9 @@ import { chooseTicks, labelStep, lockDomain, minorTickMarks, placedAxisTitles } 
 import { legendAt, legendLabel, legendMarkup, legendPinned, legendShownValue, legendSpace, paintLegend } from "../../legend";
 import { axisOn, column, fieldOf, knownField, numericField, scaleTypeOf, textField } from "../../frame";
 import { cssVar, paint } from "../../theme";
+import { presets } from "../../feature-hooks";
+import { softAccent } from "../../themes/soft-colors";
+import { softLabelDark, softLabelLight } from "../../themes/soft-labels";
 import { ch, esc, hash, isRecord, logNice, logScale, logTicks, n, pointRadius, readAxis, scaleClamp } from "../../svg";
 import {
   axisFormat,
@@ -19,6 +22,8 @@ import {
   valueFormat,
   viewOf,
 } from "./plot";
+
+const softLabels = softLabelLight.map((light, i) => `light-dark(${light}, ${softLabelDark[i]})`);
 
 interface Dot {
   value: number;
@@ -208,7 +213,7 @@ export function renderStrip(spec: Record<string, unknown>): string | null {
       const y = vertical ? 6 : center - thick / 2;
       const width = vertical ? thick : frame.width - 12;
       const height = vertical ? frame.height - 12 : thick;
-      parts.push(`<rect data-ck-zebra="1" x="${n(x)}" y="${n(y)}" width="${n(width)}" height="${n(height)}" rx="8" fill="light-dark(#f8f8f6, #1c1d21)" />`);
+      parts.push(`<rect data-ck-zebra="1" x="${n(x)}" y="${n(y)}" width="${n(width)}" height="${n(height)}" rx="8" fill="light-dark(#f5f5f7, #2c2c2e)" />`);
     }
     const along = vertical
       ? `x1="${n(center)}" y1="${n(box.top)}" x2="${n(center)}" y2="${n(box.bottom)}"`
@@ -275,7 +280,7 @@ export function renderStrip(spec: Record<string, unknown>): string | null {
         "circle",
         "point",
         label,
-        `tabindex="0" cx="${n(cx)}" cy="${n(cy)}" r="${n(dotRadius)}" fill="${color}" stroke="${cssVar("background", frame.preset.background)}" stroke-width="1.5" data-ck-group="${escapeAttr(item.row.name)}"${Number.isFinite(item.dot.value) ? ` data-ck-value="${item.dot.value}"` : ""}`,
+        `tabindex="0" cx="${n(cx)}" cy="${n(cy)}" r="${n(dotRadius)}" fill="${color}" stroke="${cssVar("background", frame.preset.background)}" stroke-width="1.5" data-ck-group="${esc(item.row.name)}"${Number.isFinite(item.dot.value) ? ` data-ck-value="${item.dot.value}"` : ""}`,
         item.dot.label || item.row.name,
         ordered.indexOf(item),
       ),
@@ -291,19 +296,26 @@ export function renderStrip(spec: Record<string, unknown>): string | null {
       const y = vertical ? centerOf(fromIndex) + lane / 2 + 4 : centerOf(fromIndex) + lane / 2 + 2;
       const a = at(endStat(from, compare.at, summary));
       const b = at(endStat(to, compare.toAt, summary));
-      parts.push(bracket(vertical, a, b, y, compare.label, frame.preset.accent));
+      parts.push(bracket(vertical, a, b, y, compare.label, frame.preset.accent, frame.preset.text));
     }
   }
   const catKey = vertical ? "x" : "y";
   const catAxis = readAxis(spec, catKey);
   const catRich = Boolean(catAxis.rotate || catAxis.offset || catAxis.end);
+  // Keep the original stroke colours for the marks and any custom palette.
+  const accentText = frame.preset.accent === softAccent
+    ? cssVar("accent-text", cssVar("accent", softLabels[0]!))
+    : paint("accent", frame.preset, 0);
+  const labelInkOf = (key: string) => frame.preset.lines === presets.get("soft")?.lines
+    ? softLabels[Math.max(0, colorNames.indexOf(key)) % softLabels.length]!
+    : inkOf(key);
   const centers: number[] = [];
   rows.forEach((row, index) => {
     const center = centerOf(index);
     centers.push(center);
     const key = row.dots.find((dot) => dot.colorKey)?.colorKey ?? "";
     const named = row.name === highlight && (emphasis === "color" || emphasis === "muted");
-    const ink = named ? paint("accent", frame.preset, 0) : labelColor === "series" && emphasis === "color" ? inkOf(key) : cssVar("text", frame.preset.text);
+    const ink = named ? accentText : labelColor === "series" && emphasis === "color" ? labelInkOf(key) : cssVar("text", frame.preset.text);
     const weight = named ? "600" : "500";
     const note = rowNotes[index] ?? "";
     const nameY = note && !vertical ? center - 2 : center + 4;
@@ -323,7 +335,7 @@ export function renderStrip(spec: Record<string, unknown>): string | null {
     if (!vertical) {
       const value = endLabels[index];
       if (value !== undefined) {
-        const endInk = labelColor === "accent" || named ? paint("accent", frame.preset, 0) : labelColor === "series" ? inkOf(key) : cssVar("text", frame.preset.text);
+        const endInk = labelColor === "accent" || named ? accentText : labelColor === "series" ? labelInkOf(key) : cssVar("text", frame.preset.text);
         const endWeight = labelColor === "accent" || named ? "600" : weight;
         const labelText = endTexts[index] ?? fmt(value, frame.locale, shown);
         const x = box.right + 12;
@@ -644,7 +656,7 @@ function bandMark(vertical: boolean, center: number, a: number, b: number, fill:
   const y = vertical ? start : center - thick / 2;
   const width = vertical ? thick : size;
   const height = vertical ? size : thick;
-  return `<rect data-ck-mark="band" data-ck-group="${escapeAttr(name)}" x="${n(x)}" y="${n(y)}" width="${n(width)}" height="${n(height)}" rx="6" fill="${fill}" fill-opacity="${opacity}" />`;
+  return `<rect data-ck-mark="band" data-ck-group="${esc(name)}" x="${n(x)}" y="${n(y)}" width="${n(width)}" height="${n(height)}" rx="6" fill="${fill}" fill-opacity="${opacity}" />`;
 }
 
 function valueGrid(vertical: boolean, box: { left: number; top: number; right: number; bottom: number }, ticks: number[], at: (value: number) => number, grid: string, style: "solid" | "dashed" | "dotted"): string {
@@ -658,16 +670,16 @@ function valueGrid(vertical: boolean, box: { left: number; top: number; right: n
     .join("");
 }
 
-function bracket(vertical: boolean, a: number, b: number, at: number, label: string, accent: string): string {
+function bracket(vertical: boolean, a: number, b: number, at: number, label: string, accent: string, textColor: string): string {
   const ink = cssVar("accent", accent);
-  const caption = cssVar("text", "light-dark(#1d1d1f, #f5f5f7)");
+  const caption = cssVar("text", textColor);
   const start = Math.min(a, b);
   const end = Math.max(a, b);
   if (vertical) {
-    return `<g data-ck-mark="compare" aria-label="${escapeAttr(label)}"><line x1="${n(at)}" y1="${n(start)}" x2="${n(at)}" y2="${n(end)}" stroke="${ink}" stroke-dasharray="3 3" /><line x1="${n(at)}" y1="${n(start)}" x2="${n(at + 8)}" y2="${n(start)}" stroke="${ink}" /><line x1="${n(at)}" y1="${n(end)}" x2="${n(at + 8)}" y2="${n(end)}" stroke="${ink}" />${text(at + 12, (start + end) / 2 + 4, label, caption, 11, "500", "start")}</g>`;
+    return `<g data-ck-mark="compare" aria-label="${esc(label)}"><line x1="${n(at)}" y1="${n(start)}" x2="${n(at)}" y2="${n(end)}" stroke="${ink}" stroke-dasharray="3 3" /><line x1="${n(at)}" y1="${n(start)}" x2="${n(at + 8)}" y2="${n(start)}" stroke="${ink}" /><line x1="${n(at)}" y1="${n(end)}" x2="${n(at + 8)}" y2="${n(end)}" stroke="${ink}" />${text(at + 12, (start + end) / 2 + 4, label, caption, 11, "500", "start")}</g>`;
   }
   const y = at;
-  return `<g data-ck-mark="compare" aria-label="${escapeAttr(label)}"><line x1="${n(start)}" y1="${n(y)}" x2="${n(start)}" y2="${n(y + 10)}" stroke="${ink}" /><line x1="${n(end)}" y1="${n(y)}" x2="${n(end)}" y2="${n(y + 10)}" stroke="${ink}" /><line x1="${n(start)}" y1="${n(y + 10)}" x2="${n(end)}" y2="${n(y + 10)}" stroke="${ink}" stroke-dasharray="3 3" />${text(end + 8, y + 14, label, caption, 11, "500", "start")}</g>`;
+  return `<g data-ck-mark="compare" aria-label="${esc(label)}"><line x1="${n(start)}" y1="${n(y)}" x2="${n(start)}" y2="${n(y + 10)}" stroke="${ink}" /><line x1="${n(end)}" y1="${n(y)}" x2="${n(end)}" y2="${n(y + 10)}" stroke="${ink}" /><line x1="${n(start)}" y1="${n(y + 10)}" x2="${n(end)}" y2="${n(y + 10)}" stroke="${ink}" stroke-dasharray="3 3" />${text(end + 8, y + 14, label, caption, 11, "500", "start")}</g>`;
 }
 
 function tip(group: string, dot: Dot, locale: string, format: unknown): string {
@@ -675,6 +687,3 @@ function tip(group: string, dot: Dot, locale: string, format: unknown): string {
   return dot.label ? `${dot.label}, ${group}, ${value}` : `${group}, ${value}`;
 }
 
-function escapeAttr(value: string): string {
-  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
-}

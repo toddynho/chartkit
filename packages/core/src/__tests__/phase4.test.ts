@@ -319,6 +319,43 @@ describe("phase 4 charts", () => {
     host.remove();
   });
 
+  it("keeps the extra card in view for pointer and keyboard focus, with the chart's scheme", async () => {
+    const { attach } = await import("../extra-tip");
+    const host = document.createElement("div");
+    host.innerHTML = '<svg data-ck-type="tree" style="color-scheme:dark;--ck-tip-radius:9px;--ck-surface:#23222f;--ck-text:#eeffee"><circle tabindex="0" data-ck-mark="point" aria-label="Branch"/></svg>';
+    document.body.append(host);
+    const ctl = attach(host);
+    const mark = host.querySelector("circle")!;
+    const tip = document.querySelector<HTMLElement>("[data-ck-extra-tip]")!;
+    const live = document.querySelector<HTMLElement>('.ck-clip[aria-live="polite"]')!;
+    Object.defineProperties(tip, { offsetWidth: { value: 180 }, offsetHeight: { value: 54 } });
+    try {
+      expect(getComputedStyle(live).position).toBe("absolute");
+      expect(getComputedStyle(live).width).toBe("1px");
+      expect(getComputedStyle(live).overflow).toBe("hidden");
+      mark.dispatchEvent(new PointerEvent("pointermove", { clientX: innerWidth - 1, clientY: innerHeight - 1, bubbles: true }));
+      expect(tip.style.colorScheme).toBe("dark");
+      expect(tip.style.getPropertyValue("--ck-tip-radius")).toBe("9px");
+      expect(tip.style.getPropertyValue("--ck-surface")).toBe("#23222f");
+      expect(tip.style.getPropertyValue("--ck-text")).toBe("#eeffee");
+      expect(Number.parseInt(tip.style.left) + tip.offsetWidth).toBeLessThanOrEqual(innerWidth - 8);
+      expect(Number.parseInt(tip.style.top) + tip.offsetHeight).toBeLessThanOrEqual(innerHeight - 8);
+      host.dispatchEvent(new PointerEvent("pointerleave"));
+      expect(tip.style.display).toBe("none");
+      mark.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+      expect(tip.style.display).toBe("block");
+      expect(tip.textContent).toBe("Branch");
+      expect(Number.parseInt(tip.style.top)).toBeGreaterThanOrEqual(8);
+      mark.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+      expect(tip.style.display).toBe("none");
+    } finally {
+      ctl.destroy();
+      host.remove();
+    }
+    expect(tip.isConnected).toBe(false);
+    expect(live.isConnected).toBe(false);
+  });
+
   it("does not show an extra tooltip when tooltip or hover is off", async () => {
     const { attach } = await import("../extra-tip");
     const host = document.createElement("div");

@@ -1,73 +1,78 @@
 ---
 import "../../styles/surfaces.css";
+import { soft, softLight } from "@chartkitdev/core/themes/soft";
+import { refined } from "@chartkitdev/core/themes/refined";
+import { editorial } from "@chartkitdev/core/themes/editorial";
+import { midnight } from "@chartkitdev/core/themes/midnight";
 import DocsPage from "../../components/DocsPage.astro";
 import ChartMount from "../../components/ChartMount.astro";
 import { loadTheming } from "../../lib/batch3";
 
 const page = loadTheming();
+const palettes: Record<string, string[]> = {
+  soft: soft.series,
+  refined: refined.series,
+  editorial: editorial.series,
+  midnight: midnight.series,
+};
 const description = "Soft is the default ChartKit look. Switch refined, editorial, and midnight, or derive a palette from a brand colour.";
-const lightCss = `.chart-host {
-  --ck-background: transparent;
-  --ck-text: #1d1d1f;
-  --ck-muted: #6e6e73;
-  --ck-grid: rgb(0 0 0 / 0.06);
-  --ck-positive: #047857;
-  --ck-negative: #be123c;
+const lightCss = `:root {
+  color-scheme: light dark;
 }
 
-.dark .chart-host {
-  --ck-text: #f5f5f7;
-  --ck-muted: #98989d;
-  --ck-grid: rgb(245 245 247 / 0.08);
-  --ck-positive: #30d158;
-  --ck-negative: #ff453a;
+.chart-host {
+  background: light-dark(#f5f5f7, #1c1c1e);
+}
+
+.chart-host.dark {
+  color-scheme: dark;
 }`;
-const shadcn = `.chart-host {
-  --ck-series-1: var(--chart-1);
-  --ck-series-2: var(--chart-2);
-  --ck-series-3: var(--chart-3);
-  --ck-series-4: var(--chart-4);
-  --ck-series-5: var(--chart-5);
+const seriesCss = `.chart-host {
+  --ck-series-1: var(--brand-primary);
+  --ck-series-2: var(--brand-secondary);
 }`;
 const tokens = `{
   "version": "1",
   "type": "bar",
   "theme": {
     "tokens": {
-      "series": ["#007aff", "#34c759", "#ff9500", "#af52de"]
+      "series": ["${softLight[3]}", "${softLight[1]}", "${softLight[2]}", "${softLight[0]}"]
     }
   }
 }`;
 const brand = `import { paletteFromBrand } from "@chartkitdev/core/themes/brand";
 
-const series = paletteFromBrand("#007aff", "light");
+const series = paletteFromBrand("${softLight[0]}", "light");
 const spec = { version: "1", type: "bar", theme: { tokens: { series } } };`;
 ---
 
 <DocsPage title="Theming" description={description} href="/docs/theming">
   <p>
-    Soft is the default. Omit <code>theme</code>, or set <code>"auto"</code> or <code>"soft"</code>. The plot is transparent and the colours follow the page: <code>light-dark()</code> tracks <code>prefers-color-scheme</code> and an ancestor's <code>color-scheme</code>. The optional card is <code>#f5f5f7</code> in light and <code>#1c1c1e</code> in dark. <code>--ck-*</code> still overrides, and <code>--chart-N</code> is the next fallback.
+    Soft is the default. Omit <code>theme</code>, or set it to <code>"auto"</code> or <code>"soft"</code>.
+    Blue, coral and mint lead the palette in both light and dark mode. The plot is transparent and follows its host’s <code>color-scheme</code>.
   </p>
-  <p>
-    Text inherits the page font. Axis labels, titles, legends, tooltips, data labels, and annotations use the family of the element around the chart. Size and weight stay on the theme. Set <code>theme.tokens.fontFamily</code> to a CSS family list, or <code>--ck-font-family</code> on an ancestor, to override. <code>"inherit"</code> keeps the page font when a preset names one (Tape, Kite, Mustard, and Violet do). A value over 80 characters, or one with a double quote, <code>&lt;</code>, <code>&gt;</code>, <code>;</code>, braces, or a backslash, is <code>CK3086</code> and is not applied. A saved SVG or a Cloud PNG has no page to inherit from, so it uses <code>Inter, ui-sans-serif, system-ui, sans-serif</code>. The first name is where a later Cloud font set will sit.
-  </p>
-  <p>
-    <code>refined</code> and <code>editorial</code> are built-in names. <code>theme: "midnight"</code> is the opt-in dark card. Any other name still falls through to midnight until you import that preset from <code>@chartkitdev/core/themes/all</code>.
-  </p>
-  <div data-looks>
-    <div class="look-switch" role="group" aria-label="Chart look">
-      {
-        page.looks.map((look) => (
-          <button type="button" class={look.id === "soft" ? "btn btn-primary" : "btn btn-secondary"} aria-pressed={look.id === "soft" ? "true" : "false"} data-look-id={look.id}>
-            {look.label}
-          </button>
-        ))
-      }
+  <div data-looks data-scheme="light">
+    <div class="look-controls">
+      <div class="look-switch" role="group" aria-label="Chart look">
+        {
+          page.looks.map((look) => (
+            <button type="button" class={look.id === "soft" ? "btn btn-primary" : "btn btn-secondary"} aria-pressed={look.id === "soft" ? "true" : "false"} data-look-id={look.id}>
+              {look.label}
+            </button>
+          ))
+        }
+      </div>
+      <div class="look-scheme" role="group" aria-label="Preview color scheme">
+        <button type="button" data-look-scheme="light" aria-pressed="true">Light</button>
+        <button type="button" data-look-scheme="dark" aria-pressed="false">Dark</button>
+      </div>
     </div>
-    <p class="meta" data-look-detail>{page.looks[0]?.detail}</p>
     {
       page.looks.map((look) => (
         <div class={`look-stage look-${look.id}`} data-look={look.id} data-detail={look.detail} hidden={look.id === "soft" ? undefined : true}>
+          <div class="look-palette" aria-hidden="true">
+            {palettes[look.id].map((color) => <i style={`background-color:${color}`} title={color} />)}
+          </div>
           <div class="look-grid">
             {look.charts.map((chart) => (
               <ChartMount spec={chart.spec} svg={chart.svg} alt={chart.alt} preset />
@@ -76,9 +81,20 @@ const spec = { version: "1", type: "bar", theme: { tokens: { series } } };`;
         </div>
       ))
     }
+    <p class="meta" data-look-detail>{page.looks[0]?.detail}</p>
   </div>
-  <p>This next chart leaves <code>theme</code> unset, so it is Soft with this page's text and grid tokens on top.</p>
+  <p>This chart leaves <code>theme</code> unset and uses the Soft defaults on the page.</p>
   <ChartMount spec={page.swatch.spec} svg={page.swatch.svg} alt={page.swatch.alt} />
+  <h2>Light and dark</h2>
+  <p>
+    Set <code>color-scheme: light dark</code> to follow the system preference. Set <code>color-scheme: dark</code> on a single card to keep it dark on a light page.
+    Soft, Refined and Editorial use <code>light-dark()</code> to choose their colours. Midnight always uses its own dark palette.
+  </p>
+  <figure class="code"><figcaption>css</figcaption><pre><code>{lightCss}</code></pre></figure>
+  <h2>Typography</h2>
+  <p>
+    Text inherits the page font. Axis labels, titles, legends, tooltips, data labels, and annotations use the family of the element around the chart. Size and weight stay on the theme. Set <code>theme.tokens.fontFamily</code> to a CSS family list, or <code>--ck-font-family</code> on an ancestor, to override. <code>"inherit"</code> keeps the page font when a preset names one (Tape, Kite, Mustard, and Violet do). A value over 80 characters, or one with a double quote, <code>&lt;</code>, <code>&gt;</code>, <code>;</code>, braces, or a backslash, is <code>CK3086</code> and is not applied. A saved SVG or a Cloud PNG has no page to inherit from, so it uses <code>Inter, ui-sans-serif, system-ui, sans-serif</code>.
+  </p>
   <h2>Tokens</h2>
   <div class="table-wrap">
     <table class="opt-table">
@@ -100,12 +116,11 @@ const spec = { version: "1", type: "bar", theme: { tokens: { series } } };`;
       </tbody>
     </table>
   </div>
-  <h2>Light and dark</h2>
-  <figure class="code"><figcaption>css</figcaption><pre><code>{lightCss}</code></pre></figure>
   <p>
-    Muted text has to clear 4.5:1 against the page. Midnight's <code>#8a8a8a</code> does not, on white, so the page default is <code>auto</code> and the host sets <code>--ck-muted</code>. Point the series variables at a shadcn palette:
+    Keep muted text at 4.5:1 contrast against the page. To customise series colours, set <code>--ck-series-N</code> on the host.
+    ChartKit also reads <code>--chart-N</code> as a fallback, so a shadcn palette works without extra CSS.
   </p>
-  <figure class="code"><figcaption>css</figcaption><pre><code>{shadcn}</code></pre></figure>
+  <figure class="code"><figcaption>css</figcaption><pre><code>{seriesCss}</code></pre></figure>
   <h2>theme.tokens.series</h2>
   <p>
     A spec can replace the series list without a preset name. The base stays Soft unless you set <code>preset</code>. <code>lines</code> defaults to the same list, so thin strokes follow the fills unless you pass a darker set.
@@ -120,10 +135,10 @@ const spec = { version: "1", type: "bar", theme: { tokens: { series } } };`;
     <div class="brand-row">
       <label>
         Brand colour
-        <input type="color" value="#007aff" aria-label="Brand colour" />
+        <input type="color" value={softLight[0]} aria-label="Brand colour" />
       </label>
       <p class="meta" data-brand-caption>
-        <code>paletteFromBrand("#007aff", "light")</code> from <code>@chartkitdev/core/themes/brand</code>. The page scheme picks light or dark. Every colour clears 3:1 on white or on <code>#09090b</code>, not on this card.
+        <code>paletteFromBrand("{softLight[0]}", "light")</code> from <code>@chartkitdev/core/themes/brand</code>. Each colour clears 3:1 against the chart background.
       </p>
     </div>
     <p class="status" data-brand-status hidden></p>
@@ -136,7 +151,7 @@ const spec = { version: "1", type: "bar", theme: { tokens: { series } } };`;
   </p>
   <h2>Presets</h2>
   <p>
-    Soft, refined, editorial, and midnight are built in. <a href="/docs/themes/tape">Tape</a>, <a href="/docs/themes/kite">Kite</a>, <a href="/docs/themes/mustard">Mustard</a>, and <a href="/docs/themes/violet">Violet</a> register with the older names ({page.themes.join(", ")}) when you import <code>@chartkitdev/core/themes/all</code>. <a href="/docs/themes/from-brand">A brand hex</a> or <a href="/docs/themes/from-drawing">a drawing</a> can derive a preset. Several of the older muted colours are under 4.5:1 on their own background, which is why Soft is the default.
+    Soft, refined, editorial, and midnight are built in. <a href="/docs/themes/tape">Tape</a>, <a href="/docs/themes/kite">Kite</a>, <a href="/docs/themes/mustard">Mustard</a>, and <a href="/docs/themes/violet">Violet</a> register with the older names ({page.themes.join(", ")}) when you import <code>@chartkitdev/core/themes/all</code>. Unregistered names fall back to Midnight. <a href="/docs/themes/from-brand">A brand hex</a> or <a href="/docs/themes/from-drawing">a drawing</a> can derive a preset.
   </p>
 </DocsPage>
 

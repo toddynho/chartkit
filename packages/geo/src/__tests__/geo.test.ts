@@ -1,4 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { candidates } from "../../../core/src/themes/candidates";
+import { contrast } from "../../../core/src/themes/color-math";
+import { softDark, softLight } from "../../../core/src/themes/soft-colors";
+import { paintScale, SOFT_DIVERGING, SOFT_POINTS, SOFT_SEQUENTIAL } from "../color";
 import { equalEarth, equirectangular, fitProject, mercator } from "../project";
 import { render } from "../render";
 import { chromeFor } from "../theme";
@@ -35,7 +39,7 @@ function paintedRegionFills(svg: string): string[] {
   for (const match of svg.matchAll(/<(?:path|circle)\b([^>]*)>/g)) {
     const attrs = match[1] ?? "";
     if (!/\bclass="[^"]*\bck-geo-region\b/.test(attrs) || /\bck-geo-nodata\b/.test(attrs)) continue;
-    const fill = /\bfill="(#[0-9a-fA-F]{6})"/.exec(attrs)?.[1];
+    const fill = /\bfill="(?:light-dark\()?(#[0-9a-fA-F]{6})/.exec(attrs)?.[1];
     if (fill) fills.push(fill.toLowerCase());
   }
   return fills;
@@ -215,7 +219,7 @@ describe("validate", () => {
       ],
     });
     const stateFix = states.warnings.find((item) => item.code === "CK3050")?.fix?.[0]?.value;
-    expect(stateFix === "us" || (stateFix && typeof stateFix === "object" && stateFix.atlas === "us")).toBe(true);
+    expect(stateFix === "us" || (stateFix && typeof stateFix === "object" && "atlas" in stateFix && stateFix.atlas === "us")).toBe(true);
 
     const points = validate({
       type: "map-points",
@@ -297,8 +301,8 @@ describe("render", () => {
     expect(svg).toContain("<title>Norway, 98</title>");
     expect(svg).not.toContain("window");
     expect(svg).not.toContain("document");
-    const norway = svg.match(/data-ck-name="Norway"[^>]*fill="(#[0-9a-f]{6})"/)?.[1] ?? svg.match(/fill="(#[0-9a-f]{6})"[^>]*data-ck-name="Norway"/)?.[1];
-    const france = svg.match(/fill="(#[0-9a-f]{6})"[^>]*data-ck-name="France"/)?.[1];
+    const norway = svg.match(/fill="(light-dark\(#[0-9a-f]{6}, #[0-9a-f]{6}\))"[^>]*data-ck-name="Norway"/)?.[1];
+    const france = svg.match(/fill="(light-dark\(#[0-9a-f]{6}, #[0-9a-f]{6}\))"[^>]*data-ck-name="France"/)?.[1];
     expect(norway).toBeTruthy();
     expect(france).toBeTruthy();
     expect(norway).not.toBe(france);
@@ -459,7 +463,7 @@ describe("render", () => {
     expect(svg).toContain("million");
     expect(svg).not.toContain("linearGradient");
     expect(svg).not.toContain("ck-geo-nodata");
-    expect(svg).toContain("fill:light-dark(#f5f5f7, #2c2c2e)");
+    expect(svg).toContain("fill:light-dark(#ffffff, #2c2c2e)");
     const mapEnd = svg.indexOf("</g>");
     expect(svg.lastIndexOf("<circle", mapEnd)).toBeLessThan(svg.indexOf(">Tokyo<"));
 
@@ -532,10 +536,95 @@ describe("render", () => {
     expect(codes({ type: "choropleth", encoding: { region: "id", color: "value" }, data: [{ id: "Nope", value: 1 }], mark: { geojson: { type: "FeatureCollection", features: [{ type: "Feature", id: "A", properties: { name: "Alpha" }, geometry: { type: "Polygon", coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] } }] } } })).toContain("CK3051");
   });
 
+  it("keeps map points and labels legible on Soft land and water in both schemes", () => {
+    const chrome = chromeFor("soft");
+    for (const scheme of [0, 1]) {
+      const color = (pair: string) => pair.match(/#[\da-f]{6}/g)![scheme];
+      for (const backdrop of [chrome.land, chrome.water]) {
+        for (const ink of [chrome.text, chrome.muted]) expect(contrast(color(ink), color(backdrop))).toBeGreaterThanOrEqual(4.5);
+        for (const ink of [...SOFT_POINTS, ...SOFT_SEQUENTIAL, ...SOFT_DIVERGING, chrome.border]) {
+          expect(contrast(color(ink), color(backdrop))).toBeGreaterThanOrEqual(3);
+        }
+      }
+    }
+  });
+
+  it("keeps map gradients and threshold endpoints in step with Soft", () => {
+    const { light, dark } = candidates.find(({ id }) => id === "soft")!;
+    const pair = (field: "sequential" | "diverging", i: number) => `light-dark(${light[field][i]}, ${dark[field][i]})`;
+    expect(SOFT_SEQUENTIAL).toEqual([pair("sequential", 0), pair("sequential", 5)]);
+    expect(SOFT_DIVERGING).toEqual([pair("diverging", 0), pair("diverging", 3), pair("diverging", 6)]);
+    const bins = paintScale("threshold", [0, 10], [1, 5, 8]);
+    expect([bins.fill(0), bins.fill(10)]).toEqual(SOFT_SEQUENTIAL);
+    expect(new Set(bins.swatches?.map((item) => item.color)).size).toBe(4);
+    const signed = paintScale("diverging", [-10, 30], undefined);
+    expect([signed.fill(-10), signed.fill(0), signed.fill(30)]).toEqual(SOFT_DIVERGING);
+  });
+
+  it("keeps point categories and numeric colours in step with Soft", async () => {
+    const palette = softLight.map((color, i) => `light-dark(${color}, ${softDark[i]})`);
+    expect(SOFT_POINTS).toEqual(palette);
+    expect(chromeFor("auto").accent).toBe(palette[0]);
+    expect(chromeFor({ tokens: { accent: "#123456" } }).accent).toBe("#123456");
+    const spec = {
+      type: "map-points",
+      data: [{ category: "A", lat: 40, lon: -74 }, { category: "B", lat: 48, lon: 2 }],
+      encoding: { latitude: "lat", longitude: "lon", color: "category" },
+      a11y: { alt: "Two cities in different categories." },
+    };
+    const svg = await render(spec);
+    expect(styleRule(svg, ".ck-geo-point")).toContain("fill-opacity:1");
+    expect(svg).toContain(`fill="${palette[0]}"`);
+    expect(svg).toContain(`fill="${palette[1]}"`);
+    const midnight = await render({ ...spec, theme: "midnight" });
+    expect(styleRule(midnight, ".ck-geo-point")).toContain("fill-opacity:0.82");
+    expect(midnight).toContain('fill="#2b6cb0"');
+    expect(midnight).not.toContain("light-dark");
+    const data = spec.data.map((point, i) => ({ ...point, change: i ? 10 : -10 }));
+    const numeric = await render({ ...spec, data, encoding: { ...spec.encoding, color: "change" } });
+    for (const color of SOFT_SEQUENTIAL) expect(numeric).toContain(`fill="${color}"`);
+    const diverging = await render({
+      ...spec,
+      data,
+      encoding: { ...spec.encoding, color: { field: "change", scale: { type: "diverging" } } },
+    });
+    expect(diverging).toContain(`fill="${SOFT_DIVERGING[0]}"`);
+    expect(diverging).toContain(`fill="${SOFT_DIVERGING[2]}"`);
+  });
+
+  it("respects Soft light and dark mode, inherited mode and named presets", async () => {
+    for (const mode of ["dark", "light"]) {
+      for (const preset of ["auto", "soft"]) {
+        const svg = await render({ ...world, theme: { preset, mode } });
+        expect(svg).toContain(`color-scheme:${mode}`);
+        expect(svg).toContain(SOFT_SEQUENTIAL[0]);
+      }
+    }
+    const inherited = await render({ ...world, theme: { preset: "auto" } });
+    expect(inherited).not.toContain("color-scheme:");
+    expect(inherited).toContain(SOFT_SEQUENTIAL[0]);
+    const midnight = await render({ ...world, theme: { preset: "midnight" } });
+    expect(midnight).toContain("#006d2c");
+    expect(midnight).toBe(await render({ ...world, theme: "midnight" }));
+  });
+
+  it("uses the explicit range for threshold and diverging maps", async () => {
+    const range = ["#554233", "#eeeed0", "#227788"];
+    for (const scale of ["threshold", "diverging"]) {
+      const svg = await render({
+        ...world,
+        data: [{ country: "NOR", share: -10 }, { country: "USA", share: 0 }, { country: "FRA", share: 10 }],
+        encoding: { ...world.encoding, color: { field: "share", range } },
+        mark: { ...world.mark, scale },
+      });
+      expect(paintedRegionFills(svg).sort()).toEqual([...range].sort());
+    }
+  });
+
   it("keeps scale fills on choropleth regions and land fill on points maps", async () => {
     const softLand = chromeFor("soft").land;
     const midnightLand = chromeFor("midnight").land;
-    expect(softLand).toBe("light-dark(#f5f5f7, #2c2c2e)");
+    expect(softLand).toBe("light-dark(#ffffff, #2c2c2e)");
     expect(midnightLand).toBe("#3e5264");
     expect(chromeFor("midnight").water).toBe("#0c0c0c");
 
@@ -620,15 +709,15 @@ describe("render", () => {
     expect(styleRule(svg, ".ck-geo-region")).not.toMatch(/(?:^|;)fill:/);
     for (const name of ["Japan", "Portugal", "Chile", "Kenya", "Canada"]) {
       const tag = new RegExp(`<(?:path|circle)\\b[^>]*data-ck-name="${name}"[^>]*>`).exec(svg)?.[0] ?? "";
-      expect(tag).toMatch(/fill="#[0-9a-fA-F]{6}"/);
+      expect(tag).toMatch(/fill="light-dark\(#[0-9a-fA-F]{6}, #[0-9a-fA-F]{6}\)"/);
       expect(tag).not.toContain("ck-geo-nodata");
     }
     expect(svg).not.toMatch(/<circle\b[^>]*ck-geo-nodata|ck-geo-nodata[^>]*<circle/);
     expect(svg).not.toMatch(/<circle\b[^>]*class="ck-geo-region ck-geo-nodata"/);
-    expect(svg).toContain("#006d2c");
+    for (const color of SOFT_SEQUENTIAL) expect(svg).toContain(color);
   });
 
-  it("paints a sequential ramp from encoding.color.range and keeps the green default otherwise", async () => {
+  it("paints an explicit range and keeps the Soft ramp for invalid ranges", async () => {
     const blue = await render({
       type: "choropleth",
       theme: "soft",
@@ -641,16 +730,16 @@ describe("render", () => {
       a11y: { alt: "Japan is the darker blue." },
     });
     expect(blue).toContain("#1a73e8");
-    expect(blue).not.toContain("#006d2c");
+    expect(blue).not.toContain(SOFT_SEQUENTIAL[1]);
     expect(blue).not.toContain("#edf8e9");
     const ignored = await render({
       type: "choropleth",
       data: [{ country: "JPN", sessions: 6200 }, { country: "CAN", sessions: 1600 }],
       encoding: { region: "country", color: { field: "sessions", range: ["navy"] } },
       mark: { atlas: "world", scale: "sequential" },
-      a11y: { alt: "A one-stop range stays on the green ramp." },
+      a11y: { alt: "A one-stop range stays on the default ramp." },
     });
-    expect(ignored).toContain("#006d2c");
+    expect(ignored).toContain(SOFT_SEQUENTIAL[1]);
   });
 
   it("fills missing countries with mark.land when nodata is fill", async () => {
@@ -668,7 +757,7 @@ describe("render", () => {
     expect(svg).toContain(".ck-geo-nodata{fill:#e8eaed}");
     expect(svg).toContain(".ck-geo-water{fill:#ffffff}");
     expect(svg).not.toContain("pattern");
-    expect(svg).not.toContain("#006d2c");
+    expect(svg).not.toContain(SOFT_SEQUENTIAL[1]);
     expect(styleRule(svg, ".ck-geo-region")).not.toMatch(/(?:^|;)fill:/);
     expect(svg).toContain("#1a73e8");
   });
@@ -721,27 +810,14 @@ describe("render", () => {
     const light = await render({ ...spec, theme: "soft" });
     const dark = await render({ ...spec, theme: "midnight" });
     const tag = (svg: string) => new RegExp(`<path\\b[^>]*data-ck-id="DZA"[^>]*>`).exec(svg)?.[0] ?? "";
-    const fillOf = (attrs: string) => /fill="(#[0-9a-fA-F]{6})"/.exec(attrs)?.[1] ?? "";
-    const rgb = (hex: string): [number, number, number] => [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16)) as [number, number, number];
-    const lum = (color: [number, number, number]) => {
-      const f = (channel: number) => {
-        const s = channel / 255;
-        return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-      };
-      return 0.2126 * f(color[0]) + 0.7152 * f(color[1]) + 0.0722 * f(color[2]);
-    };
-    const contrast = (a: [number, number, number], b: [number, number, number]) => {
-      const left = lum(a);
-      const right = lum(b);
-      return (Math.max(left, right) + 0.05) / (Math.min(left, right) + 0.05);
-    };
+    const fillOf = (attrs: string) => /fill="(?:light-dark\()?(#[0-9a-fA-F]{6})/.exec(attrs)?.[1] ?? "";
     const lightTag = tag(light);
     const darkTag = tag(dark);
-    expect(lightTag).toMatch(/stroke="light-dark\(#8e8e93, #636366\)"/);
+    expect(lightTag).toMatch(/stroke="light-dark\(#848489, #7c7c80\)"/);
     expect(darkTag).toMatch(/stroke="#[0-9a-fA-F]{6}"/);
     expect(lightTag).not.toContain("ck-geo-nodata");
     const low = fillOf(lightTag);
-    expect(contrast(rgb(low), [255, 255, 255])).toBeGreaterThan(3);
-    expect(contrast(rgb(fillOf(darkTag)), [0x0c, 0x0c, 0x0c])).toBeGreaterThan(3);
+    expect(contrast(low, "#ffffff")).toBeGreaterThan(3);
+    expect(contrast(fillOf(darkTag), "#0c0c0c")).toBeGreaterThan(3);
   });
 });

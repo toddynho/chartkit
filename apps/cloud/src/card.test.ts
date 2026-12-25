@@ -123,7 +123,7 @@ describe("share card legibility", () => {
     const spec = { ...CARD_SPECS.bar, theme: { tokens: { fontSize: 6 } } };
     const normal = await drawSpec(spec, { format: "svg", scale: 1, watermark: true });
     expect((normal.result.spec as { theme: { tokens: { fontSize: number } } }).theme.tokens.fontSize).toBe(6);
-    expect(normal.svg).toContain('font-size="6" data-ck-key="x:January">January</text>');
+    expect(normal.svg).toMatch(/font-size="6"[^>]*>January<\/text>/);
   });
 
   it("breaks a long title and subtitle into lines instead of cutting them", async () => {
@@ -223,8 +223,8 @@ describe("share card routes", () => {
     expect(svg).toContain('width="992" height="592" viewBox="-16 -24 992 592"');
     expect(svg.match(/<svg\b/g)).toHaveLength(1);
     expect(svg).not.toContain("<tspan");
-    expect(svg).toContain('font-size="15" font-weight="650">Signups by month</text>');
-    expect(svg).toContain('font-size="11" data-ck-key="x:January">January</text>');
+    expect(svg).toMatch(/font-size="15" font-weight="650"[^>]*>Signups by month<\/text>/);
+    expect(svg).toMatch(/font-size="11(?:\.5)?"[^>]*>January<\/text>/);
     expect({ width: stored.width, height: stored.height }).toEqual({ width: 992, height: 592 });
     const png = new Uint8Array(await (await app.handle(new Request(stored.pngUrl))).arrayBuffer());
     expect(pngSize(png)).toEqual({ width: 992, height: 592 });

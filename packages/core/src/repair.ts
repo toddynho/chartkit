@@ -35,19 +35,30 @@ interface Location {
   exists: boolean;
 }
 
+function isUnsafeKey(key: string): boolean {
+  return key === "__proto__" || key === "constructor" || key === "prototype";
+}
+
+function isArrayIndex(key: string): boolean {
+  return /^(?:0|[1-9]\d*)$/.test(key);
+}
+
 function locate(root: unknown, path: string): Location | null {
   if (!path.startsWith("/")) return null;
   const parts = path.slice(1).split("/").map(unescape);
-  if (parts.length === 0 || parts[0] === "") return null;
+  if (parts.length === 0 || parts[0] === "" || parts.some(isUnsafeKey)) return null;
   let parent: unknown = root;
   for (let i = 0; i < parts.length - 1; i++) {
     if (parent === null || typeof parent !== "object") return null;
-    parent = (parent as Record<string, unknown>)[parts[i]];
+    const seg = parts[i];
+    if (Array.isArray(parent) && !isArrayIndex(seg)) return null;
+    if (!Object.prototype.hasOwnProperty.call(parent, seg)) return null;
+    parent = (parent as Record<string, unknown>)[seg];
   }
   if (parent === null || typeof parent !== "object") return null;
   const key = parts[parts.length - 1];
   const exists = Array.isArray(parent)
-    ? key !== "-" && Object.prototype.hasOwnProperty.call(parent, key)
+    ? key !== "-" && isArrayIndex(key) && Object.prototype.hasOwnProperty.call(parent, key)
     : Object.prototype.hasOwnProperty.call(parent, key);
   return { parent: parent as Location["parent"], key, exists };
 }
@@ -57,22 +68,32 @@ function read(loc: Location): unknown {
 }
 
 function write(loc: Location, value: unknown): void {
-  if (Array.isArray(loc.parent)) loc.parent[Number(loc.key)] = value;
-  else loc.parent[loc.key] = value;
+  if (isUnsafeKey(loc.key)) return;
+  if (Array.isArray(loc.parent)) {
+    if (!isArrayIndex(loc.key)) return;
+    loc.parent[Number(loc.key)] = value;
+  } else {
+    loc.parent[loc.key] = value;
+  }
 }
 
 function removeAt(root: unknown, path: string): boolean {
   const loc = locate(root, path);
-  if (!loc?.exists) return false;
-  if (Array.isArray(loc.parent)) loc.parent.splice(Number(loc.key), 1);
-  else delete loc.parent[loc.key];
+  if (!loc?.exists || isUnsafeKey(loc.key)) return false;
+  if (Array.isArray(loc.parent)) {
+    if (!isArrayIndex(loc.key)) return false;
+    loc.parent.splice(Number(loc.key), 1);
+  } else {
+    delete loc.parent[loc.key];
+  }
   return true;
 }
 
 function addAt(root: unknown, path: string, value: unknown): boolean {
   const loc = locate(root, path);
-  if (!loc) return false;
+  if (!loc || isUnsafeKey(loc.key)) return false;
   if (Array.isArray(loc.parent)) {
+    if (loc.key !== "-" && !isArrayIndex(loc.key)) return false;
     const index = loc.key === "-" ? loc.parent.length : Number(loc.key);
     if (!Number.isInteger(index) || index < 0 || index > loc.parent.length) return false;
     loc.parent.splice(index, 0, value);
@@ -104,7 +125,9 @@ export function parseLoose(text: string): unknown {
   const end = Math.max(body.lastIndexOf("}"), body.lastIndexOf("]"));
   if (start < 0 || end < start) return undefined;
   body = body.slice(start, end + 1);
-  let out = "";
+  const out: string[] = [];
+  const wordRe = /[A-Za-z_$][\w$]*/y;
+  let lastNonWs = "{";
   for (let i = 0; i < body.length; i++) {
     const char = body[i];
     if (char === '"' || char === "'") {
@@ -119,27 +142,42 @@ export function parseLoose(text: string): unknown {
         value += char === "'" && body[j] === '"' ? '\\"' : body[j];
         j++;
       }
-      out += `"${value}"`;
+      out.push(`"${value}"`);
+      lastNonWs = '"';
       i = j;
     } else if (char === "/" && body[i + 1] === "/") {
       while (i < body.length && body[i] !== "\n") i++;
-      out += "\n";
+      out.push("\n");
     } else if (char === "/" && body[i + 1] === "*") {
       const close = body.indexOf("*/", i + 2);
       i = close < 0 ? body.length : close + 1;
     } else if (char === ",") {
       let j = i + 1;
       while (j < body.length && /\s/.test(body[j])) j++;
-      if (body[j] !== "}" && body[j] !== "]") out += char;
-    } else if (/[A-Za-z_$]/.test(char) && /[{,\s]$/.test(out.trimEnd().slice(-1) || "{")) {
-      const word = /^[A-Za-z_$][\w$]*/.exec(body.slice(i))![0];
-      const after = body.slice(i + word.length).trimStart();
-      out += after.startsWith(":") ? `"${word}"` : word;
+      if (body[j] !== "}" && body[j] !== "]") {
+        out.push(char);
+        lastNonWs = ",";
+      }
+    } else if (/[A-Za-z_$]/.test(char) && (lastNonWs === "{" || lastNonWs === ",")) {
+      wordRe.lastIndex = i;
+      const word = wordRe.exec(body)![0];
+      let k = i + word.length;
+      while (k < body.length && /\s/.test(body[k])) k++;
+      if (body[k] === ":") {
+        out.push(`"${word}"`);
+        lastNonWs = '"';
+      } else {
+        out.push(word);
+        lastNonWs = word[word.length - 1];
+      }
       i += word.length - 1;
-    } else out += char;
+    } else {
+      out.push(char);
+      if (!/\s/.test(char)) lastNonWs = char;
+    }
   }
   try {
-    return JSON.parse(out) as unknown;
+    return JSON.parse(out.join("")) as unknown;
   } catch {
     return undefined;
   }

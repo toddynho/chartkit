@@ -1,4 +1,4 @@
-import { FONT_FALLBACK } from "./png.ts";
+import { FONT_FALLBACK, svgScheme } from "./png.ts";
 
 /** Server-only mark. The open-source library does not draw this. */
 
@@ -49,6 +49,8 @@ export function cardDrawingSize(watermark: boolean, zoom = CARD_ZOOM): { width: 
 const LIGHT = new Set(["", "auto", "soft", "refined", "editorial"]);
 
 export function themeIsDark(theme: string | undefined, svg: string): boolean {
+  const scheme = svgScheme(svg);
+  if (scheme) return scheme === "dark";
   if (theme && !LIGHT.has(theme)) return true;
   return svg.includes("var(--ck-background, #0c0c0c)") || svg.includes("var(--ck-text, #ffffff)");
 }
@@ -77,7 +79,7 @@ export function presentSvg(svg: string, options: { watermark: boolean; dark: boo
   if (widthAttr && /^[0-9.]+$/.test(widthAttr)) nextOpen = setAttr(nextOpen, "width", trimNum(Number(widthAttr) + EMBED_PAD_X * 2));
   const heightAttr = attr(open, "height");
   if (heightAttr && /^[0-9.]+$/.test(heightAttr)) nextOpen = setAttr(nextOpen, "height", trimNum(Number(heightAttr) + EMBED_PAD_TOP + extraBottom));
-  const updated = svg.replace(open, nextOpen);
+  const updated = svg.replace(open, () => nextOpen);
   const fallback = options.plate ?? (options.dark ? "#0c0c0c" : "#ffffff");
   const plated = paintEmbedPlate(updated, frame, fallback);
   if (!options.watermark) return plated;
@@ -85,7 +87,7 @@ export function presentSvg(svg: string, options: { watermark: boolean; dark: boo
   const x = trimNum(x0 + width - 8);
   const y = trimNum(y0 + height + 12);
   const mark = `<a data-ck-watermark="1" href="${HREF}" target="_blank" rel="noopener"><text x="${x}" y="${y}" text-anchor="end" font-size="10" font-family="${FONT_FALLBACK}" fill="${fill}">${MARK}</text></a>`;
-  const shifted = close + (nextOpen.length - open.length) + (plated.length - updated.length);
+  const shifted = close + (updated.length - svg.length) + (plated.length - updated.length);
   return `${plated.slice(0, shifted)}${mark}${plated.slice(shifted)}`;
 }
 
@@ -120,13 +122,14 @@ function paintEmbedPlate(svg: string, frame: { x: number; y: number; w: number; 
   const bleed = svg.match(/<rect width="100%" height="100%" fill="([^"]*)"\s*\/>/);
   if (bleed) {
     const plate = plateTag("bleed", frame, bleed[1] ?? fallback);
-    return svg.replace(bleed[0], plate);
+    return svg.replace(bleed[0], () => plate);
   }
   return insertUnderlay(svg, plateTag("underlay", frame, fallback));
 }
 
 function plateTag(kind: "bleed" | "underlay", frame: { x: number; y: number; w: number; h: number }, fill: string): string {
-  return `<rect data-ck-plate="${kind}" x="${trimNum(frame.x)}" y="${trimNum(frame.y)}" width="${trimNum(frame.w)}" height="${trimNum(frame.h)}" fill="${fill}" />`;
+  const safeFill = fill.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return `<rect data-ck-plate="${kind}" x="${trimNum(frame.x)}" y="${trimNum(frame.y)}" width="${trimNum(frame.w)}" height="${trimNum(frame.h)}" fill="${safeFill}" />`;
 }
 
 function insertUnderlay(svg: string, plate: string): string {
@@ -167,8 +170,8 @@ function numericAttr(open: string, name: string): number | undefined {
 }
 
 function setAttr(open: string, name: string, value: string): string {
-  if (new RegExp(`\\b${name}="`).test(open)) return open.replace(new RegExp(`\\b${name}="[^"]*"`), `${name}="${value}"`);
-  return open.replace("<svg", `<svg ${name}="${value}"`);
+  if (new RegExp(`\\b${name}="`).test(open)) return open.replace(new RegExp(`\\b${name}="[^"]*"`), () => `${name}="${value}"`);
+  return open.replace("<svg", () => `<svg ${name}="${value}"`);
 }
 
 function trimNum(value: number): string {

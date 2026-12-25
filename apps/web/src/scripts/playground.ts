@@ -9,12 +9,13 @@ import {
   type OptionField,
 } from "@chartkitdev/core/options";
 import type { ChartSpec } from "@chartkitdev/core";
+import { softDark, softLight } from "@chartkitdev/core/themes/soft";
 import { mount } from "@chartkitdev/vanilla";
 import { chartkitCloudUrl } from "../data/cloud-url";
 import { previewSize, readExplicitSize, type PreviewPreset } from "../data/preview-size";
 import { readPlaygroundHash } from "../data/teach/spec";
 import { ensurePlayHeading } from "./play-heading";
-import { paintsHeading, stageSpec } from "./stage-spec";
+import { followsScheme, paintsHeading, stageSpec } from "./stage-spec";
 import { switchChartType } from "../data/type-switch";
 import { menuPosition } from "./menu-place";
 import { optionEffect } from "../data/option-effect";
@@ -33,7 +34,6 @@ interface PlayData {
   examples: ExampleSeed[];
 }
 
-type SizeName = "card" | "dashboard" | "full";
 type ModeName = "auto" | "light" | "dark";
 type TabName = "options" | "spec" | "data";
 
@@ -44,8 +44,11 @@ interface IssueRow {
   path: string;
 }
 
-const SWATCHES = ["#335c84", "#0a63e6", "#2e9a5c", "#c24b3a", "#8a5cf6", "#17181a"];
-const SERIES_COLORS = ["#335c84", "#2e9a5c", "#c24b3a", "#8a5cf6", "#0a63e6", "#17181a"];
+function paletteColors(path: string, view: { value: unknown; set: boolean }): string[] | undefined {
+  if (path !== "mark.palette" && path !== "theme.tokens.series" && path !== "theme.tokens.lines") return;
+  if (!view.set) return [];
+  if (Array.isArray(view.value) && view.value.every((color) => typeof color === "string")) return view.value;
+}
 
 const RAIL_KEY = "ck-playground-rail";
 const TAB_KEY = "ck-playground-tab";
@@ -68,7 +71,7 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
     text: pretty(examples[0]?.spec ?? {}),
     good: clone(examples[0]?.spec ?? {}),
     tab: (["options", "spec", "data"] as TabName[]).includes(tab) ? tab : "options",
-    size: "card" as SizeName,
+    size: "card" as PreviewPreset,
     mode: "auto" as ModeName,
     railOpen,
     zoom: readZoom(),
@@ -125,8 +128,8 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
         <section class="play-preview" tabindex="0">
           <div class="play-preview__bar">
             <span>Preview</span>
-            <div class="play-seg" data-sizes></div>
-            <div class="play-seg" data-modes></div>
+            <div class="play-seg" role="group" aria-label="Preview size" data-sizes></div>
+            <div class="play-seg" role="group" aria-label="Color scheme" data-modes></div>
             <div class="play-preview__end">
             <div class="play-preview__actions">
               <button type="button" class="play-status is-ok" data-status><i></i><span>Valid</span></button>
@@ -202,7 +205,7 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
     host.querySelector("[data-sizes]")?.addEventListener("click", (event) => {
       const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-size]");
       if (!button?.dataset.size) return;
-      state.size = button.dataset.size as SizeName;
+      state.size = button.dataset.size as PreviewPreset;
       renderPreviewChrome();
       void refresh();
     });
@@ -239,7 +242,7 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
       }
     });
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-      if (state.mode === "auto") void refresh(false);
+      if (state.mode === "auto") void refresh();
     });
     window.matchMedia("(max-width: 900px)").addEventListener("change", () => {
       void refresh(false);
@@ -369,6 +372,7 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
       button.type = "button";
       button.className = "play-ex";
       button.title = example.title;
+      button.setAttribute("aria-pressed", String(example.slug === state.slug));
       if (example.slug === state.slug) button.classList.add("is-on");
       const thumb = document.createElement("span");
       thumb.className = "play-ex__thumb";
@@ -470,6 +474,7 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
     const filter = document.createElement("button");
     filter.type = "button";
     filter.className = "play-setonly";
+    filter.setAttribute("aria-pressed", String(state.setOnly));
     if (state.setOnly) filter.classList.add("is-on");
     const fields = fieldsFor(chartType(state.spec));
     filter.textContent = `Set · ${setCount(supportedFields(fields))}`;
@@ -615,7 +620,8 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
   function controlFor(field: OptionField, view: { value: unknown; set: boolean; complex: boolean }): HTMLElement {
     if (field.path === "encoding.y" && (Array.isArray(getPath(state.spec, "encoding.y")) || state.hiddenY.length)) return seriesEditor();
     if (field.path === "mark.colorRules") return rulesEditor();
-    if (field.path === "mark.palette" && (view.value == null || Array.isArray(view.value))) return paletteEditor(Array.isArray(view.value) ? view.value : []);
+    const colors = paletteColors(field.path, view);
+    if (colors) return paletteEditor(field, colors);
     if (view.complex || field.control === "json") {
       const area = document.createElement("textarea");
       area.className = "play-json";
@@ -684,18 +690,21 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
       const wrap = document.createElement("div");
       wrap.className = "play-swatches";
       const current = typeof view.value === "string" ? view.value : "";
-      for (const hex of SWATCHES) {
+      const swatches = resolvedDark() ? [...softDark, "#f5f5f7"] : [...softLight, "#1d1d1f"];
+      for (const hex of swatches) {
         const button = document.createElement("button");
         button.type = "button";
         button.title = hex;
-        button.style.background = hex;
-        if (current.toLowerCase() === hex.toLowerCase()) button.classList.add("is-on");
+        button.style.backgroundColor = hex;
+        button.setAttribute("aria-label", `${field.label} ${hex}`);
+        button.setAttribute("aria-pressed", String(current.toLowerCase() === hex));
         button.addEventListener("click", () => commit(field, hex));
         wrap.append(button);
       }
       const hex = document.createElement("input");
       hex.type = "text";
       hex.value = current;
+      hex.setAttribute("aria-label", field.label);
       hex.spellcheck = false;
       hex.addEventListener("change", () => commit(field, hex.value.trim()));
       wrap.append(hex);
@@ -749,14 +758,27 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
     return wrap;
   }
 
+  // Read the preview so custom palettes, theme overrides and thin strokes
+  // use the same swatch in the editor as in the chart.
+  function seriesColor(name: string): string | undefined {
+    const chart = root.querySelector(".play-card__chart");
+    if (!chart) return;
+    const key = CSS.escape(name);
+    const mark = chart.querySelector(`[data-ck-key="leg:${key}"]`)
+      ?? chart.querySelector(`[data-ck-key="l:${key}"], [data-ck-key^="b:${key}:"]`);
+    if (!mark) return;
+    const style = getComputedStyle(mark);
+    return style.fill === "none" ? style.stroke : style.fill;
+  }
+
   function seriesRow(item: unknown, index: number, shown: boolean): HTMLElement {
     const row = document.createElement("div");
     row.className = "play-series__row";
     const field = typeof item === "string" ? item : isRecord(item) && typeof item.field === "string" ? item.field : `series ${index + 1}`;
     const name = isRecord(item) && typeof item.title === "string" ? item.title : field;
-    const color = isRecord(item) && typeof item.color === "string" ? item.color : SERIES_COLORS[index % SERIES_COLORS.length] ?? "#335c84";
+    const fallback = isRecord(item) && typeof item.color === "string" ? item.color : defaultColor(index);
     const swatch = document.createElement("i");
-    swatch.style.background = shown ? color : "#dcdcd8";
+    swatch.style.backgroundColor = shown ? (seriesColor(name) || fallback) : "#dcdcd8";
     const label = document.createElement("span");
     label.textContent = name;
     label.style.color = shown ? "#17181a" : "#a0a2a7";
@@ -798,8 +820,8 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
       when.value = ruleWhen(rule);
       when.addEventListener("change", () => updateRule(index, { ...rule, ...parseWhen(when.value) }));
       const swatch = document.createElement("i");
-      const color = typeof rule.color === "string" ? rule.color : "#335c84";
-      swatch.style.background = color;
+      const color = typeof rule.color === "string" ? rule.color : defaultColor(0);
+      swatch.style.backgroundColor = color;
       const hex = document.createElement("input");
       hex.type = "text";
       hex.value = color;
@@ -816,7 +838,7 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
       const spec = clone(state.spec);
       const mark = isRecord(spec.mark) ? spec.mark : {};
       const next = Array.isArray(mark.colorRules) ? [...mark.colorRules] : [];
-      next.push({ color: "#2e9a5c", gt: 0 });
+      next.push({ color: defaultColor(2), gt: 0 });
       mark.colorRules = next;
       spec.mark = mark;
       state.dirty.add("mark.colorRules");
@@ -837,37 +859,40 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
     setSpec(spec, true);
   }
 
-  function paletteEditor(colors: unknown[]): HTMLElement {
+  function defaultColor(index: number): string {
+    const palette = resolvedDark() ? softDark : softLight;
+    return palette[index % palette.length];
+  }
+
+  function paletteEditor(field: OptionField, colors: string[]): HTMLElement {
     const wrap = document.createElement("div");
     wrap.className = "play-swatches";
     colors.forEach((color, index) => {
-      if (typeof color !== "string") return;
+      const label = document.createElement("label");
+      const chip = document.createElement("i");
+      chip.style.backgroundColor = color;
       const input = document.createElement("input");
       input.type = "text";
       input.value = color;
+      input.setAttribute("aria-label", `${field.label} color ${index + 1}`);
+      input.spellcheck = false;
+      input.addEventListener("input", () => { chip.style.backgroundColor = input.value.trim(); });
       input.addEventListener("change", () => {
         const next = [...colors];
-        next[index] = input.value.trim();
-        writePalette(next);
+        if (input.value.trim()) next[index] = input.value.trim();
+        else next.splice(index, 1);
+        commit(field, next.length ? next : undefined);
       });
-      wrap.append(input);
+      label.append(chip, input);
+      wrap.append(label);
     });
     const add = document.createElement("button");
     add.type = "button";
     add.className = "play-add";
     add.textContent = "+ Add";
-    add.addEventListener("click", () => writePalette([...colors.filter((color) => typeof color === "string"), "#335c84"]));
+    add.addEventListener("click", () => commit(field, [...colors, defaultColor(colors.length)]));
     wrap.append(add);
     return wrap;
-  }
-
-  function writePalette(colors: unknown[]): void {
-    const spec = clone(state.spec);
-    const mark = isRecord(spec.mark) ? spec.mark : {};
-    mark.palette = colors;
-    spec.mark = mark;
-    state.dirty.add("mark.palette");
-    setSpec(spec, true);
   }
 
   function specView(): HTMLElement {
@@ -1041,6 +1066,7 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
       button.type = "button";
       button.dataset.size = id;
       button.textContent = label;
+      button.setAttribute("aria-pressed", String(state.size === id));
       if (state.size === id) button.classList.add("is-on");
       sizes?.append(button);
     }
@@ -1049,6 +1075,7 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
       button.type = "button";
       button.dataset.mode = id;
       button.textContent = label;
+      button.setAttribute("aria-pressed", String(state.mode === id));
       if (state.mode === id) button.classList.add("is-on");
       modes?.append(button);
     }
@@ -1058,10 +1085,6 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
     if (state.mode === "dark") return true;
     if (state.mode === "light") return false;
     return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  }
-
-  function viewPreset(): PreviewPreset {
-    return window.matchMedia("(max-width: 900px)").matches ? "card" : state.size;
   }
 
   const SIZE_FIELDS = ["size.width", "size.height", "size.aspectRatio"];
@@ -1078,9 +1101,9 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
     liveDestroy?.();
     liveDestroy = null;
     const started = performance.now();
-    const size = previewSize(chartType(state.good), viewPreset(), state.good);
+    const size = previewSize(chartType(state.good), state.size, state.good);
     const view = stageSpec(state.good);
-    if (state.mode === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    if (state.mode === "auto" && resolvedDark() && !followsScheme(view.theme)) {
       if (typeof view.theme === "string") view.theme = { preset: view.theme, mode: "dark" };
       else if (isRecord(view.theme)) {
         if (view.theme.mode == null) view.theme = { ...view.theme, mode: "dark" };
@@ -1290,6 +1313,12 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
 
   function setMode(mode: ModeName): void {
     state.mode = mode;
+    if (followsScheme(state.spec.theme)) {
+      // For a scheme-aware chart the switch changes the host, just like an embedded chart.
+      void refresh();
+      renderPreviewChrome();
+      return;
+    }
     const spec = clone(state.spec);
     if (mode === "auto") {
       if (isRecord(spec.theme)) {
@@ -1310,6 +1339,10 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
       return;
     }
     const next = value === undefined ? resetOption(state.spec, field) : writeOption(state.spec, field, value);
+    if (field.path === "theme.mode") {
+      state.mode = modeOf(next);
+      renderPreviewChrome();
+    }
     state.dirty.add(field.path);
     state.flash.add(field.path);
     state.hiddenY = field.path === "encoding.y" ? state.hiddenY : state.hiddenY;
@@ -1427,16 +1460,16 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
   }
 
   async function exportAs(kind: string): Promise<void> {
-    if (kind === "svg") download(`${filename()}.svg`, state.svg, "image/svg+xml");
+    if (kind === "svg") download(`${filename()}.svg`, exportSvg(state.svg, resolvedDark()), "image/svg+xml");
     else if (kind === "json") download(`${filename()}.json`, state.text, "application/json");
     else if (kind === "embed") {
       const snippet = `import { render } from "@chartkitdev/core/all";\n\nconst spec = ${state.text};\n\nrender(spec);\n`;
       await navigator.clipboard?.writeText(snippet);
     } else if (kind === "png") {
-      const box = previewSize(chartType(state.good), viewPreset(), state.good);
+      const box = previewSize(chartType(state.good), state.size, state.good);
       const painted = Number(/height="([\d.]+)"/.exec(state.svg)?.[1]);
       const height = Number.isFinite(painted) && painted > 0 ? painted : (box.height ?? 240);
-      const blob = await pngBlob(state.svg, box.width * 2, height * 2);
+      const blob = await pngBlob(state.svg, box.width * 2, height * 2, resolvedDark());
       if (blob) downloadBlob(blob, `${filename()}.png`);
     }
   }
@@ -1464,7 +1497,7 @@ function usesJson(field: OptionField, spec: Record<string, unknown>, hiddenY: un
   const view = readOption(spec, field);
   if (field.path === "encoding.y" && (Array.isArray(getPath(spec, "encoding.y")) || hiddenY.length)) return false;
   if (field.path === "mark.colorRules") return false;
-  if (field.path === "mark.palette" && (view.value == null || Array.isArray(view.value))) return false;
+  if (paletteColors(field.path, view)) return false;
   return view.complex || field.control === "json";
 }
 
@@ -1589,10 +1622,19 @@ function parseData(text: string): unknown[] | null {
   });
 }
 
+function csvCell(value: unknown): string {
+  if (value == null) return "";
+  let text = String(value);
+  if (typeof value === "string" && /^[=+\-@\t\r]/.test(text) && !/^-?\d+(?:\.\d+)?$/.test(text.trim())) {
+    text = `'${text}`;
+  }
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
 function toCsv(rows: Record<string, unknown>[]): string {
   const keys = rows[0] ? Object.keys(rows[0]) : [];
-  const lines = [keys.join(",")];
-  for (const row of rows) lines.push(keys.map((key) => String(row[key] ?? "")).join(","));
+  const lines = [keys.map((key) => csvCell(key)).join(",")];
+  for (const row of rows) lines.push(keys.map((key) => csvCell(row[key])).join(","));
   return lines.join("\n");
 }
 
@@ -1605,13 +1647,28 @@ async function paintSvg(spec: Record<string, unknown>): Promise<string> {
   return ensurePlayHeading(svg, spec);
 }
 
-function pngBlob(svg: string, width: number, height: number): Promise<Blob | null> {
-  const sized = svg.replace("<svg", `<svg width="${width}" height="${height}"`);
+/** A standalone image has no preview card to supply the chosen color scheme. */
+function exportSvg(svg: string, dark: boolean, width?: number, height?: number): string {
+  const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
+  const root = doc.documentElement;
+  if (!(root instanceof SVGSVGElement)) return svg;
+  root.style.colorScheme = dark ? "dark" : "light";
+  root.style.color = dark ? "#f5f5f7" : "#1d1d1f";
+  if (width != null && height != null) {
+    root.setAttribute("width", String(width));
+    root.setAttribute("height", String(height));
+  }
+  return new XMLSerializer().serializeToString(root);
+}
+
+function pngBlob(svg: string, width: number, height: number, dark: boolean): Promise<Blob | null> {
+  const sized = exportSvg(svg, dark, width, height);
   const blob = new Blob([sized], { type: "image/svg+xml" });
   const url = URL.createObjectURL(blob);
   return new Promise((resolve) => {
     const image = new Image();
     image.onload = () => {
+      URL.revokeObjectURL(url);
       const canvas = document.createElement("canvas");
       canvas.width = width;
       canvas.height = height;
@@ -1620,13 +1677,15 @@ function pngBlob(svg: string, width: number, height: number): Promise<Blob | nul
         resolve(null);
         return;
       }
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = dark ? "#1c1c1e" : "#ffffff";
       ctx.fillRect(0, 0, width, height);
       ctx.drawImage(image, 0, 0, width, height);
       canvas.toBlob((png) => resolve(png));
-      URL.revokeObjectURL(url);
     };
-    image.onerror = () => resolve(null);
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(null);
+    };
     image.src = url;
   });
 }

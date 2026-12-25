@@ -457,7 +457,7 @@ function colorPath(path: string, key: string, ref: string | undefined): boolean 
   if (ref?.endsWith("/color")) return true;
   if (key === "color") return true;
   if (path === "theme.brand") return true;
-  if (path.startsWith("theme.tokens.") && !["fontFamily", "fontSize", "series"].includes(key)) return true;
+  if (path.startsWith("theme.tokens.") && !["fontFamily", "fontSize", "series", "lines"].includes(key)) return true;
   return false;
 }
 

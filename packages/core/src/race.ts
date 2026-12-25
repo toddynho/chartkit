@@ -11,8 +11,10 @@
  * white field, tip labels that stack instead of colliding, and a month that slides
  * out of the date.
  */
+import { readFontFamily } from "./font";
 import { clamp, esc, linear, niceNum, ticks } from "./svg";
-import type { LineRaceOptions, LineRaceSeries } from "./race-data";
+import { labelInk } from "./ink.js";
+import { raceColor, raceTheme, type LineRaceOptions, type LineRaceSeries } from "./race-data";
 
 export type { LineRaceOptions, LineRaceSeries } from "./race-data";
 export { lineRaceFromCsv, lineRaceFromJson } from "./race-data";
@@ -63,6 +65,7 @@ export interface RacePlayer {
 interface PreparedSeries {
   name: string;
   color: string;
+  monogramInk: string;
   iconHref: string | null;
   monogram: string;
   values: Array<number | null>;
@@ -83,7 +86,7 @@ interface Model {
   digits: number;
   connectNulls: boolean;
   scale: "expand" | "follow";
-  background: string;
+  theme: ReturnType<typeof raceTheme>;
   fontFamily: string;
   plot: { left: number; top: number; right: number; bottom: number };
   titleSize: number;
@@ -119,43 +122,11 @@ function measure(text: string, size: number): number {
   return width;
 }
 
-function namedColor(name: string): string | undefined {
-  const key = name.trim().toLowerCase();
-  const named: Record<string, string> = {
-    openai: "#2D3A8C",
-    google: "#C77A29",
-    anthropic: "#3B824B",
-    "hugging face": "#8A3E98",
-    huggingface: "#8A3E98",
-    xai: "#333333",
-    mistral: "#C4A035",
-    meta: "#4A90E2",
-  };
-  return named[key];
-}
-
-function hex(input: string | undefined, fallback: string): string {
-  if (!input) return fallback;
-  const value = input.trim();
-  if (/^#[0-9a-fA-F]{3}$/.test(value) || /^#[0-9a-fA-F]{6}$/.test(value)) return value;
-  return fallback;
-}
-
-function inkOn(color: string): string {
-  const full = color.length === 4 ? `#${color[1]}${color[1]}${color[2]}${color[2]}${color[3]}${color[3]}` : color;
-  const n = Number.parseInt(full.slice(1), 16);
-  if (!Number.isFinite(n)) return "#ffffff";
-  const r = (n >> 16) & 255;
-  const g = (n >> 8) & 255;
-  const b = n & 255;
-  const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-  return luminance > 0.55 ? "#17181a" : "#ffffff";
-}
-
 function iconHref(icon: string | undefined): string | null {
-  if (!icon) return null;
+  if (!icon || icon.length > 200_000) return null;
   const value = icon.trim().replace(/\s/g, "");
-  if (/^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);base64,[a-z0-9+/=]+$/i.test(value)) return value;
+  if (value.length > 200_000) return null;
+  if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=]+$/i.test(value)) return value;
   return null;
 }
 
@@ -257,15 +228,20 @@ function buildModel(options: LineRaceOptions): Model {
   }
   if (times.length < 2) throw new Error("A line race needs at least two different dates.");
 
+  const theme = raceTheme(options.background);
+  const used = new Set<string>();
   const marks = monograms(inferred.map((series) => series.name));
   const series: PreparedSeries[] = inferred.map((item, index) => {
     const field = item.field || item.name;
     const values = rows.map((row) => asNumber(row[field], field));
+    const color = raceColor(item.name || field, index, used, theme.series, item.color?.trim());
+    const href = iconHref(item.icon);
     return {
       name: item.name || field,
-      color: hex(item.color, namedColor(item.name) ?? ["#2D3A8C", "#C77A29", "#3B824B", "#8A3E98", "#333333", "#C4A035", "#4A90E2"][index % 7] ?? "#2D3A8C"),
-      iconHref: iconHref(item.icon),
-      monogram: item.icon && !iconHref(item.icon) ? item.icon.trim().slice(0, 2) : marks[index] ?? "?",
+      color,
+      monogramInk: labelInk(color),
+      iconHref: href,
+      monogram: item.icon && !href ? item.icon.trim().slice(0, 2) : marks[index] ?? "?",
       values,
     };
   }).filter((item) => item.values.some((value) => value != null));
@@ -309,6 +285,7 @@ function buildModel(options: LineRaceOptions): Model {
   }
 
   nextId += 1;
+  const checkedFont = readFontFamily(options.fontFamily);
   return {
     uid: `ckr${nextId.toString(36)}`,
     title,
@@ -324,11 +301,11 @@ function buildModel(options: LineRaceOptions): Model {
     digits,
     connectNulls: options.connectNulls !== false,
     scale: options.scale === "follow" ? "follow" : "expand",
-    background: hex(options.background, "#ffffff"),
+    theme,
     // A race frame is a file, not a chart in a page, so inherit has nothing to inherit.
     // Export embeds a Geist @font-face (see the race builder). The frame has to name
     // that family or the recorded video falls back to a generic sans. Pass fontFamily to override.
-    fontFamily: options.fontFamily?.replace(/[<>"]/g, "") || "Geist, Helvetica, Arial, sans-serif",
+    fontFamily: checkedFont.ok && !checkedFont.inherit && !/[():]/.test(checkedFont.family) ? checkedFont.family : "Geist, Helvetica, Arial, sans-serif",
     plot: { left: plotLeft, top: plotTop, right: plotRight, bottom: plotBottom },
     titleSize,
     subSize,
@@ -594,7 +571,7 @@ function renderFrame(model: Model, view: RaceFrameState): string {
   const uid = model.uid;
   const parts: string[] = [];
   parts.push(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${model.width}" height="${model.height}" viewBox="0 0 ${model.width} ${model.height}" role="img" aria-labelledby="${uid}-title ${uid}-desc" data-ck-race="1" style="font-family:${esc(model.fontFamily)};font-variant-numeric:tabular-nums;background:${model.background}">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${model.width}" height="${model.height}" viewBox="0 0 ${model.width} ${model.height}" role="img" aria-labelledby="${uid}-title ${uid}-desc" data-ck-race="1" style="font-family:${esc(model.fontFamily)};font-variant-numeric:tabular-nums;background:${model.theme.bg}">`,
   );
   parts.push(`<title id="${uid}-title">${esc(model.title)}</title>`);
   const summary = view.tips
@@ -604,26 +581,26 @@ function renderFrame(model: Model, view: RaceFrameState): string {
     .map((tip) => `${tip.name} ${formatNumber(tip.value, model.digits)}`)
     .join(", ");
   parts.push(`<desc id="${uid}-desc">${esc(`${model.title} at ${view.dateLabel}. ${summary}.`)}</desc>`);
-  parts.push(`<rect width="100%" height="100%" fill="${model.background}"/>`);
+  parts.push(`<rect width="100%" height="100%" fill="${model.theme.bg}"/>`);
   parts.push(`<defs><clipPath id="${uid}-plot"><rect x="${px(plot.left)}" y="${px(plot.top)}" width="${px(plot.right - plot.left + model.stroke)}" height="${px(plot.bottom - plot.top)}"/></clipPath></defs>`);
 
   parts.push(
-    `<text x="${model.edge}" y="${px(Math.round(model.height * 0.078))}" fill="#17181a" font-size="${model.titleSize}" font-weight="700" letter-spacing="-0.02em">${esc(model.title)}</text>`,
+    `<text x="${model.edge}" y="${px(Math.round(model.height * 0.078))}" fill="${model.theme.ink}" font-size="${model.titleSize}" font-weight="700" letter-spacing="-0.02em">${esc(model.title)}</text>`,
   );
   if (model.subtitle) {
     const subY = Math.round(model.height * 0.078) + Math.round(model.subSize * 1.45);
-    parts.push(`<text x="${model.edge}" y="${subY}" fill="#5e6168" font-size="${model.subSize}" font-weight="400">${esc(model.subtitle)}</text>`);
+    parts.push(`<text x="${model.edge}" y="${subY}" fill="${model.theme.muted}" font-size="${model.subSize}" font-weight="400">${esc(model.subtitle)}</text>`);
   }
   parts.push(renderOdometer(model, ms));
 
   for (const tick of yTicks(view.yMin, view.yMax)) {
     const y = yOf(tick);
-    parts.push(`<line x1="${px(plot.left)}" y1="${px(y)}" x2="${px(plot.right)}" y2="${px(y)}" stroke="#eceae6" stroke-width="1" shape-rendering="crispEdges"/>`);
+    parts.push(`<line x1="${px(plot.left)}" y1="${px(y)}" x2="${px(plot.right)}" y2="${px(y)}" stroke="${model.theme.grid}" stroke-width="1" shape-rendering="crispEdges"/>`);
     parts.push(
-      `<text x="${px(plot.left - 10)}" y="${px(y)}" text-anchor="end" dominant-baseline="central" fill="#6b6e76" font-size="${model.tickSize}">${esc(formatNumber(tick, tick >= 100 || model.digits === 0 ? 0 : model.digits))}</text>`,
+      `<text x="${px(plot.left - 10)}" y="${px(y)}" text-anchor="end" dominant-baseline="central" fill="${model.theme.muted}" font-size="${model.tickSize}">${esc(formatNumber(tick, tick >= 100 || model.digits === 0 ? 0 : model.digits))}</text>`,
     );
   }
-  parts.push(`<line x1="${px(plot.left)}" y1="${px(plot.bottom)}" x2="${px(plot.right)}" y2="${px(plot.bottom)}" stroke="#e1dfdb" stroke-width="1" shape-rendering="crispEdges"/>`);
+  parts.push(`<line x1="${px(plot.left)}" y1="${px(plot.bottom)}" x2="${px(plot.right)}" y2="${px(plot.bottom)}" stroke="${model.theme.leader}" stroke-width="1" shape-rendering="crispEdges"/>`);
 
   if (model.mode === "time") {
     const months = monthStarts(view.xDomain[0], ms);
@@ -636,7 +613,7 @@ function renderFrame(model: Model, view: RaceFrameState): string {
       const labelX = anchor === "end" ? plot.right : anchor === "start" ? plot.left : x;
       const { month: name, year } = dateParts(month);
       parts.push(
-        `<text x="${px(labelX)}" y="${px(plot.bottom + model.tickSize + 12)}" text-anchor="${anchor}" fill="#6b6e76" font-size="${model.tickSize}">${esc(`${name} ${year}`)}</text>`,
+        `<text x="${px(labelX)}" y="${px(plot.bottom + model.tickSize + 12)}" text-anchor="${anchor}" fill="${model.theme.muted}" font-size="${model.tickSize}">${esc(`${name} ${year}`)}</text>`,
       );
     });
   } else {
@@ -646,7 +623,7 @@ function renderFrame(model: Model, view: RaceFrameState): string {
       if (tick < view.xDomain[0] || tick > ms) continue;
       const x = plot.left + ((tick - view.xDomain[0]) / span) * (plot.right - plot.left);
       parts.push(
-        `<text x="${px(x)}" y="${px(plot.bottom + model.tickSize + 12)}" text-anchor="middle" fill="#6b6e76" font-size="${model.tickSize}">${esc(formatXNumber(tick))}</text>`,
+        `<text x="${px(x)}" y="${px(plot.bottom + model.tickSize + 12)}" text-anchor="middle" fill="${model.theme.muted}" font-size="${model.tickSize}">${esc(formatXNumber(tick))}</text>`,
       );
     }
   }
@@ -667,7 +644,7 @@ function renderFrame(model: Model, view: RaceFrameState): string {
     const tip = byName.get(series.name);
     if (!tip) continue;
     parts.push(
-      `<circle data-ck-dot="${esc(series.name)}" cx="${px(tip.x)}" cy="${px(tip.y)}" r="${px(model.stroke + 2.1)}" fill="${series.color}" stroke="#ffffff" stroke-width="1.25"/>`,
+      `<circle data-ck-dot="${esc(series.name)}" cx="${px(tip.x)}" cy="${px(tip.y)}" r="${px(model.stroke + 2.1)}" fill="${series.color}" stroke="${model.theme.bg}" stroke-width="1.25"/>`,
     );
   }
 
@@ -676,7 +653,7 @@ function renderFrame(model: Model, view: RaceFrameState): string {
     if (!tip || Math.abs(tip.labelY - tip.y) <= model.icon * 0.35) continue;
     const x2 = plot.right + 14;
     parts.push(
-      `<line data-ck-leader="1" x1="${px(tip.x + model.stroke + 2)}" y1="${px(tip.y)}" x2="${px(x2)}" y2="${px(tip.labelY)}" stroke="#c5c3be" stroke-width="1"/>`,
+      `<line data-ck-leader="1" x1="${px(tip.x + model.stroke + 2)}" y1="${px(tip.y)}" x2="${px(x2)}" y2="${px(tip.labelY)}" stroke="${model.theme.leader}" stroke-width="1"/>`,
     );
   }
 
@@ -691,15 +668,15 @@ function renderFrame(model: Model, view: RaceFrameState): string {
     const iconId = `${uid}-i${model.series.indexOf(series)}`;
     const glyph = series.iconHref
       ? `<clipPath id="${iconId}"><circle cx="${px(cx)}" cy="${px(tip.labelY)}" r="${px(model.icon / 2)}"/></clipPath><image href="${esc(series.iconHref)}" x="${px(cx - model.icon / 2)}" y="${px(tip.labelY - model.icon / 2)}" width="${px(model.icon)}" height="${px(model.icon)}" clip-path="url(#${iconId})" preserveAspectRatio="xMidYMid slice"/>`
-      : `<circle cx="${px(cx)}" cy="${px(tip.labelY)}" r="${px(model.icon / 2)}" fill="${series.color}"/><text x="${px(cx)}" y="${px(tip.labelY)}" text-anchor="middle" dominant-baseline="central" fill="${inkOn(series.color)}" font-size="${series.monogram.length > 1 ? Math.round(model.icon * 0.38) : Math.round(model.icon * 0.48)}" font-weight="700">${letter}</text>`;
+      : `<circle cx="${px(cx)}" cy="${px(tip.labelY)}" r="${px(model.icon / 2)}" fill="${series.color}"/><text x="${px(cx)}" y="${px(tip.labelY)}" text-anchor="middle" dominant-baseline="central" fill="${series.monogramInk}" font-size="${series.monogram.length > 1 ? Math.round(model.icon * 0.38) : Math.round(model.icon * 0.48)}" font-weight="700">${letter}</text>`;
     parts.push(`<g data-ck-tip="${esc(series.name)}">`);
     parts.push(glyph);
     parts.push(
-      `<text x="${px(valueX)}" y="${px(tip.labelY)}" dominant-baseline="central" fill="#17181a" font-size="${model.valueSize}" font-weight="700">${esc(value)}</text>`,
+      `<text x="${px(valueX)}" y="${px(tip.labelY)}" dominant-baseline="central" fill="${model.theme.ink}" font-size="${model.valueSize}" font-weight="700">${esc(value)}</text>`,
     );
     if (model.unit) {
       parts.push(
-        `<text x="${px(unitX)}" y="${px(tip.labelY)}" dominant-baseline="central" fill="#8b8d93" font-size="${model.unitSize}" font-weight="400">${esc(model.unit)}</text>`,
+        `<text x="${px(unitX)}" y="${px(tip.labelY)}" dominant-baseline="central" fill="${model.theme.muted}" font-size="${model.unitSize}" font-weight="400">${esc(model.unit)}</text>`,
       );
     }
     parts.push(`</g>`);
@@ -714,7 +691,7 @@ function renderOdometer(model: Model, ms: number): string {
   const size = model.dateSize;
   const baseline = Math.round(model.height * 0.078);
   if (model.mode === "number" || clock.from.year === "" ) {
-    return `<text data-ck-odometer="1" x="${px(model.width - model.edge)}" y="${baseline}" text-anchor="end" fill="#17181a" font-size="${size}" font-weight="700" letter-spacing="-0.03em">${esc(clock.label)}</text>`;
+    return `<text data-ck-odometer="1" x="${px(model.width - model.edge)}" y="${baseline}" text-anchor="end" fill="${model.theme.ink}" font-size="${size}" font-weight="700" letter-spacing="-0.03em">${esc(clock.label)}</text>`;
   }
   const monthW = measure("Sep", size) + 2;
   const yearW = measure("2026", size) + 2;
@@ -727,9 +704,9 @@ function renderOdometer(model: Model, ms: number): string {
   const textY = size * 0.78;
   const slide = size * 0.95;
   const monthText = (label: string, dy: number, opacity: number) =>
-    `<text x="0" y="${px(textY + dy)}" fill="#17181a" font-size="${size}" font-weight="700" letter-spacing="-0.03em" opacity="${opacity.toFixed(3)}">${esc(label)}</text>`;
+    `<text x="0" y="${px(textY + dy)}" fill="${model.theme.ink}" font-size="${size}" font-weight="700" letter-spacing="-0.03em" opacity="${opacity.toFixed(3)}">${esc(label)}</text>`;
   const yearText = (label: string, dy: number, opacity: number) =>
-    `<text x="0" y="${px(textY + dy)}" fill="#17181a" font-size="${size}" font-weight="700" letter-spacing="-0.03em" opacity="${opacity.toFixed(3)}">${esc(label)}</text>`;
+    `<text x="0" y="${px(textY + dy)}" fill="${model.theme.ink}" font-size="${size}" font-weight="700" letter-spacing="-0.03em" opacity="${opacity.toFixed(3)}">${esc(label)}</text>`;
   let months = monthText(clock.from.month, 0, 1);
   if (clock.u > 0.001 && clock.u < 0.999 && clock.from.month !== clock.to.month) {
     months = monthText(clock.from.month, -clock.u * slide, 1 - clock.u) + monthText(clock.to.month, (1 - clock.u) * slide, clock.u);

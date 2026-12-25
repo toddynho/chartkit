@@ -33,12 +33,19 @@ function mark(href: string): "page" | undefined {
       variant === "docs" ? (
         <form class="docs-search" role="search" action="/docs" method="get">
           <label class="sr" for="docs-search">Search docs</label>
-          <input id="docs-search" type="search" placeholder="Search docs" data-docs-search autocomplete="off" />
+          <input id="docs-search" type="search" placeholder="Search docs" aria-controls="docs-results" data-docs-search autocomplete="off" />
           <kbd>⌘K</kbd>
         </form>
       ) : null
     }
     <div class="header-cluster">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr" data-nav-label>Open menu</span>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path class="nav-toggle__bars" d="M3 6h16M3 11h16M3 16h16"></path>
+          <path class="nav-toggle__x" d="M5 5l12 12M17 5L5 17"></path>
+        </svg>
+      </button>
       <nav class="primary" id="site-nav" aria-label="Primary">
         {
           links.map((item) => (
@@ -56,15 +63,6 @@ function mark(href: string): "page" | undefined {
         }
       </nav>
       <div class="header-end">
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-          <span class="sr" data-nav-label>Open menu</span>
-          <svg class="nav-toggle__bars" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <path d="M3 6h16M3 11h16M3 16h16"></path>
-          </svg>
-          <svg class="nav-toggle__x" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <path d="M5 5l12 12M17 5L5 17"></path>
-          </svg>
-        </button>
         {
           showRepo ? (
             <a class="star-chip" href={SITE.github} aria-label="Star toddynho/chartkit on GitHub">
@@ -78,7 +76,7 @@ function mark(href: string): "page" | undefined {
               Copy prompt
             </button>
           ) : (
-            <a class="btn-ink header-cta" href={onCloud ? "#try" : "/docs"}>
+            <a class="header-cta" href={onCloud ? "#try" : "/docs"}>
               {onCloud ? "Render a chart" : "Get started"}
             </a>
           )
@@ -92,6 +90,9 @@ function mark(href: string): "page" | undefined {
   const header = document.getElementById("site-header");
   const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
   const navLabel = toggle?.querySelector("[data-nav-label]");
+  const updateHeader = () => header?.classList.toggle("is-scrolled", window.scrollY > 8);
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
   const setMenu = (open: boolean) => {
     header?.classList.toggle("is-open", open);
     toggle?.setAttribute("aria-expanded", open ? "true" : "false");
@@ -102,34 +103,21 @@ function mark(href: string): "page" | undefined {
     const target = event.target;
     if (target instanceof Element && target.closest("a")) setMenu(false);
   });
+  const closeOutside = (event: Event) => {
+    if (header?.classList.contains("is-open") && event.target instanceof Node && !header.contains(event.target)) {
+      setMenu(false);
+    }
+  };
+  document.addEventListener("pointerdown", closeOutside);
+  document.addEventListener("focusin", closeOutside);
   window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setMenu(false);
+    if (event.key !== "Escape" || !header?.classList.contains("is-open")) return;
+    setMenu(false);
+    toggle?.focus();
   });
   window.addEventListener("resize", () => {
     if (window.innerWidth > 980) setMenu(false);
   });
-
-  const input = document.querySelector<HTMLInputElement>("[data-docs-search]");
-  if (input) {
-    const filter = () => {
-      const query = input.value.trim().toLowerCase();
-      document.querySelectorAll<HTMLElement>("#docs-sidebar a").forEach((link) => {
-        const row = link.closest("li");
-        if (!row) return;
-        row.hidden = query.length > 0 && !(link.textContent ?? "").toLowerCase().includes(query);
-      });
-      document.querySelectorAll<HTMLElement>("#docs-sidebar details").forEach((fold) => {
-        if (query.length > 0) fold.setAttribute("open", "");
-      });
-    };
-    input.addEventListener("input", filter);
-    window.addEventListener("keydown", (event) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        input.focus();
-      }
-    });
-  }
 
   // Live star count. GitHub allows 60 unauthenticated calls an hour per visitor, so keep it for an hour.
   const starNodes = document.querySelectorAll<HTMLElement>("[data-stars]");

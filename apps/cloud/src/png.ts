@@ -36,7 +36,12 @@ export async function rasterize(svg: string, scale: number, requested = ""): Pro
     },
   });
   try {
-    return renderer.render().asPng();
+    const img = renderer.render();
+    try {
+      return img.asPng();
+    } finally {
+      img.free();
+    }
   } finally {
     renderer.free();
   }
@@ -66,9 +71,14 @@ export function forRaster(svg: string, dark: boolean, requested = ""): string {
   const ask = requested.trim();
   let text = resolveVars(svg);
   text = resolveLightDark(text, dark);
+  // resvg treats a CSS calc() stop as opaque. Resolve the renderer’s
+  // midpoint after substituting the host-independent opacity fallback.
+  text = text.replace(/stop-opacity="calc\(([0-9.]+) \* ([0-9.]+)\)"/g,
+    (_, alpha, fraction) => `stop-opacity="${Number(alpha) * Number(fraction)}"`);
+  if (text.includes("clip-path:inset(0 round ")) text = roundBars(text);
   const family = named || (ask && ask !== "inherit" ? ask : "") || FONT_FALLBACK;
-  text = text.replace(/font-family:\s*inherit\b/g, `font-family:${family}`);
-  text = text.replace(/font-family="inherit"/g, `font-family="${family}"`);
+  text = text.replace(/font-family:\s*inherit\b/g, () => `font-family:${family}`);
+  text = text.replace(/font-family="inherit"/g, () => `font-family="${family}"`);
   return text;
 }
 
@@ -116,7 +126,33 @@ function resolveLightDark(input: string, dark: boolean): string {
   return out;
 }
 
+/** CSS inset clips on bar tips are browser-only. Convert the renderer’s
+ * numeric caps to arcs after resolving CSS variables for resvg. */
+function roundBars(svg: string): string {
+  return svg.replace(/<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="([\d.]+)" ([^>]*?) style="clip-path:inset\(0 round ([^"]+)\)"\s*\/>/g,
+    (rect, x, y, w, h, attrs, round: string) => {
+      const l = Number(x), t = Number(y), r = l + Number(w), b = t + Number(h);
+      // Each cap is min(radius, half the width, half the height). The base
+      // has radius zero. Negative and horizontal bars use the other edges.
+      const corners = round.replace(/min\(([\d.]+)(?: \* 1)?px, [\d.]+px, [\d.]+px\)/g,
+        (_, radius) => String(Math.min(Number(radius), w / 2, h / 2))).split(" ").map(Number);
+      if (corners.length === 1) corners.push(corners[0], corners[0], corners[0]);
+      if (corners.length !== 4 || !corners.every(Number.isFinite)) return rect;
+      const [tl, tr, br, bl] = corners;
+      const arc = (n: number, x: number, y: number) => n ? `A${n} ${n} 0 0 1 ${x} ${y}` : "";
+      const path = `M${l + tl} ${t}H${r - tr}${arc(tr, r, t + tr)}V${b - br}${arc(br, r - br, b)}H${l + bl}${arc(bl, l, b - bl)}V${t + tl}${arc(tl, l + tl, t)}Z`;
+      return `<path ${attrs} d="${path}" />`;
+    });
+}
+
+/** Only the SVG root can force the chart's light-dark() fallback. */
+export function svgScheme(svg: string): string | undefined {
+  return /^<svg\b[^>]*\bstyle="[^"]*?color-scheme:\s*(dark|light)(?=;|")/.exec(svg)?.[1];
+}
+
 function darkSvg(svg: string): boolean {
+  const scheme = svgScheme(svg);
+  if (scheme) return scheme === "dark";
   return svg.includes("#0c0c0c") || svg.includes('fill="#9a9a9a"');
 }
 

@@ -103,10 +103,12 @@ export function patchRoot(el: Element, attrs: string): void {
   const re = /([\w:-]+)="([^"]*)"/g;
   let match: RegExpExecArray | null;
   while ((match = re.exec(attrs))) {
-    if (match[1] === "xmlns") continue;
-    keep.add(match[1]);
+    const name = match[1];
+    const lower = name.toLowerCase();
+    if (lower === "xmlns" || lower.startsWith("on") || lower === "href" || lower === "xlink:href") continue;
+    keep.add(name);
     const value = dec(match[2]);
-    if (value.length > 80 || el.getAttribute(match[1]) !== value) el.setAttribute(match[1], value);
+    if (value.length > 80 || el.getAttribute(name) !== value) el.setAttribute(name, value);
   }
   for (let i = el.attributes.length - 1; i >= 0; i--) if (!keep.has(el.attributes[i].name)) el.removeAttribute(el.attributes[i].name);
 }

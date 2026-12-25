@@ -6,11 +6,7 @@ import { readIngest, setCapture, type CaptureArgs } from "./scene-hook";
 import { notedLinearColumn, sampleSeries, sampleTyped } from "../sampling";
 import { renderPlotted, type Layers, type PlotModel, type Series, type XScale } from "../renderers/cartesian";
 import { clamp, n } from "../svg";
-import { lineStroke } from "../theme";
-
-function strokeOf(series: Series, model: PlotModel): string {
-  return lineStroke(series.color, model.strokeWidth, model.preset.lines);
-}
+import { strokeOf } from "../cartesian/marks";
 
 function hasGap(values: ArrayLike<number | null>, count: number): boolean {
   for (let i = 0; i < count; i++) {

@@ -29,12 +29,27 @@ export function remixCloud(requested: string | null, fallback: string, pageHost 
   if (!requested) return fallback;
   try {
     const url = new URL(requested);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return fallback;
     if (url.origin === new URL(fallback).origin) return url.origin;
     if (LOCAL.includes(url.hostname) && LOCAL.includes(pageHost)) return url.origin;
   } catch {
     return fallback;
   }
   return fallback;
+}
+
+/** Validates a saved race URL uses http:/https: and matches the expected cloud origin. */
+export function safeCloudUrl(value: string, cloudOrigin: string): string | null {
+  try {
+    const url = new URL(value);
+    const expected = new URL(cloudOrigin);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    if (expected.protocol !== "http:" && expected.protocol !== "https:") return null;
+    if (url.origin !== expected.origin) return null;
+    return url.href;
+  } catch {
+    return null;
+  }
 }
 
 export function remixId(value: string | null): string | null {

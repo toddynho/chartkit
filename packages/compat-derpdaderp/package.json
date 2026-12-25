@@ -1,6 +1,6 @@
 {
   "name": "@derpdaderp/chartkit",
-  "version": "0.5.0",
+  "version": "0.5.3",
   "description": "Compatibility shim. Re-exports @chartkitdev/react/legacy and logs a one-time notice in development. Do not use in new code.",
   "author": "Todd Garland",
   "homepage": "https://chartkit.dev",
@@ -40,7 +40,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@chartkitdev/react": "^0.5.0"
+    "@chartkitdev/react": "^0.5.3"
   },
   "peerDependencies": {
     "react": ">=18.0.0",

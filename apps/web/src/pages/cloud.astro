@@ -3,6 +3,7 @@ import "../styles/v2.css";
 import "../styles/ck.css";
 import "../styles/cloud.css";
 import Base from "../layouts/Base.astro";
+import { softLight } from "@chartkitdev/core/themes/soft";
 import { HERO_TYPE_COUNT } from "../data/hero-catalog";
 import { freeRenderLimit } from "../data/cloud-facts";
 import { chartkitCloudUrl } from "../data/cloud-url";
@@ -87,14 +88,14 @@ const description =
 
 <Base tone="light" title="Cloud" description={description}>
   <div class="ck ck-wrap cloud-page" data-cloud data-origin={origin}>
-    <section class="cloud-hero" id="try">
+    <section class="ck-hero cloud-hero" id="try">
       <div class="cloud-copy">
         <p class="ck-eye">ChartKit Cloud</p>
         <h1 class="ck-h1">Post a spec.<br />Get the image.</h1>
         <p class="cloud-lead ck-lede">
           The same ChartSpec, rendered on our servers. Put the URL in an <code>&lt;img&gt;</code>, an email, a README or a PDF. No chart runtime anywhere.
         </p>
-        <p class="cloud-help">Edit the spec on the right. The image and its URL update as you type, and that URL already works.</p>
+        <p class="cloud-help">Edit the spec. The image and its URL update as you type, and that URL already works.</p>
         <div class="cloud-cta">
           <button type="button" class="ck-btn" data-copy="url" data-copy-label="long">Copy the image URL</button>
           <a class="ck-link" href="#pricing">Limits &amp; pricing</a>
@@ -115,7 +116,7 @@ const description =
             <textarea data-spec spellcheck="false" aria-label="Chart spec JSON">{initialText}</textarea>
           </div>
           <div class="cloud-preview">
-            <div class="ck-bar cloud-bar">
+            <div class="ck-bar ck-bar--light cloud-bar">
               <span class="cloud-status" data-status data-state="ok">200 OK · image/svg+xml</span>
               <span class="cloud-formats">
                 <button type="button" class="cloud-chip is-on" data-format="svg" aria-pressed="true">svg</button>
@@ -157,7 +158,7 @@ const description =
           <pre class="ck-code"><code data-code>{first.code}</code></pre>
         </div>
         <div class="ck-panel cloud-light">
-          <div class="ck-bar cloud-bar">
+          <div class="ck-bar ck-bar--light cloud-bar">
             <span class="cloud-status" data-status data-state="ok">200 OK · image/svg+xml</span>
             <span class="cloud-formats">
               <button type="button" class="cloud-chip is-on" data-format="svg" aria-pressed="true">svg</button>
@@ -174,7 +175,7 @@ const description =
       </div>
     </section>
 
-    <section class="ck-section cloud-section" id="place" aria-labelledby="place-title">
+    <section class="ck-section cloud-section" id="place" aria-labelledby="place-title" style={`--mock-series:${softLight[0]}`}>
       <div class="ck-head">
         <p class="ck-eye">Place</p>
         <h2 class="ck-h2" id="place-title">Where an image is enough.</h2>
@@ -182,7 +183,7 @@ const description =
       </div>
       <div class="ck-split">
         <article class="ck-panel cloud-place">
-          <div class="ck-bar cloud-bar"><span>Email</span><span>format=png · scale=2</span></div>
+          <div class="ck-bar ck-bar--light cloud-bar"><span>Email</span><span>format=png · scale=2</span></div>
           <div class="cloud-place__copy">
             <h3>Charts in the inbox</h3>
             <p>Mail clients run no JavaScript. A PNG renders in every client, Outlook included.</p>
@@ -199,7 +200,7 @@ const description =
           <div class="ck-foot cloud-foot cloud-foot--mono" data-place="email">{places.email}</div>
         </article>
         <article class="ck-panel cloud-place">
-          <div class="ck-bar cloud-bar"><span>Docs</span><span>format=png</span></div>
+          <div class="ck-bar ck-bar--light cloud-bar"><span>Docs</span><span>format=png</span></div>
           <div class="cloud-place__copy">
             <h3>README and wikis</h3>
             <p>Point the image at the render URL. Change the spec and the doc updates. No committed PNGs.</p>
@@ -216,7 +217,7 @@ const description =
           <div class="ck-foot cloud-foot cloud-foot--mono" data-place="docs">{places.docs}</div>
         </article>
         <article class="ck-panel cloud-place">
-          <div class="ck-bar cloud-bar"><span>Agents</span><span>format=svg</span></div>
+          <div class="ck-bar ck-bar--light cloud-bar"><span>Agents</span><span>format=svg</span></div>
           <div class="cloud-place__copy">
             <h3>Agent artifacts</h3>
             <p>The agent writes the spec and hands back a URL. Nothing to render on its side.</p>
@@ -237,7 +238,7 @@ const description =
           <div class="ck-foot cloud-foot cloud-foot--mono" data-place="agents">{places.agents}</div>
         </article>
         <article class="ck-panel cloud-place">
-          <div class="ck-bar cloud-bar"><span>Reports</span><span>format=svg · w=1200</span></div>
+          <div class="ck-bar ck-bar--light cloud-bar"><span>Reports</span><span>format=svg · w=1200</span></div>
           <div class="cloud-place__copy">
             <h3>Server-side PDFs</h3>
             <p>Your report builder fetches the SVG and drops it on the page. Vector, so it prints clean.</p>
@@ -318,7 +319,7 @@ const description =
           </div>
         </div>
         <div class="ck-panel cloud-light">
-          <div class="ck-bar cloud-bar">
+          <div class="ck-bar ck-bar--light cloud-bar">
             <span class="cloud-status" data-status data-state="ok">200 OK · image/svg+xml</span>
             <span>127.0.0.1</span>
           </div>
@@ -338,7 +339,7 @@ const description =
         <p class="ck-sub">Same spec, same output. A key removes the chartkit.dev mark. The {perMinute}/min ceiling does not change.</p>
       </div>
       <div class="ck-split">
-        <article class="cloud-plan">
+        <article class="ck-panel cloud-plan">
           <div class="cloud-plan__top"><h3>Free</h3><div class="cloud-plan__meta">no key · no account</div></div>
           <ul>
             <li><span class="yes">✓</span>All {typeCount} chart types, SVG and PNG</li>
@@ -349,7 +350,7 @@ const description =
           </ul>
           <a class="cloud-using" href="#try">You're already using it ↑</a>
         </article>
-        <article class="cloud-plan cloud-plan--pro">
+        <article class="ck-panel cloud-plan cloud-plan--pro">
           <div class="cloud-plan__top">
             <h3>Pro</h3>
             <div class="cloud-plan__meta">pricing to come</div>

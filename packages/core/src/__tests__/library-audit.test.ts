@@ -17,6 +17,8 @@ import { radar } from "../charts/radar";
 import { sankey } from "../charts/sankey";
 import { streamgraph } from "../charts/streamgraph";
 import { treemap } from "../charts/treemap";
+import { hexToRgb } from "../themes/color-math";
+import { softDark } from "../themes/soft-colors";
 import { renderBarList } from "../charts/bar-list";
 import { renderSunburst } from "../renderers/extra/sunburst";
 import { renderTimeline } from "../renderers/extra/timeline";
@@ -261,7 +263,7 @@ describe("bar-list contrast", () => {
       a11y: { alt: "Card is the largest payment method." },
     }) ?? "";
     expect(svg).toContain('fill="light-dark(#1d1d1f, #f5f5f7)" font-size="12" font-weight="560">Cash</text>');
-    const series: [number, number, number] = [0x0a, 0x84, 0xff];
+    const series = hexToRgb(softDark[0]);
     const page: [number, number, number] = [0x0c, 0x0c, 0x0c];
     const mix = (color: [number, number, number], alpha: number, under: [number, number, number]) =>
       color.map((channel, index) => channel * alpha + under[index] * (1 - alpha)) as [number, number, number];

@@ -28,7 +28,12 @@ export function xStep(model: PlotModel, count: number, angle: number): number {
   const labels = model.labels.length ? model.labels : [];
   if (model.xAxis.skip === true) return Math.max(1, Math.ceil(widest(labels) / slot));
   // Up to twelve labels when they fit with a 10px gap. Twelve months fit at 640.
-  if (!angle) return count > 8 ? Math.min(Math.ceil(count / 6), model.orientation === "horizontal" ? count : Math.max(Math.ceil(count / 12), Math.ceil((widest(labels) + 10) / slot))) : 1;
+  if (!angle) {
+    if (count <= 8) return 1;
+    if (model.orientation === "horizontal") return Math.ceil(count / 6);
+    // Let narrow plots use fewer than six ticks before collision removal breaks the rhythm.
+    return Math.min(Math.ceil(count / 3), Math.max(Math.ceil(count / 12), Math.ceil((widest(labels) + 10) / slot)));
+  }
   const rad = (Math.abs(angle) * Math.PI) / 180;
   const footprint = widest(labels) * Math.abs(Math.cos(rad)) + 11 * Math.abs(Math.sin(rad));
   return footprint <= slot ? 1 : Math.max(1, Math.ceil(footprint / slot));
@@ -77,6 +82,7 @@ const MONTHS = "JanFebMarAprMayJunJulAugSepOctNovDec";
 
 export function timeTicks(min: number, max: number, count: number, zone = "UTC"): number[] {
   if (zone !== "UTC") return zonedTimeTicks(min, max, count, zone);
+  if (!Number.isFinite(min) || !Number.isFinite(max)) return [];
   const span = max - min || 1;
   let step = 525600 * 60000;
   for (let i = 0; i < TICK_MIN.length; i++) {
@@ -86,14 +92,15 @@ export function timeTicks(min: number, max: number, count: number, zone = "UTC")
       break;
     }
   }
+  if (span / step > 99) step = Math.ceil(span / 99);
   const start = Math.ceil(min / step) * step;
   const out: number[] = [];
-  for (let value = start; value <= max + step * 0.001; value += step) {
+  for (let value = start; value <= max + step * 0.001 && out.length < 100; value += step) {
     if (value >= min - step * 0.001) out.push(value);
   }
   // A 12-tick cap used to stop a month of days in the middle. The last instant
   // is a tick when the nice step lands short of it, so the axis reaches the data.
-  if (out.length && span >= 2 * 86400000 && max - out[out.length - 1] > 60000) out.push(max);
+  if (out.length && out.length < 100 && span >= 2 * 86400000 && max - out[out.length - 1] > 60000) out.push(max);
   return out.length ? out : [min, max];
 }
 

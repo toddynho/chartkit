@@ -14,25 +14,28 @@ const description =
     <section class="dash-hero">
       <p class="ck-eye">Dashboard Inspiration</p>
       <h1 class="ck-h1">Any look. Same spec.</h1>
-      <p class="ck-lede">
-        Ten example dashboards in the style of apps you already use, rebuilt panel by panel from ChartSpec. Not templates to copy, just proof that the default ChartKit theme is only a starting point. Click through the examples below.
-      </p>
+      <p class="ck-lede">{description}</p>
     </section>
-    <section class="dash-cards">
+    <section class="ck-section dash-cards">
       {
-        boards.map((board) => (
-          <a class="dash-card" href={`/dashboards/${board.data.id}`}>
+        boards.map((board, index) => (
+          <a class="ck-panel dash-card" href={`/dashboards/${board.data.id}`}>
             <div class="dash-cover" style={`--cover:${board.data.theme.bg}`}>
-              <img src={`/dashboards/${board.data.id}.png`} alt={`${board.data.name}, an example dashboard built with ChartKit`} width="1280" height="840" />
+              <img
+                src={`/dashboards/${board.data.id}.png`}
+                alt=""
+                width="1280"
+                height="840"
+                loading={index < 3 ? "eager" : "lazy"}
+              />
             </div>
             <div class="dash-card__body">
-              <div class="dash-card__row">
-                <strong>{board.data.name}</strong>
-                <span class="dash-card__meta">
-                  {board.data.panels.length} panels · {board.data.chrome}
-                </span>
-              </div>
+              <strong>{board.data.name}</strong>
               <p>{board.data.blurb}</p>
+              <span class="dash-card__meta">
+                {board.data.panels.length} panels · {board.data.chrome}
+                <span aria-hidden="true">→</span>
+              </span>
             </div>
           </a>
         ))

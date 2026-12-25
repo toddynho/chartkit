@@ -96,10 +96,11 @@ export const kpiExamples: TeachExample[] = [
         delta: -0.08,
         format: { style: "number", decimals: 1, suffix: "%" },
         goodDirection: "down",
+        // Leave enough contrast for both delta colours when “Good when” changes.
         thresholds: [
-          { value: 0, color: "#1f8a70" },
-          { value: 3, color: "#f4b183" },
-          { value: 5, color: "#d92d20" },
+          { value: 0, color: "light-dark(#effbf5, #123228)" },
+          { value: 3, color: "light-dark(#fff8ef, #362819)" },
+          { value: 5, color: "light-dark(#fff6f6, #381b22)" },
         ],
       },
       mark: { fillOpacity: 0.16, strokeWidth: 1.5 },

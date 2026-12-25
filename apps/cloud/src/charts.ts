@@ -115,12 +115,15 @@ export function chartStoreFromEnv(env: NodeJS.ProcessEnv = process.env, bindings
   return backend ? backendCharts(backend) : memoryCharts();
 }
 
-export function canonical(value: unknown): string {
-  if (Array.isArray(value)) return `[${value.map((item) => canonical(item)).join(",")}]`;
+export const MAX_CANONICAL_DEPTH = 64;
+
+export function canonical(value: unknown, depth = 0): string {
+  if (depth > MAX_CANONICAL_DEPTH) return '"[max-depth]"';
+  if (Array.isArray(value)) return `[${value.map((item) => canonical(item, depth + 1)).join(",")}]`;
   if (isRecord(value)) {
     return `{${Object.keys(value)
       .sort()
-      .map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`)
+      .map((key) => `${JSON.stringify(key)}:${canonical(value[key], depth + 1)}`)
       .join(",")}}`;
   }
   return JSON.stringify(value) ?? "null";

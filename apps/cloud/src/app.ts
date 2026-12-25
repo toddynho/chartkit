@@ -4,19 +4,25 @@ import { chartStoreFromEnv } from "./charts.ts";
 import { cacheKey, drawSpec, parseSpec, readFrame, repairSpec, type Frame } from "./draw.ts";
 import { playgroundHref, shareDocument, shareMessage, specDescription, specTitle } from "./share.ts";
 import { FONT_FALLBACK, rasterize } from "./png.ts";
-import { keyStoreFromEnv, storeKind, type KeyStore, type StoreKind } from "./keys.ts";
+import { isValidSessionId, keyStoreFromEnv, storeKind, type KeyStore, type StoreKind } from "./keys.ts";
 import { clientIp, limiterFrom, type RateLimiter } from "./limit.ts";
-import { handleMcp } from "./mcp.ts";
+import { handleMcp, isAllowedLocalOrigin, isLoopbackHost } from "./mcp.ts";
 import { createLineRace } from "../../../packages/core/src/race.ts";
 import { checkRaceBody, raceCsv, raceStoreFromEnv, specWithoutData, type RaceStore } from "./races.ts";
 import { RACE_WEB, raceDocument, raceMarkdown, raceUrls, type RaceLinks } from "./race-page.ts";
 import { racePlayerSource } from "./race-assets.ts";
 import { CARD_HEIGHT, CARD_WIDTH } from "./watermark.ts";
-import { createCheckout, stripeFromEnv, stripeReady, verifyStripe, type StripeConfig } from "./stripe.ts";
+import { checkoutOrigin, createCheckout, stripeFromEnv, stripeReady, verifyStripe, type StripeConfig } from "./stripe.ts";
 
 const EXPOSE = "ETag, X-ChartKit-Repairs, X-ChartKit-Warnings, X-ChartKit-Errors, X-ChartKit-Ok, X-ChartKit-Repair-Patch, X-ChartKit-Watermark, X-ChartKit-Cache, X-ChartKit-Key, X-RateLimit-Limit, X-RateLimit-Remaining, Retry-After";
 const LONG_CACHE = "public, max-age=31536000, immutable";
 const MAX_BODY = 1_000_000;
+const MAX_CACHE_ENTRIES = 100;
+const MAX_CACHE_BYTES = 16 * 1024 * 1024;
+const SHARE_CSP = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+const RACE_CSP = "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+const CHECKOUT_CSP = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+const SVG_CSP = "default-src 'none'; style-src 'unsafe-inline'; sandbox allow-popups allow-popups-to-escape-sandbox";
 
 interface Cached {
   status: number;
@@ -50,11 +56,18 @@ export interface CloudDeps {
    * so /health answers 503 and the first request logs an error. CHARTKIT_ALLOW_MEMORY=1 turns that off for a smoke test.
    */
   workers?: boolean;
+  /** True when serving locally via Node CLI. Rejects cross-origin requests to /mcp. */
+  local?: boolean;
   allowMemory?: boolean;
 }
 
+export interface HandleOptions {
+  /** Direct TCP peer address when invoked from Node HTTP server. */
+  remoteAddress?: string;
+}
+
 export interface CloudApp {
-  handle(request: Request): Promise<Response>;
+  handle(request: Request, options?: HandleOptions): Promise<Response>;
 }
 
 export function createApp(deps: CloudDeps = {}): CloudApp {
@@ -69,7 +82,9 @@ export function createApp(deps: CloudDeps = {}): CloudApp {
   const fetcher = deps.fetch ?? fetch;
   const cache = deps.cache ?? new Map<string, Cached>();
   const allowMemory = deps.allowMemory ?? process.env.CHARTKIT_ALLOW_MEMORY === "1";
-  const unsafeStorage = Boolean(deps.workers) && storage === "memory" && !allowMemory;
+  const workers = Boolean(deps.workers);
+  const local = Boolean(deps.local);
+  const unsafeStorage = workers && storage === "memory" && !allowMemory;
   let warned = false;
   const health = () => ({
     ok: !unsafeStorage,
@@ -83,44 +98,67 @@ export function createApp(deps: CloudDeps = {}): CloudApp {
   });
 
   return {
-    async handle(request) {
+    async handle(request, options) {
       const url = new URL(request.url);
       const path = url.pathname.replace(/\/+$/, "") || "/";
       if (unsafeStorage && !warned) {
         warned = true;
         console.error(`[chartkit-cloud] ${health().error}`);
       }
-      if (request.method === "OPTIONS") return cors(new Response(null, { status: 204 }));
+      if (request.method === "OPTIONS") {
+        if (path === "/mcp" && (local || isLoopbackHost(url.hostname))) {
+          const origin = request.headers.get("origin");
+          if (origin && !isAllowedLocalOrigin(origin)) {
+            return new Response(null, { status: 403, headers: { "x-content-type-options": "nosniff" } });
+          }
+          const headers = new Headers({
+            "access-control-allow-methods": "POST, OPTIONS",
+            "access-control-allow-headers": "authorization, content-type, accept, mcp-protocol-version",
+            "x-content-type-options": "nosniff",
+          });
+          if (origin) {
+            headers.set("access-control-allow-origin", origin);
+            headers.set("vary", "Origin");
+          }
+          return new Response(null, { status: 204, headers });
+        }
+        return cors(new Response(null, { status: 204 }));
+      }
       if (request.method === "GET" && path === "/health") {
         const body = health();
         return json(body.ok ? 200 : 503, body);
       }
-      if (path === "/checkout" && request.method === "POST") return checkout(request, url, stripe, fetcher);
       if (path === "/stripe/webhook" && request.method === "POST") return webhook(request, stripe, keys);
+
+      const limited = await limiter.take(clientIp(request, { workers, remoteAddress: options?.remoteAddress }));
+      if (!limited.ok) return limitedResponse(request, limited.limit, limited.retryAfter);
+
+      if (path === "/checkout" && request.method === "POST") return checkout(request, url, stripe, fetcher);
       if (path === "/checkout/success" && request.method === "GET") return successPage(url, keys);
       if (path === "/checkout/cancelled" && request.method === "GET") return html(200, "<p>Checkout was cancelled. The chart still renders, with the mark.</p>");
 
-      const limited = await limiter.take(clientIp(request));
-      if (!limited.ok) return limitedResponse(request, limited.limit, limited.retryAfter);
-
       if (path === "/mcp") {
-        return handleMcp(request, {
-          render: async (call) => {
-            const nextUrl = new URL("/render", url.origin);
-            const next = new Request(nextUrl, { method: "POST", headers: call.headers, body: call.body });
-            return renderPost(next, nextUrl, keys, charts, cache);
+        return handleMcp(
+          request,
+          {
+            render: async (call) => {
+              const nextUrl = new URL("/render", url.origin);
+              const next = new Request(nextUrl, { method: "POST", headers: call.headers, body: call.body });
+              return renderPost(next, nextUrl, keys, charts, cache);
+            },
+            share: async (call) => {
+              const nextUrl = new URL("/charts", url.origin);
+              const next = new Request(nextUrl, { method: "POST", headers: call.headers, body: call.body });
+              return storeChart(next, nextUrl, keys, charts);
+            },
+            publishRace: async (call) => {
+              const nextUrl = new URL("/api/races", url.origin);
+              const next = new Request(nextUrl, { method: "POST", headers: call.headers, body: call.body });
+              return saveRace(next, { origin: url.origin, web }, races);
+            },
           },
-          share: async (call) => {
-            const nextUrl = new URL("/charts", url.origin);
-            const next = new Request(nextUrl, { method: "POST", headers: call.headers, body: call.body });
-            return storeChart(next, nextUrl, keys, charts);
-          },
-          publishRace: async (call) => {
-            const nextUrl = new URL("/api/races", url.origin);
-            const next = new Request(nextUrl, { method: "POST", headers: call.headers, body: call.body });
-            return saveRace(next, { origin: url.origin, web }, races);
-          },
-        });
+          { local },
+        );
       }
       if (path === "/api/races" && request.method === "POST") return saveRace(request, { origin: url.origin, web }, races);
       if (path === "/assets/race-player.js" && request.method === "GET") return racePlayer();
@@ -176,6 +214,8 @@ async function raceGet(id: string, kind: string, links: RaceLinks, races: RaceSt
   headers.set("cache-control", LONG_CACHE);
   if (kind === "") {
     headers.set("content-type", "text/html; charset=utf-8");
+    headers.set("content-security-policy", RACE_CSP);
+    headers.set("x-frame-options", "DENY");
     return new Response(raceDocument(race, links, "/assets/race-player.js"), { status: 200, headers });
   }
   if (kind === "md") {
@@ -404,10 +444,13 @@ async function renderImage(
   }
   const drawn = await cachedDraw(spec, frame, "absent", cache);
   if (request.headers.get("if-none-match") === `"${drawn.etag}"`) {
-    return new Response(null, { status: 304, headers: drawn.headers });
+    const headers = new Headers(drawn.headers);
+    if (drawn.contentType.startsWith("image/svg+xml")) headers.set("content-security-policy", SVG_CSP);
+    return new Response(null, { status: 304, headers });
   }
   const headers = new Headers(drawn.headers);
   headers.set("content-type", drawn.contentType);
+  if (drawn.contentType.startsWith("image/svg+xml")) headers.set("content-security-policy", SVG_CSP);
   if (!stored) headers.set("content-disposition", "inline");
   return new Response(new Uint8Array(drawn.body), { status: drawn.status, headers });
 }
@@ -416,6 +459,8 @@ async function cachedDraw(spec: unknown, frame: Frame, state: string, cache: Map
   const etag = cacheKey(spec, frame, state);
   const hit = cache.get(etag);
   if (hit) {
+    cache.delete(etag);
+    cache.set(etag, hit);
     const headers = metaHeadersFrom(hit.meta, {
       ETag: `"${hit.etag}"`,
       "Cache-Control": LONG_CACHE,
@@ -443,14 +488,26 @@ async function cachedDraw(spec: unknown, frame: Frame, state: string, cache: Map
     height: drawn.height,
     result: drawn.result,
   };
-  if (drawn.status === 200 || drawn.status === 422) {
+  if ((drawn.status === 200 || drawn.status === 422) && entryBytes(entry) <= MAX_CACHE_BYTES) {
+    cache.delete(etag);
     cache.set(etag, entry);
-    if (cache.size > 100) {
-      const oldest = cache.keys().next().value;
-      if (oldest) cache.delete(oldest);
-    }
+    evictCache(cache);
   }
   return { ...entry, headers };
+}
+
+function entryBytes(entry: Cached): number {
+  return entry.body.byteLength + entry.svg.length * 2;
+}
+
+function evictCache(cache: Map<string, Cached>): void {
+  let totalBytes = 0;
+  for (const item of cache.values()) totalBytes += entryBytes(item);
+  for (const [key, item] of cache) {
+    if (cache.size <= MAX_CACHE_ENTRIES && totalBytes <= MAX_CACHE_BYTES) break;
+    cache.delete(key);
+    totalBytes -= entryBytes(item);
+  }
 }
 
 /** Authorization is the only key. Query and body keys are ignored so they never land in an image URL. */
@@ -519,7 +576,7 @@ function frameFrom(url: URL, body: Record<string, unknown>): Frame | string {
 }
 
 async function checkout(request: Request, url: URL, stripe: StripeConfig, fetcher: typeof fetch): Promise<Response> {
-  const session = await createCheckout(stripe, url.origin, fetcher);
+  const session = await createCheckout(stripe, checkoutOrigin(url.origin), fetcher);
   if ("error" in session) return json(session.status, { ok: false, error: session.error, price: "placeholder" });
   return json(200, { ok: true, url: session.url, price: "placeholder" });
 }
@@ -535,12 +592,17 @@ async function webhook(request: Request, stripe: StripeConfig, keys: KeyStore): 
   } catch {
     return json(400, { ok: false, error: "Webhook body is not JSON." });
   }
-  if (!isRecord(event) || event.type !== "checkout.session.completed" || !isRecord(event.data) || !isRecord(event.data.object)) {
+  if (
+    !isRecord(event) ||
+    (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") ||
+    !isRecord(event.data) ||
+    !isRecord(event.data.object)
+  ) {
     return json(200, { ok: true, ignored: true });
   }
   const session = event.data.object;
-  const paid = session.payment_status === "paid" || session.payment_status === "no_payment_required" || session.status === "complete";
-  if (!paid || typeof session.id !== "string") return json(200, { ok: true, ignored: true });
+  const paid = session.payment_status === "paid" || session.payment_status === "no_payment_required";
+  if (!paid || typeof session.id !== "string" || !isValidSessionId(session.id)) return json(200, { ok: true, ignored: true });
   await keys.issue({ sessionId: session.id });
   return json(200, { ok: true, received: true });
 }
@@ -562,6 +624,7 @@ function limitedResponse(request: Request, limit: number, retryAfter: number): R
   headers.set("cache-control", "no-store");
   if (request.method === "GET") {
     headers.set("content-type", "image/svg+xml; charset=utf-8");
+    headers.set("content-security-policy", SVG_CSP);
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120" viewBox="0 0 640 120" role="img"><rect width="640" height="120" fill="#ffffff"/><text x="24" y="48" font-size="16" font-family="${FONT_FALLBACK}" fill="#1d1d1f">Too many renders from this IP.</text><text x="24" y="76" font-size="14" font-family="${FONT_FALLBACK}" fill="#6e6e73">Try again in ${retryAfter}s. The limit is ${limit} a minute, with or without a key.</text></svg>`;
     return new Response(svg, { status: 429, headers });
   }
@@ -573,6 +636,7 @@ async function imageError(status: number, title: string, detail: string): Promis
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="140" viewBox="0 0 640 140" role="img"><title>${escapeHtml(title)}</title><rect width="640" height="140" fill="#ffffff"/><text x="24" y="48" font-size="16" font-family="${FONT_FALLBACK}" fill="#1d1d1f">${escapeHtml(title)}</text><text x="24" y="78" font-size="14" font-family="${FONT_FALLBACK}" fill="#6e6e73">${escapeHtml(detail)}</text></svg>`;
   const headers = cors(new Headers());
   headers.set("content-type", "image/svg+xml; charset=utf-8");
+  headers.set("content-security-policy", SVG_CSP);
   headers.set("cache-control", "no-store");
   headers.set("x-chartkit-ok", "0");
   return new Response(svg, { status, headers });
@@ -626,15 +690,21 @@ function json(status: number, body: unknown, headers?: Headers): Response {
 }
 
 function html(status: number, body: string): Response {
-  const headers = cors(new Headers());
+  const headers = new Headers();
   headers.set("content-type", "text/html; charset=utf-8");
   headers.set("cache-control", "no-store");
+  headers.set("x-content-type-options", "nosniff");
+  headers.set("content-security-policy", CHECKOUT_CSP);
+  headers.set("x-frame-options", "DENY");
+  headers.set("referrer-policy", "no-referrer");
   return new Response(`<!doctype html><meta charset="utf-8"><title>ChartKit</title><body style="font-family:${FONT_FALLBACK};margin:40px">${body}</body>`, { status, headers });
 }
 
 function htmlDocument(status: number, document: string, cacheControl: string): Response {
   const headers = cors(new Headers());
   headers.set("content-type", "text/html; charset=utf-8");
+  headers.set("content-security-policy", SHARE_CSP);
+  headers.set("x-frame-options", "DENY");
   headers.set("cache-control", cacheControl);
   return new Response(document, { status, headers });
 }

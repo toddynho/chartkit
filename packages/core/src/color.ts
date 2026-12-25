@@ -1,8 +1,8 @@
 import type { PresetTokens } from "./theme";
-import { paint } from "./theme";
+import { isCssColor, isSafePaint, paint } from "./theme";
 
-/** A cell that is already a colour, not a category name. */
-const PAINT = /^(?:#|rgb|hsl|oklch|var\(|series-\d+$|positive$|negative$|accent$|text$|muted$|grid$|background$|surface$)/i;
+/** A cell that is already a colour token, not a category name. */
+const PAINT_TOKEN = /^(?:series-\d+|positive|negative|accent|text|muted|grid|background|surface)$/i;
 
 export interface ColorRule {
   test?: string;
@@ -21,7 +21,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 export function paintLike(value: unknown): boolean {
-  return typeof value === "string" && PAINT.test(value.trim());
+  if (typeof value !== "string") return false;
+  const s = value.trim();
+  return isCssColor(s) || PAINT_TOKEN.test(s);
 }
 
 /** True when the column is colours rather than a series split. */
@@ -40,7 +42,7 @@ export function isPaintColumn(column: ArrayLike<unknown>): boolean {
 /** `mark.palette` replaces the theme series list for this spec. Tokens stay when it is omitted. */
 export function withPalette(preset: PresetTokens, mark: unknown): PresetTokens {
   if (!isRecord(mark) || !Array.isArray(mark.palette)) return preset;
-  const series = mark.palette.filter((item): item is string => typeof item === "string" && item.length > 0);
+  const series = mark.palette.filter((item): item is string => typeof item === "string" && isSafePaint(item));
   if (!series.length) return preset;
   return { ...preset, series, lines: series, explicit: true };
 }

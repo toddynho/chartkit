@@ -17,6 +17,10 @@ const MAX_SERIES = 40;
 const MAX_SOURCES = 12;
 const MAX_TEXT = 300;
 const MAX_NOTES = 4000;
+const MAX_FONT_FAMILY = 80;
+const MAX_ICON_LENGTH = 200_000;
+const MAX_ICON_SIDE = 256;
+const INVALID_FONT_FAMILY = /[<>"';{}()\\:$&\r\n\x00-\x1f\x7f]/;
 
 export interface RaceSource {
   name: string;
@@ -173,6 +177,12 @@ function readOptions(spec: Record<string, unknown>, data: unknown): LineRaceOpti
     if (picked[key] !== undefined && typeof picked[key] !== "string") throw new Error(`${key} must be a string.`);
     if (typeof picked[key] === "string" && (picked[key] as string).length > MAX_TEXT) throw new Error(`${key} is over ${MAX_TEXT} characters.`);
   }
+  if (typeof picked.fontFamily === "string") {
+    const family = picked.fontFamily.trim();
+    if (family.length > MAX_FONT_FAMILY) throw new Error(`fontFamily is over ${MAX_FONT_FAMILY} characters.`);
+    if (INVALID_FONT_FAMILY.test(family)) throw new Error("fontFamily contains invalid characters.");
+    picked.fontFamily = family;
+  }
   for (const key of ["width", "height", "duration", "fps", "digits"] as const) {
     if (picked[key] !== undefined && (typeof picked[key] !== "number" || !Number.isFinite(picked[key]))) throw new Error(`${key} must be a number.`);
   }
@@ -221,9 +231,110 @@ function readSeries(value: unknown): LineRaceSeries[] {
     const out: LineRaceSeries = { name: item.name.slice(0, MAX_TEXT) };
     if (typeof item.field === "string") out.field = item.field.slice(0, MAX_TEXT);
     if (typeof item.color === "string") out.color = item.color.slice(0, 32);
-    if (typeof item.icon === "string") out.icon = item.icon.slice(0, 200_000);
+    if (item.icon !== undefined && item.icon !== null && item.icon !== "") {
+      if (typeof item.icon !== "string") throw new Error(`series[${index}].icon must be a string.`);
+      out.icon = validateRaceIcon(item.icon, index);
+    }
     return out;
   });
+}
+
+function validateRaceIcon(raw: string, index: number): string {
+  const plain = raw.trim();
+  if (plain.length > 0 && plain.length <= 4 && !plain.includes(":") && !/[<>"]/.test(plain)) {
+    return plain;
+  }
+  const trimmed = raw.trim().replace(/\s/g, "");
+  if (!trimmed || trimmed.length > MAX_ICON_LENGTH) {
+    throw new Error(`series[${index}].icon exceeds ${MAX_ICON_LENGTH} characters.`);
+  }
+  const match = /^data:image\/(png|jpeg|jpg|webp|gif);base64,([A-Za-z0-9+/=]+)$/i.exec(trimmed);
+  if (!match) {
+    throw new Error(`series[${index}].icon must be a base64 PNG, JPEG, WebP, or GIF data URL.`);
+  }
+  const format = match[1]!.toLowerCase();
+  const bytes = Buffer.from(match[2]!, "base64");
+  const size = rasterDimensions(format, bytes);
+  if (!size || size.width < 1 || size.height < 1) {
+    throw new Error(`series[${index}].icon is not a valid ${format.toUpperCase()} image.`);
+  }
+  if (size.width > MAX_ICON_SIDE || size.height > MAX_ICON_SIDE) {
+    throw new Error(`series[${index}].icon dimensions ${size.width}x${size.height} exceed ${MAX_ICON_SIDE}x${MAX_ICON_SIDE}.`);
+  }
+  return trimmed;
+}
+
+function rasterDimensions(format: string, bytes: Buffer): { width: number; height: number } | null {
+  if (format === "png") {
+    if (
+      bytes.length < 24 ||
+      bytes[0] !== 0x89 ||
+      bytes[1] !== 0x50 ||
+      bytes[2] !== 0x4e ||
+      bytes[3] !== 0x47 ||
+      bytes[4] !== 0x0d ||
+      bytes[5] !== 0x0a ||
+      bytes[6] !== 0x1a ||
+      bytes[7] !== 0x0a ||
+      bytes[12] !== 0x49 ||
+      bytes[13] !== 0x48 ||
+      bytes[14] !== 0x44 ||
+      bytes[15] !== 0x52
+    ) {
+      return null;
+    }
+    return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
+  }
+  if (format === "gif") {
+    if (bytes.length < 10) return null;
+    const header = bytes.subarray(0, 6).toString("ascii");
+    if (header !== "GIF87a" && header !== "GIF89a") return null;
+    return { width: bytes.readUInt16LE(6), height: bytes.readUInt16LE(8) };
+  }
+  if (format === "jpeg" || format === "jpg") {
+    if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return null;
+    let offset = 2;
+    while (offset < bytes.length) {
+      if (bytes[offset] !== 0xff) return null;
+      while (offset < bytes.length && bytes[offset] === 0xff) offset += 1;
+      if (offset >= bytes.length) return null;
+      const marker = bytes[offset++]!;
+      if (marker === 0xd9 || marker === 0xda) return null;
+      if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd8)) continue;
+      if (offset + 2 > bytes.length) return null;
+      const segLen = bytes.readUInt16BE(offset);
+      if (segLen < 2 || offset + segLen > bytes.length) return null;
+      const isSof = marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;
+      if (isSof) {
+        if (segLen < 7) return null;
+        return { width: bytes.readUInt16BE(offset + 5), height: bytes.readUInt16BE(offset + 3) };
+      }
+      offset += segLen;
+    }
+    return null;
+  }
+  if (format === "webp") {
+    if (bytes.length < 16) return null;
+    if (bytes.subarray(0, 4).toString("ascii") !== "RIFF" || bytes.subarray(8, 12).toString("ascii") !== "WEBP") return null;
+    const chunk = bytes.subarray(12, 16).toString("ascii");
+    if (chunk === "VP8 ") {
+      if (bytes.length < 30 || bytes[23] !== 0x9d || bytes[24] !== 0x01 || bytes[25] !== 0x2a) return null;
+      return { width: bytes.readUInt16LE(26) & 0x3fff, height: bytes.readUInt16LE(28) & 0x3fff };
+    }
+    if (chunk === "VP8L") {
+      if (bytes.length < 25 || bytes[20] !== 0x2f) return null;
+      const bits = bytes.readUInt32LE(21);
+      return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+    }
+    if (chunk === "VP8X") {
+      if (bytes.length < 30) return null;
+      const width = 1 + (bytes[24]! | (bytes[25]! << 8) | (bytes[26]! << 16));
+      const height = 1 + (bytes[27]! | (bytes[28]! << 8) | (bytes[29]! << 16));
+      return { width, height };
+    }
+    return null;
+  }
+  return null;
 }
 
 function readRow(row: unknown, index: number): Record<string, string | number | null> {

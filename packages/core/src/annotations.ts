@@ -175,21 +175,23 @@ function weekends(geom: AnnotationGeom, under: string[], over: string[], boxes: 
 }
 
 function weekendSpans(min: number, max: number): [number, number][] {
+  if (!Number.isFinite(min) || !Number.isFinite(max) || max <= min) return [];
   const day = 86400000;
   const start = Math.floor(min / day) * day;
   const out: [number, number][] = [];
   let open: number | null = null;
-  for (let t = start; t <= max + day; t += day) {
+  for (let t = start; t <= max + day && out.length < 500; t += day) {
     const dow = new Date(t).getUTCDay();
     const on = dow === 0 || dow === 6;
     if (on && open === null) open = Math.max(t, min);
     if (!on && open !== null) {
-      out.push([open, Math.min(t, max)]);
+      const end = Math.min(t, max);
+      if (end > open) out.push([open, end]);
       open = null;
     }
   }
-  if (open !== null) out.push([open, max]);
-  return out.filter(([from, to]) => to > from);
+  if (open !== null && out.length < 500 && max > open) out.push([open, max]);
+  return out;
 }
 
 function parseDay(value: string): number | null {

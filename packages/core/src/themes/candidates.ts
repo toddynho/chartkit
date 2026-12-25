@@ -9,6 +9,8 @@
  * --ck-track is the gauge and progress-ring track.
  */
 
+import { softDark, softLight } from "./soft-colors";
+
 export interface LookGeometry {
   strokeWidth: number;
   cornerRadius: number;
@@ -130,40 +132,40 @@ export const candidates: readonly CandidateLook[] = [
   {
     id: "soft",
     title: "Soft modern",
-    note: "Apple and Tremor: gray card on the page, round bar caps, quiet grid, saturated rings.",
-    geometry: { strokeWidth: 2, cornerRadius: 8, gap: 0.34, fillOpacity: 0.22, points: "none", pointSize: 3 },
+    note: "Blue, coral and mint on a neutral grid, with soft area fills and round legend keys.",
+    geometry: { strokeWidth: 2.35, cornerRadius: 8, gap: 0.34, fillOpacity: 0.15, points: "none", pointSize: 3 },
     fontFamily: font,
     light: {
       background: "#f5f5f7",
       surface: "#ffffff",
       text: "#1d1d1f",
       muted: "#6e6e73",
-      grid: "rgba(0, 0, 0, 0.09)",
+      grid: "rgba(0, 0, 0, 0.08)",
       axis: "rgba(0, 0, 0, 0.2)",
       track: "rgba(0, 0, 0, 0.10)",
-      accent: "#2f6fe4",
-      positive: "#15803d",
-      negative: "#be123c",
-      series: ["#2f6fe4", "#e2622a", "#0f9d83", "#b7791f", "#d9488f", "#3f8f2f", "#8b5cf6", "#d14343"],
-      lines: ["#2f6fe4", "#e2622a", "#0f9d83", "#b7791f", "#d9488f", "#3f8f2f", "#8b5cf6", "#d14343"],
-      sequential: ["#dcfce7", "#86efac", "#4ade80", "#22c55e", "#15803d", "#14532d"],
-      diverging: ["#be123c", "#ff8a9a", "#ffd0d6", "#d2d2d7", "#bbf7d0", "#34c759", "#166534"],
+      accent: softLight[0],
+      positive: "#087950",
+      negative: "#ce334e",
+      series: softLight,
+      lines: softLight,
+      sequential: ["#518beb", "#457bd9", "#396cc7", "#2d5cb5", "#214da3", "#153d91"],
+      diverging: ["#2662cb", "#476fb7", "#687ca2", "#89898e", "#9c7767", "#b06440", "#c35219"],
     },
     dark: {
       background: "#1c1c1e",
       surface: "#2c2c2e",
       text: "#f5f5f7",
-      muted: "#98989d",
-      grid: "rgba(245, 245, 247, 0.12)",
-      axis: "rgba(245, 245, 247, 0.24)",
-      track: "rgba(245, 245, 247, 0.16)",
-      accent: "#4a8ff0",
-      positive: "#30d158",
-      negative: "#ff453a",
-      series: ["#4a8ff0", "#e06a35", "#1aa37e", "#c08318", "#dd5f97", "#4aa040", "#9180ea", "#e66767"],
-      lines: ["#4a8ff0", "#e06a35", "#1aa37e", "#c08318", "#dd5f97", "#4aa040", "#9180ea", "#e66767"],
-      sequential: ["#14532d", "#166534", "#22c55e", "#4ade80", "#86efac", "#dcfce7"],
-      diverging: ["#ffd0d6", "#ff8a9a", "#9f1239", "#3a3a3c", "#166534", "#30d158", "#bbf7d0"],
+      muted: "#a1a1a6",
+      grid: "rgba(255, 255, 255, 0.11)",
+      axis: "rgba(255, 255, 255, 0.24)",
+      track: "rgba(255, 255, 255, 0.16)",
+      accent: softDark[0],
+      positive: "#45d38a",
+      negative: "#ff737c",
+      series: softDark,
+      lines: softDark,
+      sequential: ["#4685d3", "#6199dc", "#7cade5", "#97c0ed", "#b2d4f6", "#cde8ff"],
+      diverging: ["#71b7ff", "#7ba9db", "#849cb7", "#8e8e93", "#b49b80", "#d9a96d", "#ffb65a"],
     },
   },
 ];

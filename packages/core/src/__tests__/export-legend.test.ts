@@ -2,8 +2,11 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { bar } from "../charts/bar";
 import { line } from "../charts/line";
+import { barList } from "../charts/bar-list";
+import { readColorScale } from "../color-scale";
 import { createRenderer } from "../render";
 import { render } from "../extra";
+import { auto, paint, registerGeometry, registerPreset, resolveGeometry, resolvePreset } from "../theme";
 import { toCSV, toSVG } from "../export";
 
 const alt = "Revenue and cost for three months.";
@@ -21,6 +24,62 @@ const lineSpec = {
   a11y: { alt },
   size: { width: 420, height: 240 },
 };
+
+describe("Soft marks", () => {
+  it("keeps the line colour and width adjustable on the heavier default stroke", () => {
+    const svg = render(lineSpec);
+    expect(svg).toContain('stroke="var(--ck-line-1, var(--ck-series-1, var(--chart-1,');
+    const custom = render({ ...lineSpec, theme: { tokens: { lines: ["#254489"] } } });
+    expect(custom).toContain('stroke="var(--ck-line-1, #254489)"');
+    expect(svg).toContain('stroke-width="var(--ck-line-width, 2.35)"');
+    expect(render({ ...lineSpec, mark: { strokeWidth: 3 } })).toContain('stroke-width="3"');
+    expect(render({ ...lineSpec, theme: "refined" })).toContain('stroke-width="var(--ck-line-width, 1.75)"');
+  });
+
+  it.each(["soft", "auto"])("keeps explicitly selected %s colours when the scheme is forced", (preset) => {
+    for (const mode of ["light", "dark"]) {
+      for (const type of ["line", "donut", "bar-list"]) {
+        const draw = type === "bar-list" ? createRenderer([barList]) : render;
+        const svg = draw({ ...lineSpec, type, encoding: { x: "month", y: "revenue" }, theme: { preset, mode } });
+        expect(svg).toContain(`color-scheme:${mode}`);
+        expect(svg).toContain(auto.series[0]);
+      }
+    }
+    expect(render({ ...lineSpec, theme: preset })).not.toContain("color-scheme:");
+  });
+
+  it("recognises Soft when another entry point registers its own copy", () => {
+    const original = resolveGeometry("soft");
+    const copy = { ...original };
+    try {
+      registerGeometry("auto", copy);
+      registerGeometry("soft", copy);
+      const svg = render({ ...lineSpec, id: "shared-geometry", size: { width: 600, height: 320 } });
+      expect(svg).toContain('stroke="var(--ck-line-1,');
+      expect(svg).toContain('font-size="11.5"');
+      expect(svg).toContain('width="10" height="10" rx="5"');
+    } finally {
+      registerGeometry("auto", original);
+      registerGeometry("soft", original);
+    }
+  });
+
+  it.each(["pie", "donut"])("uses the same colours for the %s shortcut and named Soft theme", (type) => {
+    const spec = {
+      version: "1",
+      type,
+      data: [8, 7, 6, 5, 4].map((value, i) => ({ name: "Item " + i, value })),
+      encoding: { x: "name", y: "value" },
+      size: { width: 640, height: 360 },
+      a11y: { alt: "Five slices in decreasing order." },
+    };
+    const expected = spec.data.map((_, i) => paint(undefined, auto, i));
+    for (const svg of [render(spec), render({ ...spec, theme: "soft" })]) {
+      const fills = [...svg.matchAll(/<path [^>]*fill="([^"]+)"[^>]*data-ck-mark="slice"/g)];
+      expect(fills.map((match) => match[1])).toEqual(expected);
+    }
+  });
+});
 
 describe("export", () => {
   it("writes csv for rows, number arrays, and columns", () => {
@@ -156,9 +215,11 @@ describe("legends", () => {
     expect(paged).toContain("display:none");
   });
 
-  it("keeps the default cartesian legend markup", () => {
+  it("rounds Soft line keys while retaining square bar keys and explicit symbol choices", () => {
     expect(base).not.toContain("data-ck-legend=");
-    expect(base).toContain('width="10" height="10" rx="2"');
+    expect(base).toContain('width="10" height="10" rx="5"');
+    expect(render({ ...lineSpec, type: "bar" })).toContain('width="10" height="10" rx="2"');
+    expect(render({ ...lineSpec, legend: { symbol: "square" } })).toContain('width="10" height="10" rx="2"');
   });
 });
 
@@ -176,11 +237,34 @@ describe("colour scales", () => {
     const svg = render(heat);
     expect(svg).toContain('data-ck-scale="sequential"');
     expect(contrast(firstStop(svg), "#ffffff")).toBeGreaterThanOrEqual(3);
-    expect(svg).toContain("#2f6fe4");
+    expect(svg).toContain("light-dark(#518beb, #4685d3)");
+    expect(svg).toContain("light-dark(#153d91, #cde8ff)");
     expect(svg).not.toContain("#1e3a8a");
     const constant = render({ ...heat, encoding: { x: "month", y: "region", color: { field: "revenue", value: "#c45c26" } } });
     expect(constant).not.toContain('data-ck-scale="sequential"');
     expect(constant).toContain("fill-opacity");
+  });
+
+  it("keeps the same heatmap scale when a second entry registers its copy of Soft", () => {
+    const original = resolvePreset("soft");
+    const before = render({ ...heat, theme: "soft" });
+    try {
+      registerPreset("soft", { ...original, series: [...original.series] });
+      expect(render({ ...heat, theme: "soft" })).toBe(before);
+    } finally {
+      registerPreset("soft", original);
+    }
+  });
+
+  it("keeps twelve default heatmap bins distinct and visible on both Soft surfaces", () => {
+    const scale = readColorScale({ scale: { type: "quantize", bins: 12 } }, auto, [0, 12], true)!;
+    const bins = Array.from({ length: 12 }, (_, i) => scale.paint(i + 0.5));
+    expect(new Set(bins).size).toBe(12);
+    for (const bin of bins) {
+      const [light, dark] = bin.match(/#[0-9a-f]{6}/g)!;
+      expect(contrast(light!, "#f5f5f7")).toBeGreaterThanOrEqual(3);
+      expect(contrast(dark!, "#2c2c2e")).toBeGreaterThanOrEqual(3);
+    }
   });
 
   it("uses one scheme name with a brighter midnight ramp", () => {

@@ -249,7 +249,7 @@ function factChanges(before, after) {
 
 function jsonValue(path, spec) {
   if (path === "annotations") return [{ type: "rule", axis: "y", value: sampleNumber(spec), label: "CkRule" }];
-  if (path === "mark.palette" || path === "theme.tokens.series") return ["#ff00aa", "#111111", "#00aaff"];
+  if (path === "mark.palette" || path === "theme.tokens.series" || path === "theme.tokens.lines") return ["#ff00aa", "#111111", "#00aaff"];
   if (path === "mark.colorRules") return [{ color: "#ff00aa", gte: 0 }];
   if (path.endsWith(".scale.domain") || path === "encoding.color.domain" || path === "encoding.color.range") return [0, 10];
   if (path.endsWith(".ticks")) return [0, 1, 2];

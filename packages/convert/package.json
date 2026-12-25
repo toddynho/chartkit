@@ -5,7 +5,9 @@
   "description": "Chart.js, Recharts, and ECharts configs to a ChartKit spec. Unpublished. Not part of the ChartKit bundles.",
   "author": "Todd Garland",
   "homepage": "https://chartkit.dev",
-  "bugs": { "url": "https://github.com/toddynho/chartkit/issues" },
+  "bugs": {
+    "url": "https://github.com/toddynho/chartkit/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -16,7 +18,9 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "test": "vitest",
@@ -25,7 +29,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@chartkitdev/core": "^0.5.0"
+    "@chartkitdev/core": "^0.5.3"
   },
   "devDependencies": {
     "tsup": "^8.0.1",

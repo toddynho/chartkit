@@ -1,6 +1,6 @@
 {
   "name": "@chartkitdev/solid",
-  "version": "0.5.0",
+  "version": "0.5.3",
   "description": "Solid component for the ChartKit JSON spec. SSR string output, then hydration with vanilla mount.",
   "keywords": [
     "chart",
@@ -57,8 +57,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@chartkitdev/core": "^0.5.0",
-    "@chartkitdev/vanilla": "^0.5.0"
+    "@chartkitdev/core": "^0.5.3",
+    "@chartkitdev/vanilla": "^0.5.3"
   },
   "peerDependencies": {
     "solid-js": ">=1.8.0"

@@ -6,7 +6,7 @@ export function spine(x1: number, y1: number, x2: number, y2: number, rule: Axis
   const stroke = rule?.color || fallback;
   const dash = rule?.dash === "dashed" ? ' stroke-dasharray="3 3"' : rule?.dash === "dotted" ? ' stroke-dasharray="1 3"' : "";
   const width = typeof rule?.width === "number" ? ` stroke-width="${n(rule.width)}"` : "";
-  return `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" stroke="${stroke}"${width}${dash} />`;
+  return `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" stroke="${esc(stroke)}"${width}${dash} />`;
 }
 
 /** Major ticks. Nothing until tickMarks or tickLength is set, so the default SVG stays put. */

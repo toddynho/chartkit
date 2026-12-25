@@ -91,13 +91,41 @@ export function uniqueSlug(label: string, index: number, taken: Set<string>): st
   return name;
 }
 
+const COLOR_FN = /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color(?:-mix)?|light-dark|var)$/i;
+const NAMED_COLOR = /^[a-z]{3,24}$/i;
+const TOKEN_NAME = /^(?:series-\d+|background|surface|text|muted|grid|axis|accent|positive|negative|positiveFill|negativeFill|track)$/;
+
+export function isSafeColor(value: string): boolean {
+  const s = value.trim();
+  if (!s || s.length > 160 || !/^[#0-9a-zA-Z(),.% +\-/_]+$/.test(s)) return false;
+  if (TOKEN_NAME.test(s) || NAMED_COLOR.test(s) || /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(s)) return true;
+  const open = s.indexOf("(");
+  if (open < 3 || !s.endsWith(")") || !COLOR_FN.test(s.slice(0, open))) return false;
+  let d = 0;
+  for (let i = open; i < s.length; i++) {
+    if (s[i] === "(") d++;
+    else if (s[i] === ")" && (--d < 0 || (d === 0 && i < s.length - 1))) return false;
+  }
+  if (d) return false;
+  for (const m of s.matchAll(/([a-z0-9_-]*)\(/gi)) if (!COLOR_FN.test(m[1])) return false;
+  return !/^var\(/i.test(s) || /^var\(\s*--[A-Za-z0-9_-]+(?:\s*,\s*[^,\s)]|\s*\))/i.test(s);
+}
+
 export function colorOf(value: unknown, warnings: ConvertWarning[], path: string): string | undefined {
-  if (typeof value === "string" && value.trim()) return value.trim();
+  if (typeof value === "string" && value.trim()) {
+    const s = value.trim();
+    if (isSafeColor(s)) return s;
+    warnings.push(warn("CK8102", "Dropped an unsafe colour value.", path));
+    return undefined;
+  }
   if (Array.isArray(value)) {
-    const first = value.find((item) => typeof item === "string");
+    const first = value.find((item) => typeof item === "string" && item.trim() && isSafeColor(item));
     if (typeof first === "string") {
       warnings.push(warn("CK8104", "Per-point colours are not a series colour. The first colour is kept.", path));
-      return first;
+      return first.trim();
+    }
+    if (value.some((item) => typeof item === "string" && item.trim())) {
+      warnings.push(warn("CK8102", "Dropped an unsafe colour value.", path));
     }
   }
   if (isDropped(value)) {

@@ -218,6 +218,32 @@ describe("<chart-kit>", () => {
     el.remove();
   });
 
+  it("respects a tree's hover opt-out while keeping arrow keys", async () => {
+    const el = mount((node) => {
+      node.spec = {
+        version: "1",
+        type: "tree",
+        data: [{ id: "Support", parent: "" }, { id: "Inbox", parent: "Support" }],
+        encoding: { id: "id", parent: "parent" },
+        interaction: { hover: false },
+        a11y: { alt: "Support includes Inbox." },
+      };
+    });
+    try {
+      await vi.waitFor(() => expect(document.querySelector("[data-ck-extra-tip]")).toBeTruthy());
+      const tip = document.querySelector<HTMLElement>("[data-ck-extra-tip]")!;
+      const mark = el.querySelector<SVGElement>('[data-ck-id="Support"]')!;
+      mark.dispatchEvent(new MouseEvent("pointermove", { bubbles: true }));
+      expect(tip.style.display).toBe("none");
+      mark.focus();
+      mark.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+      expect(document.activeElement?.getAttribute("data-ck-id")).toBe("Inbox");
+      expect(tip.style.display).toBe("none");
+    } finally {
+      el.remove();
+    }
+  });
+
   it("loads a histogram on demand and skips the paint after disconnect", async () => {
     const live = mount((node) => {
       node.spec = histogramSpec;

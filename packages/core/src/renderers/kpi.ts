@@ -1,7 +1,8 @@
 import { cssVar, lineStroke, paint } from "../theme";
 import { formatValue } from "../format";
 import { asNumber, column, fieldOf, readFrame, readMetric, readTable } from "../frame";
-import { closeChart, esc, font, isRecord, n, openChart, ch } from "../svg";
+import { inkContrast, labelInk, resolve } from "../ink";
+import { closeChart, esc, isRecord, n, openChart, ch } from "../svg";
 
 /** Metric card: label, formatted value, delta, and an optional sparkline from data. */
 export function renderKpi(spec: Record<string, unknown>): string | null {
@@ -9,10 +10,6 @@ export function renderKpi(spec: Record<string, unknown>): string | null {
   if (!metric) return null;
   const frame = readFrame(spec, { width: 280, height: spec.data === undefined ? 112 : 148 });
   const valueText = formatValue(metric.value, metric.format, frame.locale);
-  const upGood = metric.goodDirection !== "down";
-  const deltaUp = (metric.delta ?? 0) >= 0;
-  const good = metric.delta === undefined ? true : upGood ? deltaUp : !deltaUp;
-  const deltaColor = good ? cssVar("positive", frame.preset.positive) : cssVar("negative", frame.preset.negative);
   const series = paint(undefined, frame.preset, 0);
   const spark = sparklineValues(spec);
   const strokeSet = typeof frame.mark.strokeWidth === "number";
@@ -23,9 +20,11 @@ export function renderKpi(spec: Record<string, unknown>): string | null {
 
   const step = activeThreshold(metric.value, readThresholds(spec));
   const surface = step ? paint(step.color, frame.preset, 0) : cssVar("surface", frame.preset.surface);
-  const ink = step ? inkFor(surface, cssVar("text", frame.preset.text)) : cssVar("text", frame.preset.text);
+  // A threshold can itself be the positive or negative colour. Check both
+  // schemes and keep the host's ink on transparent or unresolved surfaces.
+  const solid = step && !surface.includes("rgba(") && resolve(surface);
+  const ink = solid ? labelInk(surface) : cssVar("text", frame.preset.text);
   const muted = step ? ink : cssVar("muted", frame.preset.muted);
-  const deltaInk = deltaColor;
   const sparkColor = step ? ink : series;
   const parts: string[] = [];
   parts.push(openChart({ ...frame, renderer: "kpi" }));
@@ -36,12 +35,18 @@ export function renderKpi(spec: Record<string, unknown>): string | null {
   if (frame.title) {
     parts.push(text(20, 18, frame.title, ink, 12, "600"));
   }
-  const label = metric.label ?? frame.title;
+  const label = metric.label;
   if (label) parts.push(text(20, frame.title ? 40 : 32, label, muted, 13, "500"));
   const valueY = label ? (frame.title ? 72 : 64) : 48;
   parts.push(text(20, valueY, valueText, ink, 28, "700", valueText));
   if (metric.delta !== undefined) {
-    const deltaText = `${deltaUp ? "↗" : "↘"} ${formatValue(metric.delta, metric.deltaFormat, frame.locale)}`;
+    const up = metric.delta > 0;
+    const good = up === (metric.goodDirection === "up");
+    const tone = good ? "positive" : "negative";
+    const deltaColor = metric.delta === 0 ? muted : cssVar(tone, frame.preset[tone]);
+    const deltaInk = deltaColor === surface || (solid && inkContrast(deltaColor, surface) < 4.5) ? ink : deltaColor;
+    const arrow = metric.delta === 0 ? "" : up ? "↗ " : "↘ ";
+    const deltaText = arrow + formatValue(metric.delta, metric.deltaFormat, frame.locale);
     const valueWidth = ch(valueText.length, 17);
     parts.push(text(28 + valueWidth, valueY - 2, deltaText, deltaInk, 14, "600"));
   }
@@ -100,10 +105,6 @@ function sparkPath(
   return `<path d="${area}" fill="${color}" fill-opacity="${fillPaint}" stroke="none" /><path data-ck-mark="spark" d="${line}" fill="none" stroke="${lineStroke(color, stroke, lines)}" stroke-width="${strokeAttr}" stroke-linejoin="round" stroke-linecap="round" />`;
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
 interface Step {
   value: number;
   color: string;
@@ -133,17 +134,6 @@ function activeThreshold(value: number, steps: Step[]): Step | undefined {
   let active = sorted[0];
   for (const step of sorted) if (value >= step.value) active = step;
   return active;
-}
-
-function inkFor(color: string, fallback: string): string {
-  const hex = /^#([0-9a-f]{6})$/i.exec(color.trim());
-  if (!hex) return fallback;
-  const bits = Number.parseInt(hex[1], 16);
-  const r = (bits >> 16) & 255;
-  const g = (bits >> 8) & 255;
-  const b = bits & 255;
-  const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-  return lum > 0.62 ? "#1a1a1a" : "#ffffff";
 }
 
 function text(x: number, y: number, value: string, fill: string, size: number, weight: string, label?: string): string {

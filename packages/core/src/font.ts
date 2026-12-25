@@ -27,7 +27,7 @@ export interface FontFamily {
 export function readFontFamily(value: unknown): FontFamily {
   if (typeof value !== "string") return { family: "", inherit: false, ok: false };
   const text = value.trim();
-  if (!text || text.length > FONT_MAX || /[<>";{}\\]|[\n\r]/.test(text)) return { family: "", inherit: false, ok: false };
+  if (!text || text.length > FONT_MAX || /[<>";{}\\&$]|[\n\r]/.test(text)) return { family: "", inherit: false, ok: false };
   if (text === "inherit") return { family: "", inherit: true, ok: true };
   return { family: text, inherit: false, ok: true };
 }
@@ -36,9 +36,14 @@ export function font(): string {
   return FONT_INHERIT;
 }
 
+/** Final SVG text size, also used when fitting labels into a fixed area. */
+export function scaledFontSize(size: number, base = 11): number {
+  return base === 11 || size === base ? size : Math.max(6, Math.round((size * base) / 11));
+}
+
 /** Root SVG style. `family` is written as --ck-font-family so a host variable can still be overridden by the spec. */
-export function fontStyle(family?: string): string {
-  const base = `font-family:${FONT_INHERIT};font-variant-numeric:tabular-nums;font-feature-settings:'tnum'`;
+export function fontStyle(family?: string, scheme?: "light" | "dark"): string {
+  const base = `font-family:${FONT_INHERIT};font-variant-numeric:tabular-nums;font-feature-settings:'tnum'` + (scheme ? `;color-scheme:${scheme}` : "");
   return family ? `${base};--ck-font-family:${family}` : base;
 }
 
@@ -159,9 +164,9 @@ export function ch(count: number, px: number): number {
  */
 export function bakeFontFallback(svg: string, requested = ""): string {
   const match = /--ck-font-family:([^;}"]+)/.exec(svg);
-  const named = match?.[1]?.trim() ?? "";
-  const ask = requested.trim();
-  const family = named && named !== "inherit" ? named : ask && ask !== "inherit" ? ask : FONT_FALLBACK;
+  const named = readFontFamily(match?.[1]);
+  const ask = readFontFamily(requested);
+  const family = named.ok && !named.inherit ? named.family : ask.ok && !ask.inherit ? ask.family : FONT_FALLBACK;
   return svg.split(`font-family:${FONT_INHERIT}`).join(`font-family:${family}`);
 }
 

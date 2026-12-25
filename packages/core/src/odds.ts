@@ -8,8 +8,11 @@
  * fitted to that history (`scale: "fit"`), which is how these charts are drawn,
  * rather than locked to 0–100.
  */
+import { readFontFamily } from "./font";
 import { clamp, esc, linear } from "./svg";
-import { parseCsv } from "./race-data";
+import { inkContrast } from "./ink";
+import { parseCsv, replayThemes } from "./race-data";
+import { softLabelDark, softLabelLight } from "./themes/soft-labels";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -22,7 +25,7 @@ export interface OddsSeries {
 export interface OddsReplayOptions {
   title: string;
   subtitle?: string;
-  /** Light is a white field. Dark is a navy field. Default light. */
+  /** Light is a white field. Dark is a graphite field. Default light. */
   theme?: "light" | "dark";
   x?: string;
   /**
@@ -73,43 +76,10 @@ export interface OddsReplay {
   background: string;
 }
 
-interface Theme {
-  bg: string;
-  ink: string;
-  muted: string;
-  grid: string;
-  axis: string;
-  leader: string;
-  dot: string;
-}
-
-const THEMES: Record<"light" | "dark", Theme> = {
-  light: {
-    bg: "#ffffff",
-    ink: "#17181a",
-    muted: "#5e6168",
-    grid: "#e4e1dc",
-    axis: "#6b6e76",
-    leader: "#c5c3be",
-    dot: "#ffffff",
-  },
-  dark: {
-    bg: "#17202b",
-    ink: "#f4f6f8",
-    muted: "#a8b0ba",
-    grid: "rgba(255,255,255,0.16)",
-    axis: "#c5cdd6",
-    leader: "rgba(255,255,255,0.4)",
-    dot: "#17202b",
-  },
-};
-
-const LIGHT_COLORS = ["#1c1e21", "#1aa36a", "#c47b2b", "#3b6fd6"];
-const DARK_COLORS = ["#f07167", "#5aa2ff", "#f0c14a", "#3dbe8b"];
-
 interface Prepared {
   name: string;
   color: string;
+  labelColor: string;
   values: number[];
 }
 
@@ -118,7 +88,7 @@ interface Model {
   title: string;
   subtitle: string;
   themeName: "light" | "dark";
-  theme: Theme;
+  theme: (typeof replayThemes)["light" | "dark"];
   legend: boolean;
   scale: "fit" | "expand" | "unit";
   times: number[];
@@ -191,7 +161,9 @@ function build(options: OddsReplayOptions): Model {
   const xField = options.x || Object.keys(options.data[0] ?? {})[0];
   if (!xField) throw new Error("An odds replay needs a time column.");
   const themeName = options.theme === "dark" ? "dark" : "light";
-  const palette = themeName === "dark" ? DARK_COLORS : LIGHT_COLORS;
+  const theme = replayThemes[themeName];
+  const palette: readonly string[] = theme.series;
+  const labels = themeName === "dark" ? softLabelDark : softLabelLight;
   const inferred: OddsSeries[] =
     options.series && options.series.length > 0
       ? options.series
@@ -241,9 +213,14 @@ function build(options: OddsReplayOptions): Model {
       held = next;
       return next;
     });
+    const color = item.color && /^#[0-9a-fA-F]{3,8}$/.test(item.color) ? item.color : palette[index % palette.length];
+    // CSV imports already carry the assigned colour. Resolve the label by hue.
+    const opaque = color.length === 4 || color.length === 7;
+    const labelColor = labels[palette.indexOf(color.toLowerCase())] ?? (opaque && inkContrast(color, theme.bg) >= 4.5 ? color : theme.ink);
     return {
       name: item.name || field,
-      color: item.color && /^#[0-9a-fA-F]{3,8}$/.test(item.color) ? item.color : palette[index % palette.length] ?? "#1c1e21",
+      color,
+      labelColor,
       values,
     };
   });
@@ -273,12 +250,13 @@ function build(options: OddsReplayOptions): Model {
   if (plotRight - plotLeft < 160 || plotBottom - plotTop < 80) throw new Error("The frame is too small for these labels.");
 
   nextId += 1;
+  const checkedFont = readFontFamily(options.fontFamily);
   return {
     uid: `cko${nextId.toString(36)}`,
     title,
     subtitle: options.subtitle?.trim() ?? "",
     themeName,
-    theme: THEMES[themeName],
+    theme,
     legend,
     scale: options.scale === "expand" || options.scale === "unit" ? options.scale : "fit",
     times,
@@ -289,7 +267,7 @@ function build(options: OddsReplayOptions): Model {
     fps: clamp(Math.round(options.fps ?? 30), 1, 60),
     // Same export path as the line race: frames are drawn into a video with an embedded
     // Geist face. inherit would ignore that @font-face. Pass fontFamily to override.
-    fontFamily: options.fontFamily?.replace(/[<>"]/g, "") || "Geist, Helvetica, Arial, sans-serif",
+    fontFamily: checkedFont.ok && !checkedFont.inherit && !/[():]/.test(checkedFont.family) ? checkedFont.family : "Geist, Helvetica, Arial, sans-serif",
     plot: { left: plotLeft, top: plotTop, right: plotRight, bottom: plotBottom },
     labelW,
     titleSize,
@@ -379,6 +357,7 @@ function xTicks(model: Model, xOf: (ms: number) => number): number[] {
   const t0 = model.times[0] ?? 0;
   const t1 = model.times[model.times.length - 1] ?? t0 + 1;
   const span = t1 - t0;
+  if (!(span > 0) || !Number.isFinite(span)) return [t0];
   const steps =
     span < 3 * 3_600_000
       ? [15, 30, 60].map((minutes) => minutes * 60_000)
@@ -390,8 +369,9 @@ function xTicks(model: Model, xOf: (ms: number) => number): number[] {
   const minGap = Math.max(68, measure("Oct 00", model.tickSize) + 18);
   let chosen = steps[steps.length - 1] ?? span;
   for (const step of steps) {
+    if (span / step > 99) continue;
     const ticks: number[] = [];
-    for (let t = t0; t <= t1 + step * 0.01; t += step) ticks.push(Math.min(t, t1));
+    for (let t = t0; t <= t1 + step * 0.01 && ticks.length < 100; t += step) ticks.push(Math.min(t, t1));
     const unique = ticks.filter((value, index) => index === 0 || value - (ticks[index - 1] ?? 0) > step * 0.2);
     let ok = true;
     let prev = -Infinity;
@@ -408,9 +388,10 @@ function xTicks(model: Model, xOf: (ms: number) => number): number[] {
       break;
     }
   }
+  const safeStep = span / chosen > 99 ? span / 99 : chosen;
   const ticks: number[] = [];
-  for (let t = t0; t <= t1 + chosen * 0.01; t += chosen) ticks.push(Math.min(t, t1));
-  return ticks.filter((value, index) => index === 0 || value - (ticks[index - 1] ?? 0) > chosen * 0.2);
+  for (let t = t0; t <= t1 + safeStep * 0.01 && ticks.length < 100; t += safeStep) ticks.push(Math.min(t, t1));
+  return ticks.filter((value, index) => index === 0 || value - (ticks[index - 1] ?? 0) > safeStep * 0.2);
 }
 
 function stepPath(model: Model, values: number[], ms: number, xOf: (v: number) => number, yOf: (v: number) => number): string {
@@ -518,7 +499,7 @@ function render(model: Model, view: OddsFrameState): string {
       );
       const nameW = measure(series.name, model.nameSize);
       parts.push(
-        `<text x="${px(x + 16 + nameW + 8)}" y="${px(y)}" dominant-baseline="central" fill="${series.color}" font-size="${model.nameSize}" font-weight="700">${pct}</text>`,
+        `<text x="${px(x + 16 + nameW + 8)}" y="${px(y)}" dominant-baseline="central" fill="${series.labelColor}" font-size="${model.nameSize}" font-weight="700">${pct}</text>`,
       );
       x += 16 + nameW + 8 + measure(pct, model.nameSize) + 22;
     }
@@ -531,7 +512,7 @@ function render(model: Model, view: OddsFrameState): string {
       `<line x1="${px(plot.left)}" y1="${px(y)}" x2="${px(plot.right)}" y2="${px(y)}" stroke="${theme.grid}" stroke-width="1" stroke-dasharray="1.5 6" shape-rendering="crispEdges"/>`,
     );
     parts.push(
-      `<text x="${px(model.width - model.edge)}" y="${px(y)}" text-anchor="end" dominant-baseline="central" fill="${theme.axis}" font-size="${model.tickSize}">${Math.round(tick)}%</text>`,
+      `<text x="${px(model.width - model.edge)}" y="${px(y)}" text-anchor="end" dominant-baseline="central" fill="${theme.muted}" font-size="${model.tickSize}">${Math.round(tick)}%</text>`,
     );
   }
   for (const tick of xTicks(model, xOf)) {
@@ -539,7 +520,7 @@ function render(model: Model, view: OddsFrameState): string {
     const anchor = x > plot.right - 28 ? "end" : x < plot.left + 36 ? "start" : "middle";
     const labelX = anchor === "end" ? plot.right : anchor === "start" ? plot.left : x;
     parts.push(
-      `<text x="${px(labelX)}" y="${px(plot.bottom + model.tickSize + 14)}" text-anchor="${anchor}" fill="${theme.axis}" font-size="${model.tickSize}">${esc(formatWhen(tick, model.span))}</text>`,
+      `<text x="${px(labelX)}" y="${px(plot.bottom + model.tickSize + 14)}" text-anchor="${anchor}" fill="${theme.muted}" font-size="${model.tickSize}">${esc(formatWhen(tick, model.span))}</text>`,
     );
   }
 
@@ -566,14 +547,14 @@ function render(model: Model, view: OddsFrameState): string {
       );
     }
     parts.push(
-      `<circle data-ck-dot="${esc(series.name)}" cx="${px(tip.x)}" cy="${px(tip.y)}" r="${px(model.stroke + 2.4)}" fill="${series.color}" stroke="${theme.dot}" stroke-width="1.5"/>`,
+      `<circle data-ck-dot="${esc(series.name)}" cx="${px(tip.x)}" cy="${px(tip.y)}" r="${px(model.stroke + 2.4)}" fill="${series.color}" stroke="${theme.bg}" stroke-width="1.5"/>`,
     );
     parts.push(`<g data-ck-tip="${esc(series.name)}">`);
     parts.push(
-      `<text x="${px(labelX)}" y="${px(tip.labelY - model.pctSize * 0.34)}" fill="${series.color}" font-size="${model.nameSize}" font-weight="600">${esc(series.name)}</text>`,
+      `<text x="${px(labelX)}" y="${px(tip.labelY - model.pctSize * 0.34)}" fill="${series.labelColor}" font-size="${model.nameSize}" font-weight="600">${esc(series.name)}</text>`,
     );
     parts.push(
-      `<text x="${px(labelX)}" y="${px(tip.labelY + model.nameSize * 0.85)}" fill="${series.color}" font-size="${model.pctSize}" font-weight="700">${Math.round(tip.value)}%</text>`,
+      `<text x="${px(labelX)}" y="${px(tip.labelY + model.nameSize * 0.85)}" fill="${series.labelColor}" font-size="${model.pctSize}" font-weight="700">${Math.round(tip.value)}%</text>`,
     );
     parts.push(`</g>`);
   }
@@ -625,7 +606,7 @@ export function oddsFromCsv(csv: string, override?: Partial<OddsReplayOptions>):
     data.push(row);
   }
   if (data.length < 2) throw new Error("An odds replay needs at least two rows.");
-  const palette = override?.theme === "dark" ? DARK_COLORS : LIGHT_COLORS;
+  const palette = replayThemes[override?.theme === "dark" ? "dark" : "light"].series;
   const series = fields.map((field, index) => {
     const match = override?.series?.find((item) => (item.field ?? item.name) === field || item.name === field);
     return { name: match?.name || field, field, color: match?.color || palette[index % palette.length] };

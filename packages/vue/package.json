@@ -1,6 +1,6 @@
 {
   "name": "@chartkitdev/vue",
-  "version": "0.5.0",
+  "version": "0.5.3",
   "description": "Vue 3 adapter for the ChartKit JSON spec. SSR prints the SVG.",
   "keywords": [
     "chart",
@@ -53,7 +53,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@chartkitdev/core": "^0.5.0"
+    "@chartkitdev/core": "^0.5.3"
   },
   "peerDependencies": {
     "@vue/server-renderer": ">=3.4.0",

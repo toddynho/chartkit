@@ -13,7 +13,7 @@ function trim<T>(rows: T[], window: number | undefined): T[] {
 
 function columnsOf(data: unknown): Record<string, unknown[]> | null {
   if (!isRecord(data) || !isRecord(data.columns)) return null;
-  const columns: Record<string, unknown[]> = {};
+  const columns: Record<string, unknown[]> = Object.create(null);
   for (const [name, value] of Object.entries(data.columns)) {
     columns[name] = Array.isArray(value) ? value.slice() : Array.from(value as ArrayLike<unknown>);
   }
@@ -51,20 +51,20 @@ function typedColumns(data: unknown, rows: unknown[], window?: number): { column
   const keys = Object.keys(source);
   if (keys.length === 0 || !keys.every((key) => source[key] instanceof Float64Array)) return null;
   const extra = rows.filter(isRecord);
-  let grown: Record<string, Float64Array> = {};
+  let grown: Record<string, Float64Array> = Object.create(null);
   for (const key of keys) grown[key] = growFloat(source[key] as Float64Array, extra.length);
   const start = (floatBufs.get(grown[keys[0]])?.length ?? grown[keys[0]].length) - extra.length;
   for (let i = 0; i < extra.length; i++) {
     const row = extra[i];
     for (const key of keys) {
-      const value = row[key];
+      const value = Object.prototype.hasOwnProperty.call(row, key) ? row[key] : undefined;
       if (typeof value !== "number" || !Number.isFinite(value)) return null;
       grown[key][start + i] = value;
     }
   }
   if (typeof window === "number" && Number.isFinite(window)) {
     const n = Math.max(0, Math.floor(window));
-    const trimmed: Record<string, Float64Array> = {};
+    const trimmed: Record<string, Float64Array> = Object.create(null);
     for (const key of keys) {
       const column = grown[key];
       const known = floatBufs.get(column);
@@ -97,9 +97,11 @@ export function joinRows(data: unknown, rows: unknown[], window?: number): unkno
       const row = extra[i];
       if (!isRecord(row)) continue;
       for (const key of Object.keys(row)) {
-        if (!columns[key]) columns[key] = new Array(length);
+        if (!Object.prototype.hasOwnProperty.call(columns, key)) columns[key] = new Array(length);
       }
-      for (const key of Object.keys(columns)) columns[key].push(row[key]);
+      for (const key of Object.keys(columns)) {
+        columns[key].push(Object.prototype.hasOwnProperty.call(row, key) ? row[key] : undefined);
+      }
       length += 1;
     }
     if (typeof window === "number" && Number.isFinite(window)) {

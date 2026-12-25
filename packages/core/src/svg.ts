@@ -1,6 +1,7 @@
 /** Shared SVG primitives. Renderers import this module, not each other. */
 import { capturing } from "./canvas/scene-hook";
 import { fontStyle } from "./font";
+import { auto, cssVar, isSafePaint, type PresetTokens } from "./theme";
 
 export { bakeFontFallback, ch, FONT_FALLBACK, font, fontStyle } from "./font";
 
@@ -436,6 +437,7 @@ export interface ChartOpen {
   exportMark?: string;
   /** Marks will hydrate onto a canvas. Chrome in this SVG stays the accessible picture. */
   canvas?: boolean;
+  preset?: PresetTokens;
   /** Spec or preset family. Omitted inherits the page font. */
   fontFamily?: string;
   /** Longer description. Linked with aria-describedby when set. */
@@ -463,27 +465,23 @@ export function headlineBand(head: Headline | undefined): number {
 
 const headlineStack: boolean[] = [];
 
-function toneFill(tone: Headline["tone"]): string {
-  if (tone === "negative") return "var(--ck-negative, #be123c)";
-  if (tone === "neutral") return "var(--ck-muted, #6e6e73)";
-  return "var(--ck-positive, #15803d)";
-}
-
-function headlineMarkup(head: Headline): string {
+function headlineMarkup(head: Headline, preset = auto): string {
+  const ink = (key: "positive" | "negative" | "muted" | "text") => esc(cssVar(key, preset[key]));
+  const tone = ink(head.tone === "neutral" ? "muted" : head.tone || "positive");
   if (!head.label && !head.value && !head.compare && !head.delta) {
-    return `<rect data-ck-headline="1" x="12" y="8" width="12" height="12" rx="6" fill="${toneFill(head.tone)}" />`;
+    return `<rect data-ck-headline="1" x="12" y="8" width="12" height="12" rx="6" fill="${tone}" />`;
   }
   let y = 16;
   let out = "";
   if (head.label) {
-    out += `<text data-ck-headline="1" x="12" y="${y}" fill="var(--ck-muted, #6e6e73)" font-size="12" font-weight="500">${esc(head.label)}</text>`;
+    out += `<text data-ck-headline="1" x="12" y="${y}" fill="${ink("muted")}" font-size="12" font-weight="500">${esc(head.label)}</text>`;
     y += 16;
   }
   if (head.value || head.compare || head.delta) {
-    const text = "var(--ck-text, #1d1d1f)";
+    const text = ink("text");
     if (head.value) out += `<text data-ck-headline="1" x="12" y="${y + 12}" fill="${text}" font-size="18" font-weight="650">${esc(head.value)}</text>`;
-    if (head.compare) out += `<text x="120" y="${y + 12}" fill="var(--ck-muted, #6e6e73)" font-size="12">${esc(head.compare)}</text>`;
-    if (head.delta) out += `<text x="200" y="${y + 12}" fill="${toneFill(head.tone)}" font-size="12" font-weight="650">${esc(head.delta)}</text>`;
+    if (head.compare) out += `<text x="120" y="${y + 12}" fill="${ink("muted")}" font-size="12">${esc(head.compare)}</text>`;
+    if (head.delta) out += `<text x="200" y="${y + 12}" fill="${tone}" font-size="12" font-weight="650">${esc(head.delta)}</text>`;
   }
   return out;
 }
@@ -533,10 +531,10 @@ export function openChart(chart: ChartOpen): string {
   padStack.push(Boolean(pad));
   headlineStack.push(band > 0);
   let svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${n(chart.width)} ${n(height)}" role="img" aria-label="${esc(label)}"${described} class="ck-chart" data-ck-type="${esc(chart.type)}" data-ck-renderer="${esc(chart.renderer)}" data-ck-id="${chart.id}"${exported}${canvas}${scene} style="${fontStyle(familyOf(chart))}">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${n(chart.width)} ${n(height)}" role="img" aria-label="${esc(label)}"${described} class="ck-chart" data-ck-type="${esc(chart.type)}" data-ck-renderer="${esc(chart.renderer)}" data-ck-id="${chart.id}"${exported}${canvas}${scene} style="${fontStyle(chart.fontFamily || chart.preset?.fontFamily, chart.preset?.scheme)}">` +
     `<title>${esc(chart.title || chart.alt)}</title>${desc}`;
   if (chart.headline && band) {
-    svg += headlineMarkup(chart.headline);
+    svg += headlineMarkup(chart.headline, chart.preset);
     svg += `<g transform="translate(0 ${n(band)})">`;
   }
   if (pad) {
@@ -547,12 +545,6 @@ export function openChart(chart: ChartOpen): string {
     svg += `<svg data-ck-pad="1" x="${n(l)}" y="${n(t)}" width="${n(iw)}" height="${n(ih)}" viewBox="0 0 ${n(chart.width)} ${n(chart.height)}" preserveAspectRatio="none">`;
   }
   return svg;
-}
-
-function familyOf(chart: ChartOpen): string | undefined {
-  if (chart.fontFamily) return chart.fontFamily;
-  const preset = (chart as { preset?: { fontFamily?: string } }).preset;
-  return preset?.fontFamily;
 }
 
 export function closeChart(): string {
@@ -624,7 +616,7 @@ function axisRule(value: unknown): AxisRule | undefined {
   if (!isRecord(value)) return undefined;
   const dash = value.dash === "dashed" || value.dash === "dotted" || value.dash === "solid" ? value.dash : undefined;
   const width = typeof value.width === "number" && Number.isFinite(value.width) ? Math.max(0, Math.min(8, value.width)) : undefined;
-  const color = typeof value.color === "string" && value.color ? value.color : undefined;
+  const color = typeof value.color === "string" && isSafePaint(value.color) ? value.color.trim() : undefined;
   if (value.show === false) return { on: false, color, width, dash };
   const on = value.show === true || color !== undefined || width !== undefined || dash !== undefined;
   return { on, color, width, dash };
@@ -645,7 +637,7 @@ export function readAxis(spec: Record<string, unknown>, key: "x" | "y" | "y2", h
   const axis = isRecord(raw) ? raw : {};
   const ticks = axis.ticks;
   const ends = ticks === "ends";
-  const values = !ends && Array.isArray(ticks) ? ticks.filter((item): item is number => typeof item === "number" && Number.isFinite(item)) : undefined;
+  const values = !ends && Array.isArray(ticks) ? ticks.filter((item): item is number => typeof item === "number" && Number.isFinite(item)).slice(0, 100) : undefined;
   const pos = axis.position;
   const drawnVertical = key === "x" ? horizontal : !horizontal;
   let end = key === "y2";
@@ -686,6 +678,7 @@ function readBreaks(value: unknown): AxisGap[] | undefined {
   if (!Array.isArray(value)) return undefined;
   const out: AxisGap[] = [];
   for (const item of value) {
+    if (out.length >= 8) break;
     if (!isRecord(item) || typeof item.from !== "number" || typeof item.to !== "number") continue;
     if (!Number.isFinite(item.from) || !Number.isFinite(item.to) || item.from === item.to) continue;
     const share = typeof item.share === "number" && Number.isFinite(item.share) ? item.share : undefined;
@@ -774,7 +767,7 @@ export function clientIntent(spec: Record<string, unknown>): string {
   if (isRecord(spec.legend) && spec.legend.interactive === true) bits.push("legend");
   if (spec.tooltip === false || isRecord(spec.tooltip)) bits.push("tip");
   if (spec.animation === true) bits.push("anim");
-  else if (isRecord(spec.animation)) bits.push(typeof spec.animation.easing === "string" ? `anim:${spec.animation.easing}` : "anim");
+  else if (isRecord(spec.animation)) bits.push(typeof spec.animation.easing === "string" && /^[A-Za-z0-9_-]{1,32}$/.test(spec.animation.easing) ? `anim:${spec.animation.easing}` : "anim");
   if (isRecord(spec.interaction)) bits.push("ix");
   return bits.join(" ");
 }

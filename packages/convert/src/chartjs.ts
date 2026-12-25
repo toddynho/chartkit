@@ -5,6 +5,7 @@ import {
   finish,
   isDropped,
   isRecord,
+  isSafeColor,
   num,
   text,
   uniqueSlug,
@@ -125,7 +126,13 @@ function pieSpec(
 ): Record<string, unknown> {
   const values = Array.isArray(dataset?.data) ? dataset.data : [];
   const rows = labels.map((label, index) => ({ label, value: num(values[index]) ?? 0 }));
-  const colors = Array.isArray(dataset?.backgroundColor) ? dataset.backgroundColor.filter((item) => typeof item === "string") : [];
+  const rawColors = Array.isArray(dataset?.backgroundColor)
+    ? dataset.backgroundColor.filter((item): item is string => typeof item === "string")
+    : [];
+  const colors = rawColors.map((item) => item.trim()).filter((item) => isSafeColor(item));
+  if (colors.length < rawColors.length) {
+    warnings.push(warn("CK8102", "Dropped an unsafe colour value.", `${path}/backgroundColor`));
+  }
   if (dataset) {
     used.mark(`${path}/data`);
     used.mark(`${path}/label`);

@@ -156,7 +156,10 @@ function contrastFindings(texts, scene, spec) {
       const behindSource = item.role === "tick" ? null : item.behind;
       const behind = behindSource ? resolvePaint(behindSource.fill, mode) : null;
       if (behind && behindSource.opacity < 1) behind.a *= behindSource.opacity;
-      const bg = behind && behind.a > 0.4 ? flatten(behind, backdrop) : backdrop;
+      const base = behind && behind.a > 0.4 ? flatten(behind, backdrop) : backdrop;
+      // A stroke painted underneath a glyph separates it from the mark below.
+      const outline = item.outline && resolvePaint(item.outline, mode);
+      const bg = outline ? flatten(outline, base) : base;
       const fg = flatten(fill, bg);
       const ratio = contrast(fg, bg);
       if (ratio == null) continue;
@@ -174,8 +177,10 @@ function contrastFindings(texts, scene, spec) {
       const paint = resolvePaint(graphic.paint, mode);
       if (!paint || paint.a === 0) continue;
       const fg = graphic.opacity < 1 ? { ...paint, a: paint.a * graphic.opacity } : paint;
-      const flat = flatten(fg, backdrop);
-      const ratio = contrast(flat, backdrop);
+      const under = graphic.under && resolvePaint(graphic.under, mode);
+      const bg = under ? flatten(under, backdrop) : backdrop;
+      const flat = flatten(fg, bg);
+      const ratio = contrast(flat, bg);
       if (ratio == null || ratio + 1e-6 >= 3) continue;
       const key = `${mode}:${hexOf(flat)}`;
       if (seen.has(key)) continue;
@@ -186,7 +191,7 @@ function contrastFindings(texts, scene, spec) {
         ratio,
         min: 3,
         fg: flat,
-        bg: backdrop,
+        bg,
         graphic: true,
       });
     }
@@ -280,7 +285,8 @@ function classify(texts, swatches) {
       item.role = "legend";
       continue;
     }
-    if (item.anchor === "middle" && item.bbox.y < 40 && item.fontSize <= 12) {
+    // Centered captions on bars and badges use the rectangle's fill, even near the top.
+    if (item.anchor === "middle" && item.bbox.y < 40 && item.fontSize <= 12 && !item.behind?.rect) {
       item.role = "tick";
       continue;
     }
@@ -342,6 +348,7 @@ function parseScene(svg) {
       defs: parent.defs || name === "defs" || name === "clipPath" || name === "title" || name === "desc",
       clipDef: name === "clipPath" ? at.id || parent.clipDef : parent.clipDef,
       mark: parent.mark || at["data-ck-mark"] || "",
+      outline: at["paint-order"]?.startsWith("stroke") && num(at["stroke-width"], 0) >= 2 ? at.stroke : parent.outline,
       chunks: [],
     };
     if (at["clip-path"]) frame.clip = clips.get(urlId(at["clip-path"])) ?? parent.clip;
@@ -361,7 +368,7 @@ function parseScene(svg) {
       }
       if (frame.defs) continue;
       if (!background && isBackdrop(box, view)) background = at.fill || background;
-      else if (at.fill && (!frame.legend || at["data-ck-legend-plate"])) fills.push({ bbox: box, fill: at.fill, opacity: opacityOf(at) });
+      else if (at.fill && (!frame.legend || at["data-ck-legend-plate"])) fills.push({ bbox: box, fill: at.fill, opacity: opacityOf(at), rect: !frame.legend });
       if (!at["data-ck-mark"] && !frame.mark && !at["data-ck-headline"] && box.w >= 6 && box.w <= 14 && box.h >= 6 && box.h <= 14) swatches.push({ bbox: box });
       if (isMark(at, frame.mark) && !frame.legend) {
         marks.push({ id: markId(at, marks.length), bbox: box, clipped: Boolean(frame.clip) });
@@ -375,7 +382,11 @@ function parseScene(svg) {
       if (name === "line" && !grid && !marked && (at["data-ck-axis"] || box.w > 40 || box.h > 40)) axes.push(expand(box, 1));
       if (isMark(at, frame.mark) && !frame.legend) {
         marks.push({ id: markId(at, marks.length), bbox: box, clipped: Boolean(frame.clip) });
-        noteGraphic(graphics, at, name === "line" || name === "path" ? "stroke" : "fill");
+        // Journey eyes and mouths are drawn on a filled score disc. Score the
+        // disc against the page, then the smaller features against that disc.
+        const face = parent.attrs?.["data-ck-mark"] === "face";
+        noteGraphic(graphics, at, name === "line" || name === "path" ? "stroke" : "fill", face ? parent.disc : undefined);
+        if (face && name === "circle" && !parent.disc) parent.disc = at.fill;
         if (name === "path" && at.fill && at.fill !== "none" && box.w < view.w * 0.92 && box.h < view.h * 0.92) {
           fills.push({ bbox: box, fill: at.fill, opacity: opacityOf(at) });
         }
@@ -480,6 +491,7 @@ function finishText(frame, index, rules) {
     key: at["data-ck-key"] || "",
     snippet,
     fill: at.fill || "",
+    outline: frame.outline,
     fontSize,
     weight,
     anchor,
@@ -493,12 +505,14 @@ function finishText(frame, index, rules) {
   };
 }
 
-function noteGraphic(graphics, at, kind) {
+function noteGraphic(graphics, at, kind, under) {
   const paint = kind === "stroke" ? at.stroke : at.fill;
   if (!paint || paint === "none" || paint === "transparent") return;
   const opacity = kind === "stroke" ? 1 : opacityOf(at);
   if (opacity < 0.85) return;
-  graphics.push({ paint, opacity, kind });
+  // A seam separates two equal fills. Rounded slice outlines use the fill itself.
+  const seam = kind === "stroke" && at["data-ck-mark"] === "slice" && paint.startsWith("var(--ck-background,");
+  graphics.push({ paint, opacity, kind, under: seam ? at.fill : under });
 }
 
 function opacityOf(at) {

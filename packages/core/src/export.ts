@@ -14,13 +14,27 @@ export interface PngOptions {
   background?: string;
 }
 
+/** A detached SVG no longer inherits the host’s scheme or chart variables. */
+export function exportScheme(chart: SVGElement): "dark" | "light" {
+  const scheme = getComputedStyle(chart).colorScheme || chart.style.colorScheme || "";
+  const modes = scheme.split(/\s+/);
+  return modes.includes("dark") && (!modes.includes("light") || window.matchMedia?.("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+}
+
 export function toSVG(chart: SVGElement | string): string {
   if (typeof chart === "string") {
     const withNs = chart.includes("xmlns=") ? chart : chart.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
     return bakeFontFallback(withNs);
   }
   const clone = chart.cloneNode(true) as SVGElement;
-  if (!clone.getAttribute("xmlns")) clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  // XMLSerializer supplies the SVG namespace on HTML-parsed charts.
+  clone.style.colorScheme = exportScheme(chart);
+  const style = getComputedStyle(chart);
+  const used = new Set(chart.outerHTML.match(/--(?:ck-|chart-)[\w-]+/g));
+  for (const key of used) {
+    const value = style.getPropertyValue(key);
+    if (value && !/\\|\/\*|\burl\b/i.test(value)) clone.style.setProperty(key, value);
+  }
   copyFonts(chart, clone);
   embedFaces(clone);
   return bakeFontFallback(new XMLSerializer().serializeToString(clone));
@@ -89,7 +103,7 @@ function rowsToCsv(data: unknown[]): string {
     for (const key of Object.keys(row as Record<string, unknown>)) if (!keys.includes(key)) keys.push(key);
   }
   if (keys.length === 0) return "";
-  const lines = [keys.join(",")];
+  const lines = [keys.map((key) => cell(key)).join(",")];
   for (const row of data) {
     const record = row && typeof row === "object" && !Array.isArray(row) ? (row as Record<string, unknown>) : {};
     lines.push(keys.map((key) => cell(record[key])).join(","));
@@ -105,36 +119,41 @@ function columnsToCsv(columns: Record<string, unknown>): string {
     const column = columns[name];
     if (Array.isArray(column) && column.length > length) length = column.length;
   }
-  const lines = [names.join(",")];
+  const lines = [names.map((name) => cell(name)).join(",")];
   for (let i = 0; i < length; i++) {
     lines.push(names.map((name) => cell(Array.isArray(columns[name]) ? (columns[name] as unknown[])[i] : "")).join(","));
   }
   return lines.join("\n");
 }
 
+const NUMERIC_CSV = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+
 function cell(value: unknown): string {
   if (value == null) return "";
-  const text = String(value);
+  const raw = String(value);
+  const text = typeof value === "number" || NUMERIC_CSV.test(raw) ? raw : /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
   if (/[",\n\r]/.test(text)) return `"${text.replace(/"/g, '""')}"`;
   return text;
 }
 
 export function toPNG(chart: SVGElement | string, options: PngOptions = {}): Promise<string> {
   const svg = toSVG(chart);
-  const scale = options.scale && options.scale > 0 ? options.scale : 2;
+  const scale = options.scale && Number.isFinite(options.scale) && options.scale > 0 ? Math.min(options.scale, 8) : 2;
   const parsed = new DOMParser().parseFromString(svg, "image/svg+xml");
   const root = parsed.documentElement;
   const box = (root.getAttribute("viewBox") ?? "").split(/[\s,]+/).map(Number);
   const widthAttr = Number(root.getAttribute("width"));
   const heightAttr = Number(root.getAttribute("height"));
-  const width = Number.isFinite(widthAttr) && widthAttr > 0 ? widthAttr : box[2] || 640;
-  const height = Number.isFinite(heightAttr) && heightAttr > 0 ? heightAttr : box[3] || 360;
+  const rawW = Number.isFinite(widthAttr) && widthAttr > 0 ? widthAttr : Number.isFinite(box[2]) && box[2] > 0 ? box[2] : 640;
+  const rawH = Number.isFinite(heightAttr) && heightAttr > 0 ? heightAttr : Number.isFinite(box[3]) && box[3] > 0 ? box[3] : 360;
+  const width = Math.min(16384, rawW);
+  const height = Math.min(16384, rawH);
   const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
   return load(url)
     .then((image) => {
       const canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(width * scale));
-      canvas.height = Math.max(1, Math.round(height * scale));
+      canvas.width = Math.min(16384, Math.max(1, Math.round(width * scale)));
+      canvas.height = Math.min(16384, Math.max(1, Math.round(height * scale)));
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("Canvas is unavailable in this environment.");
       if (options.background) {

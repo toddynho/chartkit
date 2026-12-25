@@ -40,6 +40,13 @@ describe("option catalog", () => {
     expect(buildOptionCatalog(schema)).toEqual(optionCatalog);
   });
 
+  it.each(["series", "lines"])("edits the %s palette as an array", (key) => {
+    const path = `theme.tokens.${key}`;
+    const palette = ["#315cc1", "#db4357"];
+    expect(field(path).control).toBe("json");
+    expect(getPath(writeOption(line, field(path), palette), path)).toEqual(palette);
+  });
+
   it("keeps the builder out of the chart and validator entries", () => {
     for (const file of ["src/index.ts", "src/all.ts", "src/validate.ts", "src/charts/line.ts", "src/extra.ts"]) {
       const text = readFileSync(join(root, file), "utf8");

@@ -1,12 +1,15 @@
 import { brandTheme, geometries, presets, registerGeometry, registerPreset } from "./feature-hooks";
 import { readFontFamily } from "./font";
 import { midnight as midnightBase } from "./themes/midnight-tokens";
+import { softAccent, softDark, softLight } from "./themes/soft-colors.js";
 
 export { registerGeometry, registerPreset };
 
 /** Preset fallbacks. Paint uses `var(--ck-*)` first so a host can override every token. */
 
 export interface PresetTokens {
+  /** Fixed scheme for a named Soft preset. Omit to follow the page. */
+  scheme?: "light" | "dark";
   background: string;
   surface: string;
   text: string;
@@ -33,7 +36,7 @@ export interface PresetTokens {
   explicit?: boolean;
   /** Written onto the chart as --ck-font-family. Omitted inherits the page font. */
   fontFamily?: string;
-  /** Tick and axis-title size in px. Omitted keeps the 11px default. */
+  /** Tick and axis-title size in px. Omitted uses the chart default. */
   fontSize?: number;
 }
 
@@ -54,29 +57,23 @@ export interface PresetGeometry {
  * The plot fill is transparent so a white page and any other page show through.
  * The #f5f5f7 / #1c1c1e card is optional: set --ck-background, or use the stylesheet.
  * Colour fallbacks use light-dark() so the page color-scheme wins. --ck-* still wins over these.
+ * Fills and strokes share one palette. The contrast and colour-vision checks live in theme.test.ts.
  */
-/**
- * One list for fills and strokes, so a series keeps its colour across chart types.
- * Each step clears 3:1 on its page, and neighbours stay apart under protan and deutan simulation.
- */
-const softSeries = ldList(
-  ["#2f6fe4", "#e2622a", "#0f9d83", "#b7791f", "#d9488f", "#3f8f2f", "#8b5cf6", "#d14343"],
-  ["#4a8ff0", "#e06a35", "#1aa37e", "#c08318", "#dd5f97", "#4aa040", "#9180ea", "#e66767"],
-);
+const softSeries = ldList(softLight, softDark);
 
 export const auto: PresetTokens = {
   background: "transparent",
   surface: ld("#ffffff", "#2c2c2e"),
   text: ld("#1d1d1f", "#f5f5f7"),
-  muted: ld("#6e6e73", "#98989d"),
-  grid: ld("rgba(0, 0, 0, 0.09)", "rgba(245, 245, 247, 0.12)"),
-  axis: ld("rgba(0, 0, 0, 0.2)", "rgba(245, 245, 247, 0.24)"),
-  track: ld("rgba(0, 0, 0, 0.10)", "rgba(245, 245, 247, 0.16)"),
-  accent: ld("#2f6fe4", "#4a8ff0"),
-  positive: ld("#15803d", "#30d158"),
-  negative: ld("#be123c", "#ff453a"),
-  positiveFill: "#007437",
-  negativeFill: "#c80046",
+  muted: ld("#6e6e73", "#a1a1a6"),
+  grid: ld("rgba(0, 0, 0, 0.08)", "rgba(255, 255, 255, 0.11)"),
+  axis: ld("rgba(0, 0, 0, 0.2)", "rgba(255, 255, 255, 0.24)"),
+  track: ld("rgba(0, 0, 0, 0.10)", "rgba(255, 255, 255, 0.16)"),
+  accent: softAccent,
+  positive: ld("#087950", "#45d38a"),
+  negative: ld("#ce334e", "#ff737c"),
+  positiveFill: "#087950",
+  negativeFill: "#ce334e",
   series: softSeries,
   lines: softSeries,
 };
@@ -85,11 +82,11 @@ export const auto: PresetTokens = {
 export const soft: PresetTokens = auto;
 
 const softGeometry: PresetGeometry = {
-  strokeWidth: 2,
+  strokeWidth: 2.35,
   compactStroke: 2,
   cornerRadius: 8,
   gap: 0.34,
-  fillOpacity: 0.22,
+  fillOpacity: 0.15,
   points: "none",
   pointSize: 3,
 };
@@ -128,7 +125,10 @@ export function resolvePreset(theme: unknown): PresetTokens {
   const mode = isRecord(theme) && theme.mode === "dark" ? "dark" : isRecord(theme) && theme.mode === "light" ? "light" : "auto";
   const midnight = presets.get("midnight");
   let base = presets.get(name) ?? midnight ?? auto;
-  if (mode === "dark" && name !== "midnight" && midnight) base = midnight;
+  // A named Soft chart stays Soft in a dark export. Bare mode: "dark" keeps
+  // its documented Midnight shortcut for existing specs.
+  if (mode !== "auto" && isRecord(theme) && (theme.preset === "soft" || theme.preset === "auto")) base = { ...base, scheme: mode };
+  else if (mode === "dark" && midnight) base = midnight;
   else if (mode === "light" && name === "midnight") base = auto;
   const branded = brandOf(theme);
   if (branded && brandTheme) {
@@ -145,9 +145,14 @@ export function resolvePreset(theme: unknown): PresetTokens {
     const color = colorOverride(tokens[key]);
     if (typeof color === "string") next[key] = color as never;
   }
-  if (Array.isArray(tokens.series)) next.series = tokens.series.filter((item): item is string => typeof item === "string" && item.length > 0);
-  if (Array.isArray(tokens.lines)) next.lines = tokens.lines.filter((item): item is string => typeof item === "string" && item.length > 0);
-  else if (Array.isArray(tokens.series)) next.lines = next.series;
+  if (Array.isArray(tokens.series)) {
+    const safe = tokens.series.filter((item): item is string => typeof item === "string" && isSafePaint(item));
+    if (safe.length > 0) next.series = safe;
+  }
+  if (Array.isArray(tokens.lines)) {
+    const safe = tokens.lines.filter((item): item is string => typeof item === "string" && isSafePaint(item));
+    if (safe.length > 0) next.lines = safe;
+  } else if (Array.isArray(tokens.series)) next.lines = next.series;
   if (tokens.fontFamily !== undefined) {
     const family = readFontFamily(tokens.fontFamily);
     if (family.inherit) next.fontFamily = undefined;
@@ -164,12 +169,17 @@ function typeSize(value: unknown): number | undefined {
   return size >= 6 && size <= 32 ? size : undefined;
 }
 
+// Entry points can bundle separate copies of this module. They share the registry.
+export function isSoftGeometry(geometry: PresetGeometry): boolean {
+  return geometry === geometries.get("soft");
+}
+
 export function resolveGeometry(theme: unknown): PresetGeometry {
   return geometries.get(presetName(theme)) ?? legacyGeometry;
 }
 
 export function cssVar(token: string, fallback: string): string {
-  return `var(--ck-${token}, ${fallback})`;
+  return `var(--ck-${token}, ${escAttr(fallback)})`;
 }
 
 const TOKEN_KEYS: Record<string, keyof PresetTokens> = {
@@ -192,57 +202,59 @@ function seriesPaint(n: number, preset: PresetTokens): string {
   const index = ((n - 1) % preset.series.length + preset.series.length) % preset.series.length;
   const fallback = preset.series[index] ?? preset.accent;
   if (preset.explicit) return literalPaint(fallback, preset);
-  return `var(--ck-series-${n}, var(--chart-${n}, ${fallback}))`;
+  return `var(--ck-series-${n}, var(--chart-${n}, ${escAttr(fallback)}))`;
 }
 
 /** A palette entry: a token still tracks the theme, a CSS colour stays itself. */
 function literalPaint(color: string, preset: PresetTokens): string {
-  const key = TOKEN_KEYS[color];
+  const key = Object.prototype.hasOwnProperty.call(TOKEN_KEYS, color) ? TOKEN_KEYS[color] : undefined;
   if (key && key !== "series" && key !== "lines") {
     const fallback = preset[key];
     return cssVar(color, typeof fallback === "string" ? fallback : preset.accent);
   }
-  return color;
+  const s = color.trim();
+  return isCssColor(s) || NAMED_COLOR.test(s) ? s : escAttr(preset.accent);
 }
 
 /**
- * Stroke for a line at or under 2px. Hosts can set --ck-line-N to a darker
+ * Soft defaults and strokes at or under 2px. Hosts can set --ck-line-N to a darker
  * variant; when that variable is unset the series colour is used, so the
  * default paint does not change.
  */
-export function lineStroke(color: string, width: number, lines?: readonly string[]): string {
-  if (!(width <= 2)) return color;
+export function lineStroke(color: string, width: number, lines?: readonly string[], useToken = false): string {
+  if (!useToken && !(width <= 2)) return color;
   const match = /^var\(--ck-series-(\d+),/.exec(color);
   if (!match) return color;
   const index = Number(match[1]) - 1;
-  const fallback = lines && lines.length > 0 ? lines[(index % lines.length + lines.length) % lines.length] : color;
-  return `var(--ck-line-${match[1]}, ${fallback})`;
+  // Soft shares one palette, so the host's series token also paints its lines.
+  const ink = lines === presets.get("soft")?.lines ? color : lines?.[index % lines.length];
+  return cssVar(`line-${match[1]}`, ink ?? color);
 }
 
 /** A CSS color, a var(), or a theme token name (`series-3`, `positive`, …). */
 export function paint(color: string | undefined, preset: PresetTokens, seriesIndex = 0): string {
   if (!color) return seriesPaint(seriesIndex + 1, preset);
-  const seriesMatch = /^series-(\d+)$/.exec(color);
+  const s = color.trim();
+  const seriesMatch = /^series-(\d+)$/.exec(s);
   if (seriesMatch) return seriesPaint(Number(seriesMatch[1]), preset);
-  const chartVar = /^var\(--chart-(\d+)\)$/.exec(color.trim());
+  const chartVar = /^var\(--chart-(\d+)\)$/.exec(s);
   if (chartVar) return seriesPaint(Number(chartVar[1]), preset);
-  const key = TOKEN_KEYS[color];
+  const key = Object.prototype.hasOwnProperty.call(TOKEN_KEYS, s) ? TOKEN_KEYS[s] : undefined;
   if (key) {
     const fallback = preset[key];
-    return cssVar(color, typeof fallback === "string" ? fallback : preset.accent);
+    return cssVar(s, typeof fallback === "string" ? fallback : preset.accent);
   }
-  const bare = /^var\(--[A-Za-z0-9-_]+\)$/.exec(color.trim());
+  const bare = /^var\(--[A-Za-z0-9-_]+\)$/.exec(s);
   if (bare) {
     const fallback = preset.series[seriesIndex % preset.series.length] ?? preset.accent;
-    return `${color.trim().slice(0, -1)}, ${fallback})`;
+    return `${s.slice(0, -1)}, ${escAttr(fallback)})`;
   }
-  return color;
+  return isCssColor(s) || NAMED_COLOR.test(s) ? s : seriesPaint(seriesIndex + 1, preset);
 }
 
 function presetName(theme: unknown): string {
   const name = typeof theme === "string" ? theme : isRecord(theme) && typeof theme.preset === "string" ? theme.preset : null;
   if (name === null || name === "auto") return "auto";
-  if (name === "soft") return presets.has("soft") ? "soft" : "auto";
   if (presets.has(name)) return name;
   return presets.has("midnight") ? "midnight" : "auto";
 }
@@ -261,8 +273,39 @@ function themeRecord(theme: unknown): Record<string, unknown> | undefined {
   return theme.tokens;
 }
 
+const COLOR_FN = /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color(?:-mix)?|light-dark|var)$/i;
+const NAMED_COLOR = /^[a-z]{3,24}$/i;
+
+function escAttr(v: string): string {
+  return v.replace(/[&<>"]/g, (c) => (c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : "&quot;"));
+}
+
+export function isCssColor(value: string): boolean {
+  const s = value.trim();
+  if (!s || s.length > 160 || !/^[#0-9a-zA-Z(),.% \t+\-/_]+$/.test(s)) return false;
+  if (s === "transparent" || /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(s)) return true;
+  const open = s.indexOf("(");
+  if (open < 3 || !s.endsWith(")") || !COLOR_FN.test(s.slice(0, open))) return false;
+  let d = 0;
+  for (let i = open; i < s.length; i++) {
+    if (s[i] === "(") d++;
+    else if (s[i] === ")" && (--d < 0 || (d === 0 && i < s.length - 1))) return false;
+  }
+  if (d) return false;
+  for (const m of s.matchAll(/([a-z0-9_-]*)\(/gi)) {
+    if (!COLOR_FN.test(m[1])) return false;
+    if (/^var$/i.test(m[1]) && !/^[ \t]*--[A-Za-z0-9_-]+(?:[ \t]*,[ \t]*[^, \t)]|[ \t]*\))/.test(s.slice((m.index ?? 0) + m[0].length))) return false;
+  }
+  return true;
+}
+
+export function isSafePaint(value: string): boolean {
+  const s = value.trim();
+  return Boolean(s && (Object.prototype.hasOwnProperty.call(TOKEN_KEYS, s) || /^series-\d+$/.test(s) || isCssColor(s) || NAMED_COLOR.test(s)));
+}
+
 function colorOverride(value: unknown): string | undefined {
-  return typeof value === "string" && /^(?:var\(|#|rgb|hsl|oklch|transparent$)/.test(value) ? value : undefined;
+  return typeof value === "string" && isCssColor(value) ? value.trim() : undefined;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

@@ -59,6 +59,20 @@ describe("datetime x", () => {
     expect(utcBand).not.toBe(band);
   });
 
+  it("spaces category dates evenly on a narrow plot", () => {
+    const svg = render({
+      version: "1",
+      type: "line",
+      size: { width: 320, height: 260 },
+      data: Array.from({ length: 28 }, (_, i) => ({ day: "May " + (i + 1), visits: 1000 + i })),
+      encoding: { x: "day", y: "visits" },
+      a11y: { alt: "Four weeks of daily visits." },
+    });
+    const dates = [...svg.matchAll(/>May (\d+)<\/text>/g)].map((m) => Number(m[1]));
+    expect(dates.length).toBeGreaterThanOrEqual(4);
+    expect(dates.slice(1).every((date, i) => date - dates[i] === dates[1] - dates[0])).toBe(true);
+  });
+
   it("keeps category labels when x is nominal", () => {
     const svg = render({ ...spike, encoding: { x: { field: "hour", type: "nominal" }, y: "errors" } }) ?? "";
     expect(svg).toContain(">2024-05-01T00:00:00Z<");

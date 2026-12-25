@@ -59,15 +59,39 @@ export function limiterFrom(binding: unknown): RateLimiter {
   return isRateLimitBinding(binding) ? bindingLimiter(binding) : memoryLimiter();
 }
 
-export function memoryLimiter(limit = FREE_LIMIT, windowMs = WINDOW_MS, now: () => number = Date.now): RateLimiter {
+export const MAX_LIMITER_KEYS = 10_000;
+
+export function memoryLimiter(
+  limit = FREE_LIMIT,
+  windowMs = WINDOW_MS,
+  now: () => number = Date.now,
+  maxKeys = MAX_LIMITER_KEYS,
+): RateLimiter {
+  const cap = Math.max(1, maxKeys);
   const hits = new Map<string, number[]>();
+  let lastPrune = 0;
+
+  function prune(time: number): void {
+    for (const [key, stamps] of hits) {
+      const recent = stamps.filter((stamp) => time - stamp < windowMs);
+      if (recent.length === 0) hits.delete(key);
+      else if (recent.length !== stamps.length) hits.set(key, recent);
+    }
+    lastPrune = time;
+  }
+
   return {
     kind: "memory",
     take(ip) {
       const time = now();
-      const recent = (hits.get(ip) ?? []).filter((stamp) => time - stamp < windowMs);
+      if (hits.size >= cap || (hits.size > 0 && time - lastPrune >= windowMs)) {
+        prune(time);
+      }
+      const existing = hits.get(ip);
+      const recent = existing ? existing.filter((stamp) => time - stamp < windowMs) : [];
       if (recent.length >= limit) {
         const oldest = recent[0] ?? time;
+        hits.delete(ip);
         hits.set(ip, recent);
         return {
           ok: false,
@@ -77,20 +101,30 @@ export function memoryLimiter(limit = FREE_LIMIT, windowMs = WINDOW_MS, now: () 
         };
       }
       recent.push(time);
+      hits.delete(ip);
+      if (hits.size >= cap) {
+        const oldestKey = hits.keys().next().value;
+        if (oldestKey !== undefined) hits.delete(oldestKey);
+      }
       hits.set(ip, recent);
       return { ok: true, limit, remaining: limit - recent.length, retryAfter: 0 };
     },
   };
 }
 
-export function clientIp(request: Request): string {
-  const cf = request.headers.get("cf-connecting-ip")?.trim();
-  if (cf) return cf;
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
+export interface ClientIpOptions {
+  /** Trust cf-connecting-ip only when running on Cloudflare Workers. */
+  workers?: boolean;
+  /** Direct TCP peer address from the Node HTTP socket. */
+  remoteAddress?: string;
+}
+
+export function clientIp(request: Request, options: ClientIpOptions = {}): string {
+  if (options.workers) {
+    const cf = request.headers.get("cf-connecting-ip")?.trim();
+    if (cf) return cf;
   }
-  const real = request.headers.get("x-real-ip")?.trim();
-  return real || "local";
+  const remote = options.remoteAddress?.trim();
+  if (remote) return remote;
+  return "local";
 }

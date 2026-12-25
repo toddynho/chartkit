@@ -19,3 +19,11 @@ export function paintsHeading(spec: Record<string, unknown>): boolean {
 function nonEmpty(value: unknown): boolean {
   return typeof value === "string" && value.trim().length > 0;
 }
+
+/** Let the card control the scheme when the Soft spec leaves the mode open. */
+export function followsScheme(theme: unknown): boolean {
+  if (theme == null || theme === "soft" || theme === "auto") return true;
+  if (typeof theme !== "object") return false;
+  const { preset, brand, mode } = theme as Record<string, unknown>;
+  return brand == null && (preset == null || preset === "soft" || preset === "auto") && (mode == null || mode === "auto");
+}
