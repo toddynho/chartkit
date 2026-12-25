@@ -1,38 +1,68 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { createApp } from "./app.ts";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { createApp, type CloudApp } from "./app.ts";
 
-const port = Number(process.env.PORT || 8787);
-const app = createApp();
+export const MAX_BODY = 1_000_000;
 
-const server = createServer(async (req, res) => {
-  try {
-    const response = await app.handle(await toRequest(req));
-    await writeResponse(res, response);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    res.statusCode = 500;
-    res.setHeader("content-type", "application/json; charset=utf-8");
-    res.end(JSON.stringify({ ok: false, error: message }));
+export class BodyTooLargeError extends Error {
+  constructor() {
+    super("Request body is over 1 MB.");
+    this.name = "BodyTooLargeError";
   }
-});
+}
 
-server.listen(port, "127.0.0.1", () => {
-  process.stdout.write(`ChartKit Cloud listening on http://127.0.0.1:${port}\n`);
-});
+export function createNodeHandler(app: CloudApp = createApp({ local: true }), port = Number(process.env.PORT || 8787)) {
+  return async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
+    try {
+      const request = await toRequest(req, port);
+      const response = await app.handle(request, { remoteAddress: req.socket?.remoteAddress ?? undefined });
+      await writeResponse(res, response);
+    } catch (error) {
+      if (error instanceof BodyTooLargeError) {
+        res.statusCode = 413;
+        res.setHeader("content-type", "application/json; charset=utf-8");
+        res.setHeader("cache-control", "no-store");
+        res.end(JSON.stringify({ ok: false, error: error.message }));
+        return;
+      }
+      console.error("[chartkit-cloud] node error", error);
+      res.statusCode = 500;
+      res.setHeader("content-type", "application/json; charset=utf-8");
+      res.setHeader("cache-control", "no-store");
+      res.end(JSON.stringify({ ok: false, error: "Internal server error." }));
+    }
+  };
+}
 
-async function toRequest(req: IncomingMessage): Promise<Request> {
+export async function toRequest(req: IncomingMessage, port = Number(process.env.PORT || 8787)): Promise<Request> {
   const host = req.headers.host || `127.0.0.1:${port}`;
   const url = `http://${host}${req.url || "/"}`;
-  const chunks: Buffer[] = [];
-  for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-  const body = Buffer.concat(chunks);
+  const method = req.method || "GET";
   const headers = new Headers();
   for (const [key, value] of Object.entries(req.headers)) {
     if (value === undefined) continue;
     headers.set(key, Array.isArray(value) ? value.join(", ") : value);
   }
-  const method = req.method || "GET";
-  return new Request(url, { method, headers, body: method === "GET" || method === "HEAD" ? undefined : body });
+  if (method === "GET" || method === "HEAD") {
+    return new Request(url, { method, headers });
+  }
+  const declared = Number(req.headers["content-length"]);
+  if (Number.isFinite(declared) && declared > MAX_BODY) {
+    throw new BodyTooLargeError();
+  }
+  const chunks: Buffer[] = [];
+  let total = 0;
+  for await (const chunk of req) {
+    const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    total += buf.length;
+    if (total > MAX_BODY) {
+      throw new BodyTooLargeError();
+    }
+    chunks.push(buf);
+  }
+  const body = Buffer.concat(chunks);
+  return new Request(url, { method, headers, body });
 }
 
 async function writeResponse(res: ServerResponse, response: Response): Promise<void> {
@@ -41,4 +71,18 @@ async function writeResponse(res: ServerResponse, response: Response): Promise<v
     res.setHeader(key, value);
   });
   res.end(Buffer.from(await response.arrayBuffer()));
+}
+
+function isMain(): boolean {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  return pathToFileURL(resolve(entry)).href === import.meta.url;
+}
+
+if (isMain()) {
+  const port = Number(process.env.PORT || 8787);
+  const server = createServer(createNodeHandler(createApp({ local: true }), port));
+  server.listen(port, "127.0.0.1", () => {
+    process.stdout.write(`ChartKit Cloud listening on http://127.0.0.1:${port}\n`);
+  });
 }

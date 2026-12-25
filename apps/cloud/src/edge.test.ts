@@ -78,14 +78,22 @@ describe("worker fetch handler", () => {
   });
 
   it("rates limits the Cloudflare connecting IP", async () => {
-    const app = testApp(1);
+    const app = createApp({
+      keys: memoryKeys(),
+      charts: memoryCharts(),
+      limiter: memoryLimiter(1, 60_000, () => 1_000),
+      stripe: { secretKey: "", priceId: "", webhookSecret: "", mode: "payment" },
+      workers: true,
+      allowMemory: true,
+    });
     const headers = { "cf-connecting-ip": "203.0.113.8", "x-forwarded-for": "198.51.100.4" };
     const params = new URLSearchParams({ spec: JSON.stringify(bar) });
     const first = await handleFetch(new Request(`http://cloud.local/render?${params}`, { headers }), { app });
     expect(first.status).toBe(200);
     const second = await handleFetch(new Request(`http://cloud.local/render?${params}`, { headers }), { app });
     expect(second.status).toBe(429);
-    expect(clientIp(new Request("http://cloud.local/health", { headers }))).toBe("203.0.113.8");
+    expect(clientIp(new Request("http://cloud.local/health", { headers }), { workers: true })).toBe("203.0.113.8");
+    expect(clientIp(new Request("http://cloud.local/health", { headers }))).toBe("local");
   });
 
   it("applies string worker env before the first shared app", async () => {

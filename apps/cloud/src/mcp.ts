@@ -12,6 +12,7 @@ import { parseSpec, PHASE4, readFrame, repairSpec } from "./draw.ts";
 
 const PROTOCOL = "2025-03-26";
 const SUPPORTED = new Set(["2024-11-05", "2025-03-26", "2025-06-18"]);
+const MAX_BODY = 1_000_000;
 
 const RENDER_TOOL = {
   name: "render_chart",
@@ -131,45 +132,77 @@ export interface McpHandlers {
   publishRace: (call: ToolCall) => Promise<Response>;
 }
 
-export async function handleMcp(request: Request, handlers: McpHandlers): Promise<Response> {
+export interface McpOptions {
+  /** True when serving locally via Node CLI; rejects cross-origin browser requests. */
+  local?: boolean;
+}
+
+export function isLoopbackHost(hostname: string): boolean {
+  const lower = hostname.toLowerCase();
+  return lower === "localhost" || lower === "127.0.0.1" || lower === "::1" || lower === "[::1]";
+}
+
+export function isAllowedLocalOrigin(origin: string): boolean {
+  try {
+    const parsed = new URL(origin);
+    return (parsed.protocol === "http:" || parsed.protocol === "https:") && isLoopbackHost(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
+export async function handleMcp(request: Request, handlers: McpHandlers, options: McpOptions = {}): Promise<Response> {
+  const local = Boolean(options.local) || isLoopbackHost(new URL(request.url).hostname);
+  const origin = request.headers.get("origin");
+  if (local && origin && !isAllowedLocalOrigin(origin)) {
+    return reply(request, 403, rpcError(null, -32600, "Cross-origin requests to local /mcp are forbidden."), true, false);
+  }
   if (request.method === "GET" || request.method === "DELETE") {
-    return reply(request, 405, rpcError(null, -32600, "POST a single JSON-RPC message to /mcp. This server is stateless and does not open an SSE stream."));
+    return reply(request, 405, rpcError(null, -32600, "POST a single JSON-RPC message to /mcp. This server is stateless and does not open an SSE stream."), local);
   }
   if (request.method !== "POST") {
-    return reply(request, 405, rpcError(null, -32600, "POST a single JSON-RPC message to /mcp."));
+    return reply(request, 405, rpcError(null, -32600, "POST a single JSON-RPC message to /mcp."), local);
   }
   const type = request.headers.get("content-type") ?? "";
   if (!type.toLowerCase().includes("application/json")) {
-    return reply(request, 415, rpcError(null, -32700, "Content-Type must be application/json."));
+    return reply(request, 415, rpcError(null, -32700, "Content-Type must be application/json."), local);
+  }
+  const contentLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY) {
+    return reply(request, 413, rpcError(null, -32600, "Request body is over 1 MB."), local);
+  }
+  const raw = await request.text();
+  if (raw.length > MAX_BODY || Buffer.byteLength(raw, "utf8") > MAX_BODY) {
+    return reply(request, 413, rpcError(null, -32600, "Request body is over 1 MB."), local);
   }
   let message: unknown;
   try {
-    message = JSON.parse(await request.text()) as unknown;
+    message = JSON.parse(raw) as unknown;
   } catch {
-    return reply(request, 400, rpcError(null, -32700, "Body is not JSON."));
+    return reply(request, 400, rpcError(null, -32700, "Body is not JSON."), local);
   }
   if (Array.isArray(message)) {
-    return reply(request, 400, rpcError(null, -32600, "JSON-RPC batches are not supported."));
+    return reply(request, 400, rpcError(null, -32600, "JSON-RPC batches are not supported."), local);
   }
   if (!isRecord(message) || message.jsonrpc !== "2.0" || typeof message.method !== "string") {
-    return reply(request, 400, rpcError(null, -32600, "Expected a JSON-RPC 2.0 request."));
+    return reply(request, 400, rpcError(null, -32600, "Expected a JSON-RPC 2.0 request."), local);
   }
   const method = message.method;
   const id = message.id;
   const hasId = "id" in message && id !== undefined;
-  if (!hasId) return empty(202);
+  if (!hasId) return empty(request, 202, local);
   if (typeof id !== "string" && typeof id !== "number" && id !== null) {
-    return reply(request, 400, rpcError(null, -32600, "id must be a string, number, or null."));
+    return reply(request, 400, rpcError(null, -32600, "id must be a string, number, or null."), local);
   }
   try {
-    if (method === "initialize") return reply(request, 200, { jsonrpc: "2.0", id, result: initializeResult(message.params) });
-    if (method === "ping") return reply(request, 200, { jsonrpc: "2.0", id, result: {} });
-    if (method === "tools/list") return reply(request, 200, { jsonrpc: "2.0", id, result: { tools: TOOLS } });
-    if (method === "tools/call") return reply(request, 200, await callTool(id, message.params, request, handlers));
-    return reply(request, 200, rpcError(id, -32601, `Unknown method ${method}.`));
+    if (method === "initialize") return reply(request, 200, { jsonrpc: "2.0", id, result: initializeResult(message.params) }, local);
+    if (method === "ping") return reply(request, 200, { jsonrpc: "2.0", id, result: {} }, local);
+    if (method === "tools/list") return reply(request, 200, { jsonrpc: "2.0", id, result: { tools: TOOLS } }, local);
+    if (method === "tools/call") return reply(request, 200, await callTool(id, message.params, request, handlers), local);
+    return reply(request, 200, rpcError(id, -32601, `Unknown method ${method}.`), local);
   } catch (error) {
-    const text = error instanceof Error ? error.message : String(error);
-    return reply(request, 200, rpcError(id, -32603, text));
+    console.error("[chartkit-cloud] mcp error", error);
+    return reply(request, 200, rpcError(id, -32603, "Internal error."), local);
   }
 }
 
@@ -272,8 +305,8 @@ function rpcError(id: JsonRpcId, code: number, message: string): unknown {
   return { jsonrpc: "2.0", id, error: { code, message } };
 }
 
-function reply(request: Request, status: number, payload: unknown): Response {
-  const headers = corsHeaders();
+function reply(request: Request, status: number, payload: unknown, local = false, allowCors = true): Response {
+  const headers = corsHeaders(request, local, allowCors);
   const accept = request.headers.get("accept") ?? "";
   const json = !accept || accept.includes("application/json") || accept.includes("*/*");
   if (!json && accept.includes("text/event-stream")) {
@@ -286,18 +319,28 @@ function reply(request: Request, status: number, payload: unknown): Response {
   return new Response(JSON.stringify(payload), { status, headers });
 }
 
-function empty(status: number): Response {
-  const headers = corsHeaders();
+function empty(request: Request, status: number, local = false): Response {
+  const headers = corsHeaders(request, local, true);
   headers.set("cache-control", "no-store");
   return new Response(null, { status, headers });
 }
 
-function corsHeaders(): Headers {
+function corsHeaders(request: Request, local: boolean, allowCors: boolean): Headers {
   const headers = new Headers();
-  headers.set("access-control-allow-origin", "*");
-  headers.set("access-control-allow-methods", "GET, POST, OPTIONS");
-  headers.set("access-control-allow-headers", "authorization, content-type, accept, mcp-protocol-version");
-  headers.set("access-control-expose-headers", "ETag, X-ChartKit-Repairs, X-ChartKit-Warnings, X-ChartKit-Errors, X-ChartKit-Ok, X-ChartKit-Repair-Patch, X-ChartKit-Watermark, X-ChartKit-Cache, X-ChartKit-Key, X-RateLimit-Limit, X-RateLimit-Remaining, Retry-After");
+  if (allowCors) {
+    if (local) {
+      const origin = request.headers.get("origin");
+      if (origin && isAllowedLocalOrigin(origin)) {
+        headers.set("access-control-allow-origin", origin);
+        headers.set("vary", "Origin");
+      }
+    } else {
+      headers.set("access-control-allow-origin", "*");
+    }
+    headers.set("access-control-allow-methods", "GET, POST, OPTIONS");
+    headers.set("access-control-allow-headers", "authorization, content-type, accept, mcp-protocol-version");
+    headers.set("access-control-expose-headers", "ETag, X-ChartKit-Repairs, X-ChartKit-Warnings, X-ChartKit-Errors, X-ChartKit-Ok, X-ChartKit-Repair-Patch, X-ChartKit-Watermark, X-ChartKit-Cache, X-ChartKit-Key, X-RateLimit-Limit, X-RateLimit-Remaining, Retry-After");
+  }
   headers.set("x-content-type-options", "nosniff");
   return headers;
 }

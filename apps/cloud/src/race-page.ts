@@ -205,10 +205,11 @@ export function raceMarkdown(race: SavedRace, links: RaceLinks): string {
   return lines.join("\n");
 }
 
-/** Plain text in Markdown: no HTML, and a leading #, >, -, +, *, or "1." stays text. */
+/** Plain text in Markdown: no HTML, no link-bracket breakout, and a leading #, >, -, +, *, or "1." stays text. */
 function mdText(value: string): string {
   return value
     .replace(/[<>]/g, (ch) => (ch === "<" ? "&lt;" : "&gt;"))
+    .replace(/[[\]]/g, (ch) => `\\${ch}`)
     .replace(/^(\s*)([#>+*-]|\d+\.)/gm, (_, space: string, mark: string) => `${space}\\${mark}`);
 }
 

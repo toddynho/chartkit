@@ -251,8 +251,17 @@ describe("hostile input", () => {
   it("keeps markup out of every rendered field", async () => {
     const { app } = appFor();
     const evil = '"><img src=x onerror=alert(1)>';
+    const rejectedFont = await save(app, {
+      spec: { title: "Font test", fontFamily: `F${evil}` },
+      data: [
+        { month: "2024-01", A: 1 },
+        { month: "2024-02", A: 2 },
+      ],
+      sources: [SOURCE],
+    });
+    expect(rejectedFont.response.status).toBe(422);
     const { json } = await save(app, {
-      spec: { title: `T${evil}`, subtitle: `S${evil}`, unit: `U${evil}`, fontFamily: `F${evil}`, series: [{ name: `N${evil}`, field: `C${evil}` }] },
+      spec: { title: `T${evil}`, subtitle: `S${evil}`, unit: `U${evil}`, series: [{ name: `N${evil}`, field: `C${evil}` }] },
       data: [
         { month: "2024-01", [`C${evil}`]: 1 },
         { month: "2024-02", [`C${evil}`]: 2 },

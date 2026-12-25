@@ -36,7 +36,12 @@ export async function rasterize(svg: string, scale: number, requested = ""): Pro
     },
   });
   try {
-    return renderer.render().asPng();
+    const img = renderer.render();
+    try {
+      return img.asPng();
+    } finally {
+      img.free();
+    }
   } finally {
     renderer.free();
   }
@@ -53,8 +58,8 @@ export function forRaster(svg: string, dark: boolean, requested = ""): string {
     (_, alpha, fraction) => `stop-opacity="${Number(alpha) * Number(fraction)}"`);
   if (text.includes("clip-path:inset(0 round ")) text = roundBars(text);
   const family = named || (ask && ask !== "inherit" ? ask : "") || FONT_FALLBACK;
-  text = text.replace(/font-family:\s*inherit\b/g, `font-family:${family}`);
-  text = text.replace(/font-family="inherit"/g, `font-family="${family}"`);
+  text = text.replace(/font-family:\s*inherit\b/g, () => `font-family:${family}`);
+  text = text.replace(/font-family="inherit"/g, () => `font-family="${family}"`);
   return text;
 }
 

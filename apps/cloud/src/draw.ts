@@ -43,6 +43,8 @@ export const MAX_SIDE = 4096;
 export const MAX_PNG_PIXELS = 4_000_000;
 /** Most rows in `spec.data`. The 1 MB body cap alone still lets through enough rows to take seconds to draw. */
 export const MAX_ROWS = 20_000;
+/** Most steps in `spec.transform`. */
+export const MAX_TRANSFORMS = 20;
 
 const TRANSPARENT_PRESETS = new Set(["auto", "soft", "refined", "editorial"]);
 
@@ -58,11 +60,17 @@ export interface Drawn {
 
 export async function drawSpec(input: unknown, frame: Frame): Promise<Drawn> {
   const framed = withFrame(input, frame);
-  const checked = check(framed);
-  const spec = applyCloudPlate(checked.spec, frame);
-  let result = spec === checked.spec ? checked : { ...checked, spec };
-  const tooBig = result.ok ? overLimit(result.spec) : null;
-  if (tooBig) result = failResult(result, tooBig);
+  const preLimit = overLimit(framed);
+  let result: RepairResult;
+  if (preLimit) {
+    result = { ok: false, spec: framed, applied: [], warnings: [], errors: [preLimit], diagnostics: [preLimit] };
+  } else {
+    const checked = check(framed);
+    const spec = applyCloudPlate(checked.spec, frame);
+    result = spec === checked.spec ? checked : { ...checked, spec };
+    const tooBig = result.ok ? overLimit(result.spec) : null;
+    if (tooBig) result = failResult(result, tooBig);
+  }
   let drawn = "";
   if (result.ok) {
     try {
@@ -73,11 +81,11 @@ export async function drawSpec(input: unknown, frame: Frame): Promise<Drawn> {
   }
   const failure = result.ok ? drawFailure(result.spec, drawn) ?? pngOverLimit(drawn, frame) : null;
   if (failure) result = failResult(result, failure);
-  const failed = !result.ok;
+  let failed = !result.ok;
   const dark = failed ? false : themeIsDark(frame.theme, drawn);
   const theme = isRecord(result.spec) ? result.spec.theme : undefined;
   const plate = failed ? CLOUD_PLATE : explicitBackground(theme) ?? (dark ? "#0c0c0c" : CLOUD_PLATE);
-  const family = failed || !isRecord(result.spec) ? "" : resolvePreset(result.spec.theme).fontFamily ?? "";
+  let family = failed || !isRecord(result.spec) ? "" : resolvePreset(result.spec.theme).fontFamily ?? "";
   let svg = bakeFontFallback(
     presentSvg(failed ? errorPicture(result) : drawn, {
       watermark: failed || frame.watermark,
@@ -87,6 +95,15 @@ export async function drawSpec(input: unknown, frame: Frame): Promise<Drawn> {
     family,
   );
   if (frame.card && !failed) svg = fitCard(svg);
+  if (!failed) {
+    const paddedOver = pngOverLimit(svg, frame);
+    if (paddedOver) {
+      result = failResult(result, paddedOver);
+      failed = true;
+      family = "";
+      svg = bakeFontFallback(presentSvg(errorPicture(result), { watermark: true, dark: false, plate: CLOUD_PLATE }), "");
+    }
+  }
   const size = svgSize(svg);
   if (frame.format === "png") {
     try {
@@ -169,8 +186,32 @@ function fitCard(svg: string): string {
 }
 
 function check(spec: unknown): RepairResult {
+  if (exceedsDepth(spec, 64)) {
+    const err = cloudError("", "spec nesting exceeds maximum depth of 64");
+    return { ok: false, spec: {}, applied: [], warnings: [], errors: [err], diagnostics: [err] };
+  }
   const type = isRecord(spec) && typeof spec.type === "string" ? spec.type : "";
   return PHASE4.has(type) ? repairPhase4(spec) : repair(spec);
+}
+
+function exceedsDepth(root: unknown, maxDepth: number): boolean {
+  const stack: Array<{ value: unknown; depth: number }> = [{ value: root, depth: 0 }];
+  while (stack.length > 0) {
+    const item = stack.pop()!;
+    if (item.depth > maxDepth) return true;
+    const value = item.value;
+    if (Array.isArray(value)) {
+      for (let i = 0; i < value.length; i++) {
+        const child = value[i];
+        if (child !== null && typeof child === "object") stack.push({ value: child, depth: item.depth + 1 });
+      }
+    } else if (isRecord(value)) {
+      for (const child of Object.values(value)) {
+        if (child !== null && typeof child === "object") stack.push({ value: child, depth: item.depth + 1 });
+      }
+    }
+  }
+  return false;
 }
 
 /**
@@ -201,7 +242,7 @@ function cloudError(path: string, message: string, hint?: string): RepairResult[
   return { code: "CK1006", severity: "error", path, message, hint };
 }
 
-/** Limits that are known before drawing: the frame and the row count. */
+/** Limits that are known before drawing: the frame, the row count, and transform steps. */
 function overLimit(spec: unknown): RepairResult["errors"][number] | null {
   if (!isRecord(spec)) return null;
   if (isRecord(spec.size)) {
@@ -212,10 +253,32 @@ function overLimit(spec: unknown): RepairResult["errors"][number] | null {
       }
     }
   }
-  if (Array.isArray(spec.data) && spec.data.length > MAX_ROWS) {
-    return cloudError("/data", `data has ${spec.data.length} rows; Cloud draws at most ${MAX_ROWS}`, "Aggregate or sample the rows before sending them.");
+  const rows = dataRowCount(spec.data);
+  if (rows > MAX_ROWS) {
+    return cloudError("/data", `data has ${rows} rows; Cloud draws at most ${MAX_ROWS}`, "Aggregate or sample the rows before sending them.");
+  }
+  if (Array.isArray(spec.transform) && spec.transform.length > MAX_TRANSFORMS) {
+    return cloudError(
+      "/transform",
+      `transform has ${spec.transform.length} steps; Cloud runs at most ${MAX_TRANSFORMS}`,
+      `Reduce spec.transform to ${MAX_TRANSFORMS} steps or fewer.`,
+    );
   }
   return null;
+}
+
+function dataRowCount(data: unknown): number {
+  if (Array.isArray(data)) return data.length;
+  if (ArrayBuffer.isView(data) && !(data instanceof DataView)) return (data as unknown as ArrayLike<unknown>).length;
+  if (isRecord(data) && isRecord(data.columns)) {
+    let max = 0;
+    for (const col of Object.values(data.columns)) {
+      if (Array.isArray(col)) max = Math.max(max, col.length);
+      else if (ArrayBuffer.isView(col) && !(col instanceof DataView)) max = Math.max(max, (col as unknown as ArrayLike<unknown>).length);
+    }
+    return max;
+  }
+  return 0;
 }
 
 /** A PNG holds width x height x scale squared pixels in memory. Checked against the drawn size, not the request. */

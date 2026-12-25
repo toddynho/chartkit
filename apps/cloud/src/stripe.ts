@@ -20,6 +20,22 @@ export function stripeReady(config: StripeConfig): boolean {
   return Boolean(config.secretKey && config.priceId);
 }
 
+/** Prefer the configured public Cloud origin over an untrusted request Host/origin. */
+export function checkoutOrigin(fallbackOrigin: string, env: NodeJS.ProcessEnv = process.env): string {
+  const configured = env.CHARTKIT_CLOUD_URL?.trim();
+  if (configured) {
+    try {
+      const parsed = new URL(configured);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        return parsed.origin;
+      }
+    } catch {
+      // Ignore invalid CHARTKIT_CLOUD_URL and fall back to request origin.
+    }
+  }
+  return fallbackOrigin.replace(/\/+$/, "");
+}
+
 /** Creates a Checkout Session for the configured price. Does not create a product or a price. */
 export async function createCheckout(
   config: StripeConfig,
@@ -29,12 +45,13 @@ export async function createCheckout(
   if (!config.secretKey || !config.priceId) {
     return { status: 503, error: "Pricing is not available yet." };
   }
+  const base = checkoutOrigin(origin);
   const body = new URLSearchParams();
   body.set("mode", config.mode);
   body.set("line_items[0][price]", config.priceId);
   body.set("line_items[0][quantity]", "1");
-  body.set("success_url", `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`);
-  body.set("cancel_url", `${origin}/checkout/cancelled`);
+  body.set("success_url", `${base}/checkout/success?session_id={CHECKOUT_SESSION_ID}`);
+  body.set("cancel_url", `${base}/checkout/cancelled`);
   const response = await fetcher("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
     headers: {

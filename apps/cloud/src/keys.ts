@@ -6,6 +6,21 @@
  * so it is also the manual way to hand out a key before checkout is on.
  */
 
+import { timingSafeEqual } from "node:crypto";
+
+export const MAX_KEY_LENGTH = 128;
+/** Checkout session lookup expires automatically so a leaked session_id cannot be replayed indefinitely. */
+export const SESSION_KEY_TTL_SECONDS = 3600;
+const SAFE_KEY_ID = /^[A-Za-z0-9_-]{1,128}$/;
+
+export function isValidKey(key: string): boolean {
+  return key.length > 0 && key.length <= MAX_KEY_LENGTH && SAFE_KEY_ID.test(key);
+}
+
+export function isValidSessionId(sessionId: string): boolean {
+  return sessionId.length > 0 && sessionId.length <= MAX_KEY_LENGTH && SAFE_KEY_ID.test(sessionId);
+}
+
 export interface IssuedKey {
   key: string;
   sessionId?: string;
@@ -43,14 +58,13 @@ export interface StoreBindings {
 }
 
 export function memoryKeys(seed: string[] = []): KeyStore {
+  const fixed = seed.filter(Boolean);
   const keys = new Map<string, { sessionId?: string }>();
   const sessions = new Map<string, string>();
-  for (const key of seed) {
-    if (key) keys.set(key, {});
-  }
   return {
     async issue(meta) {
-      if (meta?.sessionId) {
+      if (meta?.sessionId !== undefined) {
+        if (!isValidSessionId(meta.sessionId)) throw new Error("Invalid sessionId.");
         const existing = sessions.get(meta.sessionId);
         if (existing) return { key: existing, sessionId: meta.sessionId };
       }
@@ -60,9 +74,11 @@ export function memoryKeys(seed: string[] = []): KeyStore {
       return { key, sessionId: meta?.sessionId };
     },
     async check(key) {
-      return keys.has(key);
+      if (!isValidKey(key)) return false;
+      return matchesAnySeed(key, fixed) || keys.has(key);
     },
     async findBySession(sessionId) {
+      if (!isValidSessionId(sessionId)) return null;
       return sessions.get(sessionId) ?? null;
     },
   };
@@ -86,23 +102,25 @@ export function bindingKeys(namespace: KvNamespaceLike): KeyStore {
 export function backendKeys(backend: KvBackend): KeyStore {
   return {
     async issue(meta) {
-      if (meta?.sessionId) {
+      if (meta?.sessionId !== undefined) {
+        if (!isValidSessionId(meta.sessionId)) throw new Error("Invalid sessionId.");
         const existing = await backend.get(`ck:session:${meta.sessionId}`);
         if (existing) return { key: existing, sessionId: meta.sessionId };
       }
       const key = newKey();
       await backend.set(`ck:key:${key}`, "1");
       if (meta?.sessionId) {
-        await backend.set(`ck:session:${meta.sessionId}`, key);
+        await backend.set(`ck:session:${meta.sessionId}`, key, SESSION_KEY_TTL_SECONDS);
         await backend.set(`ck:keymeta:${key}`, meta.sessionId);
       }
       return { key, sessionId: meta?.sessionId };
     },
     async check(key) {
-      if (!key) return false;
+      if (!isValidKey(key)) return false;
       return (await backend.get(`ck:key:${key}`)) === "1";
     },
     async findBySession(sessionId) {
+      if (!isValidSessionId(sessionId)) return null;
       return (await backend.get(`ck:session:${sessionId}`)) || null;
     },
   };
@@ -110,12 +128,14 @@ export function backendKeys(backend: KvBackend): KeyStore {
 
 /** Seed keys pass without a store lookup. Everything else goes to the store. */
 export function withSeedKeys(store: KeyStore, seed: string[]): KeyStore {
-  const fixed = new Set(seed.filter(Boolean));
-  if (fixed.size === 0) return store;
+  const fixed = seed.filter(Boolean);
+  if (fixed.length === 0) return store;
   return {
     issue: (meta) => store.issue(meta),
     async check(key) {
-      return fixed.has(key) || store.check(key);
+      if (!isValidKey(key)) return false;
+      if (matchesAnySeed(key, fixed)) return true;
+      return store.check(key);
     },
     findBySession: (sessionId) => store.findBySession(sessionId),
   };
@@ -198,6 +218,24 @@ function restConfig(env: NodeJS.ProcessEnv): KvConfig | null {
 
 function seedKeys(env: NodeJS.ProcessEnv): string[] {
   return (env.CHARTKIT_DEV_KEYS ?? "").split(",").map((item) => item.trim()).filter(Boolean);
+}
+
+function constantTimeEquals(a: string, b: string): boolean {
+  const left = Buffer.from(a, "utf8");
+  const right = Buffer.from(b, "utf8");
+  if (left.length !== right.length) {
+    timingSafeEqual(left, left);
+    return false;
+  }
+  return timingSafeEqual(left, right);
+}
+
+function matchesAnySeed(candidate: string, seeds: readonly string[]): boolean {
+  let matched = false;
+  for (const seed of seeds) {
+    if (constantTimeEquals(candidate, seed)) matched = true;
+  }
+  return matched;
 }
 
 function newKey(): string {
