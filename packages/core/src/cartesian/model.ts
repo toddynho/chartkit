@@ -11,7 +11,7 @@ import { chartSize, exportList } from "../frame";
 import { legendPinned, readLegend } from "../legend";
 import { clamp, hash, isRecord, n, pointRadius, scaleClamp, scalePad } from "../svg";
 import { revision, slots } from "../feature-hooks";
-import { isSoftGeometry, paint, resolveGeometry, resolvePreset, type PresetTokens } from "../theme";
+import { isCssColor, isSafePaint, isSoftGeometry, paint, resolveGeometry, resolvePreset, type PresetTokens } from "../theme";
 import type { ChartShell, Curve, Headline, PlotModel, Series, TipChrome, YChannel } from "./types";
 import { hooks } from "./hooks";
 import { asNumbers, channelField, columnNumeric, columnTemporal, indexAxis, mapNumbers, numericColumn, readYChannels, stringLabels, toNumber } from "./data";
@@ -44,11 +44,36 @@ function readHeadline(spec: Record<string, unknown>): Headline | undefined {
   return { label, value, compare, delta, tone: tone || "positive" };
 }
 
+const UNSAFE_CSS = /url\s*\(|[;{}<>\\'"`]|\/\*|\*\/|[\r\n\0]/i;
+const COLOR_FN = /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color(?:-mix)?|light-dark|var)$/i;
+const CSS_CHARS = /^[#0-9a-zA-Z(),.% \t+\-/_]+$/;
+
+function tipColor(value: unknown): string {
+  if (typeof value !== "string") return "";
+  const s = value.trim();
+  return s && s.length <= 80 && !UNSAFE_CSS.test(s) && (isCssColor(s) || (isSafePaint(s) && /^[a-z]{3,24}$/i.test(s))) ? s : "";
+}
+
+function tipShadow(value: unknown): string {
+  if (typeof value !== "string") return "";
+  const s = value.trim();
+  if (!s || s.length > 80 || UNSAFE_CSS.test(s) || !CSS_CHARS.test(s)) return "";
+  let d = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === "(") d++;
+    else if (s[i] === ")" && --d < 0) return "";
+  }
+  if (d) return "";
+  for (const m of s.matchAll(/([a-z0-9_-]*)\(/gi)) if (!COLOR_FN.test(m[1])) return "";
+  for (const m of s.matchAll(/var\(\s*([^,\s)]*)/gi)) if (!/^--[A-Za-z0-9_-]+$/.test(m[1])) return "";
+  return /var\(\s*--[A-Za-z0-9_-]+\s*,\s*\)/i.test(s) ? "" : s;
+}
+
 function readTip(spec: Record<string, unknown>): TipChrome | undefined {
   if (!isRecord(spec.tooltip)) return;
-  const background = cssText(spec.tooltip.background, 80);
-  const shadow = cssText(spec.tooltip.shadow, 80);
-  const crosshair = cssText(spec.tooltip.crosshairColor, 80);
+  const background = tipColor(spec.tooltip.background);
+  const shadow = tipShadow(spec.tooltip.shadow);
+  const crosshair = tipColor(spec.tooltip.crosshairColor);
   const radius = typeof spec.tooltip.radius === "number" && Number.isFinite(spec.tooltip.radius) ? clamp(spec.tooltip.radius, 0, 24) : undefined;
   if (!background && !shadow && !crosshair && radius === undefined) return;
   return { background, shadow, crosshair, radius };

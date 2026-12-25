@@ -13,7 +13,7 @@ import { formatInstant, instantOf, namedZone } from "./timezone";
 import { motionMs, playMotion, type MotionFlight } from "./motion";
 import { readTooltip, type TooltipDetail, type TooltipRender } from "./tooltip-slot";
 import { arcChart, axisFormat, barChart, breakKey, copySelection, crosshairOn, drawnData, drillOf, durationMs, easeOf, exportFormats, fieldOf, hitPx, isRecord, KEY_TYPES, materialize, navigatorOn, numericValues, openTable, reducedMotion, seriesOf, syncIdOf, tipFields, tipSide, tipTemplate, titleOf, tooltipOn, zoomMode, type AttachOptions, type ClickDetail, type Controller, type InteractSpec, type PatchHost, type Selection } from "./interact/spec";
-import { applyTipChrome, ensureCss, esc, parkTip, plotBox, scanMarks, sitTip, tipObstacles, tipOverlap, viewBox, viewPoint, type Box, type Marks } from "./interact/tip";
+import { applyTipChrome, ensureCss, esc, parkTip, plotBox, safeCssColor, scanMarks, sitTip, tipObstacles, tipOverlap, viewBox, viewPoint, type Box, type Marks } from "./interact/tip";
 import { buildHoverIndex, fade, fmt, legendItems, lookupIndex, NO_PIXELS, paint, patchRoot, turnLegendPage, useTheme } from "./interact/patch";
 
 export type { InteractSpec, ClickDetail, PointRef, Selection, AttachOptions, Controller, PatchHost, HoverIndex } from "./interact/spec";
@@ -412,10 +412,11 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
       else tip.append(body);
     } else {
       const template = tipTemplate(base);
+      const safeBg = (color: string) => (safeCssColor(color) ? esc(color.trim()) : "transparent");
       const rowHtml = (row: { name: string; text: string; color: string; unit?: string }) => {
         if (!template) {
           const shown = row.unit ? `${row.text} ${row.unit}` : row.text;
-          return `<div class="ck-row"><i style="background:${esc(row.color.replace(/[;{}]/g, ""))}"></i>${esc(row.name)}<b>${esc(shown)}</b></div>`;
+          return `<div class="ck-row"><i style="background:${safeBg(row.color)}"></i>${esc(row.name)}<b>${esc(shown)}</b></div>`;
         }
         const filled = template.replace(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g, (_all, key: string) => {
           if (key === "x") return title;
@@ -428,7 +429,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
           }
           return "";
         });
-        return `<div class="ck-row"><i style="background:${esc(row.color.replace(/[;{}]/g, ""))}"></i>${esc(filled)}</div>`;
+        return `<div class="ck-row"><i style="background:${safeBg(row.color)}"></i>${esc(filled)}</div>`;
       };
       const heading = title && !template && !(rows.length === 1 && title === rows[0].name);
       tip.innerHTML = (heading ? `<div class="ck-tip-head">${esc(title)}</div>` : "") + rows.map((row) => rowHtml(row)).join("");
@@ -1295,8 +1296,16 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
         }
       }
       const ink = marksAt(point.series, point.index)[0]?.getAttribute("fill");
-      const ring = ink && ink !== "none" ? ` style="stroke:${ink}"` : "";
-      svg.insertAdjacentHTML("beforeend", `<circle data-ck-pick class="ck-pick"${ring} cx="${Math.round(x)}" cy="${Math.round(y)}" r="5" fill="none" pointer-events="none"/>`);
+      const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      circle.setAttribute("data-ck-pick", "");
+      circle.setAttribute("class", "ck-pick");
+      if (ink && ink !== "none" && safeCssColor(ink)) circle.style.stroke = ink.trim();
+      circle.setAttribute("cx", String(Math.round(x)));
+      circle.setAttribute("cy", String(Math.round(y)));
+      circle.setAttribute("r", "5");
+      circle.setAttribute("fill", "none");
+      circle.setAttribute("pointer-events", "none");
+      svg.append(circle);
     }
     queueCanvas(host);
   }
@@ -1675,6 +1684,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
       if (raw != null && String(raw) !== "") guesses.unshift(String(raw));
     }
     for (const key of guesses) {
+      if (!Object.prototype.hasOwnProperty.call(dd.children, key)) continue;
       const child = dd.children[key];
       if (isRecord(child) && typeof child.type === "string" && child.type) return { key, spec: child as InteractSpec };
     }

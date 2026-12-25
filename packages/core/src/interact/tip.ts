@@ -4,16 +4,53 @@ export function esc(value: string): string {
   return value.replace(/[&<>"]/g, (ch) => (ch === "&" ? "&amp;" : ch === "<" ? "&lt;" : ch === ">" ? "&gt;" : "&quot;"));
 }
 
+const UNSAFE_CSS = /url\s*\(|[;{}<>\\'"`]|\/\*|\*\/|[\r\n\0]/i;
+const COLOR_FN = /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color(?:-mix)?|light-dark|var)$/i;
+const CSS_CHARS = /^[#0-9a-zA-Z(),.% \t+\-/_]+$/;
+
+function safeCssBody(s: string, limit: number): boolean {
+  if (!s || s.length > limit || UNSAFE_CSS.test(s) || !CSS_CHARS.test(s)) return false;
+  let d = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === "(") d++;
+    else if (s[i] === ")" && --d < 0) return false;
+  }
+  if (d) return false;
+  for (const m of s.matchAll(/([a-z0-9_-]*)\(/gi)) if (!COLOR_FN.test(m[1])) return false;
+  for (const m of s.matchAll(/var\(\s*([^,\s)]*)/gi)) if (!/^--[A-Za-z0-9_-]+$/.test(m[1])) return false;
+  return !/var\(\s*--[A-Za-z0-9_-]+\s*,\s*\)/i.test(s);
+}
+
+export function safeCssColor(value: string | null | undefined): boolean {
+  if (typeof value !== "string") return false;
+  const s = value.trim();
+  if (!safeCssBody(s, 160)) return false;
+  if (/^[a-z]{3,24}$/i.test(s) || /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(s)) return true;
+  const open = s.indexOf("(");
+  if (open < 3 || !s.endsWith(")") || !COLOR_FN.test(s.slice(0, open))) return false;
+  let d = 0;
+  for (let i = open; i < s.length; i++) {
+    if (s[i] === "(") d++;
+    else if (s[i] === ")" && --d === 0 && i < s.length - 1) return false;
+  }
+  return true;
+}
+
+export function safeShadow(value: string | null | undefined): boolean {
+  return typeof value === "string" && safeCssBody(value.trim(), 80);
+}
+
 export function applyTipChrome(host: Element, svg: SVGSVGElement): void {
   if (!(host instanceof HTMLElement)) return;
   const bg = svg.getAttribute("data-ck-chrome-bg");
   const radius = svg.getAttribute("data-ck-chrome-radius");
   const shadow = svg.getAttribute("data-ck-chrome-shadow");
   const hair = svg.getAttribute("data-ck-xhair");
-  if (bg) host.style.setProperty("--ck-tip-bg", bg);
-  if (radius) host.style.setProperty("--ck-tip-radius", `${radius}px`);
-  if (shadow) host.style.setProperty("--ck-tip-shadow", shadow);
-  if (hair) host.style.setProperty("--ck-xhair", hair);
+  if (bg && safeCssColor(bg)) host.style.setProperty("--ck-tip-bg", bg.trim());
+  const r = radius ? Number(radius) : NaN;
+  if (Number.isFinite(r) && r >= 0 && r <= 24) host.style.setProperty("--ck-tip-radius", `${r}px`);
+  if (shadow && safeShadow(shadow)) host.style.setProperty("--ck-tip-shadow", shadow.trim());
+  if (hair && safeCssColor(hair)) host.style.setProperty("--ck-xhair", hair.trim());
 }
 
 export function ensureCss(): void {

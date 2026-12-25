@@ -180,7 +180,7 @@ export function attach(host: EventTarget & { querySelector?(selector: string): E
     liveSpec = { ...liveSpec, mark };
     const svg = draw(liveSpec);
     const current = root.querySelector("svg");
-    if (!svg || !current) return;
+    if (!svg || !current || !/^<svg[\s>]/.test(svg.trimStart())) return;
     current.outerHTML = svg;
   };
   if (!quiet) {

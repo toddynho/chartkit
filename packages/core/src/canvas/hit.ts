@@ -45,9 +45,17 @@ export function buildScatterGrid(
   width: number,
   height: number,
 ): ScatterGrid {
-  const cell = 16;
-  const cols = Math.max(1, Math.ceil(width / cell));
-  const rows = Math.max(1, Math.ceil(height / cell));
+  const MAX_CELLS = 262_144;
+  const safeW = Number.isFinite(width) && width > 0 ? width : 1;
+  const safeH = Number.isFinite(height) && height > 0 ? height : 1;
+  let cell = 16;
+  let cols = Math.max(1, Math.ceil(safeW / cell));
+  let rows = Math.max(1, Math.ceil(safeH / cell));
+  while (cols * rows > MAX_CELLS) {
+    cell *= 2;
+    cols = Math.max(1, Math.ceil(safeW / cell));
+    rows = Math.max(1, Math.ceil(safeH / cell));
+  }
   const cells = cols * rows;
   const counts = new Int32Array(cells);
   const colOf = (x: number) => {
