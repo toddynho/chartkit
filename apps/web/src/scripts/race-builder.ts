@@ -19,7 +19,7 @@ import {
   type OddsSeries,
   type RacePlayer,
 } from "@chartkitdev/core/race";
-import { missingSourceFields, raceDataHint, remixCloud, remixExtras, remixId, saveBody, savedCsv, withParentIcons, type SavedRaceJson, type SavedSource } from "./race-save";
+import { missingSourceFields, raceDataHint, remixCloud, remixExtras, remixId, safeCloudUrl, saveBody, savedCsv, withParentIcons, type SavedRaceJson, type SavedSource } from "./race-save";
 
 const root = document.querySelector<HTMLElement>("[data-race-root]");
 if (root) {
@@ -454,10 +454,12 @@ if (root) {
           });
           const result = (await response.json()) as { ok: boolean; url?: string; error?: string };
           if (!result.ok || !result.url) throw new Error(result.error ?? `Save failed with HTTP ${response.status}.`);
+          const safeUrl = safeCloudUrl(result.url, cloud);
+          if (!safeUrl) throw new Error("Server returned an unexpected URL.");
           saveStatus.replaceChildren(document.createTextNode("Saved: "));
           const link = document.createElement("a");
-          link.href = result.url;
-          link.textContent = result.url;
+          link.href = safeUrl;
+          link.textContent = safeUrl;
           saveStatus.append(link);
         } catch (err) {
           saveStatus.textContent = err instanceof Error ? err.message : "Save failed.";

@@ -14,6 +14,6 @@ export function getStaticPaths() {
 /** Feature notes from catalog/public/features. Ids keep their dots. */
 export const GET: APIRoute = ({ params }) => {
   const id = params.id;
-  if (!id || !/^[a-z0-9.-]+$/.test(id)) return new Response("Not found", { status: 404 });
+  if (!id || id.includes("..") || !/^[a-z0-9.-]+$/.test(id)) return new Response("Not found", { status: 404 });
   return artifact(`catalog/public/features/${id}.md`, MARKDOWN);
 };

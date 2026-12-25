@@ -1622,10 +1622,19 @@ function parseData(text: string): unknown[] | null {
   });
 }
 
+function csvCell(value: unknown): string {
+  if (value == null) return "";
+  let text = String(value);
+  if (typeof value === "string" && /^[=+\-@\t\r]/.test(text) && !/^-?\d+(?:\.\d+)?$/.test(text.trim())) {
+    text = `'${text}`;
+  }
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
 function toCsv(rows: Record<string, unknown>[]): string {
   const keys = rows[0] ? Object.keys(rows[0]) : [];
-  const lines = [keys.join(",")];
-  for (const row of rows) lines.push(keys.map((key) => String(row[key] ?? "")).join(","));
+  const lines = [keys.map((key) => csvCell(key)).join(",")];
+  for (const row of rows) lines.push(keys.map((key) => csvCell(row[key])).join(","));
   return lines.join("\n");
 }
 

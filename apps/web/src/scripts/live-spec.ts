@@ -62,7 +62,7 @@ export function mountLiveSpec(root: HTMLElement): void {
       return;
     }
     docs.hidden = false;
-    docs.href = `/docs/charts/${type}`;
+    docs.href = `/docs/charts/${encodeURIComponent(type)}`;
     docs.textContent = `Docs → ${type}`;
   }
 

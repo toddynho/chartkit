@@ -195,7 +195,10 @@ if (root && raw) {
     } catch (error) {
       if (token !== generation || !host) return;
       const message = error instanceof Error ? error.message : "This chart did not render.";
-      host.innerHTML = `<p class="hh-miss">${message}</p>`;
+      const note = document.createElement("p");
+      note.className = "hh-miss";
+      note.textContent = message;
+      host.replaceChildren(note);
     } finally {
       if (token === generation) host.removeAttribute("aria-busy");
     }
