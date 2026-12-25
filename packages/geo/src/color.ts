@@ -182,7 +182,7 @@ export function paintScale(
   const custom = hexRange(sequential);
   const colors = custom ?? (fixedPreset ? SEQUENTIAL : SOFT_SEQUENTIAL);
   if (kind === "threshold") {
-    const cuts = (thresholds ?? []).filter((value) => Number.isFinite(value)).slice().sort((a, b) => a - b);
+    const cuts = (thresholds ?? []).filter((value) => Number.isFinite(value)).slice(0, 32).sort((a, b) => a - b);
     const breaks = cuts.length ? cuts : [dataLo + (dataHi - dataLo) / 3, dataLo + (2 * (dataHi - dataLo)) / 3];
     const swatches = Array.from({ length: breaks.length + 1 }, (_, index) => {
       const color = colors === SEQUENTIAL && breaks.length < THRESHOLD.length ? THRESHOLD[index]! : ramp(colors, index / breaks.length);

@@ -92,7 +92,7 @@ export function renderDensity(spec: Record<string, unknown>): string | null {
         "path",
         "area",
         label,
-        `data-ck-series="${escapeAttr(curve.name)}" tabindex="0" d="${d}" fill="${color}" fill-opacity="${n(opacity)}" stroke="${color}" stroke-width="${n(strokeWidth)}" stroke-linejoin="round"`,
+        `data-ck-series="${esc(curve.name)}" tabindex="0" d="${d}" fill="${color}" fill-opacity="${n(opacity)}" stroke="${color}" stroke-width="${n(strokeWidth)}" stroke-linejoin="round"`,
         curve.name,
       ),
     );
@@ -101,7 +101,7 @@ export function renderDensity(spec: Record<string, unknown>): string | null {
       const px = vertical ? densityAt(curve.ys[index]) : sampleAt(x);
       const py = vertical ? sampleAt(x) : densityAt(curve.ys[index]);
       const tip = `${curve.name}, ${fmt(x, frame.locale)}, density ${fmt(curve.ys[index], frame.locale, yFormat)}`;
-      parts.push(openMark("circle", "point", tip, `data-ck-series="${escapeAttr(curve.name)}" cx="${n(px)}" cy="${n(py)}" r="7" fill="transparent" tabindex="0"`, curve.name, index));
+      parts.push(openMark("circle", "point", tip, `data-ck-series="${esc(curve.name)}" cx="${n(px)}" cy="${n(py)}" r="7" fill="transparent" tabindex="0"`, curve.name, index));
       parts.push("</circle>");
     });
     if (frame.mark.rug === true) {
@@ -291,6 +291,3 @@ function xTickLabels(frame: { locale: string; preset: { muted: string } }, spec:
     .join("");
 }
 
-function escapeAttr(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-}

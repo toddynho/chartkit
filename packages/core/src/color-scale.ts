@@ -244,7 +244,7 @@ export function readColorScale(channel: unknown, preset: PresetTokens, values: A
           ? record.field
           : "";
   const bins = scale && typeof scale.bins === "number" && scale.bins >= 2 ? Math.min(12, Math.round(scale.bins)) : 5;
-  const edges = numbers(scale, "thresholds").sort((a, b) => a - b);
+  const edges = numbers(scale, "thresholds").slice(0, 32).sort((a, b) => a - b);
   const cuts = kind === "threshold" ? (edges.length ? edges : [min + (max - min) / 3, min + (2 * (max - min)) / 3]) : [];
 
   const unit = (value: number) => {

@@ -637,7 +637,7 @@ export function readAxis(spec: Record<string, unknown>, key: "x" | "y" | "y2", h
   const axis = isRecord(raw) ? raw : {};
   const ticks = axis.ticks;
   const ends = ticks === "ends";
-  const values = !ends && Array.isArray(ticks) ? ticks.filter((item): item is number => typeof item === "number" && Number.isFinite(item)) : undefined;
+  const values = !ends && Array.isArray(ticks) ? ticks.filter((item): item is number => typeof item === "number" && Number.isFinite(item)).slice(0, 100) : undefined;
   const pos = axis.position;
   const drawnVertical = key === "x" ? horizontal : !horizontal;
   let end = key === "y2";
@@ -678,6 +678,7 @@ function readBreaks(value: unknown): AxisGap[] | undefined {
   if (!Array.isArray(value)) return undefined;
   const out: AxisGap[] = [];
   for (const item of value) {
+    if (out.length >= 8) break;
     if (!isRecord(item) || typeof item.from !== "number" || typeof item.to !== "number") continue;
     if (!Number.isFinite(item.from) || !Number.isFinite(item.to) || item.from === item.to) continue;
     const share = typeof item.share === "number" && Number.isFinite(item.share) ? item.share : undefined;

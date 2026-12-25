@@ -84,9 +84,12 @@ export function raceTheme(background?: string) {
   return { ...theme, bg, ink, muted: inkContrast(theme.muted, bg) >= 4.5 ? theme.muted : ink };
 }
 
+const NUMERIC_CSV = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+
 export function csvEscape(value: string): string {
-  if (/[",\n]/.test(value)) return `"${value.replace(/"/g, '""')}"`;
-  return value;
+  const safe = /^[=+\-@\t\r]/.test(value) && !NUMERIC_CSV.test(value) ? `'${value}` : value;
+  if (/[",\n\r]/.test(safe)) return `"${safe.replace(/"/g, '""')}"`;
+  return safe;
 }
 
 export function parseCsv(text: string): string[][] {

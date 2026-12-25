@@ -222,8 +222,8 @@ function facetSvg(spec: Record<string, unknown>, draw: Draw): string | null {
   const wrap = facet.wrap !== false;
   const columns = intOr(facet.columns);
   const rowCount = intOr(facet.rows);
-  const grid = gridOf(groups.length, columns, rowCount, wrap);
-  const shown = groups.slice(0, grid.show);
+  const grid = gridOf(Math.min(groups.length, 64), columns, rowCount, wrap);
+  const shown = groups.slice(0, Math.min(grid.show, 64));
   const shared = facet.scales !== "independent";
   const oneLegend = facet.legend !== "each";
   const encoding = isRecord(spec.encoding) ? spec.encoding : {};
@@ -572,7 +572,7 @@ function edgeChannel(channel: unknown): unknown {
 function concatSvg(spec: Record<string, unknown>, draw: Draw): string | null {
   const layout = isRecord(spec.layout) ? spec.layout : {};
   const concat = isRecord(layout.concat) ? layout.concat : {};
-  const views = Array.isArray(concat.views) ? concat.views.filter(isRecord) : [];
+  const views = Array.isArray(concat.views) ? concat.views.filter(isRecord).slice(0, 64) : [];
   if (!views.length) return null;
   const gap = typeof concat.gap === "number" && concat.gap >= 0 ? Math.min(64, concat.gap) : 16;
   const columns = intOr(concat.columns);

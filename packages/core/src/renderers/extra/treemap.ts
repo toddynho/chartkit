@@ -1,11 +1,11 @@
 import { colorLegendHeight, readColorScale, scaleLabel } from "../../color-scale";
 import { scaledFontSize } from "../../font";
 import { legendAt, legendPinned, legendShownValue, legendSpace, paintLegend, type LegendBox, type LegendItem } from "../../legend";
-import { asNumber, column, fieldOf } from "../../frame";
+import { asNumber, column, fieldOf, readColor } from "../../frame";
 import { limitDepth, readHierarchy, type HNode } from "../../hierarchy";
 import { resolve, ratio } from "../../ink";
-import { cssVar } from "../../theme";
-import { esc, isRecord, n, ch } from "../../svg";
+import { cssVar, paint } from "../../theme";
+import { esc, n, ch } from "../../svg";
 import { fill, fmt, num, openMark, str, valueFormat, viewOf } from "./plot";
 
 interface Leaf {
@@ -87,7 +87,8 @@ export function renderTreemap(spec: Record<string, unknown>): string | null {
   const colorField = fieldOf(frame.encoding.color);
   const xs = column(table, xField);
   const groups = column(table, colorField);
-  const constant = isRecord(frame.encoding.color) && typeof frame.encoding.color.value === "string" ? frame.encoding.color.value : "";
+  const colorEnc = readColor(frame.encoding.color);
+  const constant = colorEnc?.constant ? paint(colorEnc.constant, frame.preset, 0) : "";
   const tones = groups.map((item) => asNumber(item)).filter((item): item is number => item !== null);
   const yValues = num(table, yField).filter((item): item is number => item !== null && item > 0);
   const ramp = readColorScale(frame.encoding.color, frame.preset, tones.length ? tones : yValues, false);
@@ -137,14 +138,14 @@ export function renderTreemap(spec: Record<string, unknown>): string | null {
       const w = Math.max(1, tile.w - pad * 2);
       const h = Math.max(1, tile.h - pad * 2);
       const label = `${tile.label}: ${fmt(tile.value, frame.locale, shown)}${tile.group && tile.group !== tile.label ? ` · ${tile.group}` : ""}`;
-      const paint = shade(tile.fill, ranked.get(tile) ?? 0, inner.length);
-      parts.push(openMark("rect", "tile", label, `x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="2" fill="${paint}"`, tile.label, ranked.get(tile) ?? 0));
+      const tone = shade(tile.fill, ranked.get(tile) ?? 0, inner.length);
+      parts.push(openMark("rect", "tile", label, `x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="2" fill="${esc(tone)}"`, tile.label, ranked.get(tile) ?? 0));
       parts.push("</rect>");
       if (w > 36 && h > nameY + 4) {
         const name = fullName(tile.label, w - 12, nameSize);
-        if (name) parts.push(inkText(x + 8, y + nameY, name, paint, 13));
+        if (name) parts.push(inkText(x + 8, y + nameY, name, tone, 13));
         const value = fmt(tile.value, frame.locale, shown);
-        if (h > valueY + 6 && fits(value, w - 12, valueSize)) parts.push(inkText(x + 8, y + valueY, value, paint, 11, "500"));
+        if (h > valueY + 6 && fits(value, w - 12, valueSize)) parts.push(inkText(x + 8, y + valueY, value, tone, 11, "500"));
       }
     });
   }
@@ -291,25 +292,25 @@ function renderLevels(spec: Record<string, unknown>): string | null | undefined 
     const w = Math.max(1, w0 - gap * 2);
     const h = Math.max(1, h0 - gap * 2);
     const band = node.children.length > 0 && w >= 36 && h >= 36 ? 16 : 0;
-    const paint = shade(color, rank, band ? 1 : siblings);
+    const tone = shade(color, rank, band ? 1 : siblings);
     const label = tip(node, parent, total, frame.locale, shown);
     const index = ordinal;
     ordinal += 1;
     if (!band) {
-      parts.push(openMark("rect", "tile", label, `x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="2" fill="${paint}"`, branch, index));
+      parts.push(openMark("rect", "tile", label, `x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="2" fill="${esc(tone)}"`, branch, index));
       parts.push("</rect>");
       if (w > 36 && h > 20) {
         const name = fullName(node.name, w - 12, 12);
-        if (name) parts.push(inkText(x + 6, y + 16, name, paint, 12));
+        if (name) parts.push(inkText(x + 6, y + 16, name, tone, 12));
         const value = fmt(node.value, frame.locale, shown);
-        if (h > 40 && fits(value, w - 12, 11)) parts.push(inkText(x + 6, y + 32, value, paint, 11, "500"));
+        if (h > 40 && fits(value, w - 12, 11)) parts.push(inkText(x + 6, y + 32, value, tone, 11, "500"));
       }
       return;
     }
-    parts.push(openMark("rect", "group", label, `x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${band}" rx="2" fill="${paint}"`, branch, index));
+    parts.push(openMark("rect", "group", label, `x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${band}" rx="2" fill="${esc(tone)}"`, branch, index));
     parts.push("</rect>");
     const name = fullName(node.name, w - 12, 12);
-    if (name) parts.push(inkText(x + 6, y + 12, name, paint, 12));
+    if (name) parts.push(inkText(x + 6, y + 12, name, tone, 12));
     const inner = squarify(node.children, x, y + band, w, Math.max(1, h - band));
     const ranks = ranksOf(inner);
     inner.forEach((child) => paintNode(child, color, branch, depth + 1, child.x, child.y, child.w, child.h, node.value, ranks.get(child) ?? 0, inner.length));

@@ -61,7 +61,7 @@ export interface ChartSize {
  * An explicit height wins over the ratio.
  */
 function positiveSize(value: unknown): number | undefined {
-  return typeof value === "number" && Number.isFinite(value) && value >= 1 ? value : undefined;
+  return typeof value === "number" && Number.isFinite(value) && value >= 1 ? Math.min(value, 16384) : undefined;
 }
 
 export function chartSize(spec: Record<string, unknown>, fallback: { width: number; height: number }): ChartSize {
@@ -75,7 +75,7 @@ export function chartSize(spec: Record<string, unknown>, fallback: { width: numb
   let height = fallback.height;
   if (heightFixed) height = heightNum;
   else if (size.height === "auto" && typeof size.aspectRatio === "number" && size.aspectRatio > 0) {
-    height = Math.max(1, Math.round(width / size.aspectRatio));
+    height = Math.min(16384, Math.max(1, Math.round(width / size.aspectRatio)));
   }
   const minHeight = positiveSize(size.minHeight);
   if (minHeight !== undefined && minHeight > height) height = minHeight;

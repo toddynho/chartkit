@@ -116,7 +116,7 @@ export function renderTree(spec: Record<string, unknown>): string | null {
     const to = placed.get(item);
     if (!from || !to) continue;
     const d = linkPath(from, to, orient, radial, step);
-    parts.push(`<path data-ck-link="${escapeAttr(item.id)}" d="${d}" fill="none" stroke="${muted}" stroke-opacity="0.7" stroke-width="1.25" />`);
+    parts.push(`<path data-ck-link="${esc(item.id)}" d="${d}" fill="none" stroke="${muted}" stroke-opacity="0.7" stroke-width="1.25" />`);
   }
   parts.push(`</g>`);
 
@@ -141,7 +141,7 @@ export function renderTree(spec: Record<string, unknown>): string | null {
         "circle",
         "point",
         label,
-        `data-ck-id="${escapeAttr(item.id)}" data-ck-parent="${escapeAttr(item.parent?.id ?? "")}" data-ck-path="${escapeAttr(itemPath(item))}" cx="${n(at.x)}" cy="${n(at.y)}" r="${n(at.r)}" fill="${color}" stroke="${surface}" stroke-width="1" tabindex="0"`,
+        `data-ck-id="${esc(item.id)}" data-ck-parent="${esc(item.parent?.id ?? "")}" data-ck-path="${esc(itemPath(item))}" cx="${n(at.x)}" cy="${n(at.y)}" r="${n(at.r)}" fill="${color}" stroke="${surface}" stroke-width="1" tabindex="0"`,
         item.name,
       ),
     );
@@ -373,6 +373,3 @@ function itemPath(node: LNode): string {
   return names.reverse().join("/");
 }
 
-function escapeAttr(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-}

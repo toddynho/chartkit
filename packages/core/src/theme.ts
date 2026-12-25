@@ -202,12 +202,12 @@ function seriesPaint(n: number, preset: PresetTokens): string {
   const index = ((n - 1) % preset.series.length + preset.series.length) % preset.series.length;
   const fallback = preset.series[index] ?? preset.accent;
   if (preset.explicit) return literalPaint(fallback, preset);
-  return `var(--ck-series-${n}, var(--chart-${n}, ${fallback}))`;
+  return `var(--ck-series-${n}, var(--chart-${n}, ${escAttr(fallback)}))`;
 }
 
 /** A palette entry: a token still tracks the theme, a CSS colour stays itself. */
 function literalPaint(color: string, preset: PresetTokens): string {
-  const key = TOKEN_KEYS[color];
+  const key = Object.hasOwn(TOKEN_KEYS, color) ? TOKEN_KEYS[color] : undefined;
   if (key && key !== "series" && key !== "lines") {
     const fallback = preset[key];
     return cssVar(color, typeof fallback === "string" ? fallback : preset.accent);
@@ -239,7 +239,7 @@ export function paint(color: string | undefined, preset: PresetTokens, seriesInd
   if (seriesMatch) return seriesPaint(Number(seriesMatch[1]), preset);
   const chartVar = /^var\(--chart-(\d+)\)$/.exec(s);
   if (chartVar) return seriesPaint(Number(chartVar[1]), preset);
-  const key = TOKEN_KEYS[s];
+  const key = Object.hasOwn(TOKEN_KEYS, s) ? TOKEN_KEYS[s] : undefined;
   if (key) {
     const fallback = preset[key];
     return cssVar(s, typeof fallback === "string" ? fallback : preset.accent);
@@ -282,7 +282,7 @@ function escAttr(v: string): string {
 
 export function isCssColor(value: string): boolean {
   const s = value.trim();
-  if (!s || s.length > 160 || !/^[#0-9a-zA-Z(),.%\s+\-/_]+$/.test(s)) return false;
+  if (!s || s.length > 160 || !/^[#0-9a-zA-Z(),.% \t+\-/_]+$/.test(s)) return false;
   if (s === "transparent" || /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(s)) return true;
   const open = s.indexOf("(");
   if (open < 3 || !s.endsWith(")") || !COLOR_FN.test(s.slice(0, open))) return false;
@@ -292,13 +292,16 @@ export function isCssColor(value: string): boolean {
     else if (s[i] === ")" && (--d < 0 || (d === 0 && i < s.length - 1))) return false;
   }
   if (d) return false;
-  for (const m of s.matchAll(/([a-z0-9_-]*)\(/gi)) if (!COLOR_FN.test(m[1])) return false;
-  return !/^var\(/i.test(s) || /^var\(\s*--[A-Za-z0-9_-]+(?:\s*,\s*[^,\s)]|\s*\))/i.test(s);
+  for (const m of s.matchAll(/([a-z0-9_-]*)\(/gi)) {
+    if (!COLOR_FN.test(m[1])) return false;
+    if (/^var$/i.test(m[1]) && !/^[ \t]*--[A-Za-z0-9_-]+(?:[ \t]*,[ \t]*[^, \t)]|[ \t]*\))/.test(s.slice((m.index ?? 0) + m[0].length))) return false;
+  }
+  return true;
 }
 
 export function isSafePaint(value: string): boolean {
   const s = value.trim();
-  return Boolean(s && (TOKEN_KEYS[s] || /^series-\d+$/.test(s) || isCssColor(s) || NAMED_COLOR.test(s)));
+  return Boolean(s && (Object.hasOwn(TOKEN_KEYS, s) || /^series-\d+$/.test(s) || isCssColor(s) || NAMED_COLOR.test(s)));
 }
 
 function colorOverride(value: unknown): string | undefined {

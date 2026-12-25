@@ -8,6 +8,7 @@
  * fitted to that history (`scale: "fit"`), which is how these charts are drawn,
  * rather than locked to 0–100.
  */
+import { readFontFamily } from "./font";
 import { clamp, esc, linear } from "./svg";
 import { inkContrast } from "./ink";
 import { parseCsv, replayThemes } from "./race-data";
@@ -249,6 +250,7 @@ function build(options: OddsReplayOptions): Model {
   if (plotRight - plotLeft < 160 || plotBottom - plotTop < 80) throw new Error("The frame is too small for these labels.");
 
   nextId += 1;
+  const checkedFont = readFontFamily(options.fontFamily);
   return {
     uid: `cko${nextId.toString(36)}`,
     title,
@@ -265,7 +267,7 @@ function build(options: OddsReplayOptions): Model {
     fps: clamp(Math.round(options.fps ?? 30), 1, 60),
     // Same export path as the line race: frames are drawn into a video with an embedded
     // Geist face. inherit would ignore that @font-face. Pass fontFamily to override.
-    fontFamily: options.fontFamily?.replace(/[<>"]/g, "") || "Geist, Helvetica, Arial, sans-serif",
+    fontFamily: checkedFont.ok && !checkedFont.inherit && !/[():]/.test(checkedFont.family) ? checkedFont.family : "Geist, Helvetica, Arial, sans-serif",
     plot: { left: plotLeft, top: plotTop, right: plotRight, bottom: plotBottom },
     labelW,
     titleSize,
@@ -355,6 +357,7 @@ function xTicks(model: Model, xOf: (ms: number) => number): number[] {
   const t0 = model.times[0] ?? 0;
   const t1 = model.times[model.times.length - 1] ?? t0 + 1;
   const span = t1 - t0;
+  if (!(span > 0) || !Number.isFinite(span)) return [t0];
   const steps =
     span < 3 * 3_600_000
       ? [15, 30, 60].map((minutes) => minutes * 60_000)
@@ -366,8 +369,9 @@ function xTicks(model: Model, xOf: (ms: number) => number): number[] {
   const minGap = Math.max(68, measure("Oct 00", model.tickSize) + 18);
   let chosen = steps[steps.length - 1] ?? span;
   for (const step of steps) {
+    if (span / step > 99) continue;
     const ticks: number[] = [];
-    for (let t = t0; t <= t1 + step * 0.01; t += step) ticks.push(Math.min(t, t1));
+    for (let t = t0; t <= t1 + step * 0.01 && ticks.length < 100; t += step) ticks.push(Math.min(t, t1));
     const unique = ticks.filter((value, index) => index === 0 || value - (ticks[index - 1] ?? 0) > step * 0.2);
     let ok = true;
     let prev = -Infinity;
@@ -384,9 +388,10 @@ function xTicks(model: Model, xOf: (ms: number) => number): number[] {
       break;
     }
   }
+  const safeStep = span / chosen > 99 ? span / 99 : chosen;
   const ticks: number[] = [];
-  for (let t = t0; t <= t1 + chosen * 0.01; t += chosen) ticks.push(Math.min(t, t1));
-  return ticks.filter((value, index) => index === 0 || value - (ticks[index - 1] ?? 0) > chosen * 0.2);
+  for (let t = t0; t <= t1 + safeStep * 0.01 && ticks.length < 100; t += safeStep) ticks.push(Math.min(t, t1));
+  return ticks.filter((value, index) => index === 0 || value - (ticks[index - 1] ?? 0) > safeStep * 0.2);
 }
 
 function stepPath(model: Model, values: number[], ms: number, xOf: (v: number) => number, yOf: (v: number) => number): string {

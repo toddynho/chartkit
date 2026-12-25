@@ -280,7 +280,7 @@ export function renderStrip(spec: Record<string, unknown>): string | null {
         "circle",
         "point",
         label,
-        `tabindex="0" cx="${n(cx)}" cy="${n(cy)}" r="${n(dotRadius)}" fill="${color}" stroke="${cssVar("background", frame.preset.background)}" stroke-width="1.5" data-ck-group="${escapeAttr(item.row.name)}"${Number.isFinite(item.dot.value) ? ` data-ck-value="${item.dot.value}"` : ""}`,
+        `tabindex="0" cx="${n(cx)}" cy="${n(cy)}" r="${n(dotRadius)}" fill="${color}" stroke="${cssVar("background", frame.preset.background)}" stroke-width="1.5" data-ck-group="${esc(item.row.name)}"${Number.isFinite(item.dot.value) ? ` data-ck-value="${item.dot.value}"` : ""}`,
         item.dot.label || item.row.name,
         ordered.indexOf(item),
       ),
@@ -656,7 +656,7 @@ function bandMark(vertical: boolean, center: number, a: number, b: number, fill:
   const y = vertical ? start : center - thick / 2;
   const width = vertical ? thick : size;
   const height = vertical ? size : thick;
-  return `<rect data-ck-mark="band" data-ck-group="${escapeAttr(name)}" x="${n(x)}" y="${n(y)}" width="${n(width)}" height="${n(height)}" rx="6" fill="${fill}" fill-opacity="${opacity}" />`;
+  return `<rect data-ck-mark="band" data-ck-group="${esc(name)}" x="${n(x)}" y="${n(y)}" width="${n(width)}" height="${n(height)}" rx="6" fill="${fill}" fill-opacity="${opacity}" />`;
 }
 
 function valueGrid(vertical: boolean, box: { left: number; top: number; right: number; bottom: number }, ticks: number[], at: (value: number) => number, grid: string, style: "solid" | "dashed" | "dotted"): string {
@@ -676,10 +676,10 @@ function bracket(vertical: boolean, a: number, b: number, at: number, label: str
   const start = Math.min(a, b);
   const end = Math.max(a, b);
   if (vertical) {
-    return `<g data-ck-mark="compare" aria-label="${escapeAttr(label)}"><line x1="${n(at)}" y1="${n(start)}" x2="${n(at)}" y2="${n(end)}" stroke="${ink}" stroke-dasharray="3 3" /><line x1="${n(at)}" y1="${n(start)}" x2="${n(at + 8)}" y2="${n(start)}" stroke="${ink}" /><line x1="${n(at)}" y1="${n(end)}" x2="${n(at + 8)}" y2="${n(end)}" stroke="${ink}" />${text(at + 12, (start + end) / 2 + 4, label, caption, 11, "500", "start")}</g>`;
+    return `<g data-ck-mark="compare" aria-label="${esc(label)}"><line x1="${n(at)}" y1="${n(start)}" x2="${n(at)}" y2="${n(end)}" stroke="${ink}" stroke-dasharray="3 3" /><line x1="${n(at)}" y1="${n(start)}" x2="${n(at + 8)}" y2="${n(start)}" stroke="${ink}" /><line x1="${n(at)}" y1="${n(end)}" x2="${n(at + 8)}" y2="${n(end)}" stroke="${ink}" />${text(at + 12, (start + end) / 2 + 4, label, caption, 11, "500", "start")}</g>`;
   }
   const y = at;
-  return `<g data-ck-mark="compare" aria-label="${escapeAttr(label)}"><line x1="${n(start)}" y1="${n(y)}" x2="${n(start)}" y2="${n(y + 10)}" stroke="${ink}" /><line x1="${n(end)}" y1="${n(y)}" x2="${n(end)}" y2="${n(y + 10)}" stroke="${ink}" /><line x1="${n(start)}" y1="${n(y + 10)}" x2="${n(end)}" y2="${n(y + 10)}" stroke="${ink}" stroke-dasharray="3 3" />${text(end + 8, y + 14, label, caption, 11, "500", "start")}</g>`;
+  return `<g data-ck-mark="compare" aria-label="${esc(label)}"><line x1="${n(start)}" y1="${n(y)}" x2="${n(start)}" y2="${n(y + 10)}" stroke="${ink}" /><line x1="${n(end)}" y1="${n(y)}" x2="${n(end)}" y2="${n(y + 10)}" stroke="${ink}" /><line x1="${n(start)}" y1="${n(y + 10)}" x2="${n(end)}" y2="${n(y + 10)}" stroke="${ink}" stroke-dasharray="3 3" />${text(end + 8, y + 14, label, caption, 11, "500", "start")}</g>`;
 }
 
 function tip(group: string, dot: Dot, locale: string, format: unknown): string {
@@ -687,6 +687,3 @@ function tip(group: string, dot: Dot, locale: string, format: unknown): string {
   return dot.label ? `${dot.label}, ${group}, ${value}` : `${group}, ${value}`;
 }
 
-function escapeAttr(value: string): string {
-  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
-}

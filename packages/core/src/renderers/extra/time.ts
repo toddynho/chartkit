@@ -73,7 +73,9 @@ export function monthTicks(min: number, max: number): number[] {
 export function yearTicks(min: number, max: number): number[] {
   const start = new Date(min).getUTCFullYear();
   const end = new Date(max).getUTCFullYear();
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) return [];
   const out: number[] = [];
-  for (let year = start; year <= end; year++) out.push(Date.UTC(year, 0, 1));
+  const step = Math.max(1, Math.ceil((end - start + 1) / 100));
+  for (let year = start; year <= end && out.length < 100; year += step) out.push(Date.UTC(year, 0, 1));
   return out;
 }

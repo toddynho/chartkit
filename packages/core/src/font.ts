@@ -27,7 +27,7 @@ export interface FontFamily {
 export function readFontFamily(value: unknown): FontFamily {
   if (typeof value !== "string") return { family: "", inherit: false, ok: false };
   const text = value.trim();
-  if (!text || text.length > FONT_MAX || /[<>";{}\\]|[\n\r]/.test(text)) return { family: "", inherit: false, ok: false };
+  if (!text || text.length > FONT_MAX || /[<>";{}\\&$]|[\n\r]/.test(text)) return { family: "", inherit: false, ok: false };
   if (text === "inherit") return { family: "", inherit: true, ok: true };
   return { family: text, inherit: false, ok: true };
 }
@@ -164,9 +164,9 @@ export function ch(count: number, px: number): number {
  */
 export function bakeFontFallback(svg: string, requested = ""): string {
   const match = /--ck-font-family:([^;}"]+)/.exec(svg);
-  const named = match?.[1]?.trim() ?? "";
-  const ask = requested.trim();
-  const family = named && named !== "inherit" ? named : ask && ask !== "inherit" ? ask : FONT_FALLBACK;
+  const named = readFontFamily(match?.[1]);
+  const ask = readFontFamily(requested);
+  const family = named.ok && !named.inherit ? named.family : ask.ok && !ask.inherit ? ask.family : FONT_FALLBACK;
   return svg.split(`font-family:${FONT_INHERIT}`).join(`font-family:${family}`);
 }
 

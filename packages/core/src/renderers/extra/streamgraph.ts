@@ -114,7 +114,7 @@ export function renderStreamgraph(spec: Record<string, unknown>): string | null 
           "path",
           "area",
           label,
-          `data-ck-series="${escapeAttr(layer.name)}" tabindex="0" d="${d}" fill="${color}" fill-opacity="${n(opacity)}" stroke="${color}" stroke-width="${n(strokeWidth)}" stroke-linejoin="round"`,
+          `data-ck-series="${esc(layer.name)}" tabindex="0" d="${d}" fill="${color}" fill-opacity="${n(opacity)}" stroke="${color}" stroke-width="${n(strokeWidth)}" stroke-linejoin="round"`,
           layer.name,
         ),
       );
@@ -764,6 +764,3 @@ function layerLabels(layers: Stacked[], xAt: (index: number) => number, yAt: (va
   return parts.join("");
 }
 
-function escapeAttr(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-}

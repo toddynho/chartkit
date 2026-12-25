@@ -11,6 +11,7 @@
  * white field, tip labels that stack instead of colliding, and a month that slides
  * out of the date.
  */
+import { readFontFamily } from "./font";
 import { clamp, esc, linear, niceNum, ticks } from "./svg";
 import { labelInk } from "./ink.js";
 import { raceColor, raceTheme, type LineRaceOptions, type LineRaceSeries } from "./race-data";
@@ -122,9 +123,10 @@ function measure(text: string, size: number): number {
 }
 
 function iconHref(icon: string | undefined): string | null {
-  if (!icon) return null;
+  if (!icon || icon.length > 200_000) return null;
   const value = icon.trim().replace(/\s/g, "");
-  if (/^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);base64,[a-z0-9+/=]+$/i.test(value)) return value;
+  if (value.length > 200_000) return null;
+  if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=]+$/i.test(value)) return value;
   return null;
 }
 
@@ -233,12 +235,13 @@ function buildModel(options: LineRaceOptions): Model {
     const field = item.field || item.name;
     const values = rows.map((row) => asNumber(row[field], field));
     const color = raceColor(item.name || field, index, used, theme.series, item.color?.trim());
+    const href = iconHref(item.icon);
     return {
       name: item.name || field,
       color,
       monogramInk: labelInk(color),
-      iconHref: iconHref(item.icon),
-      monogram: item.icon && !iconHref(item.icon) ? item.icon.trim().slice(0, 2) : marks[index] ?? "?",
+      iconHref: href,
+      monogram: item.icon && !href ? item.icon.trim().slice(0, 2) : marks[index] ?? "?",
       values,
     };
   }).filter((item) => item.values.some((value) => value != null));
@@ -282,6 +285,7 @@ function buildModel(options: LineRaceOptions): Model {
   }
 
   nextId += 1;
+  const checkedFont = readFontFamily(options.fontFamily);
   return {
     uid: `ckr${nextId.toString(36)}`,
     title,
@@ -301,7 +305,7 @@ function buildModel(options: LineRaceOptions): Model {
     // A race frame is a file, not a chart in a page, so inherit has nothing to inherit.
     // Export embeds a Geist @font-face (see the race builder). The frame has to name
     // that family or the recorded video falls back to a generic sans. Pass fontFamily to override.
-    fontFamily: options.fontFamily?.replace(/[<>"]/g, "") || "Geist, Helvetica, Arial, sans-serif",
+    fontFamily: checkedFont.ok && !checkedFont.inherit && !/[():]/.test(checkedFont.family) ? checkedFont.family : "Geist, Helvetica, Arial, sans-serif",
     plot: { left: plotLeft, top: plotTop, right: plotRight, bottom: plotBottom },
     titleSize,
     subSize,

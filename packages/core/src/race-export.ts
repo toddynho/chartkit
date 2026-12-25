@@ -200,7 +200,7 @@ function findFourcc(bytes: Uint8Array, type: string): number {
 
 function injectStyle(svg: string, css: string | undefined): string {
   if (!css) return svg;
-  const safe = css.replace(/<\/style/gi, "<\\/style");
+  const safe = css.replace(/\]\]>/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const open = svg.indexOf(">");
   if (open < 0) return svg;
   return `${svg.slice(0, open + 1)}<style>${safe}</style>${svg.slice(open + 1)}`;
