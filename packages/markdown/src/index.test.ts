@@ -121,6 +121,13 @@ describe("markdown fences", () => {
       '<svg><a xlink:href="  JavaScript:alert(1)">click</a></svg>',
       '<svg><a href="&#106;avascript:alert(1)">click</a></svg>',
       '<svg><a href="data:text/html,<script>alert(1)</script>">click</a></svg>',
+      '<svg><a href="javascript&colon;alert(1)">click</a></svg>',
+      '<svg><a href="vbscript:msgbox(1)">click</a></svg>',
+      '<svg><image href="data:image/svg+xml;base64,PHN2Zz4="/></svg>',
+      "<svg><svg:script>alert(1)</svg:script></svg>",
+      '<svg><animate attributeName="href" to="javascript:alert(1)"/></svg>',
+      "<svg><style>a{color:red}</svg>",
+      "<svg></svg><script>alert(1)</script>",
       "<svg><style>a{background:url(javascript:alert(1))}</style></svg>",
     ];
 
@@ -129,8 +136,8 @@ describe("markdown fences", () => {
       expect(renderFence(validSpec, "chartkit")).toBeNull();
     }
 
-    // Safe SVG with onerror= inside quoted attribute value and text node must still pass
-    mockSvg = '<svg viewBox="0 0 10 10"><rect data-ck-label="x onerror=alert(1)" /><text>onclick=1</text></svg>';
+    // Safe SVG with onerror= or "JavaScript:" inside quoted non-URI attribute value and text node must still pass
+    mockSvg = '<svg viewBox="0 0 10 10" aria-label="JavaScript: 2025 Benchmarks"><rect data-ck-label="x onerror=alert(1)" /><text>onclick=1</text></svg>';
     expect(renderFence(validSpec, "chartkit")).toBe(mockSvg);
   });
 });

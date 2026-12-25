@@ -53,11 +53,14 @@ export function mermaidScriptUrl(scriptSrc: string): string {
   return new URL("chartkit.mermaid.global.js", scriptSrc).href;
 }
 
-const BAD_TAG = /^(?:script|foreignobject|iframe|object|embed)$/i;
-const BAD_URI = /(?:javascript:|data:text\/html)/i;
+const BAD_TAG = /^(?:script|foreignobject|iframe|object|embed|meta|base|animate|set)$/i;
+const URI_ATTR = /^(?:href|src|action|formaction|style|to|from|by|values)$/i;
+const BAD_URI = /(?:javascript:|vbscript:|data:text\/html|data:image\/svg\+xml)/i;
 
 function decodeUri(value: string): string {
   return value
+    .replace(/&colon;/gi, ":")
+    .replace(/&(?:tab|newline);/gi, "")
     .replace(/&#x([0-9a-f]+);?/gi, (_, h) => {
       const cp = Number.parseInt(h, 16);
       return cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : "";
@@ -69,9 +72,14 @@ function decodeUri(value: string): string {
     .replace(/[\x00-\x20]+/g, "");
 }
 
+function localName(name: string): string {
+  const colon = name.indexOf(":");
+  return colon >= 0 ? name.slice(colon + 1) : name;
+}
+
 export function isSafeSvg(svg: string): boolean {
-  const s = svg.trimStart();
-  if (!s.startsWith("<svg") || !/^<svg[\s>]/.test(s)) return false;
+  const s = svg.trim();
+  if (!/^<svg[\s>]/.test(s) || !/<\/svg>$/i.test(s)) return false;
   let i = 0;
   const len = s.length;
   while (i < len) {
@@ -84,10 +92,11 @@ export function isSafeSvg(svg: string): boolean {
       continue;
     }
     i = lt + 1;
-    if (s[i] === "/" || s[i] === "!" || s[i] === "?") i++;
+    const isClose = s[i] === "/";
+    if (isClose || s[i] === "!" || s[i] === "?") i++;
     const nameStart = i;
     while (i < len && !/[\s/>]/.test(s[i])) i++;
-    const tag = s.slice(nameStart, i);
+    const tag = localName(s.slice(nameStart, i));
     if (BAD_TAG.test(tag)) return false;
     while (i < len && s[i] !== ">") {
       while (i < len && /[\s/]/.test(s[i])) i++;
@@ -97,7 +106,7 @@ export function isSafeSvg(svg: string): boolean {
       const attr = s.slice(attrStart, i);
       while (i < len && /\s/.test(s[i])) i++;
       if (s[i] === "=") {
-        if (/^on[a-z]+$/i.test(attr)) return false;
+        if (/^on[a-z]+$/i.test(localName(attr))) return false;
         i++;
         while (i < len && /\s/.test(s[i])) i++;
         const q = s[i];
@@ -113,16 +122,17 @@ export function isSafeSvg(svg: string): boolean {
           while (i < len && !/[\s>]/.test(s[i])) i++;
           val = s.slice(start, i);
         }
-        if (BAD_URI.test(decodeUri(val))) return false;
+        if (URI_ATTR.test(localName(attr)) && BAD_URI.test(decodeUri(val))) return false;
       } else if (attrStart === i) {
         i++;
       }
     }
     if (i >= len) return false;
     i++;
-    if (tag.toLowerCase() === "style") {
-      const close = s.indexOf("</", i);
-      if (close >= 0 && BAD_URI.test(decodeUri(s.slice(i, close)))) return false;
+    if (!isClose && tag.toLowerCase() === "style") {
+      const close = s.toLowerCase().indexOf("</style", i);
+      if (close < 0 || BAD_URI.test(decodeUri(s.slice(i, close)))) return false;
+      i = close;
     }
   }
   return true;

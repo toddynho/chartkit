@@ -207,7 +207,7 @@ function seriesPaint(n: number, preset: PresetTokens): string {
 
 /** A palette entry: a token still tracks the theme, a CSS colour stays itself. */
 function literalPaint(color: string, preset: PresetTokens): string {
-  const key = Object.hasOwn(TOKEN_KEYS, color) ? TOKEN_KEYS[color] : undefined;
+  const key = Object.prototype.hasOwnProperty.call(TOKEN_KEYS, color) ? TOKEN_KEYS[color] : undefined;
   if (key && key !== "series" && key !== "lines") {
     const fallback = preset[key];
     return cssVar(color, typeof fallback === "string" ? fallback : preset.accent);
@@ -239,7 +239,7 @@ export function paint(color: string | undefined, preset: PresetTokens, seriesInd
   if (seriesMatch) return seriesPaint(Number(seriesMatch[1]), preset);
   const chartVar = /^var\(--chart-(\d+)\)$/.exec(s);
   if (chartVar) return seriesPaint(Number(chartVar[1]), preset);
-  const key = Object.hasOwn(TOKEN_KEYS, s) ? TOKEN_KEYS[s] : undefined;
+  const key = Object.prototype.hasOwnProperty.call(TOKEN_KEYS, s) ? TOKEN_KEYS[s] : undefined;
   if (key) {
     const fallback = preset[key];
     return cssVar(s, typeof fallback === "string" ? fallback : preset.accent);
@@ -301,7 +301,7 @@ export function isCssColor(value: string): boolean {
 
 export function isSafePaint(value: string): boolean {
   const s = value.trim();
-  return Boolean(s && (Object.hasOwn(TOKEN_KEYS, s) || /^series-\d+$/.test(s) || isCssColor(s) || NAMED_COLOR.test(s)));
+  return Boolean(s && (Object.prototype.hasOwnProperty.call(TOKEN_KEYS, s) || /^series-\d+$/.test(s) || isCssColor(s) || NAMED_COLOR.test(s)));
 }
 
 function colorOverride(value: unknown): string | undefined {

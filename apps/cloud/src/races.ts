@@ -240,6 +240,10 @@ function readSeries(value: unknown): LineRaceSeries[] {
 }
 
 function validateRaceIcon(raw: string, index: number): string {
+  const plain = raw.trim();
+  if (plain.length > 0 && plain.length <= 4 && !plain.includes(":") && !/[<>"]/.test(plain)) {
+    return plain;
+  }
   const trimmed = raw.trim().replace(/\s/g, "");
   if (!trimmed || trimmed.length > MAX_ICON_LENGTH) {
     throw new Error(`series[${index}].icon exceeds ${MAX_ICON_LENGTH} characters.`);
