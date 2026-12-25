@@ -5,7 +5,7 @@ import { legendPinned, legendSpace, paintLegend, readLegend, type LegendBox, typ
 import { cssVar, paint } from "../../theme";
 import { formatZoned, instantOf, zoneOf } from "../../timezone";
 import { formatValue } from "../../format";
-import { clientIntent, n, readAxis } from "../../svg";
+import { clientIntent, esc, n, readAxis } from "../../svg";
 import {
   axisLine,
   clip,
@@ -136,7 +136,7 @@ export function renderStreamgraph(spec: Record<string, unknown>): string | null 
     parts.push(paintLegend(legend, items, { plot: box, width: frame.width, height: frame.height, preset: frame.preset }));
   }
   const intent = clientIntent(spec);
-  if (intent && parts[0]?.startsWith("<svg ")) parts[0] = parts[0].replace("<svg ", `<svg data-ck-intent="${intent}" `);
+  if (intent && parts[0]?.startsWith("<svg ")) parts[0] = parts[0].replace("<svg ", `<svg data-ck-intent="${esc(intent)}" `);
   return view.done();
 }
 

@@ -1,6 +1,6 @@
 {
   "name": "@chartkitdev/element",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Framework-free <chart-kit> custom element for the ChartKit JSON spec.",
   "keywords": [
     "chart",
@@ -58,7 +58,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@chartkitdev/core": "^0.5.1"
+    "@chartkitdev/core": "^0.5.2"
   },
   "devDependencies": {
     "jsdom": "^27.0.1",

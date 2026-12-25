@@ -55,4 +55,40 @@ describe("markdown fences", () => {
     expect(raw.value).toContain('data-ck-type="pie"');
     expect(renderFence("flowchart TD\nA-->B", "mermaid")).toBeNull();
   });
+
+  it("escapes hostile sankey, scatter, and mermaid sankey-beta inputs", () => {
+    const a = "<img src=x a='";
+    const b = "' onerror='alert(document.domain)//'";
+    const sankey = {
+      version: "1",
+      type: "sankey",
+      a11y: { alt: "Flow" },
+      data: [
+        { s: a, t: b, y: 10 },
+        { s: b, t: "Net", y: 6 },
+      ],
+      encoding: { source: "s", target: "t", y: "y" },
+    };
+    const scatter = {
+      version: "1",
+      type: "scatter",
+      a11y: { alt: "Points" },
+      data: [
+        { x: 1, y: 2, c: '#"><img src=x onerror=alert(document.domain)>' },
+        { x: 2, y: 3, c: "EU" },
+      ],
+      encoding: { x: "x", y: "y", color: "c" },
+    };
+    const sankeySvg = renderFence(JSON.stringify(sankey), "chartkit");
+    const scatterSvg = renderFence(JSON.stringify(scatter), "chartkit");
+    const mermaidSvg = renderFence(`sankey-beta\n${a},${b},10\n${b},Net,6\n`, "mermaid");
+    expect(sankeySvg).toContain("<svg");
+    expect(scatterSvg).toContain("<svg");
+    for (const svg of [sankeySvg, scatterSvg, mermaidSvg]) {
+      if (!svg) continue;
+      expect(svg).not.toMatch(/<(?:img|script|iframe|foreignObject)\b/i);
+      const markupOnly = svg.replace(/>[^<]*</g, "><").replace(/="[^"]*"/g, '=""').replace(/='[^']*'/g, "=''");
+      expect(markupOnly).not.toMatch(/\bon[a-z]+\s*=/i);
+    }
+  });
 });

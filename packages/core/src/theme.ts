@@ -145,9 +145,14 @@ export function resolvePreset(theme: unknown): PresetTokens {
     const color = colorOverride(tokens[key]);
     if (typeof color === "string") next[key] = color as never;
   }
-  if (Array.isArray(tokens.series)) next.series = tokens.series.filter((item): item is string => typeof item === "string" && item.length > 0);
-  if (Array.isArray(tokens.lines)) next.lines = tokens.lines.filter((item): item is string => typeof item === "string" && item.length > 0);
-  else if (Array.isArray(tokens.series)) next.lines = next.series;
+  if (Array.isArray(tokens.series)) {
+    const safe = tokens.series.filter((item): item is string => typeof item === "string" && isSafePaint(item));
+    if (safe.length > 0) next.series = safe;
+  }
+  if (Array.isArray(tokens.lines)) {
+    const safe = tokens.lines.filter((item): item is string => typeof item === "string" && isSafePaint(item));
+    if (safe.length > 0) next.lines = safe;
+  } else if (Array.isArray(tokens.series)) next.lines = next.series;
   if (tokens.fontFamily !== undefined) {
     const family = readFontFamily(tokens.fontFamily);
     if (family.inherit) next.fontFamily = undefined;
@@ -174,7 +179,7 @@ export function resolveGeometry(theme: unknown): PresetGeometry {
 }
 
 export function cssVar(token: string, fallback: string): string {
-  return `var(--ck-${token}, ${fallback})`;
+  return `var(--ck-${token}, ${escAttr(fallback)})`;
 }
 
 const TOKEN_KEYS: Record<string, keyof PresetTokens> = {
@@ -207,7 +212,8 @@ function literalPaint(color: string, preset: PresetTokens): string {
     const fallback = preset[key];
     return cssVar(color, typeof fallback === "string" ? fallback : preset.accent);
   }
-  return color;
+  const s = color.trim();
+  return isCssColor(s) || NAMED_COLOR.test(s) ? s : escAttr(preset.accent);
 }
 
 /**
@@ -228,21 +234,22 @@ export function lineStroke(color: string, width: number, lines?: readonly string
 /** A CSS color, a var(), or a theme token name (`series-3`, `positive`, …). */
 export function paint(color: string | undefined, preset: PresetTokens, seriesIndex = 0): string {
   if (!color) return seriesPaint(seriesIndex + 1, preset);
-  const seriesMatch = /^series-(\d+)$/.exec(color);
+  const s = color.trim();
+  const seriesMatch = /^series-(\d+)$/.exec(s);
   if (seriesMatch) return seriesPaint(Number(seriesMatch[1]), preset);
-  const chartVar = /^var\(--chart-(\d+)\)$/.exec(color.trim());
+  const chartVar = /^var\(--chart-(\d+)\)$/.exec(s);
   if (chartVar) return seriesPaint(Number(chartVar[1]), preset);
-  const key = TOKEN_KEYS[color];
+  const key = TOKEN_KEYS[s];
   if (key) {
     const fallback = preset[key];
-    return cssVar(color, typeof fallback === "string" ? fallback : preset.accent);
+    return cssVar(s, typeof fallback === "string" ? fallback : preset.accent);
   }
-  const bare = /^var\(--[A-Za-z0-9-_]+\)$/.exec(color.trim());
+  const bare = /^var\(--[A-Za-z0-9-_]+\)$/.exec(s);
   if (bare) {
     const fallback = preset.series[seriesIndex % preset.series.length] ?? preset.accent;
-    return `${color.trim().slice(0, -1)}, ${fallback})`;
+    return `${s.slice(0, -1)}, ${escAttr(fallback)})`;
   }
-  return color;
+  return isCssColor(s) || NAMED_COLOR.test(s) ? s : seriesPaint(seriesIndex + 1, preset);
 }
 
 function presetName(theme: unknown): string {
@@ -266,8 +273,36 @@ function themeRecord(theme: unknown): Record<string, unknown> | undefined {
   return theme.tokens;
 }
 
+const COLOR_FN = /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color(?:-mix)?|light-dark|var)$/i;
+const NAMED_COLOR = /^[a-z]{3,24}$/i;
+
+function escAttr(v: string): string {
+  return v.replace(/[&<>"]/g, (c) => (c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : "&quot;"));
+}
+
+export function isCssColor(value: string): boolean {
+  const s = value.trim();
+  if (!s || s.length > 160 || !/^[#0-9a-zA-Z(),.%\s+\-/_]+$/.test(s)) return false;
+  if (s === "transparent" || /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(s)) return true;
+  const open = s.indexOf("(");
+  if (open < 3 || !s.endsWith(")") || !COLOR_FN.test(s.slice(0, open))) return false;
+  let d = 0;
+  for (let i = open; i < s.length; i++) {
+    if (s[i] === "(") d++;
+    else if (s[i] === ")" && (--d < 0 || (d === 0 && i < s.length - 1))) return false;
+  }
+  if (d) return false;
+  for (const m of s.matchAll(/([a-z0-9_-]*)\(/gi)) if (!COLOR_FN.test(m[1])) return false;
+  return !/^var\(/i.test(s) || /^var\(\s*--[A-Za-z0-9_-]+(?:\s*,\s*[^,\s)]|\s*\))/i.test(s);
+}
+
+export function isSafePaint(value: string): boolean {
+  const s = value.trim();
+  return Boolean(s && (TOKEN_KEYS[s] || /^series-\d+$/.test(s) || isCssColor(s) || NAMED_COLOR.test(s)));
+}
+
 function colorOverride(value: unknown): string | undefined {
-  return typeof value === "string" && /^(?:var\(|#|rgb|hsl|oklch|transparent$)/.test(value) ? value : undefined;
+  return typeof value === "string" && isCssColor(value) ? value.trim() : undefined;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

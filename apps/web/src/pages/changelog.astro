@@ -29,6 +29,26 @@ const orders = {
 <Base title="Changelog" description="What’s new in ChartKit, with release notes, chart examples and upgrade guides.">
   <div class="ck ck-wrap changelog">
     <h1 class="ck-h1">Changelog</h1>
+    <article id="v0-5-2" aria-labelledby="release-052">
+      <header>
+        <a href="#v0-5-2" aria-label="Link to ChartKit 0.5.2">v0.5.2</a>
+        <time datetime="2026-12-24">December 24, 2026</time>
+      </header>
+      <div class="notes">
+        <h2 id="release-052">Security hardening for labels, colors and Cloud</h2>
+        <p>
+          This patch release fixes SVG injection issues when charts render untrusted data rows or specs,
+          and tightens response headers on ChartKit Cloud.
+        </p>
+        <ul>
+          <li>Sankey node labels are now HTML/XML escaped before writing into SVG text.</li>
+          <li>Color inputs in data rows, themes, palettes, axis rules and continuous scales now go through full CSS color validation instead of prefix checks. Non-color labels like <code>#1 Region</code> are treated as categories.</li>
+          <li><code>data-ck-intent</code> values and tooltip color swatches are validated and escaped across all renderers.</li>
+          <li>ChartKit Cloud validates explicit background tokens and sends strict <code>Content-Security-Policy</code> headers on share pages and SVG responses.</li>
+        </ul>
+        <a class="details" href={`${SITE.github}/blob/main/packages/core/CHANGELOG.md#052`}>Full release notes on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
     <article id="v0-5-1" aria-labelledby="release-051">
       <header>
         <a href="#v0-5-1" aria-label="Link to ChartKit 0.5.1">v0.5.1</a>

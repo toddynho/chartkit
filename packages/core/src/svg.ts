@@ -1,7 +1,7 @@
 /** Shared SVG primitives. Renderers import this module, not each other. */
 import { capturing } from "./canvas/scene-hook";
 import { fontStyle } from "./font";
-import { auto, cssVar, type PresetTokens } from "./theme";
+import { auto, cssVar, isSafePaint, type PresetTokens } from "./theme";
 
 export { bakeFontFallback, ch, FONT_FALLBACK, font, fontStyle } from "./font";
 
@@ -616,7 +616,7 @@ function axisRule(value: unknown): AxisRule | undefined {
   if (!isRecord(value)) return undefined;
   const dash = value.dash === "dashed" || value.dash === "dotted" || value.dash === "solid" ? value.dash : undefined;
   const width = typeof value.width === "number" && Number.isFinite(value.width) ? Math.max(0, Math.min(8, value.width)) : undefined;
-  const color = typeof value.color === "string" && value.color ? value.color : undefined;
+  const color = typeof value.color === "string" && isSafePaint(value.color) ? value.color.trim() : undefined;
   if (value.show === false) return { on: false, color, width, dash };
   const on = value.show === true || color !== undefined || width !== undefined || dash !== undefined;
   return { on, color, width, dash };
@@ -766,7 +766,7 @@ export function clientIntent(spec: Record<string, unknown>): string {
   if (isRecord(spec.legend) && spec.legend.interactive === true) bits.push("legend");
   if (spec.tooltip === false || isRecord(spec.tooltip)) bits.push("tip");
   if (spec.animation === true) bits.push("anim");
-  else if (isRecord(spec.animation)) bits.push(typeof spec.animation.easing === "string" ? `anim:${spec.animation.easing}` : "anim");
+  else if (isRecord(spec.animation)) bits.push(typeof spec.animation.easing === "string" && /^[A-Za-z0-9_-]{1,32}$/.test(spec.animation.easing) ? `anim:${spec.animation.easing}` : "anim");
   if (isRecord(spec.interaction)) bits.push("ix");
   return bits.join(" ");
 }

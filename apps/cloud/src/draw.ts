@@ -4,7 +4,7 @@ import { renderBarList } from "@chartkitdev/core/charts/bar-list";
 import { repair, type RepairResult } from "@chartkitdev/core/validate";
 import { repairPhase4 } from "@chartkitdev/core/validate/phase4";
 import { bakeFontFallback } from "../../../packages/core/src/font.ts";
-import { resolvePreset } from "../../../packages/core/src/theme.ts";
+import { isCssColor, resolvePreset } from "../../../packages/core/src/theme.ts";
 import { canonical } from "./charts.ts";
 import { FONT_FALLBACK, rasterize } from "./png.ts";
 import { CARD_HEIGHT, CARD_WIDTH, presentSvg, themeIsDark } from "./watermark.ts";
@@ -273,7 +273,9 @@ function applyCloudPlate(spec: unknown, frame: Frame): unknown {
 function explicitBackground(theme: unknown): string | undefined {
   if (!isRecord(theme) || !isRecord(theme.tokens)) return undefined;
   const value = theme.tokens.background;
-  return typeof value === "string" && value.trim() ? value.trim() : undefined;
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  return trimmed && isCssColor(trimmed) ? trimmed : undefined;
 }
 
 /** Named Soft dark gets its own plate above. The dark shortcut already has Midnight’s opaque background. */
@@ -304,7 +306,7 @@ function themeWithBackground(theme: unknown, color: string): Record<string, unkn
 function readBackground(value: string | null): string | undefined | "bad" {
   if (value == null || value === "") return undefined;
   const color = value.trim();
-  if (color.length > 80 || !/^(?:var\(|#|rgb|hsl|oklch|transparent$)/.test(color)) return "bad";
+  if (color.length > 80 || !isCssColor(color)) return "bad";
   return color;
 }
 

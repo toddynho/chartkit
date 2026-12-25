@@ -116,7 +116,8 @@ function paintEmbedPlate(svg: string, frame: { x: number; y: number; w: number; 
 }
 
 function plateTag(kind: "bleed" | "underlay", frame: { x: number; y: number; w: number; h: number }, fill: string): string {
-  return `<rect data-ck-plate="${kind}" x="${trimNum(frame.x)}" y="${trimNum(frame.y)}" width="${trimNum(frame.w)}" height="${trimNum(frame.h)}" fill="${fill}" />`;
+  const safeFill = fill.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return `<rect data-ck-plate="${kind}" x="${trimNum(frame.x)}" y="${trimNum(frame.y)}" width="${trimNum(frame.w)}" height="${trimNum(frame.h)}" fill="${safeFill}" />`;
 }
 
 function insertUnderlay(svg: string, plate: string): string {

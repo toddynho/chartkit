@@ -1,6 +1,6 @@
 import { formatValue } from "./format";
 import type { PresetTokens } from "./theme";
-import { cssVar } from "./theme";
+import { cssVar, isSafePaint } from "./theme";
 import { presets } from "./feature-hooks";
 import { ch, esc, font, hash, isRecord, n } from "./svg";
 
@@ -228,7 +228,7 @@ export function readColorScale(channel: unknown, preset: PresetTokens, values: A
   const reverse = scale?.reverse === true;
   const midpoint = scale && typeof scale.midpoint === "number" ? scale.midpoint : (min + max) / 2;
   const scheme = scale && typeof scale.scheme === "string" ? scale.scheme : "";
-  const custom = record && Array.isArray(record.range) ? record.range.filter((item): item is string => typeof item === "string" && item.length > 0) : [];
+  const custom = record && Array.isArray(record.range) ? record.range.filter((item): item is string => typeof item === "string" && isSafePaint(item)) : [];
   // The active Soft palette may have been registered by a different entry point.
   const useDefaultScale = !scheme && preset.series === presets.get("soft")?.series;
   const schemeColors = useDefaultScale ? (kind === "diverging" ? DEFAULT_DIV : DEFAULT_SEQ) : schemeStops(scheme, preset, kind === "diverging");
@@ -308,7 +308,7 @@ export function readColorScale(channel: unknown, preset: PresetTokens, values: A
       }
       const gradient =
         `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0">` +
-        stops.map((color, index) => `<stop offset="${n((index / Math.max(1, stops.length - 1)) * 100)}%" stop-color="${color}" />`).join("") +
+        stops.map((color, index) => `<stop offset="${n((index / Math.max(1, stops.length - 1)) * 100)}%" stop-color="${esc(color)}" />`).join("") +
         `</linearGradient>`;
       const mid =
         kind === "diverging" || (scale && typeof scale.midpoint === "number")

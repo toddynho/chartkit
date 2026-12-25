@@ -1,6 +1,6 @@
 {
   "name": "@chartkitdev/qwik",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Qwik component for the ChartKit JSON spec. Static SVG, then vanilla mount in a visible task.",
   "keywords": [
     "chart",
@@ -50,8 +50,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@chartkitdev/core": "^0.5.1",
-    "@chartkitdev/vanilla": "^0.5.1"
+    "@chartkitdev/core": "^0.5.2",
+    "@chartkitdev/vanilla": "^0.5.2"
   },
   "peerDependencies": {
     "@builder.io/qwik": ">=1.5.0"

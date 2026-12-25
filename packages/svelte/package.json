@@ -1,6 +1,6 @@
 {
   "name": "@chartkitdev/svelte",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Svelte adapter for the ChartKit JSON spec. Svelte 5 and the Svelte 4 component API.",
   "keywords": [
     "chart",
@@ -45,7 +45,7 @@
     "clean": "node -e \"process.exit(0)\""
   },
   "dependencies": {
-    "@chartkitdev/core": "^0.5.1"
+    "@chartkitdev/core": "^0.5.2"
   },
   "peerDependencies": {
     "svelte": "^4.0.0 || ^5.0.0"

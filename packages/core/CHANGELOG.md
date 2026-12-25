@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.5.2
+
+- **Security:** Escaped Sankey node labels (`esc(fit(name, 96, 12))`) so special characters such as `&` render safely and split-tag payloads across node names cannot inject markup into SVG output (including through `@chartkitdev/markdown`).
+- **Security:** Replaced prefix-only color checks in `paintLike()`, `colorOverride()`, and ChartKit Cloud's `readBackground()`/`explicitBackground()` with a full CSS color validator (`isCssColor()` / `isSafePaint()`), and applied validation and attribute escaping across `paint()`, `literalPaint()`, `cssVar()`, `theme.tokens.series`/`lines`, `mark.palette`, `axes.*.line.color`, custom color scale ranges, `data-ck-intent`, and tooltip swatch styles. Non-color labels such as `#1 Region` are now treated as categories instead of colors.
+- **Security:** Restricted `animation.easing` in `data-ck-intent` to safe identifier characters and escaped `data-ck-intent` in `density`, `streamgraph`, and `tree` renderers.
+- **Security (ChartKit Cloud):** Escaped plate fills and added strict `Content-Security-Policy` headers on `/s` share pages and all `image/svg+xml` responses.
+
 ## 0.5.1
 
 - Soft, the default theme, now starts with blue, coral and mint. All eight series keep their order across lines, fills and map markers in light and dark mode. Each solid colour clears 3:1 on both Soft backgrounds in its scheme. The plot stays transparent. Use `--ck-series-N`, `--ck-line-N` or `theme.tokens` to override the defaults.

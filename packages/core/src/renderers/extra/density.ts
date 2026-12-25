@@ -4,7 +4,7 @@ import { asNumber, column, fieldOf, readColor } from "../../frame";
 import { formatValue } from "../../format";
 import { legendPinned, legendSpace, paintLegend, readLegend, type LegendBox, type LegendItem } from "../../legend";
 import { cssVar, paint } from "../../theme";
-import { clientIntent, n, readAxis } from "../../svg";
+import { clientIntent, esc, n, readAxis } from "../../svg";
 import {
   axisLine,
   clip,
@@ -129,7 +129,7 @@ export function renderDensity(spec: Record<string, unknown>): string | null {
   parts.push(axisTitleMarks(frame, layoutSpec, box));
   if (legend && items.length) parts.push(paintLegend(legend, items, { plot: box, width: frame.width, height: frame.height, preset: frame.preset }));
   const intent = clientIntent(spec);
-  if (intent && parts[0]?.startsWith("<svg ")) parts[0] = parts[0].replace("<svg ", `<svg data-ck-intent="${intent}" `);
+  if (intent && parts[0]?.startsWith("<svg ")) parts[0] = parts[0].replace("<svg ", `<svg data-ck-intent="${esc(intent)}" `);
   return view.done();
 }
 

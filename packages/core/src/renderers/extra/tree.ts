@@ -2,7 +2,7 @@ import { limitDepth, readHierarchy, type HNode } from "../../hierarchy";
 import { fieldOf } from "../../frame";
 import { legendSpace, paintLegend, readLegend, type LegendItem } from "../../legend";
 import { cssVar } from "../../theme";
-import { ch, clientIntent, isRecord, n } from "../../svg";
+import { ch, clientIntent, esc, isRecord, n } from "../../svg";
 import { fill, openMark, text, viewOf } from "./plot";
 
 interface LNode {
@@ -153,7 +153,7 @@ export function renderTree(spec: Record<string, unknown>): string | null {
     parts.push(paintLegend(legend, items, { plot: { left: box.left, right: box.right, top: box.top, bottom: box.bottom }, width: frame.width, height: frame.height, preset: frame.preset }));
   }
   const intent = clientIntent(spec);
-  if (intent && parts[0]?.startsWith("<svg ")) parts[0] = parts[0].replace("<svg ", `<svg data-ck-intent="${intent}" `);
+  if (intent && parts[0]?.startsWith("<svg ")) parts[0] = parts[0].replace("<svg ", `<svg data-ck-intent="${esc(intent)}" `);
   return view.done();
 }
 

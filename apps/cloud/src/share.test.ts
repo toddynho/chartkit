@@ -183,4 +183,79 @@ describe("share pages", () => {
     expect(body.url).toContain("/render?");
     expect(body.shareUrl).toBeUndefined();
   });
+
+  it("blocks XSS payloads and sets strict CSP headers on share and SVG routes", async () => {
+    const { app } = appFor();
+    const a = "<img src=x a='";
+    const b = "' onerror='alert(document.domain)//'";
+    const sankey = {
+      version: "1",
+      type: "sankey",
+      a11y: { alt: "Flow" },
+      data: [
+        { s: a, t: b, y: 10 },
+        { s: b, t: "Net", y: 6 },
+      ],
+      encoding: { source: "s", target: "t", y: "y" },
+    };
+    const scatter = {
+      version: "1",
+      type: "scatter",
+      a11y: { alt: "Points" },
+      data: [
+        { x: 1, y: 2, c: '#"><img src=x onerror=alert(document.domain)>' },
+        { x: 2, y: 3, c: "EU" },
+      ],
+      encoding: { x: "x", y: "y", color: "c" },
+    };
+
+    const assertNoInjectedMarkup = (markup: string) => {
+      expect(markup).not.toMatch(/<(?:img|script|iframe|foreignObject)\b/i);
+      const markupOnly = markup.replace(/>[^<]*</g, "><").replace(/="[^"]*"/g, '=""').replace(/='[^']*'/g, "=''");
+      expect(markupOnly).not.toMatch(/\bon[a-z]+\s*=/i);
+    };
+
+    for (const spec of [sankey, scatter]) {
+      const shareQuery = await app.handle(new Request(`http://cloud.local/s?${new URLSearchParams({ spec: JSON.stringify(spec) })}`));
+      expect(shareQuery.status).toBe(200);
+      expect(shareQuery.headers.get("content-security-policy")).toContain("default-src 'none'");
+      assertNoInjectedMarkup(await shareQuery.text());
+
+      const created = await app.handle(
+        new Request("http://cloud.local/charts", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ spec }),
+        }),
+      );
+      const stored = (await created.json()) as { shareUrl: string; svgUrl: string };
+      const storedShare = await app.handle(new Request(stored.shareUrl));
+      expect(storedShare.status).toBe(200);
+      expect(storedShare.headers.get("content-security-policy")).toContain("default-src 'none'");
+      assertNoInjectedMarkup(await storedShare.text());
+
+      const storedSvg = await app.handle(new Request(stored.svgUrl));
+      expect(storedSvg.status).toBe(200);
+      expect(storedSvg.headers.get("content-security-policy")).toContain("sandbox");
+      assertNoInjectedMarkup(await storedSvg.text());
+    }
+
+    const badBg = await app.handle(
+      new Request(`http://cloud.local/render?${new URLSearchParams({ spec: JSON.stringify(bar), background: '#"><img src=x onerror=alert(1)>' })}`),
+    );
+    expect(badBg.status).toBe(400);
+    expect(badBg.headers.get("content-security-policy")).toContain("sandbox");
+
+    const kpi = {
+      version: "1",
+      type: "kpi",
+      metric: { label: "MRR", value: 42000 },
+      theme: { tokens: { background: '#"><img src=x onerror=alert(1)>' } },
+      a11y: { alt: "MRR" },
+    };
+    const kpiRes = await app.handle(new Request(`http://cloud.local/render?${new URLSearchParams({ spec: JSON.stringify(kpi) })}`));
+    expect(kpiRes.status).toBe(200);
+    expect(kpiRes.headers.get("content-security-policy")).toContain("sandbox");
+    assertNoInjectedMarkup(await kpiRes.text());
+  });
 });

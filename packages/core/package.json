@@ -1,6 +1,6 @@
 {
   "name": "@chartkitdev/core",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Charts an agent can write and a server can render. One JSON spec, validate() and repair() that run locally, and SVG output with zero dependencies. Benchmarks, including the losses: https://chartkit.dev/benchmarks",
   "author": "Todd Garland",
   "homepage": "https://chartkit.dev",

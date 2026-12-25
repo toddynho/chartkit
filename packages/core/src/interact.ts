@@ -415,7 +415,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
       const rowHtml = (row: { name: string; text: string; color: string; unit?: string }) => {
         if (!template) {
           const shown = row.unit ? `${row.text} ${row.unit}` : row.text;
-          return `<div class="ck-row"><i style="background:${row.color}"></i>${esc(row.name)}<b>${esc(shown)}</b></div>`;
+          return `<div class="ck-row"><i style="background:${esc(row.color.replace(/[;{}]/g, ""))}"></i>${esc(row.name)}<b>${esc(shown)}</b></div>`;
         }
         const filled = template.replace(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g, (_all, key: string) => {
           if (key === "x") return title;
@@ -428,7 +428,7 @@ export function attach(host: Element, spec: InteractSpec, options: AttachOptions
           }
           return "";
         });
-        return `<div class="ck-row"><i style="background:${row.color}"></i>${esc(filled)}</div>`;
+        return `<div class="ck-row"><i style="background:${esc(row.color.replace(/[;{}]/g, ""))}"></i>${esc(filled)}</div>`;
       };
       const heading = title && !template && !(rows.length === 1 && title === rows[0].name);
       tip.innerHTML = (heading ? `<div class="ck-tip-head">${esc(title)}</div>` : "") + rows.map((row) => rowHtml(row)).join("");

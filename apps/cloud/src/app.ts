@@ -18,6 +18,8 @@ import { createCheckout, stripeFromEnv, stripeReady, verifyStripe, type StripeCo
 const EXPOSE = "ETag, X-ChartKit-Repairs, X-ChartKit-Warnings, X-ChartKit-Errors, X-ChartKit-Ok, X-ChartKit-Repair-Patch, X-ChartKit-Watermark, X-ChartKit-Cache, X-ChartKit-Key, X-RateLimit-Limit, X-RateLimit-Remaining, Retry-After";
 const LONG_CACHE = "public, max-age=31536000, immutable";
 const MAX_BODY = 1_000_000;
+const SHARE_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'";
+const SVG_CSP = "default-src 'none'; style-src 'unsafe-inline'; sandbox allow-popups allow-popups-to-escape-sandbox";
 
 interface Cached {
   status: number;
@@ -403,6 +405,7 @@ async function renderImage(
   }
   const headers = new Headers(drawn.headers);
   headers.set("content-type", drawn.contentType);
+  if (drawn.contentType.startsWith("image/svg+xml")) headers.set("content-security-policy", SVG_CSP);
   if (!stored) headers.set("content-disposition", "inline");
   return new Response(new Uint8Array(drawn.body), { status: drawn.status, headers });
 }
@@ -557,6 +560,7 @@ function limitedResponse(request: Request, limit: number, retryAfter: number): R
   headers.set("cache-control", "no-store");
   if (request.method === "GET") {
     headers.set("content-type", "image/svg+xml; charset=utf-8");
+    headers.set("content-security-policy", SVG_CSP);
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120" viewBox="0 0 640 120" role="img"><rect width="640" height="120" fill="#ffffff"/><text x="24" y="48" font-size="16" font-family="${FONT_FALLBACK}" fill="#1d1d1f">Too many renders from this IP.</text><text x="24" y="76" font-size="14" font-family="${FONT_FALLBACK}" fill="#6e6e73">Try again in ${retryAfter}s. The limit is ${limit} a minute, with or without a key.</text></svg>`;
     return new Response(svg, { status: 429, headers });
   }
@@ -568,6 +572,7 @@ async function imageError(status: number, title: string, detail: string): Promis
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="140" viewBox="0 0 640 140" role="img"><title>${escapeHtml(title)}</title><rect width="640" height="140" fill="#ffffff"/><text x="24" y="48" font-size="16" font-family="${FONT_FALLBACK}" fill="#1d1d1f">${escapeHtml(title)}</text><text x="24" y="78" font-size="14" font-family="${FONT_FALLBACK}" fill="#6e6e73">${escapeHtml(detail)}</text></svg>`;
   const headers = cors(new Headers());
   headers.set("content-type", "image/svg+xml; charset=utf-8");
+  headers.set("content-security-policy", SVG_CSP);
   headers.set("cache-control", "no-store");
   headers.set("x-chartkit-ok", "0");
   return new Response(svg, { status, headers });
@@ -630,6 +635,7 @@ function html(status: number, body: string): Response {
 function htmlDocument(status: number, document: string, cacheControl: string): Response {
   const headers = cors(new Headers());
   headers.set("content-type", "text/html; charset=utf-8");
+  headers.set("content-security-policy", SHARE_CSP);
   headers.set("cache-control", cacheControl);
   return new Response(document, { status, headers });
 }
