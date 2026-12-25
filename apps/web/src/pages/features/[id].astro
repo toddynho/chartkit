@@ -22,6 +22,8 @@ function emptyNote(badge: string): string {
 ---
 
 <Base title={feature.label} description={`${feature.desc} ChartKit: ${feature.badge}.`} tone="light">
+  {/* Not promoted yet: keep out of search until the pages are redesigned. Links are still followed. */}
+  <meta slot="head" name="robots" content="noindex, follow" />
   <div class="wrap surface">
     <p class="kicker">
       <a href="/features">Features</a>

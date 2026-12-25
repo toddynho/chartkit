@@ -17,6 +17,8 @@ export const GET: APIRoute = async () => {
     if (route.endsWith("/404")) continue;
     // /examples is a noindex page that forwards to /playground.
     if (route === "/examples") continue;
+    // /features and /features/* are noindex until they are redesigned and promoted.
+    if (route === "/features") continue;
     paths.add(route === "" ? "/" : route);
   }
   for (const board of boards) paths.add(`/dashboards/${board.data.id}`);
