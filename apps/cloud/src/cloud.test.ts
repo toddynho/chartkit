@@ -287,6 +287,31 @@ describe("rate limit and keys", () => {
     expect(blocked.headers.get("retry-after")).toBeTruthy();
     expect(blocked.headers.get("cache-control")).toBe("no-store");
     expect(await blocked.text()).toContain("Too many renders");
+
+    const robots = await app.handle(new Request("http://cloud.local/robots.txt"));
+    expect(robots.status).toBe(200);
+    expect(robots.headers.get("content-type")).toBe("text/plain; charset=utf-8");
+    expect(robots.headers.get("cache-control")).toBe("public, max-age=86400");
+    expect(await robots.text()).toBe(
+      [
+        "User-agent: *",
+        "Allow: /r/",
+        "Disallow: /render",
+        "Disallow: /s",
+        "Disallow: /c/",
+        "Disallow: /checkout",
+        "Disallow: /validate",
+        "Disallow: /mcp",
+        "Disallow: /api/",
+        "",
+      ].join("\n"),
+    );
+
+    const robotsHead = await app.handle(new Request("http://cloud.local/robots.txt", { method: "HEAD" }));
+    expect(robotsHead.status).toBe(200);
+    expect(robotsHead.headers.get("content-type")).toBe("text/plain; charset=utf-8");
+    expect(robotsHead.headers.get("cache-control")).toBe("public, max-age=86400");
+    expect(await robotsHead.text()).toBe("");
   });
 
   it("issues a key from a signed Stripe webhook and removes the mark with it", async () => {

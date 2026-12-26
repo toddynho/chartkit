@@ -144,8 +144,26 @@ describe("GET /r/<id>", () => {
     expect(html).toContain(`href="http://cloud.local/r/${json.id}.csv"`);
     expect(html).toContain(`http://cloud.local/r/${json.id}.json`);
     expect(html).toContain(`https://chartkit.dev/race?remix=${json.id}&amp;cloud=http%3A%2F%2Fcloud.local`);
+    expect(html).toContain('<meta property="og:site_name" content="ChartKit">');
     expect(html).toContain(`<meta property="og:image" content="http://cloud.local/r/${json.id}/og.png">`);
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+    const jsonLdRaw = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1] ?? "";
+    expect(jsonLdRaw).toBeTruthy();
+    const jsonLd = JSON.parse(jsonLdRaw) as Record<string, unknown>;
+    expect(jsonLd["@context"]).toBe("https://schema.org");
+    expect(jsonLd["@type"]).toBe("Dataset");
+    expect(jsonLd.name).toBe(race.title);
+    expect(jsonLd.description).toBe(`${race.subtitle} Source: ${SOURCE.name}.`);
+    expect(jsonLd.url).toBe(`http://cloud.local/r/${json.id}`);
+    expect(typeof jsonLd.datePublished).toBe("string");
+    expect(jsonLd.creator).toEqual({ "@type": "Organization", name: "ChartKit", url: "https://chartkit.dev" });
+    expect(jsonLd.distribution).toEqual([
+      { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `http://cloud.local/r/${json.id}.csv` },
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `http://cloud.local/r/${json.id}.json` },
+    ]);
+    expect(jsonLd.isBasedOn).toEqual([
+      { "@type": "CreativeWork", name: SOURCE.name, url: SOURCE.url, dateModified: SOURCE.asOf },
+    ]);
     expect((html.match(/<tr>/g) ?? []).length).toBe(race.data.length + 1);
     expect(html).toContain('<script src="/assets/race-player.js" defer>');
 
@@ -156,11 +174,20 @@ describe("GET /r/<id>", () => {
 
   it("escapes </script> inside the embedded options", async () => {
     const { app } = appFor();
-    const { json } = await save(app, sampleBody({ spec: { title: "</script><script>alert(1)</script>" } }));
+    const evilTitle = "</script><script>alert(1)</script>";
+    const evilSource = { ...SOURCE, name: "Src</script><script>alert(2)</script>" };
+    const { json } = await save(app, sampleBody({ spec: { title: evilTitle }, sources: [evilSource] }));
     const html = await (await app.handle(new Request(String(json.url)))).text();
     expect(html).not.toContain("<script>alert(1)");
+    expect(html).not.toContain("<script>alert(2)");
     const payload = /<script type="application\/json" id="race-data">([\s\S]*?)<\/script>/.exec(html)?.[1] ?? "";
-    expect(JSON.parse(payload).options.title).toBe("</script><script>alert(1)</script>");
+    expect(JSON.parse(payload).options.title).toBe(evilTitle);
+    const jsonLdRaw = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1] ?? "";
+    expect(jsonLdRaw).not.toContain("<");
+    const jsonLd = JSON.parse(jsonLdRaw) as { name: string; description: string; isBasedOn: { name: string }[] };
+    expect(jsonLd.name).toBe(evilTitle);
+    expect(jsonLd.description).toContain(evilSource.name);
+    expect(jsonLd.isBasedOn[0]?.name).toBe(evilSource.name);
   });
 
   it("answers 404 for an unknown id, with no-store", async () => {
@@ -271,7 +298,13 @@ describe("hostile input", () => {
     });
     expect(json.ok).toBe(true);
     const html = await (await app.handle(new Request(String(json.url)))).text();
-    const outside = html.replace(/<script type="application\/json" id="race-data">[\s\S]*?<\/script>/, "");
+    const jsonLdRaw = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1] ?? "";
+    expect(jsonLdRaw).toBeTruthy();
+    expect(jsonLdRaw).not.toContain("<");
+    expect((JSON.parse(jsonLdRaw) as { name: string }).name).toBe(`T${evil}`);
+    const outside = html
+      .replace(/<script type="application\/json" id="race-data">[\s\S]*?<\/script>/, "")
+      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "");
     expect(outside).not.toContain("<img");
     expect(outside).not.toMatch(/"\s*>\s*<img|onerror=alert\(1\)>/);
     const md = await (await app.handle(new Request(`${json.url}.md`))).text();

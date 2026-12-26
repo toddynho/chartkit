@@ -37,7 +37,22 @@ export function raceDocument(race: SavedRace, links: RaceLinks, playerSrc: strin
   const urls = raceUrls(race.id, links);
   const options = race.options;
   const title = escapeHtml(options.title);
-  const description = escapeHtml(raceDescription(race));
+  const rawDescription = raceDescription(race);
+  const description = escapeHtml(rawDescription);
+  const jsonLd = safeJsonForScript({
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: options.title,
+    description: rawDescription || options.title,
+    url: urls.page,
+    datePublished: race.createdAt,
+    creator: { "@type": "Organization", name: "ChartKit", url: "https://chartkit.dev" },
+    distribution: [
+      { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: urls.csv },
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: urls.json },
+    ],
+    isBasedOn: race.sources.map((s) => ({ "@type": "CreativeWork", name: s.name, url: s.url, dateModified: s.asOf })),
+  });
   const poster = createLineRace(options);
   const svg = poster.frame(1);
   const seconds = Math.round(poster.duration / 1000);
@@ -60,7 +75,7 @@ export function raceDocument(race: SavedRace, links: RaceLinks, playerSrc: strin
   const lineage = race.remixedFrom
     ? `<p class="lineage">Remixed from <a href="${escapeHtml(`${links.origin}/r/${race.remixedFrom}`)}">/r/${escapeHtml(race.remixedFrom)}</a></p>`
     : "";
-  const payload = JSON.stringify({ id: race.id, options }).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+  const payload = safeJsonForScript({ id: race.id, options });
 
   return `<!doctype html>
 <html lang="en">
@@ -80,6 +95,7 @@ export function raceDocument(race: SavedRace, links: RaceLinks, playerSrc: strin
 <meta name="twitter:image" content="${escapeHtml(urls.og)}">
 <meta name="twitter:image:alt" content="${title}, final frame">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="ChartKit">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${escapeHtml(urls.page)}">
@@ -87,6 +103,7 @@ export function raceDocument(race: SavedRace, links: RaceLinks, playerSrc: strin
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="628">
 <meta property="og:image:alt" content="${title}, final frame">
+<script type="application/ld+json">${jsonLd}</script>
 <style>
   :root { color-scheme: light; }
   body { margin: 0; background: #f4f4f5; color: #1d1d1f; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
@@ -220,4 +237,8 @@ function mdUrl(value: string): string {
 /** Table cells are inline, so "-5" stays "-5". */
 function mdCell(value: string): string {
   return value.replace(/[<>]/g, (ch) => (ch === "<" ? "&lt;" : "&gt;")).replace(/\|/g, "\\|").replace(/\n/g, " ");
+}
+
+function safeJsonForScript(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
 }

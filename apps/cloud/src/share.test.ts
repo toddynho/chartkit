@@ -3,6 +3,7 @@ import { createApp } from "./app.ts";
 import { memoryCharts } from "./charts.ts";
 import { memoryKeys } from "./keys.ts";
 import { memoryLimiter } from "./limit.ts";
+import { shareDocument } from "./share.ts";
 
 const bar = {
   version: "1",
@@ -74,6 +75,9 @@ describe("share pages", () => {
     for (const key of REQUIRED) expect(meta(html, key), key).not.toBeNull();
     expect(meta(html, "twitter:card")).toBe("summary_large_image");
     expect(meta(html, "twitter:site")).toBe("@toddo");
+    expect(meta(html, "robots")).toBe("noindex");
+    expect(meta(html, "description")).toBe("Lane C has more.");
+    expect(meta(html, "og:site_name")).toBe("ChartKit");
     expect(meta(html, "og:title")).toBe("Lane stops");
     expect(meta(html, "og:description")).toBe("Lane C has more.");
     expect(meta(html, "og:image:alt")).toBe("Lane C has more.");
@@ -132,6 +136,9 @@ describe("share pages", () => {
     expect(page.status).toBe(200);
     const html = await page.text();
     for (const key of REQUIRED) expect(meta(html, key), key).not.toBeNull();
+    expect(meta(html, "robots")).toBe("noindex");
+    expect(meta(html, "description")).toBe("Lane C has more.");
+    expect(meta(html, "og:site_name")).toBe("ChartKit");
     const image = meta(html, "og:image") ?? "";
     expect(image.startsWith("http://cloud.local/render?")).toBe(true);
     expect(image).toContain("format=png");
@@ -150,8 +157,21 @@ describe("share pages", () => {
     expect(missing.headers.get("cache-control")).toBe("no-store");
     const html = await missing.text();
     expect(html).toContain("<!doctype html");
+    expect(meta(html, "robots")).toBe("noindex");
     expect(html).toContain("Unknown chart");
     expect(html).not.toContain("twitter:card");
+
+    const noDesc = shareDocument({
+      title: "No alt",
+      description: "",
+      pageUrl: "http://cloud.local/s/test",
+      imageUrl: "http://cloud.local/c/test/card.png",
+      svg: "<svg></svg>",
+      playgroundHref: null,
+    });
+    expect(meta(noDesc, "robots")).toBe("noindex");
+    expect(meta(noDesc, "og:site_name")).toBe("ChartKit");
+    expect(meta(noDesc, "description")).toBeNull();
   });
 
   it("leaves the mark off a keyed card and omits shareUrl when nothing is stored", async () => {

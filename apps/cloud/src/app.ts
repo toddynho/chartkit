@@ -24,6 +24,18 @@ const SHARE_CSP = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none
 const RACE_CSP = "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const CHECKOUT_CSP = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const SVG_CSP = "default-src 'none'; style-src 'unsafe-inline'; sandbox allow-popups allow-popups-to-escape-sandbox";
+const ROBOTS_TXT = [
+  "User-agent: *",
+  "Allow: /r/",
+  "Disallow: /render",
+  "Disallow: /s",
+  "Disallow: /c/",
+  "Disallow: /checkout",
+  "Disallow: /validate",
+  "Disallow: /mcp",
+  "Disallow: /api/",
+  "",
+].join("\n");
 
 interface Cached {
   status: number;
@@ -128,6 +140,14 @@ export function createApp(deps: CloudDeps = {}): CloudApp {
       if (request.method === "GET" && path === "/health") {
         const body = health();
         return json(body.ok ? 200 : 503, body);
+      }
+      if ((request.method === "GET" || request.method === "HEAD") && path === "/robots.txt") {
+        const headers = new Headers({
+          "content-type": "text/plain; charset=utf-8",
+          "cache-control": "public, max-age=86400",
+          "x-content-type-options": "nosniff",
+        });
+        return new Response(request.method === "HEAD" ? null : ROBOTS_TXT, { status: 200, headers });
       }
       if (path === "/stripe/webhook" && request.method === "POST") return webhook(request, stripe, keys);
 

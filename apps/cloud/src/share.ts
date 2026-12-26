@@ -22,6 +22,7 @@ export function shareDocument(page: SharePage): string {
   const description = escapeHtml(page.description);
   const pageUrl = escapeHtml(page.pageUrl);
   const imageUrl = escapeHtml(page.imageUrl);
+  const descriptionTag = description ? `<meta name="description" content="${description}">\n` : "";
   const play = page.playgroundHref
     ? `<a href="${escapeHtml(page.playgroundHref)}">Open in playground</a>`
     : "";
@@ -30,14 +31,16 @@ export function shareDocument(page: SharePage): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>${title}</title>
-<meta name="twitter:card" content="summary_large_image">
+${descriptionTag}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@toddo">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${description}">
 <meta name="twitter:image" content="${imageUrl}">
 <meta name="twitter:image:alt" content="${description}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="ChartKit">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${pageUrl}">
@@ -76,6 +79,7 @@ export function shareMessage(title: string, detail: string): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>${escapeHtml(title)}</title>
 <style>
   body { margin: 0; background: #f4f4f5; color: #1d1d1f; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
