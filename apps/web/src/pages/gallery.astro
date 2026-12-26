@@ -6,15 +6,10 @@ import { chartByType } from "../data/chart-types";
 import { chartPage, galleryChartCount, sidebarChartGroups } from "../data/docs-catalog";
 import { HERO_TYPE_COUNT, heroTypes } from "../data/hero-catalog";
 import { docsSpecForType } from "../data/live-specs";
-import { galleryThumb } from "../data/marketing-charts";
 import { loadMaps } from "../lib/batch3";
 
 const maps = loadMaps();
 const heroByType = new Map(heroTypes.map((chart) => [chart.type, chart]));
-const geoSvg: Record<string, string> = {
-  choropleth: maps.world.svg,
-  "map-points": maps.cities.svg,
-};
 const geoSpec: Record<string, Record<string, unknown>> = {
   choropleth: maps.world.spec as Record<string, unknown>,
   "map-points": maps.cities.spec as Record<string, unknown>,
@@ -24,13 +19,15 @@ function playHref(spec: unknown): string {
   return `/playground#${encodeURIComponent(JSON.stringify(spec))}`;
 }
 
+let cardIndex = 0;
 function tile(type: string, title: string) {
   const summary = chartByType(type)?.summary ?? heroByType.get(type)?.subtitle ?? chartPage(type).lede;
   const spec = geoSpec[type] ?? docsSpecForType(type);
   return {
+    type,
     title,
     summary,
-    svg: geoSvg[type] ?? galleryThumb(type),
+    index: cardIndex++,
     href: `/docs/charts/${type}`,
     play: playHref(spec),
   };
@@ -49,11 +46,11 @@ if (count !== galleryChartCount || count !== HERO_TYPE_COUNT) {
     `Gallery shows ${count} cards; the chart registry has ${galleryChartCount}; the hero catalog has ${HERO_TYPE_COUNT}.`,
   );
 }
-const description = `${count} ChartKit charts. Open a card for the docs.`;
+const description = "Browse all 41 ChartKit SVG chart types — line, bar, donut, sankey, candlestick, heatmap, treemap, maps, and more — with live specs and docs.";
 const filters = [{ id: "all", label: "All", n: count }, ...groups.map((group) => ({ id: group.id, label: group.family, n: group.charts.length }))];
 ---
 
-<Base tone="light" title="Gallery" description={description}>
+<Base tone="light" title="41 SVG Chart Types & Examples" description={description}>
   <div class="ck ck-wrap" data-gallery>
     <section class="gallery-hero">
       <p class="ck-eye">Gallery · {count} charts</p>
@@ -83,7 +80,16 @@ const filters = [{ id: "all", label: "All", n: count }, ...groups.map((group) =>
             {group.charts.map((chart) => (
               <article class="ck-panel g-card">
                 <a class="g-card__open" href={chart.href} aria-label={`${chart.title} documentation`}>
-                  <div class="g-thumb" aria-hidden="true" set:html={chart.svg} />
+                  <div class="g-thumb" aria-hidden="true">
+                    <img
+                      src={`/gallery/thumbs/${chart.type}.svg`}
+                      alt={`${chart.title} chart example`}
+                      width="320"
+                      height="200"
+                      loading={chart.index < 6 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+                  </div>
                   <div class="g-body">
                     <h3>{chart.title}</h3>
                     <p>{chart.summary}</p>

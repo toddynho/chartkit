@@ -27,9 +27,13 @@ type ExtraPayload = {
 };
 
 const root = document.querySelector<HTMLElement>("[data-hero]");
-const raw = document.getElementById("hero-charts")?.textContent;
+const heroData = document.getElementById("hero-charts");
+const raw = heroData?.textContent;
 if (root && raw) {
+  const slidesUrl = heroData?.dataset.slidesUrl ?? "/hero/slides.json";
   const slides = JSON.parse(raw) as Slide[];
+  let slidesLoaded = slides.length > 1;
+  let slidesPromise: Promise<Slide[]> | null = null;
   const title = root.querySelector<HTMLElement>("[data-hero-title]");
   const sub = root.querySelector<HTMLElement>("[data-hero-sub]");
   const panel = root.querySelector<HTMLElement>(".hh-panel");
@@ -204,6 +208,28 @@ if (root && raw) {
     }
   }
 
+  function ensureSlides(): Promise<Slide[]> {
+    if (slidesLoaded) return Promise.resolve(slides);
+    if (slidesPromise) return slidesPromise;
+    slidesPromise = fetch(slidesUrl)
+      .then((response) => {
+        if (!response.ok) throw new Error("Hero slides did not load");
+        return response.json() as Promise<Slide[]>;
+      })
+      .then((loaded) => {
+        for (const item of loaded) {
+          if (!slides.some((existing) => existing.id === item.id)) slides.push(item);
+        }
+        slidesLoaded = true;
+        return slides;
+      })
+      .catch((error) => {
+        slidesPromise = null;
+        throw error;
+      });
+    return slidesPromise;
+  }
+
   function openPill(index: number, fromAuto: boolean): void {
     const pill = pills[index];
     if (!pill) return;
@@ -212,7 +238,32 @@ if (root && raw) {
     const slide = pill.dataset.heroSlide;
     if (slide) {
       const at = slides.findIndex((item) => item.id === slide);
-      if (at >= 0) show(at);
+      if (at >= 0) {
+        show(at);
+        return;
+      }
+      const token = ++generation;
+      if (title) title.textContent = pill.dataset.heroTitle ?? pill.textContent ?? slide;
+      if (sub) sub.textContent = pill.dataset.heroSub ?? "";
+      mark((item) => item === pill);
+      release();
+      host?.setAttribute("aria-busy", "true");
+      ensureSlides()
+        .then(() => {
+          if (token !== generation) return;
+          const loadedAt = slides.findIndex((item) => item.id === slide);
+          if (loadedAt >= 0) show(loadedAt);
+          else host?.removeAttribute("aria-busy");
+        })
+        .catch((error) => {
+          if (token !== generation || !host) return;
+          const message = error instanceof Error ? error.message : "This chart did not render.";
+          const note = document.createElement("p");
+          note.className = "hh-miss";
+          note.textContent = message;
+          host.replaceChildren(note);
+          host.removeAttribute("aria-busy");
+        });
       return;
     }
     void showExtra(pill);
@@ -252,6 +303,13 @@ if (root && raw) {
   });
 
   pills.forEach((pill, index) => {
+    if (pill.dataset.heroSlide) {
+      const prefetch = () => {
+        if (!slidesLoaded) void ensureSlides().catch(() => {});
+      };
+      pill.addEventListener("pointerenter", prefetch, { once: true });
+      pill.addEventListener("focus", prefetch, { once: true });
+    }
     pill.addEventListener("click", (event) => {
       openPill(index, false);
       if (more?.getAttribute("aria-expanded") === "false") updatePicker(false);
@@ -280,6 +338,9 @@ if (root && raw) {
   if (pills.length > 0) openPill(0, true);
 
   if (!reduce && featured.length > 1) {
+    window.setTimeout(() => {
+      if (!pinned && !slidesLoaded) void ensureSlides().catch(() => {});
+    }, Math.max(0, INTERVAL_MS - 1500));
     window.setInterval(() => {
       if (pinned || document.hidden || panel?.matches(":hover, :focus-within") || picker?.matches(":hover, :focus-within") || specView?.hidden === false) return;
       rot = (rot + 1) % featuredCount();

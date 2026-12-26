@@ -56,7 +56,7 @@ const ZOOM_KEY = "ck-playground-zoom";
 const ZOOM_STEPS = [50, 75, 100, 125, 150, 175, 200];
 const CHEVRON = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.2 3.2 5.4 8l4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-export function mountPlayground(root: HTMLElement, data: PlayData): void {
+export function mountPlayground(root: HTMLElement, data: PlayData, examplesUrl?: string): void {
   const examples = data.examples.filter((item) => item.spec && typeof item.spec === "object");
   const storedRail = localStorage.getItem(RAIL_KEY);
   const narrow = window.matchMedia("(max-width: 1100px)").matches;
@@ -107,6 +107,29 @@ export function mountPlayground(root: HTMLElement, data: PlayData): void {
   renderPreviewChrome();
   paintZoom();
   void refresh();
+  if (examplesUrl) {
+    void fetch(examplesUrl)
+      .then((response) => {
+        if (!response.ok) throw new Error("Playground examples did not load");
+        return response.json() as Promise<PlayData>;
+      })
+      .then((payload) => {
+        const loaded = payload.examples.filter((item) => item.spec && typeof item.spec === "object");
+        if (!loaded.length) return;
+        examples.splice(0, examples.length, ...loaded);
+        if (state.slug && !state.dirty.size) {
+          const known = examples.find((item) => item.slug === state.slug);
+          if (known) {
+            state.baseline = clone(known.spec);
+            paintText();
+          }
+        }
+        renderRail();
+      })
+      .catch(() => {
+        // Keep the inline starter example usable if the picker list fails to load.
+      });
+  }
 
   function shell(): string {
     return `

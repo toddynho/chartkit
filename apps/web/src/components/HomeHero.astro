@@ -43,16 +43,18 @@ const tiles = [
   }),
   ...catalog.filter((tile) => !featured.has(tile.type)),
 ];
-const payload = charts.map((chart) => ({
-  id: chart.id,
-  title: chart.title,
-  subtitle: chart.subtitle,
-  motion: chart.motion,
-  extra: chart.extra,
-  preview: chart.preview,
-  svg: chart.svg,
-  drawn: chart.drawn,
-}));
+const payload = [
+  {
+    id: first.id,
+    title: first.title,
+    subtitle: first.subtitle,
+    motion: first.motion,
+    extra: first.extra,
+    preview: first.preview,
+    svg: first.svg,
+    drawn: first.drawn,
+  },
+];
 ---
 
 <section class="hh" aria-labelledby="home-title" data-hero>
@@ -89,7 +91,7 @@ const payload = charts.map((chart) => ({
       </div>
     </div>
   </div>
-  <script id="hero-charts" type="application/json" is:inline set:html={scriptJson(payload)} />
+  <script id="hero-charts" type="application/json" data-slides-url="/hero/slides.json" is:inline set:html={scriptJson(payload)} />
 </section>
 
 <section class="hh-catalog" aria-label="Chart types">

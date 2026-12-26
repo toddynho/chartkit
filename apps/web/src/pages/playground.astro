@@ -1,26 +1,49 @@
 ---
 import "../styles/playground.css";
 import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
 import { loadExample, loadExamplesIndex } from "../lib/surfaces";
 import { scriptJson } from "../lib/spec-text";
 
 const data = loadExamplesIndex();
-const examples = data.examples.map((card) => {
-  const file = loadExample(card.slug);
-  return { slug: file.slug, title: file.title, type: file.type, svg: file.svg, spec: file.spec };
-});
-if (!examples.length) throw new Error("Playground has no examples.");
+const firstCard = data.examples[0];
+if (!firstCard) throw new Error("Playground has no examples.");
+const firstFile = loadExample(firstCard.slug);
+const examples = [{ slug: firstFile.slug, title: firstFile.title, type: firstFile.type, svg: firstFile.svg, spec: firstFile.spec }];
 const description = "Edit a ChartKit spec in the playground. Options, JSON, and data stay in sync, and the preview renders with ChartKit.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "ChartKit Playground",
+  url: `${SITE.url}/playground`,
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any",
+  description,
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+};
 ---
 
-<Base title="Playground" description={description} tone="light">
+<Base title="Interactive JSON Chart Playground" description={description} tone="light">
+  <script slot="head" type="application/ld+json" is:inline set:html={scriptJson(jsonLd)} />
+  <h1 class="sr">ChartKit Interactive JSON Chart Playground</h1>
   <div class="play" id="play"></div>
-  <script id="play-data" type="application/json" is:inline set:html={scriptJson({ examples })} />
+  <script id="play-data" type="application/json" data-examples-url="/playground-examples.json" is:inline set:html={scriptJson({ examples })} />
   <script>
     import { mountPlayground } from "../scripts/playground";
 
     const root = document.querySelector<HTMLElement>("#play");
-    const raw = document.querySelector<HTMLScriptElement>("#play-data")?.textContent;
-    if (root && raw) mountPlayground(root, JSON.parse(raw) as { examples: { slug: string; title: string; type: string; svg: string; spec: Record<string, unknown> }[] });
+    const dataEl = document.querySelector<HTMLScriptElement>("#play-data");
+    const raw = dataEl?.textContent;
+    if (root && raw) {
+      mountPlayground(
+        root,
+        JSON.parse(raw) as { examples: { slug: string; title: string; type: string; svg: string; spec: Record<string, unknown> }[] },
+        dataEl?.dataset.examplesUrl ?? "/playground-examples.json",
+      );
+    }
   </script>
 </Base>
