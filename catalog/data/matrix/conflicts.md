@@ -1,364 +1,55 @@
-# Unresolved "none" claims where the absence probe matched something
+# Cells that are still unknown
 
-358 cells. Each is status=unknown, assessed=none in matrix.json. Most hits are incidental words (e.g. Mermaid internals, CSS "position"), but some may be real support. To resolve, open the loc, then either fix the row's claim in rows/*.txt or tighten the probe, and re-run.
+47 cells in the 20 other libraries, as of 2026-11-28. Each is status=unknown in matrix.json, with the author's claim (if any) in `assessed` and a note saying what was checked. 2 of them are conflicts: a "none" claim whose absence probe still matches something that a reader could not rule out.
 
-| Row | Library | Probe hit |
-|---|---|---|
-| type.line.step | googlecharts | @types/google.visualization/index.d.ts:998 |
-| type.line.step | mermaid | mermaid/dist/config.type.d.ts:310 |
-| type.line.smooth | mermaid | mermaid/dist/config.type.d.ts:1891 |
-| type.area | mermaid | mermaid/dist/diagrams/gantt/ganttDb.d.ts:93 |
-| type.area.stacked | mermaid | mermaid/dist/profiler.d.ts:60 |
-| type.area.percent | mermaid | mermaid/dist/config.type.d.ts:1089 |
-| type.bar.horizontal | lightweight | 1817:	setCrosshairPosition(price |
-| type.bar.stacked | mermaid | mermaid/dist/diagrams/c4/c4Db.d.ts:16 |
-| type.bar.percent | lightweight | 3384:	percentageFormatter? |
-| type.bar.percent | mermaid | mermaid/dist/config.type.d.ts:1089 |
-| type.lollipop | mermaid | mermaid/dist/utils/lineWithOffset.d.ts:7 |
-| type.bump | mermaid | mermaid/dist/diagrams/user-journey/journeyRenderer.d.ts:16 |
-| type.slope | mermaid | mermaid/dist/rendering-util/rendering-elements/shapes/slopedRect.d.ts:3 |
-| type.donut | mermaid | mermaid/dist/config.type.d.ts:940 |
-| type.pie.semi | uplot | 199:	type ArcH           = (p |
-| type.pie.semi | mermaid | mermaid/dist/rendering-util/rendering-elements/shapes/util.d.ts:59 |
-| type.gauge.linear | googlecharts | @types/google.visualization/index.d.ts:1751 |
-| type.kpi | highcharts | highcharts/highcharts.src.d.ts:7474 |
-| type.kpi | amcharts | @amcharts/amcharts5/.internal/charts/map/PixelMapSeries.d.ts:253 |
-| type.heatmap | victory | victory-core/lib/victory-theme/types.d.ts:72 |
-| type.chord | mermaid | mermaid/dist/config.type.d.ts:1273 |
-| type.pyramid | muix | @mui/x-charts-pro/FunnelChart/funnel.types.d.ts:52 |
-| type.tree | recharts | recharts/types/chart/Treemap.d.ts:8 |
-| type.tree | muix | @mui/x-charts/ChartsYAxis/useAxisTicksProps.d.ts:3839 |
-| type.tree | mermaid | mermaid/dist/config.type.d.ts:237 |
-| type.histogram | lightweight | 9:declare const histogramSeries |
-| type.histogram | mermaid | mermaid/dist/rendering-util/layout-algorithms/layout-utils/validateLayout.d.ts:39 |
-| type.density | apexcharts | apexcharts/types/apexcharts.d.ts:2582 |
-| type.density | amcharts | @amcharts/amcharts5/.internal/core/render/patterns/GrainPattern.d.ts:21 |
-| type.density | lightweight | 3814:	tickMarkDensity |
-| type.ohlc | muix | @mui/x-charts/locales/svSE.d.ts:187 |
-| type.quadrant | victory | victory-core/lib/victory-util/common-props.d.ts:50 |
-| type.map.points | recharts | recharts/types/util/types.d.ts:576 |
-| type.map.points | apexcharts | apexcharts/types/apexcharts.d.ts:646 |
-| type.map.points | lightweight | 1399:	lockVisibleTimeRangeOnResize |
-| type.map.points | mermaid | mermaid/dist/rendering-util/rendering-elements/lineJump.d.ts:17 |
-| type.map.tiles | nivo | @nivo/tree/node_modules/@types/d3-hierarchy/index.d.ts:464 |
-| type.map.tiles | visx | @visx/stats/lib/types.d.ts:3 |
-| type.map.tiles | apexcharts | apexcharts/types/apexcharts.d.ts:3417 |
-| type.map.tiles | plot | @observablehq/plot/src/scales.d.ts:495 |
-| type.map.tiles | agcharts | ag-charts-enterprise/dist/types/src/series/treemap/treemapSeriesProperties.d.ts:23 |
-| type.map.tiles | muix | @mui/x-charts/ChartsYAxis/useAxisTicksProps.d.ts:4058 |
-| type.map.tiles | g2 | @antv/g2/lib/scale/quantile.d.ts:3 |
-| type.parallel | victory | victory-pie/lib/slice.d.ts:4 |
-| type.parallel | agcharts | ag-charts-community/dist/types/src/module/axisContext.d.ts:38 |
-| type.parallel | amcharts | @amcharts/amcharts5/.internal/charts/stock/drawing/ParallelChannelSeries.d.ts:6 |
-| type.parallel | muix | @mui/x-charts-premium/internals/plugins/useGeoProjection/useGeoProjection.types.d.ts:43 |
-| type.parallel | mermaid | mermaid/dist/config.type.d.ts:1277 |
-| type.vector | visx | @visx/vendor/node_modules/@types/d3-delaunay/index.d.ts:247 |
-| type.vector | agcharts | ag-charts-enterprise/dist/types/src/features/annotations/parallel-channel/parallelChannelScene.d.ts:22 |
-| type.vector | muix | @mui/x-charts/ChartsYAxis/useAxisTicksProps.d.ts:4093 |
-| type.3d | recharts | recharts/types/component/TooltipBoundingBox.d.ts:17 |
-| type.3d | apexcharts | apexcharts/types/apexcharts.d.ts:3124 |
-| type.table | highcharts | highcharts/highcharts.src.d.ts:10061 |
-| type.table | nivo | @nivo/tooltip/dist/types/TableTooltip.d.ts:2 |
-| type.table | vegalite | 21968:          "description" |
-| type.table | amcharts | @amcharts/amcharts5/.internal/plugins/exporting/Exporting.d.ts:484 |
-| type.table | muix | @mui/x-charts-pro/Heatmap/HeatmapTooltip/HeatmapTooltip.classes.d.ts:2 |
-| data.rows | uplot | 5:		data? |
-| data.rows | mermaid | mermaid/dist/rendering-util/types.d.ts:174 |
-| data.columns | nivo | @nivo/waffle/dist/types/types.d.ts:69 |
-| data.columns | visx | @visx/react-spring/lib/grid/AnimatedGridColumns.d.ts:3 |
-| data.columns | vegalite | 5231:        "columns" |
-| data.columns | agcharts | ag-charts-types/dist/types/src/main-scene.d.ts:12 |
-| data.columns | amcharts | @amcharts/amcharts5/.internal/charts/xy/series/OHLCSeries.d.ts:15 |
-| data.columns | g2 | @antv/g2/lib/runtime/transform.d.ts:8 |
-| data.typedarrays | muix | @mui/x-charts/ScatterChart/async/scatterRenderData.selectors.d.ts:2 |
-| data.url | recharts | recharts/types/cartesian/BarStack.d.ts:51 |
-| data.url | echarts | echarts/types/src/core/echarts.d.ts:248 |
-| data.url | nivo | @nivo/tree/package.json:7 |
-| data.url | victory | victory-zoom-container/package.json:13 |
-| data.url | visx | @visx/stats/package.json:22 |
-| data.url | apexcharts | apexcharts/types/apexcharts.d.ts:579 |
-| data.url | tremor | @tremor/react/dist/index.d.ts:325 |
-| data.url | plot | @observablehq/plot/src/marks/image.d.ts:49 |
-| data.url | agcharts | ag-charts-types/dist/types/src/chartBuilderOptions.d.ts:118 |
-| data.url | lightweight | 250:export declare function createImageWatermark<T>(pane |
-| data.url | muix | @mui/x-charts/package.json:8 |
-| data.url | mermaid | mermaid/dist/utils.d.ts:92 |
-| data.csv | apexcharts | apexcharts/types/apexcharts.d.ts:2204 |
-| data.transform | recharts | recharts/types/cartesian/cartesianPositionToCSSTranslate.d.ts:5 |
-| data.transform | nivo | @nivo/bar/dist/types/types.d.ts:107 |
-| data.transform | victory | victory-tooltip/lib/victory-tooltip.d.ts:105 |
-| data.transform | visx | @visx/gradient/lib/gradients/RadialGradient.d.ts:3 |
-| data.transform | agcharts | ag-charts-community/dist/types/src/module/optionsGraphOperations.d.ts:58 |
-| data.transform | muix | @mui/x-charts/hooks/animation/useAnimateMark.d.ts:10 |
-| data.transform | mermaid | mermaid/dist/rendering-util/labelTransform.d.ts:26 |
-| data.timezone | googlecharts | @types/google.visualization/index.d.ts:1591 |
-| data.streaming | mermaid | mermaid/dist/mermaidAPI.d.ts:64 |
-| data.large | apexcharts | apexcharts/types/apexcharts.d.ts:2392 |
-| data.sort | chartjs | chart.js/dist/types/index.d.ts:471 |
-| data.sort | recharts | recharts/types/state/legendSlice.d.ts:9 |
-| data.sort | nivo | @nivo/sunburst/node_modules/@types/d3-hierarchy/index.d.ts:139 |
-| data.sort | visx | @visx/sankey/lib/Sankey.d.ts:37 |
-| data.sort | apexcharts | apexcharts/types/apexcharts.d.ts:4017 |
-| data.sort | tremor | @tremor/react/dist/index.d.ts:634 |
-| data.sort | agcharts | ag-charts-types/dist/types/src/series/standalone/sankeyOptions.d.ts:108 |
-| data.sort | uplot | 856:			sorted? |
-| data.sort | muix | @mui/x-charts/ChartsTooltip/ChartsTooltip.d.ts:10 |
-| data.sort | mermaid | mermaid/dist/diagrams/eventmodeling/types.d.ts:94 |
-| data.hierarchy | victory | victory-zoom-container/lib/victory-zoom-container.d.ts:56 |
-| data.hierarchy | apexcharts | apexcharts/types/apexcharts.d.ts:2469 |
-| data.hierarchy | tremor | @tremor/react/dist/index.d.ts:265 |
-| data.hierarchy | muix | @mui/x-charts-pro/Heatmap/useHeatmapProps.d.ts:14 |
-| data.graph | chartjs | chart.js/dist/types/index.d.ts:609 |
-| mark.gradient | googlecharts | @types/google.visualization/index.d.ts:431 |
-| mark.gradient | mermaid | mermaid/dist/themes/theme-redux.d.ts:21 |
-| mark.pattern | tremor | @tremor/react/dist/index.d.ts:335 |
-| mark.pattern | googlecharts | @types/google.visualization/index.d.ts:154 |
-| mark.pattern | mermaid | mermaid/dist/types.d.ts:56 |
-| mark.stroke.width | tremor | @tremor/react/dist/index.d.ts:690 |
-| mark.stroke.dash | mermaid | mermaid/dist/diagrams/wardley/wardleyDb.d.ts:4 |
-| mark.opacity | tremor | @tremor/react/dist/index.d.ts:146 |
-| mark.opacity | mermaid | mermaid/dist/themes/theme-redux.d.ts:136 |
-| mark.line.cap | agcharts | ag-charts-community/dist/types/src/scene/shape/shape.d.ts:11 |
-| mark.glow | plotly | @types/plotly.js/index.d.ts:2130 |
-| mark.glow | tremor | @tremor/react/dist/index.d.ts:16 |
-| mark.glow | googlecharts | @types/google.visualization/index.d.ts:1730 |
-| mark.glow | mermaid | mermaid/dist/styles.d.ts:12 |
-| mark.zindex | apexcharts | apexcharts/types/apexcharts.d.ts:2548 |
-| scale.linear | tremor | @tremor/react/dist/lib/inputTypes.d.ts:4 |
-| scale.log | mermaid | mermaid/dist/diagram-api/diagramAPI.d.ts:3 |
-| scale.sqrt | nivo | @nivo/circle-packing/node_modules/@types/d3-hierarchy/index.d.ts:684 |
-| scale.sqrt | apexcharts | apexcharts/types/apexcharts.d.ts:3386 |
-| scale.point | victory | victory-tooltip/lib/victory-tooltip.d.ts:6 |
-| scale.point | apexcharts | apexcharts/types/unit-shapes.d.ts:33 |
-| scale.point | googlecharts | @types/google.visualization/index.d.ts:409 |
-| scale.point | uplot | 456:		export interface Points { |
-| scale.point | lightweight | 489:	pointMarkersVisible |
-| scale.point | mermaid | mermaid/dist/themes/theme-redux.d.ts:147 |
-| scale.quantize | recharts | recharts/types/util/types.d.ts:143 |
-| scale.zero | victory | victory-core/lib/victory-util/domain.d.ts:62 |
-| scale.zero | mermaid | mermaid/dist/utils.d.ts:4 |
-| scale.reverse | visx | @visx/scale/lib/types/ScaleConfig.d.ts:10 |
-| scale.reverse | mermaid | mermaid/dist/diagrams/sequence/sequenceDb.d.ts:40 |
-| scale.padding | plotly | @types/plotly.js/index.d.ts:1163 |
-| scale.padding | apexcharts | apexcharts/types/unit-shapes.d.ts:68 |
-| scale.padding | tremor | @tremor/react/dist/index.d.ts:76 |
-| scale.padding | googlecharts | @types/google.visualization/index.d.ts:1804 |
-| scale.padding | uplot | 272:	export type PaddingSide = number | null | ((self |
-| scale.padding | muix | @mui/x-charts/PieChart/PieArcLabel.d.ts:17 |
-| scale.padding | mermaid | mermaid/dist/setupGraphViewbox.d.ts:3 |
-| scale.multi | tremor | @tremor/react/dist/index.d.ts:20 |
-| scale.multi | plot | @observablehq/plot/src/marks/bar.d.ts:59 |
-| scale.multi | mermaid | mermaid/dist/themes/theme-redux.d.ts:39 |
-| scale.color.sequential | chartjs | chart.js/dist/types/index.d.ts:1939 |
-| scale.color.sequential | recharts | recharts/types/polar/RadialBar.d.ts:56 |
-| scale.color.sequential | victory | victory-line/lib/victory-line.d.ts:83 |
-| scale.color.sequential | mermaid | mermaid/dist/utils.d.ts:84 |
-| axis.title | lightweight | 2242:	 *     title |
-| axis.position | tremor | @tremor/react/dist/index.d.ts:18 |
-| axis.position | googlecharts | @types/google.visualization/index.d.ts:504 |
-| axis.position | mermaid | mermaid/dist/rendering-util/types.d.ts:20 |
-| axis.ticks.values | mermaid | mermaid/dist/diagrams/xychart/chartBuilder/components/axis/linearAxis.d.ts:8 |
-| axis.ticks.format | mermaid | mermaid/dist/utils.d.ts:92 |
-| axis.ticks.rotate | mermaid | mermaid/dist/config.type.d.ts:1145 |
-| axis.ticks.wrap | tremor | @tremor/react/dist/components/icon-elements/Icon/styles.d.ts:2 |
-| axis.ticks.wrap | lightweight | 2195:export interface IPanePrimitiveWrapper<T, Options> { |
-| axis.ticks.wrap | mermaid | mermaid/dist/config.type.d.ts:244 |
-| axis.ticks.minor | victory | victory-core/lib/victory-primitives/whisker.d.ts:13 |
-| axis.ticks.minor | visx | @visx/geo/lib/graticule/Graticule.d.ts:29 |
-| axis.ticks.minor | apexcharts | apexcharts/types/apexcharts.d.ts:4416 |
-| axis.grid | mermaid | mermaid/dist/themes/theme-redux.d.ts:75 |
-| axis.breaks | plot | @observablehq/plot/src/marks/text.d.ts:125 |
-| axis.breaks | mermaid | mermaid/dist/internals.d.ts:12 |
-| axis.offset | googlecharts | @types/google.visualization/index.d.ts:1732 |
-| axis.offset | uplot | 189:	type ValToPos = (val |
-| axis.offset | lightweight | 1354:	rightOffset |
-| axis.offset | mermaid | mermaid/dist/utils/lineWithOffset.d.ts:2 |
-| legend.show | mermaid | mermaid/dist/themes/theme-redux.d.ts:130 |
-| legend.position | lightweight | 281: *				position |
-| legend.position | mermaid | mermaid/dist/rendering-util/types.d.ts:20 |
-| legend.interactive | googlecharts | @types/google.visualization/index.d.ts:393 |
-| legend.values | chartjs | chart.js/dist/types/index.d.ts:806 |
-| tooltip.show | mermaid | mermaid/dist/diagrams/state/stateDb.d.ts:52 |
-| tooltip.shared | mermaid | mermaid/dist/rendering-util/layout-algorithms/swimlanes/direction/sharedTrackNudging.d.ts:2 |
-| tooltip.fields | mermaid | mermaid/dist/diagrams/pie/pieTypes.d.ts:3 |
-| tooltip.custom | vegalite | 1021:            "content", |
-| tooltip.custom | mermaid | mermaid/dist/mermaid.d.ts:95 |
-| tooltip.position | plotly | @types/plotly.js/lib/pie.d.ts:17 |
-| tooltip.position | nivo | @nivo/stream/dist/types/types.d.ts:92 |
-| tooltip.position | tremor | @tremor/react/dist/index.d.ts:18 |
-| tooltip.position | vegalite | 1558:        "position" |
-| tooltip.position | uplot | 79:	/** sets the cursor position (relative to plotting area) */ |
-| tooltip.position | lightweight | 281: *				position |
-| tooltip.position | mermaid | mermaid/dist/rendering-util/types.d.ts:20 |
-| annotation.text | mermaid | mermaid/dist/diagrams/wardley/wardleyDb.d.ts:6 |
-| annotation.label.position | nivo | @nivo/sankey/dist/types/types.d.ts:118 |
-| annotation.label.position | mermaid | mermaid/dist/utils.d.ts:103 |
-| annotation.style | googlecharts | @types/google.visualization/index.d.ts:761 |
-| annotation.style | uplot | 301:		export type Dash   = CSSStyleDeclaration['borderStyle'] | ((self |
-| annotation.style | mermaid | mermaid/dist/diagrams/wardley/wardleyDb.d.ts:4 |
-| annotation.editable | echarts | echarts/types/src/util/types.d.ts:1162 |
-| annotation.editable | apexcharts | apexcharts/types/apexcharts.d.ts:1967 |
-| annotation.editable | muix | @mui/x-charts/ChartsTooltip/ChartsTooltipTable.d.ts:16 |
-| annotation.trendline | nivo | @nivo/bullet/dist/types/compute.d.ts:4 |
-| annotation.trendline | victory | victory-pie/lib/helper-methods.d.ts:5 |
-| annotation.trendline | agcharts | ag-charts-community/dist/types/src/chart/data/dataDomain.d.ts:147 |
-| label.position | tremor | @tremor/react/dist/index.d.ts:18 |
-| label.position | googlecharts | @types/google.visualization/index.d.ts:504 |
-| label.position | uplot | 79:	/** sets the cursor position (relative to plotting area) */ |
-| label.position | lightweight | 281: *				position |
-| label.format | tremor | @tremor/react/dist/index.d.ts:10 |
-| label.format | uplot | 324:	export type DateFormatterFactory = (tpl |
-| label.format | lightweight | 1969:	updateFormatter(options |
-| label.collision | victory | victory-axis/lib/victory-axis.d.ts:7 |
-| label.collision | apexcharts | apexcharts/types/apexcharts.d.ts:3112 |
-| label.collision | googlecharts | @types/google.visualization/index.d.ts:1225 |
-| label.collision | mermaid | mermaid/dist/diagrams/sequence/sequenceRenderer.d.ts:57 |
-| interaction.select | recharts | recharts/types/zIndex/zIndexSelectors.d.ts:8 |
-| interaction.select | nivo | @nivo/chord/dist/types/hooks.d.ts:52 |
-| interaction.select | mermaid | mermaid/dist/mermaid.d.ts:26 |
-| interaction.zoom | nivo | @nivo/circle-packing/dist/types/types.d.ts:60 |
-| interaction.pan | recharts | recharts/types/zIndex/zIndexSelectors.d.ts:8 |
-| interaction.pan | nivo | @nivo/tree/dist/types/types.d.ts:81 |
-| interaction.pan | tremor | @tremor/react/dist/index.d.ts:429 |
-| interaction.pan | mermaid | mermaid/dist/types.d.ts:22 |
-| interaction.keyboard | apexcharts | apexcharts/types/apexcharts.d.ts:2129 |
-| interaction.sync | mermaid | mermaid/dist/rendering-util/icons.d.ts:3 |
-| animation.enabled | lightweight | 56:export declare enum LastPriceAnimationMode { |
-| animation.enabled | mermaid | mermaid/dist/types.d.ts:27 |
-| animation.duration | vegalite | 22022:          "description" |
-| animation.duration | lightweight | 351: *     updateVisibilityDuration |
-| animation.duration | muix | @mui/x-charts/ChartsYAxis/useAxisTicksProps.d.ts:3693 |
-| animation.duration | mermaid | mermaid/dist/profiler.d.ts:30 |
-| animation.update | uplot | 1146:			/** fires when cursor changes idx and legend updates (or should update) */ |
-| animation.update | lightweight | 351: *     updateVisibilityDuration |
-| animation.update | mermaid | mermaid/dist/internals.d.ts:24 |
-| animation.reducedmotion | recharts | recharts/types/util/usePrefersReducedMotion.d.ts:6 |
-| animation.reducedmotion | apexcharts | apexcharts/types/apexcharts.d.ts:2383 |
-| animation.frames | agcharts | ag-charts-community/dist/types/src/chart/interaction/animationManager.d.ts:53 |
-| layout.aspect | echarts | echarts/types/src/util/types.d.ts:735 |
-| layout.aspect | plotly | @types/plotly.js/index.d.ts:2895 |
-| layout.aspect | apexcharts | apexcharts/types/apexcharts.d.ts:1612 |
-| layout.aspect | agcharts | ag-charts-types/dist/types/src/series/standalone/pyramidOptions.d.ts:50 |
-| layout.aspect | googlecharts | @types/google.visualization/index.d.ts:379 |
-| layout.aspect | muix | @mui/x-charts/ChartsYAxis/useAxisTicksProps.d.ts:4029 |
-| layout.aspect | mermaid | mermaid/dist/diagrams/flowchart/types.d.ts:28 |
-| layout.breakpoints | nivo | @nivo/chord/node_modules/d3-chord/.eslintrc.json:12 |
-| layout.breakpoints | plot | @observablehq/plot/src/marks/crosshair.d.ts:36 |
-| layout.breakpoints | agcharts | ag-charts-community/dist/types/src/chart/interaction/contextMenuTypes.d.ts:82 |
-| layout.breakpoints | muix | @mui/x-charts/internals/getInlineTypographyStyle.d.ts:3 |
-| layout.breakpoints | mermaid | mermaid/dist/diagrams/railroad/railroadTypes.d.ts:109 |
-| layout.margin | tremor | @tremor/react/dist/components/input-elements/Button/Button.d.ts:9 |
-| layout.margin | lightweight | 536:export interface AutoScaleMargins { |
-| layout.title | recharts | recharts/types/util/types.d.ts:1397 |
-| layout.title | nivo | @nivo/legends/dist/types/types.d.ts:105 |
-| layout.title | visx | @visx/annotation/lib/components/Label.d.ts:31 |
-| layout.title | tremor | @tremor/react/dist/components/text-elements/Title/Title.d.ts:3 |
-| layout.title | lightweight | 2242:	 *     title |
-| layout.title | muix | @mui/x-charts/ChartsLayerContainer/ChartsLayerContainer.d.ts:8 |
-| layout.concat | victory | victory-core/src/victory-util/immutable-types.d.ts:2146 |
-| layout.concat | agcharts | ag-charts-community/dist/types/src/chart/data/dataDomain.d.ts:129 |
-| layout.polar.coords | nivo | @nivo/generators/dist/types/parallelCoordinates.d.ts:12 |
-| layout.polar.coords | apexcharts | apexcharts/types/apexcharts.d.ts:1870 |
-| layout.polar.coords | lightweight | 1815:	 * @param horizontalPosition - The horizontal coordinate (time by default) of the new crosshair position. |
-| layout.polar.coords | mermaid | mermaid/dist/utils.d.ts:269 |
-| theme.presets | recharts | recharts/types/theme/graphicalItemIdentity.d.ts:31 |
-| theme.presets | tremor | @tremor/react/dist/lib/theme.d.ts:24 |
-| theme.dark | googlecharts | @types/google.visualization/index.d.ts:1725 |
-| theme.background | recharts | recharts/types/polar/RadialBar.d.ts:20 |
-| theme.background | tremor | @tremor/react/dist/lib/theme.d.ts:6 |
-| a11y.description.long | agcharts | ag-charts-community/dist/types/src/widget/widget.d.ts:46 |
-| a11y.auto.description | recharts | recharts/types/util/svgPropertiesNoEvents.d.ts:1 |
-| a11y.auto.description | nivo | @nivo/stream/dist/types/types.d.ts:104 |
-| a11y.auto.description | victory | victory-core/lib/victory-clip-container/victory-clip-container.d.ts:5 |
-| a11y.auto.description | amcharts | @amcharts/amcharts5/.internal/core/render/Label.d.ts:236 |
-| a11y.auto.description | muix | @mui/x-charts/ChartsTooltip/ChartsTooltipTable.d.ts:16 |
-| a11y.datatable | apexcharts | apexcharts/types/apexcharts.d.ts:5511 |
-| a11y.keyboard | apexcharts | apexcharts/types/apexcharts.d.ts:2129 |
-| a11y.contrast | apexcharts | apexcharts/types/apexcharts.d.ts:5328 |
-| a11y.contrast | googlecharts | @types/google.visualization/index.d.ts:407 |
-| a11y.role | tremor | @tremor/react/dist/index.d.ts:517 |
-| a11y.role | googlecharts | @types/google.visualization/index.d.ts:158 |
-| render.svg | agcharts | ag-charts-community/dist/types/src/util/svg.d.ts:1 |
-| render.svg | amcharts | @amcharts/amcharts5/.internal/plugins/exporting/Exporting.d.ts:18 |
-| render.canvas | recharts | recharts/types/util/IfOverflow.d.ts:4 |
-| render.canvas | victory | victory-canvas/lib/canvas-point.d.ts:2 |
-| render.canvas | visx | @visx/annotation/lib/components/EditableAnnotation.d.ts:4 |
-| render.canvas | apexcharts | apexcharts/types/apexcharts.d.ts:291 |
-| render.canvas | tremor | @tremor/react/dist/lib/theme.d.ts:6 |
-| render.canvas | muix | @mui/x-charts-premium/ScatterChartPremium/ScatterChartPremium.d.ts:19 |
-| render.webgl | amcharts | @amcharts/amcharts5/.internal/charts/map/MapRasterSeries.d.ts:131 |
-| render.ssr | amcharts | @amcharts/amcharts5/.internal/core/util/DataProcessor.d.ts:70 |
-| render.ssr | googlecharts | @types/google.visualization/index.d.ts:374 |
-| render.hydrate | apexcharts | apexcharts/types/apexcharts.d.ts:612 |
-| framework.angular | nivo | @nivo/tree/node_modules/@types/d3-hierarchy/index.d.ts:411 |
-| framework.angular | visx | @visx/hierarchy/node_modules/@types/d3-hierarchy/index.d.ts:351 |
-| framework.angular | muix | @mui/x-charts-premium/Map/reprojectEquirectangularImage.d.ts:2 |
-| format.number | mermaid | mermaid/dist/utils.d.ts:92 |
-| format.compact | mermaid | mermaid/dist/config.type.d.ts:611 |
-| format.rtl | echarts | echarts/types/src/coord/matrix/MatrixDim.d.ts:73 |
-| format.rtl | nivo | @nivo/bump/dist/types/bump/types.d.ts:106 |
-| format.rtl | victory | victory-core/lib/victory-util/textsize.d.ts:7 |
-| format.rtl | tremor | @tremor/react/dist/components/chart-elements/common/ChartLegend.d.ts:3 |
-| format.rtl | vegalite | 28322:        "rtl" |
-| format.rtl | agcharts | ag-charts-community/dist/types/src/module-support.d.ts:115 |
-| format.rtl | googlecharts | @types/google.visualization/index.d.ts:508 |
-| format.rtl | lightweight | 1090:	vertLine |
-| format.rtl | mermaid | mermaid/dist/themes/theme-redux.d.ts:82 |
-| export.svg | agcharts | ag-charts-community/dist/types/src/util/svg.d.ts:1 |
-| export.svg | muix | @mui/x-charts-pro/plugins/selectors/useChartHeatmapPosition.selectors.d.ts:4 |
-| export.csv | vegalite | 7863:            "csv", |
-| export.csv | googlecharts | @types/google.visualization/index.d.ts:35 |
-| export.csv | g2 | @antv/g2/lib/spec/data.d.ts:7 |
-| extend.plugins | apexcharts | apexcharts/types/apexcharts.d.ts:441 |
-| extend.custom.mark | plotly | @types/plotly.js/lib/sankey.d.ts:41 |
-| extend.custom.mark | apexcharts | apexcharts/types/apexcharts.d.ts:98 |
-| extend.custom.mark | tremor | @tremor/react/dist/lib/inputTypes.d.ts:18 |
-| extend.custom.mark | agcharts | ag-charts-community/dist/types/src/chart/legend/legendMarkerLabel.d.ts:27 |
-| extend.custom.mark | mermaid | mermaid/dist/diagrams/git/gitGraphTypes.d.ts:40 |
-| extend.escape | victory | victory-zoom-container/lib/zoom-helpers.d.ts:53 |
-| extend.escape | apexcharts | apexcharts/types/apexcharts.d.ts:68 |
-| extend.escape | agcharts | ag-charts-enterprise/dist/types/src/gradient-legend/gradientLegend.d.ts:4 |
-| spec.declarative.json | recharts | recharts/types/state/reduxDevtoolsJsonStringifyReplacer.d.ts:1 |
-| spec.declarative.json | victory | victory-core/src/victory-util/immutable-types.d.ts:83 |
-| spec.jsonschema | echarts | echarts/types/dist/shared.d.ts:5103 |
-| spec.jsonschema | nivo | @nivo/static/dist/types/mappings/treemap.d.ts:9 |
-| spec.imperative | recharts | recharts/types/util/types.d.ts:947 |
-| spec.imperative | nivo | @nivo/tree/node_modules/@types/d3-hierarchy/index.d.ts:20 |
-| spec.imperative | victory | victory-scatter/lib/victory-scatter.d.ts:39 |
-| spec.imperative | visx | @visx/responsive/lib/types/index.d.ts:18 |
-| spec.imperative | muix | @mui/x-charts/hooks/animation/useAnimate.d.ts:13 |
-| spec.imperative | mermaid | mermaid/dist/config.type.d.ts:1141 |
-| spec.textdsl | echarts | echarts/types/src/coord/parallel/ParallelModel.d.ts:20 |
-| spec.textdsl | highcharts | highcharts/highcharts.src.d.ts:200 |
-| spec.textdsl | nivo | @nivo/line/dist/types/SliceTooltip.d.ts:2 |
-| spec.textdsl | tremor | @tremor/react/dist/index.d.ts:75 |
-| spec.textdsl | agcharts | ag-charts-community/dist/types/src/chart/data/dataSet.d.ts:37 |
-| spec.textdsl | amcharts | @amcharts/amcharts5/.internal/core/render/ProgressPie.d.ts:50 |
-| spec.textdsl | muix | @mui/x-charts/ChartsLegend/chartsLegend.types.d.mts:7 |
-| spec.textdsl | g2 | @antv/g2/lib/data/utils/venn/layout.d.ts:13 |
-| spec.update | mermaid | mermaid/dist/internals.d.ts:24 |
-| validate.runtime | recharts | recharts/types/chart/PolarChart.d.ts:48 |
-| validate.runtime | echarts | echarts/types/src/util/model.d.ts:408 |
-| validate.runtime | amcharts | @amcharts/amcharts5/.internal/core/render/scene/SceneNode.d.ts:102 |
-| validate.repair | mermaid | mermaid/dist/diagrams/venn/vennRenderer.d.ts:21 |
-| validate.codes | echarts | echarts/types/src/model/Series.d.ts:119 |
-| validate.codes | plotly | @types/plotly.js/index.d.ts:552 |
-| validate.codes | nivo | @nivo/generators/dist/types/index.d.ts:10 |
-| validate.codes | victory | victory-core/src/victory-util/immutable-types.d.ts:1713 |
-| validate.codes | apexcharts | apexcharts/types/apexcharts.d.ts:578 |
-| validate.codes | agcharts | ag-charts-community/dist/types/src/chart/interaction/keyBindings.d.ts:9 |
-| validate.codes | amcharts | @amcharts/amcharts5/examples/examples.json:852 |
-| validate.codes | googlecharts | @types/google.visualization/index.d.ts:563 |
-| validate.codes | muix | @mui/x-charts/ChartsYAxis/useAxisTicksProps.d.ts:4087 |
-| validate.codes | mermaid | mermaid/dist/utils.d.ts:211 |
-| validate.codes | g2 | @antv/g2/lib/api/props.d.ts:2 |
-| validate.unknown.keys | recharts | recharts/types/zIndex/getZIndexFromUnknown.d.ts:1 |
-| validate.unknown.keys | echarts | echarts/types/src/data/Source.d.ts:37 |
-| validate.unknown.keys | highcharts | highcharts/highcharts.src.d.ts:1238 |
-| validate.unknown.keys | nivo | @nivo/geo/index.d.ts:111 |
-| validate.unknown.keys | visx | @visx/scale/lib/types/ScaleConfig.d.ts:16 |
-| validate.unknown.keys | plot | @observablehq/plot/src/scales.d.ts:401 |
-| validate.unknown.keys | amcharts | @amcharts/amcharts5/.internal/charts/flow/FlowNodes.d.ts:43 |
-| validate.unknown.keys | muix | @mui/x-charts/models/sizeMapping.d.ts:62 |
-| validate.unknown.keys | mermaid | mermaid/dist/errors.d.ts:1 |
-| validate.unknown.keys | g2 | @antv/g2/lib/spec/dataTransform.d.ts:76 |
+To resolve one, read the note, check the release named in `libraries[].version`, then set the status with evidence in matrix.json and run `npm run matrix:verify -- --check` and `node catalog/scripts/matrix-derive.mjs`.
+
+| Row | Library | Assessed | Kind | Probe hit | Note |
+|---|---|---|---|---|---|
+| type.network | agcharts | native | unverified | — | Not decided: no line in the 14.3.0 types; the docs could not be checked for it (pointer review, 2026-12-03). There is no network series type in 14.3.0; networkOptions.d.ts only declares AgNetworkSeriesTreeLayout, a tree layout mixed into the organization series. Searched network, force, graph, nodes, links in ag-charts-types and read the AgStandaloneSeriesOptions union (organization, pyramid, treemap, sunburst, sankey, chord). No docs page was found for a network series. |
+| type.tree | mermaid | none | conflict | mermaid/dist/config.type.d.ts:373 | Not decided: Mermaid 12.4.0 ships mindmap and treeView diagrams (config.type.d.ts), which are hierarchical, but this matrix scores Mermaid on chart-like diagrams only (README caveat). |
+| type.regression | agcharts | native | unverified | — | Not decided: no line in the 14.3.0 types; the docs could not be checked for it (pointer review, 2026-12-03). No trend or regression line option exists in the public types; the only hits are the user-drawn 'line' annotation and fibonacci-retracement-trend-based. Searched trend, regression, bestFit, trendline in ag-charts-types; no docs page for it was found. |
+| type.finance.indicators | agcharts | native | unverified | — | Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No technical indicator option (SMA, EMA, MACD, RSI, Bollinger, moving average, indicator) is declared in ag-charts-types, and the financial-charts-configuration docs page does not mention any; the financial toolbar offers chart type selection and drawing annotations only. |
+| type.3d | apexcharts | none | conflict | apexcharts/types/apexcharts.d.ts:3412 | Not decided: plotOptions.bar.isFunnel3d exists in apexcharts.d.ts 8.9.2 but what it draws was not checked. No other 3D option found. |
+| data.typedarrays | chartjs | native | unverified | — | Not decided: no TypedArray identifier in the chart.js 4.6.2 types, and the data-structures docs page (fetched 2026-11-28) does not mention typed arrays. Whether the parser accepts them was not tested. |
+| mark.pattern | g2 | native | unverified | — | Not decided: no pattern identifier in the @antv/g2 5.4.8 types or lib. Pattern fills would come from the @antv/g renderer, which was not verified. |
+| mark.glow | recharts | partial | unverified | — | Not decided: no line in the 3.11.2 types; the docs could not be checked for it (pointer review, 2026-12-03). No filter/shadow/glow declaration in recharts/types (searched filter, shadow, glow, feGauss outside state/); Line.filter resolves only to the generic SVG attribute in @types/react. recharts.github.io api index and guide pages (customize, patterns, theming list) have no filter or drop-shadow text. |
+| mark.zindex | agcharts | partial | unverified | — | Not decided: no line in the 14.3.0 types; the docs could not be checked for it (pointer review, 2026-12-03). No zIndex or draw-order option in the public types (searched zIndex, z-index, order, front, layer, bringToFront in ag-charts-types). The only related member is AgMultiSeriesHighlightOptions.bringToFront (series/seriesOptions.d.ts:14), which only raises a series while highlighted. Docs not searched beyond the legend and accessibility pages. |
+| axis.show | agcharts | — | unverified | — | Not decided: axis title, line, label and gridLine each have enabled, but no option hiding a whole axis was found in ag-charts-types 14.3.0 axisOptions.d.ts; the docs were not checked. |
+| axis.title.position | agcharts | native | unverified | — | Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). Nothing in the types positions or aligns the title along the axis: AgAxisCaptionOptions has spacing (gap from the axis), AgCartesianAxisCaptionOptions.orientation rotates it, and AgCartesianAxisCrossAt.titlePlacement only chooses crossing point vs edge. Read chart/axisOptions.d.ts and chart/cartesianOptions.d.ts in full; no title align/position/anchor member. |
+| axis.crosshair.label | g2 | native | unverified | — | Not decided: no line in the 5.4.8 types and no docs page shows this (pointer review, 2026-12-03). Searched crosshairs, crosshairsX, label in spec/interaction.d.ts (TooltipInteraction) and the docs tooltip page: crosshair lines are documented but no axis value label following the cursor. |
+| axis.offset | nivo | native | unverified | — | Not decided: no line in the 0.99.0 types and no docs page shows this (pointer review, 2026-12-03). Searched offset\|tickPadding\|position in @nivo/axes types (AxisProps, Axis component), @nivo/line props and the nivo.rocks axes guide: only legendOffset (title offset) and tickPadding (tick label gap) exist; axis position is fixed by axisTop/Right/Bottom/Left and nothing offsets the axis or makes it cross at zero |
+| axis.offset | amcharts | partial | unverified | — | Not decided: no line in the 5.24.1 types and no docs page shows this (pointer review, 2026-12-03). No axis-crossing or axis-offset option found: grepped offset, cross, zero, crossAt, axisAtZero in charts/xy/axes/*.d.ts (only tooltipIntervalOffset, syncZeros, treatZeroAs; renderers have opposite and inside) and read the docs page charts/xy-chart/axes (Axis position section covers opposite only). |
+| axis.offset | g2 | native | unverified | — | Not decided: no line in the 5.4.8 types and no docs page shows this (pointer review, 2026-12-03). Searched offset, position, cross, zero in spec/component.d.ts (AxisComponent) and the docs axis page: only title/label offsets and side position, nothing for crossing at zero or offsetting the axis. |
+| tooltip.position | googlecharts | native | unverified | — | Not decided: no line in the 0.0.75 types and no docs page shows this (pointer review, 2026-12-03). No tooltip placement or follow-cursor option exists. Searched index.d.ts for position, follow, anchor (only legend, axis-title and text positions) and ChartTooltip members (isHtml, showColorCode, textStyle, trigger, ignoreBounds); read the linechart and customizing_tooltip_content doc pages, which say tooltips are always attached to the mark; the cited line was ChartCrosshair.trigger |
+| tooltip.touch | recharts | native | unverified | — | Not decided: no line in the 3.11.2 types; the docs could not be checked for it (pointer review, 2026-12-03). Searched touch in recharts/types (outside state/): only user event handlers (onTouchStart/Move/End), TouchPointer types and a throttledEvents default comment listing touchmove; Tooltip.trigger is 'hover' |
+| tooltip.touch | muix | native | unverified | — | Not decided: no line in the 9.18.1 types and no docs page shows this (pointer review, 2026-12-03). Searched touch\|pointer\|tap in @mui/x-charts and -pro .d.ts and the tooltip docs page: only the non-exported MousePosition.pointerType ('mouse' |
+| tooltip.touch | g2 | native | unverified | — | Not decided: touch appears only in a slider comment in @antv/g2 5.4.8. Pointer handling is in the @antv/g renderer and was not verified. |
+| label.collision | plot | native | unverified | — | Not decided: no line in the 0.6.19 types; the docs could not be checked for it (pointer review, 2026-12-03). no label collision option in 0.6.19: dodgeX/dodgeY position dots by radius and textOverflow clips one label; searched dodge, occlusion, overlap, textOverflow in src/**/*.d.ts; docs site not readable (bot checkpoint) |
+| interaction.click | vegalite | native | unverified | — | Not decided: no line in the 6.5.0 types and no docs page shows this (pointer review, 2026-12-03). The click callback is the Vega View API (addEventListener), which is not in the vega-lite package: no match for addEventListener in build/*.d.ts or the schema, and the Vega-Lite docs pages usage/embed.html, docs/parameter.html and ecosystem.html do not show it. Vega-Lite itself only declares click-driven selections (PointSelectionConfig.on). |
+| interaction.drilldown | agcharts | native | unverified | — | Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No drilldown option or event is declared for treemap or sunburst (searched drill, navigat, zoomToNode, expand, collapse in ag-charts-types; only the navigator, keyboard navigation and the organization series expander match), and the treemap-series docs page describes only click listeners and highlighting. |
+| interaction.keyboard | echarts | native | unverified | — | Not decided: was native on aria.enabled, which describes the chart for screen readers and says nothing about keyboard focus; no keyboard option is declared in echarts 6.1.0 types. The docs were not checked. |
+| interaction.events.range | vegalite | native | unverified | — | Not decided: no line in the 6.5.0 types and no docs page shows this (pointer review, 2026-12-03). The range-change callback is the Vega View API (addSignalListener), which is not in the vega-lite package: no match for addSignalListener in build/*.d.ts or the schema, and the Vega-Lite docs pages usage/embed.html, docs/parameter.html and ecosystem.html do not show it. |
+| interaction.legend.hover | muix | native | unverified | — | Not decided: no line in the 9.18.1 types and no docs page shows this (pointer review, 2026-12-03). Searched highlight\|hover\|onMouseEnter in @mui/x-charts/ChartsLegend/*.d.ts and the legend and highlighting docs pages: the legend declares onItemClick and toggleVisibilityOnClick only; nothing links legend hover to series highlight |
+| animation.reducedmotion | highcharts | native | unverified | — | Not decided: no line in the 13.1.1 types and no docs page shows this (pointer review, 2026-12-03). Nothing in the 13.1.1 package reads prefers-reduced-motion: no match for reduced-motion, prefers- or matchMedia in highcharts.d.ts, modules/*.d.ts, highcharts.src.js, es-modules or css, and the accessibility docs pages do not mention it. |
+| theme.presets | vegalite | native | unverified | — | Not decided: no line in the 6.5.0 types and no docs page shows this (pointer review, 2026-12-03). Named themes come from the separate vega-themes package, not Vega-Lite. The word theme does not occur in build/*.d.ts, build/spec/*.d.ts or the schema; docs/config.html and ecosystem.html do not mention vega-themes. |
+| theme.presets | lightweight | native | unverified | — | Not decided: no line in the 5.3.0 types and no docs page shows this (pointer review, 2026-12-03). No named theme presets exist: a case-insensitive search of typings.d.ts for theme, preset and dark has no hits, and the docs landing page mentions none; only layout.background / textColor colours can be set by hand. |
+| theme.presets | muix | native | unverified | — | Not decided: charts follow the MUI theme and ship named colour palettes, but no chart-specific named theme preset was found in the @mui/x-charts 9.18.1 types. Whether the MUI theme counts is a scoring call. |
+| theme.auto.scheme | muix | partial | unverified | — | Not decided: default styles read (theme.vars \|\| theme) (RadarGrid.types.d.ts), which suggests MUI CSS theme variables work, but following prefers-color-scheme without a re-render was not verified in docs or by rendering. |
+| a11y.alt | agcharts | native | unverified | — | Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No accessible-name or alt-text option for the chart in the public types (searched accessib, aria, alt, description, screen reader; only ImageSegment.alt for inline label images and ToolbarButton ariaLabel), and the accessibility docs page names no such option. |
+| a11y.description.long | vegalite | native | unverified | — | Not decided: no line in the 6.5.0 types and no docs page shows this (pointer review, 2026-12-03). Nothing in Vega-Lite links a long description through aria-describedby; the description properties in the schema only set aria-label. No match for describedby in build/*.d.ts, build/spec/*.d.ts or the schema, nor in docs/config.html and docs/mark.html. |
+| a11y.patterns | g2 | native | unverified | — | Not decided: no pattern identifier in the @antv/g2 5.4.8 types or lib. Pattern fills would come from the @antv/g renderer, which was not verified. |
+| a11y.contrast | muix | native | unverified | — | Not decided: no line in the 9.18.1 types and no docs page shows this (pointer review, 2026-12-03). Searched contrast\|blind\|accessib in @mui/x-charts/colorPalettes/*.d.ts and the styling and accessibility docs pages: palettes such as mangoFusionPalette are exported but none is declared or documented as high-contrast or colour-blind safe |
+| a11y.role | apexcharts | native | unverified | — | Not decided: no line in the 8.9.2 types and no docs page shows this (pointer review, 2026-12-03). Searched role, aria in apexcharts/types/apexcharts.d.ts: only ApexChart.accessibility (enabled, description, announcements, keyboard) and aria-live/aria-label locale strings; apexcharts.com/docs/accessibility documents tabindex, ARIA description and live-region announcements but no role attribute. ApexChart.accessibility is the closest declaration if the maintainer accepts it. |
+| a11y.role | plot | native | unverified | — | Not decided: no line in the 0.6.19 types; the docs could not be checked for it (pointer review, 2026-12-03). searched role and aria in src/**/*.d.ts (only ariaLabel, ariaDescription, ariaHidden options) and the word role in dist/plot.umd.js (0 matches); nothing declares or sets an ARIA role; docs site not readable (bot checkpoint) |
+| a11y.role | agcharts | native | unverified | — | Not decided: no line in the 14.3.0 types and no docs page shows this (pointer review, 2026-12-03). No ARIA role declaration in the public types (searched role, aria in ag-charts-types), and the accessibility docs page names no roles or ARIA attributes beyond keyboard.tabIndex on the chart canvas. |
+| a11y.role | muix | native | unverified | — | Not decided: no line in the 9.18.1 types and no docs page shows this (pointer review, 2026-12-03). Searched \brole\b and aria across all @mui/x-charts and -pro .d.ts (excluding useAxisTicksProps and locales) and the accessibility docs page: the only role member is on pro toolbar base slot props; no chart-level role option or documented role, only title/desc props |
+| render.pixelratio | plot | partial | unverified | — | Not decided: no line in the 0.6.19 types; the docs could not be checked for it (pointer review, 2026-12-03). no pixel-ratio option or type exists: searched devicePixelRatio, pixelRatio, svg in src/**/*.d.ts (only RasterOptions.pixelSize, unrelated); the bundle reads window.devicePixelRatio once, internally, for a half-pixel crisp-edge offset; output is SVG (see render.svg); docs site not readable (bot checkpoint) |
+| render.pixelratio | mermaid | partial | unverified | — | Not decided: no line in the 12.4.0 types; the docs could not be checked for it (pointer review, 2026-12-03). No devicePixelRatio or resolution option in config.type.d.ts, mermaid.d.ts or mermaidAPI.d.ts (searched pixelRatio, devicePixel, dpr, resolution, scale; documentation not checked); output is SVG only (RenderResult.svg), which does not itself show DPR handling. |
+| render.pixelratio | g2 | native | unverified | — | Not decided: devicePixelRatio does not appear in @antv/g2 5.4.8. The canvas is created by @antv/g-canvas, which was not verified. |
+| framework.mcp | vegalite | plugin | unverified | — | Not decided: the assessed mcp-vegalite-server is not on npm, an npm search for vega-lite mcp returned no MCP server, and three likely PyPI names returned 404 (2026-11-28). A GitHub-only community server may exist. |
+| format.rtl | recharts | native | unverified | — | Not decided: no line in the 3.11.2 types; the docs could not be checked for it (pointer review, 2026-12-03). Searched rtl, direction in recharts/types: only Text.d.ts comments saying textAnchor/verticalAnchor do not affect RTL, and Tooltip.reverseDirection (overflow flipping). recharts.github.io api and guide pages have no rtl or right-to-left text. XAxis.reversed mirrors an axis but is not declared as RTL support. |
+| export.png | g2 | native | unverified | — | Not decided: no export method in @antv/g2 5.4.8 (toDataURL appears only inside the heatmap shape). A PNG can be read from the underlying canvas, which was not scored. |
+| extend.plugins | amcharts | native | unverified | — | Not decided: no line in the 5.24.1 types and no docs page shows this (pointer review, 2026-12-03). amCharts ships plugin modules (exporting, sliceGrouper, colorPicker, json) but no plugin registration or lifecycle-hook API. Grepped plugin and register in .internal/**/*.d.ts: only class doc comments, stock registerClass (serialization class map), map registerProjection and the Root registry; docs concepts/plugins answers 404. |
+| validate.agentdocs | plot | none | unverified | — | Not decided: observablehq.com/plot/llms.txt answered HTTP 429 on 2026-11-28, so the earlier none could not be confirmed. |
+| meta.license.attrib | googlecharts | — | unverified | — | Not decided: the Charts terms page and FAQ (fetched 2026-11-28) state no attribution requirement, but the Google APIs Terms of Service they incorporate were not reviewed. |

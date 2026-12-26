@@ -30,13 +30,13 @@ No spec snippet. ChartKit does not support this feature.
 | Vega-Lite | none | — | pkg-license (strong) | vega-lite/package.json BSD-3-Clause |
 | AG Charts | native | — | pkg-license (strong) | ag-charts-community/package.json MIT (community) + Commercial (enterprise) — ag-charts-enterprise package.json license = "Commercial". Cells tagged tier=ent need it. |
 | amCharts 5 | native | — | pkg-license (strong) | @amcharts/amcharts5/package.json Linkware (free with branding) / Commercial — LICENSE: free incl. commercial use if the amCharts branding link is not removed; paid licence removes it. |
-| Google Charts | unknown | — | unverified (unknown) | — Proprietary hosted service (not verified from package) — Only @types are on npm; library is loaded from Google's loader. Licence terms not verified from a package file. |
+| Google Charts | none | — | doc-cited (weak) | — Docs: Google chart tools are "completely free" (fetched 2026-11-28). No paid tier. |
 | uPlot | none | — | pkg-license (strong) | uplot/package.json MIT |
 | TradingView Lightweight Charts | none | — | pkg-license (strong) | lightweight-charts/package.json Apache-2.0 + attribution requirement — README: must show TradingView attribution notice and a link to tradingview.com (attributionLogo option satisfies the link). |
 | MUI X Charts | native | — | pkg-license (strong) | @mui/x-charts/package.json MIT (community) + Commercial (Pro, Premium) — @mui/x-charts-pro and -premium LICENSE: commercial EULA. Cells tagged tier=pro/premium need it. |
 | Mermaid (chart-ish diagrams only) | none | — | pkg-license (strong) | mermaid/package.json MIT |
 | AntV G2 | none | — | pkg-license (strong) | @antv/g2/package.json MIT |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

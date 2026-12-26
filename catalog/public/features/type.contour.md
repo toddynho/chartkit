@@ -15,7 +15,7 @@ No spec snippet. ChartKit does not support this feature.
 | Chart.js | none | — | dts-absence (absence) | — |
 | Recharts | none | — | dts-absence (absence) | — |
 | Apache ECharts | none | — | dts-absence (absence) | — |
-| Highcharts | native | series.type=contour | dts-path (strong) | highcharts/options/abands.d.ts:1386 |
+| Highcharts | native | series.type=contour | dts-path (strong) | highcharts/options/contour.d.ts:1344 |
 | Plotly.js | native | trace.type=contour, trace.type=histogram2dcontour | dts-path (strong) | plot-schema.json#traces.contour, plot-schema.json#traces.histogram2dcontour |
 | Nivo | none | — | dts-absence (absence) | — |
 | Victory | none | — | dts-absence (absence) | — |
@@ -31,8 +31,8 @@ No spec snippet. ChartKit does not support this feature.
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
 | MUI X Charts | none | — | dts-absence (absence) | — |
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
-| AntV G2 | manual | ~register | dts-mechanism (weak) | @antv/g2/lib/exports.d.ts:2 |
+| AntV G2 | manual | register | dts-mechanism (weak) | @antv/g2/lib/api/library.d.ts:4 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

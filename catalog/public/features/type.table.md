@@ -50,24 +50,24 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 | Chart.js | none | — | dts-absence (absence) | — |
 | Recharts | none | — | dts-absence (absence) | — |
 | Apache ECharts | none | — | dts-absence (absence) | — |
-| Highcharts | unknown | — | conflict (unknown) | — |
+| Highcharts | none | — | probe-review (absence) | — Hits are the data module's HTML table input and the export-data table view, which is scored as an accessible data table. No table series type. |
 | Plotly.js | native | trace.type=table | dts-path (strong) | plot-schema.json#traces.table |
-| Nivo | unknown | — | conflict (unknown) | — |
+| Nivo | none | — | probe-review (absence) | — Hits are the tableau10 colour scheme and a theme key for tooltip tables. |
 | Victory | none | — | dts-absence (absence) | — |
 | visx | none | — | dts-absence (absence) | — |
 | ApexCharts | none | — | dts-absence (absence) | — |
 | Tremor (npm) | native | Table | dts-path (strong) | @tremor/react/dist/index.d.ts:532 |
 | Observable Plot | none | — | dts-absence (absence) | — |
-| Vega-Lite | unknown | — | conflict (unknown) | — |
+| Vega-Lite | none | — | probe-review (absence) | — Both hits are documentation text about the scale type table. |
 | AG Charts | none | — | dts-absence (absence) | — |
-| amCharts 5 | unknown | — | conflict (unknown) | — |
+| amCharts 5 | none | — | probe-review (absence) | — Hits are the bundled xlsx export types. |
 | Google Charts | native | Table | dts-path (strong) | @types/google.visualization/index.d.ts:1169 |
 | uPlot | none | — | dts-absence (absence) | — |
 | TradingView Lightweight Charts | none | — | dts-absence (absence) | — |
-| MUI X Charts | unknown | — | conflict (unknown) | — |
-| Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
+| MUI X Charts | none | — | probe-review (absence) | — Hits are comments about tidy tables and the tooltip table classes; no table chart. |
+| Mermaid (chart-ish diagrams only) | none | — | probe-review (absence) | — Both hits are comments. |
 | AntV G2 | none | — | dts-absence (absence) | — |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

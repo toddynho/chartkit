@@ -1,0 +1,30 @@
+name: Feature matrix
+
+# Checks the committed feature matrix against the library releases it names.
+# Runs only when the matrix or its scripts change. It installs the other chart
+# libraries at the recorded versions (--pinned), with --ignore-scripts, outside
+# the checkout, and reads their type declarations. No package code runs.
+on:
+  pull_request:
+    paths:
+      - catalog/data/matrix/**
+      - catalog/scripts/matrix-*
+      - .github/workflows/matrix.yml
+
+jobs:
+  verify:
+    name: Matrix sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Static: every name-matched pointer cites a declaring line, no import lines, no unmarked file-only sources.
+      - run: node --test catalog/scripts/matrix-pointers.test.mjs catalog/scripts/matrix-verify.test.mjs
+      # The derived files (coverage, CSV, grid, unknown list) follow matrix.json.
+      - run: node catalog/scripts/matrix-derive.mjs --check
+      # Against the recorded releases: files, lines, type paths, grep grades, absence probes.
+      - run: node catalog/scripts/matrix-verify.mjs --pinned --skip-web --check --report "$RUNNER_TEMP/verify-report.json"

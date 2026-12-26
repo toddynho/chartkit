@@ -49,27 +49,27 @@ This snippet passed `validate()` (or `validatePhase4()` for phase 4) and `render
 
 | Library | Status | Option | Verification | Source |
 |---|---|---|---|---|
-| Chart.js | manual | Plugin.afterDatasetsDraw | dts-mechanism (weak) | chart.js/dist/types/index.d.ts:1051 set colours manually |
-| Recharts | manual | Customized | dts-mechanism (weak) | recharts/types/component/Customized.d.ts:26 |
-| Apache ECharts | native | ~dark | dts-grep (weak) | echarts/types/src/util/types.d.ts:581 init(el, 'dark') |
-| Highcharts | native | ~dark | dts-grep (weak) | highcharts/highcharts.src.d.ts:680 dark themes / adaptive theme module |
+| Chart.js | manual | Plugin.afterDatasetsDraw | dts-mechanism (weak) | chart.js/dist/types/index.d.ts:1086 set colours manually |
+| Recharts | native | darkTheme | dts-path (strong) | recharts/types/theme/darkTheme.d.ts:38 darkTheme through RechartsThemeProvider (3.11). |
+| Apache ECharts | native | EChartsOption.darkMode | dts-path (strong) | echarts/types/dist/echarts.d.ts:7435 init(el, 'dark') |
+| Highcharts | native | PaletteOptions.dark | dts-path (strong) | highcharts/highcharts.d.ts:93933 dark themes / adaptive theme module |
 | Plotly.js | native | layout.template | dts-path (strong) | plot-schema.json#layout.layoutAttributes.template plotly_dark |
 | Nivo | partial | Line.theme | dts-path (strong) | @nivo/line/dist/types/types.d.ts:136 |
-| Victory | manual | VictoryBarProps.dataComponent | dts-mechanism (weak) | victory-core/lib/victory-util/common-props.d.ts:9 |
-| visx | native | ~darkTheme | dts-grep (weak) | @visx/xychart/lib/index.d.ts:37 |
-| ApexCharts | native | theme.mode=dark | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5303 |
-| Tremor (npm) | partial | ~dark | dts-grep (weak) | @tremor/react/dist/lib/theme.d.ts:9 Tailwind dark: classes |
-| Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/scales.d.ts:166 CSS currentColor |
+| Victory | manual | VictoryBarProps.dataComponent | dts-mechanism (weak) | victory-core/dist/victory-util/common-props.d.cts:9 |
+| visx | native | darkTheme | dts-path (strong) | @visx/xychart/lib/theme/themes/dark.d.ts:1 |
+| ApexCharts | native | theme.mode=dark | dts-path (strong) | apexcharts/types/apexcharts.d.ts:5715 |
+| Tremor (npm) | partial | — | doc-cited (weak) | — Theming page: dark-mode colours are the 'dark-tremor' token group in tailwind.config, applied through Tailwind dark: classes; the old line was a palette shade number |
+| Observable Plot | manual | PlotOptions.style | dts-indirect (weak) | @observablehq/plot/src/plot.d.ts:97 CSS currentColor. Indirect source: marks default to currentColor, so page CSS or the style option sets a dark look; no dark theme. |
 | Vega-Lite | plugin | — | npm (weak) | — dark theme |
-| AG Charts | native | ~dark | dts-grep (weak) | ag-charts-community/dist/types/src/integrated-charts-theme.d.ts:24 |
-| amCharts 5 | native | ~DarkTheme | dts-grep (weak) | @amcharts/amcharts5/themes/SpiritedDark.d.ts:1 |
-| Google Charts | unknown | — | conflict (unknown) | — |
+| AG Charts | native | ~ag-default-dark | dts-grep (weak) | ag-charts-types/dist/types/src/chart/themeOptions.d.ts:48 Built-in dark themes (ag-default-dark and the other -dark names). |
+| amCharts 5 | native | MidnightTheme | dts-path (strong) | @amcharts/amcharts5/.internal/themes/MidnightTheme.d.ts:10 |
+| Google Charts | none | — | probe-review (absence) | — The one hit is a gantt track colour. No dark theme option. |
 | uPlot | manual | Options.hooks | dts-mechanism (weak) | uplot/dist/uPlot.d.ts:394 |
-| TradingView Lightweight Charts | native | ~ColorType\|background | dts-grep (weak) | 26:export declare enum ColorType { |
-| MUI X Charts | native | ~palette\|dark | dts-grep (weak) | @mui/x-charts/index.d.ts:5 follows MUI palette mode |
-| Mermaid (chart-ish diagrams only) | native | ~darkMode\|dark | dts-grep (weak) | mermaid/dist/utils.d.ts:25 |
-| AntV G2 | native | ~dark | dts-grep (weak) | @antv/g2/lib/index.d.ts:106 |
+| TradingView Lightweight Charts | native | LayoutOptions.background | dts-indirect (weak) | lightweight-charts/dist/typings.d.ts:3149 Indirect source: a dark look is set by hand through layout.background and textColor; there is no dark theme option. |
+| MUI X Charts | native | LineChart.theme | dts-path (strong) | @mui/x-charts/internals/plugins/corePlugins/useChartSeries/useChartSeries.types.d.ts:28 follows MUI palette mode |
+| Mermaid (chart-ish diagrams only) | native | MermaidConfig.theme=dark | dts-path (strong) | mermaid/dist/config.type.d.ts:83 |
+| AntV G2 | native | DarkTheme.type=dark | dts-path (strong) | @antv/g2/lib/spec/theme.d.ts:14 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

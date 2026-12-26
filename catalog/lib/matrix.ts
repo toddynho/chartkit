@@ -8,6 +8,10 @@ export interface MatrixCell {
   verified: string;
   strength: string;
   source: string[];
+  /** Sources that point at a file as a whole, with no line. */
+  fileOnly?: string[];
+  /** Names the cell also claims for which no line could be cited. */
+  noSource?: string[];
   note?: string;
   assessed?: string;
 }

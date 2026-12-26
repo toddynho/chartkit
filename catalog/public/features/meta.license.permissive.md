@@ -30,13 +30,13 @@ No spec snippet. This row is not a single option that `validate()` can show.
 | Vega-Lite | native | — | pkg-license (strong) | vega-lite/package.json BSD-3-Clause |
 | AG Charts | partial | — | pkg-license (strong) | ag-charts-community/package.json MIT (community) + Commercial (enterprise) — ag-charts-enterprise package.json license = "Commercial". Cells tagged tier=ent need it. |
 | amCharts 5 | none | — | pkg-license (strong) | @amcharts/amcharts5/package.json Linkware (free with branding) / Commercial — LICENSE: free incl. commercial use if the amCharts branding link is not removed; paid licence removes it. |
-| Google Charts | unknown | — | unverified (unknown) | — Proprietary hosted service (not verified from package) — Only @types are on npm; library is loaded from Google's loader. Licence terms not verified from a package file. |
+| Google Charts | none | — | doc-cited (weak) | — FAQ: the terms of service do not allow downloading or self-hosting the code (fetched 2026-11-28). Not an open-source licence. |
 | uPlot | native | — | pkg-license (strong) | uplot/package.json MIT |
 | TradingView Lightweight Charts | native | — | pkg-license (strong) | lightweight-charts/package.json Apache-2.0 + attribution requirement — README: must show TradingView attribution notice and a link to tradingview.com (attributionLogo option satisfies the link). |
 | MUI X Charts | partial | — | pkg-license (strong) | @mui/x-charts/package.json MIT (community) + Commercial (Pro, Premium) — @mui/x-charts-pro and -premium LICENSE: commercial EULA. Cells tagged tier=pro/premium need it. |
 | Mermaid (chart-ish diagrams only) | native | — | pkg-license (strong) | mermaid/package.json MIT |
 | AntV G2 | native | — | pkg-license (strong) | @antv/g2/package.json MIT |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json

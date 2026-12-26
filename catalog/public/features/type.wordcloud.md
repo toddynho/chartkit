@@ -15,14 +15,14 @@ No spec snippet. ChartKit does not support this feature.
 | Chart.js | plugin | — | npm (weak) | — |
 | Recharts | none | — | dts-absence (absence) | — |
 | Apache ECharts | plugin | — | npm (weak) | — |
-| Highcharts | native | series.type=wordcloud | dts-path (strong) | highcharts/options/abands.d.ts:1386 |
+| Highcharts | native | series.type=wordcloud | dts-path (strong) | highcharts/options/wordcloud.d.ts:892 |
 | Plotly.js | none | — | dts-absence (absence) | — |
 | Nivo | none | — | dts-absence (absence) | — |
 | Victory | none | — | dts-absence (absence) | — |
 | visx | native | Wordcloud | dts-path (strong) | @visx/wordcloud/lib/Wordcloud.d.ts:6 |
 | ApexCharts | none | — | dts-absence (absence) | — |
 | Tremor (npm) | none | — | dts-absence (absence) | — |
-| Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/scales.d.ts:166 |
+| Observable Plot | manual | ~render | dts-mechanism (weak) | @observablehq/plot/src/mark.d.ts:139 |
 | Vega-Lite | none | — | dts-absence (absence) | — |
 | AG Charts | none | — | dts-absence (absence) | — |
 | amCharts 5 | native | WordCloud | dts-path (strong) | @amcharts/amcharts5/.internal/charts/wordcloud/WordCloud.d.ts:226 |
@@ -33,6 +33,6 @@ No spec snippet. ChartKit does not support this feature.
 | Mermaid (chart-ish diagrams only) | none | — | dts-absence (absence) | — |
 | AntV G2 | native | MarkTypes=wordCloud | dts-path (strong) | @antv/g2/lib/spec/mark.d.ts:13 |
 
-Other libraries were checked on 2026-10-18 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
+Other libraries were checked on 2026-11-28 against types and schemas, not by rendering. ChartKit was rechecked on 2026-10-19 against 236653ac9462.
 
 https://chartkit.dev/features.json
