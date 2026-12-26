@@ -297,7 +297,19 @@
     "svelte",
     "ssr",
     "benchmark",
-    "typescript"
+    "typescript",
+    "data-visualization",
+    "charting-library",
+    "ai",
+    "llm",
+    "mcp",
+    "agents",
+    "node",
+    "cloudflare-workers",
+    "zero-dependency",
+    "line-chart",
+    "bar-chart",
+    "dashboard"
   ],
   "license": "MIT",
   "repository": {

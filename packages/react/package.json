@@ -105,7 +105,21 @@
     "donut-chart",
     "gauge",
     "heatmap",
-    "themes"
+    "themes",
+    "chart",
+    "remix",
+    "preact",
+    "ssr",
+    "server-components",
+    "ai",
+    "llm",
+    "mcp",
+    "agents",
+    "data-visualization",
+    "charting-library",
+    "zero-dependency",
+    "node",
+    "cloudflare-workers"
   ],
   "license": "MIT",
   "repository": {

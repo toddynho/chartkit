@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { chartPageTypes, docArticlePages } from "../data/docs-catalog";
+import { frameworkPages } from "../data/framework-pages";
 import { SITE } from "../data/site";
 import { themePages } from "../data/theme-pages";
 import { loadCompareIndex } from "../lib/batch3";
@@ -24,6 +25,7 @@ export const GET: APIRoute = async () => {
   for (const { library } of loadCompareIndex().rivals) paths.add(`/compare/${library.id}`);
   for (const { slug } of docArticlePages()) paths.add(`/docs/${slug}`);
   for (const type of chartPageTypes) paths.add(`/docs/charts/${type}`);
+  for (const page of frameworkPages) paths.add(`/docs/${page.id}`);
   for (const page of themePages) paths.add(`/docs/themes/${page.slug}`);
 
   const urls = [...paths].sort().map((path) => {

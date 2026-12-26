@@ -1,0 +1,79 @@
+---
+import DocsPage from "../../components/DocsPage.astro";
+import { frameworkHref, frameworkPages, type FrameworkPage } from "../../data/framework-pages";
+
+export function getStaticPaths() {
+  return frameworkPages.map((page) => ({
+    params: { framework: page.id },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: FrameworkPage;
+}
+
+const { page } = Astro.props;
+const others = frameworkPages.filter((peer) => peer.id !== page.id);
+---
+
+<DocsPage title={page.title} description={page.description} href={frameworkHref(page.id)} lede={page.lede}>
+  <div class="callout">
+    <strong>Install</strong>
+    <code>{page.install}</code>
+  </div>
+
+  <h2>Quick start</h2>
+  <p>
+    Pass any valid ChartKit v1 JSON spec to <code>{page.pkg}</code>. Use the live panel on the right to preview the output SVG and JSON structure.
+  </p>
+  <figure class="code">
+    <figcaption>{page.componentCaption}</figcaption>
+    <pre><code>{page.componentSnippet}</code></pre>
+  </figure>
+
+  <h2>Server rendering (SSR)</h2>
+  <p>{page.ssrIntro}</p>
+  <figure class="code">
+    <figcaption>{page.ssrCaption}</figcaption>
+    <pre><code>{page.ssrSnippet}</code></pre>
+  </figure>
+
+  {
+    page.hosts.map((host) => (
+      <>
+        <h2>{host.heading}</h2>
+        <p>{host.body}</p>
+        {host.code ? (
+          <figure class="code">
+            <figcaption>{host.caption ?? "ts"}</figcaption>
+            <pre><code>{host.code}</code></pre>
+          </figure>
+        ) : null}
+      </>
+    ))
+  }
+
+  <h2>Adapter notes</h2>
+  <ul>
+    {page.notes.map((note) => <li>{note}</li>)}
+  </ul>
+
+  <h2>Next steps</h2>
+  <p>
+    Explore the <a href="/docs">docs overview</a>, browse every chart type in the <a href="/gallery">gallery</a>, test live specs in the <a href="/playground">playground</a>, read the <a href="/docs/spec">spec reference</a>, or customize colors with <a href="/docs/theming">theming</a>. For AI agents, check out the <a href="/docs/mcp">MCP server</a>.
+  </p>
+
+  <h2>Other frameworks</h2>
+  <p>
+    The exact same JSON spec works across every ChartKit adapter:
+    {
+      others.map((peer, index) => (
+        <>
+          {index === 0 ? " " : index === others.length - 1 ? ", and " : ", "}
+          <a href={frameworkHref(peer.id)}>{peer.label}</a>
+        </>
+      ))
+    }.
+  </p>
+</DocsPage>
