@@ -137,11 +137,13 @@ function trimDescription(text: string, max = 158): string {
 
 const fallbackSeoTitle = chartSeoTitle(title);
 const fallbackDescription = trimDescription(lede);
+const ogImage = `/og/charts/${chart.type}.png`;
+const ogImageAlt = `${title} rendered as SVG with ChartKit.`;
 ---
 
 {
   module ? (
-    <TeachChart module={module}>
+    <TeachChart module={module} image={ogImage} imageAlt={ogImageAlt}>
       {module.type === "donut" ? <DonutGuide /> : null}
       {module.type === "pie" ? <PieGuide /> : null}
       {module.type === "line" ? <LineGuide /> : null}
@@ -185,7 +187,7 @@ const fallbackDescription = trimDescription(lede);
       {module.type === "strip" ? <StripGuide /> : null}
     </TeachChart>
   ) : (
-    <Docs title={title} seoTitle={fallbackSeoTitle} description={fallbackDescription} lede={lede} href={href}>
+    <Docs title={title} seoTitle={fallbackSeoTitle} description={fallbackDescription} lede={lede} href={href} image={ogImage} imageAlt={ogImageAlt}>
       <ChartDoc chart={chart} />
       {geo ? null : <ResponseRail slot="rail" spec={spec} chips={chipsForChart(chart.type)} />}
     </Docs>

@@ -52,8 +52,7 @@ const jsonLd = {
 };
 ---
 
-<Base title={seoTitle} description={description}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<Base title={seoTitle} description={description} jsonLd={jsonLd}>
   <div
     class="wrap race-page"
     data-race-root

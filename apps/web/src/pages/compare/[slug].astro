@@ -82,9 +82,11 @@ const bundlePart =
     : `Line gzip: ${(lineBytes / 1000).toFixed(1)} KB vs ${(theirBytes / 1000).toFixed(1)} KB.`;
 const description = `Compare ChartKit vs ${library.name} ${library.version}: ${page.counts.win} ahead, ${page.counts.tie} same, ${page.counts.loss} behind, ${page.counts.unknown} unknown. ${bundlePart} SSR and feature ledger.`;
 const seoTitle = `ChartKit vs ${library.name} — Features, SSR & Bundle Size`;
+const ogImage = `/og/compare/${library.id}.png`;
+const ogImageAlt = `ChartKit vs ${library.name}: ${page.counts.win} features ahead, ${page.counts.tie} the same, ${page.counts.loss} behind, ${page.counts.unknown} unknown.`;
 ---
 
-<Base title={`ChartKit vs ${library.name}`} seoTitle={seoTitle} description={description} tone="light">
+<Base title={`ChartKit vs ${library.name}`} seoTitle={seoTitle} description={description} image={ogImage} imageAlt={ogImageAlt} tone="light">
   <div class="ck ck-wrap" data-pair data-source={library.id} data-sample={sample?.source ?? ""}>
     <section class="ck-hero">
       <div class="cmp-copy">
