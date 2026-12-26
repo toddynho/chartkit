@@ -2,6 +2,7 @@
 import "../styles/ck.css";
 import "../styles/convert.css";
 import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
 import { loadConvert } from "../lib/batch3";
 import { scriptJson } from "../lib/spec-text";
 
@@ -14,9 +15,30 @@ const guides = [
   { id: "echarts", href: "/docs/migrate/echarts", label: "ECharts" },
 ] as const;
 const description = "Paste a Chart.js config, Recharts JSX, or an ECharts option. The spec, warnings, and both charts stay in the browser.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "ChartKit Chart Converter",
+  url: `${SITE.url}/convert`,
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any",
+  browserRequirements: "Requires JavaScript",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+  description,
+};
 ---
 
-<Base title="Convert a chart" description={description} tone="light">
+<Base
+  title="Convert a chart"
+  seoTitle="Convert Chart.js, Recharts & ECharts to ChartKit"
+  description={description}
+  jsonLd={jsonLd}
+  tone="light"
+>
   <div class="ck ck-wrap" data-convert-demo>
     <div class="cvt-copy">
       <p class="cvt-crumb"><a href="/compare">Compare</a> / Convert</p>

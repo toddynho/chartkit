@@ -5,8 +5,10 @@ import Base from "../../layouts/Base.astro";
 import { getCollection } from "astro:content";
 
 const boards = (await getCollection("dashboards")).sort((a, b) => a.data.order - b.data.order);
-const description =
+const lede =
   "Ten example dashboards in the style of apps you already use, rebuilt panel by panel from ChartSpec. Not templates to copy, just proof that the default ChartKit theme is only a starting point. Click through the examples below.";
+const description =
+  "Ten example dashboards rebuilt panel by panel from ChartSpec JSON—proving the default ChartKit theme is only a starting point.";
 ---
 
 <Base title="Dashboards" description={description} tone="light" footer="compact">
@@ -14,7 +16,7 @@ const description =
     <section class="dash-hero">
       <p class="ck-eye">Dashboard Inspiration</p>
       <h1 class="ck-h1">Any look. Same spec.</h1>
-      <p class="ck-lede">{description}</p>
+      <p class="ck-lede">{lede}</p>
     </section>
     <section class="ck-section dash-cards">
       {

@@ -8,7 +8,13 @@ const article = articleBySlug("");
 if (!article) throw new Error("Docs overview is missing from the catalog.");
 ---
 
-<Docs title={article.title} description={article.description} lede={article.lede} href="/docs">
+<Docs
+  title={article.title}
+  seoTitle="ChartKit Docs — Server-Rendered SVG Charts from JSON"
+  description={article.description}
+  lede={article.lede}
+  href="/docs"
+>
   <QuickStart />
   <section class="qs-next">
     <h2>Next steps</h2>

@@ -21,7 +21,13 @@ function emptyNote(badge: string): string {
 }
 ---
 
-<Base title={feature.label} description={`${feature.desc} ChartKit: ${feature.badge}.`} tone="light">
+<Base
+  title={feature.label}
+  seoTitle={`${feature.label} Support Across JS Chart Libraries · ChartKit`}
+  description={`${feature.desc.replace(/\.?$/, ".")} ChartKit: ${feature.badge}.`}
+  noindex={true}
+  tone="light"
+>
   <div class="wrap surface">
     <p class="kicker">
       <a href="/features">Features</a>

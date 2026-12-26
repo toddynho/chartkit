@@ -76,10 +76,15 @@ const nineText = `{
 }`;
 if (nineText.split("\n").length !== 9) throw new Error("playground spec is not 9 lines");
 
-const description = `ChartKit vs ${library.name}. ${page.counts.win} ahead, ${page.counts.tie} the same, ${page.counts.loss} behind, ${page.counts.unknown} unknown.`;
+const bundlePart =
+  theirBytes == null
+    ? `Line chart gzip: ${(lineBytes / 1000).toFixed(1)} KB.`
+    : `Line gzip: ${(lineBytes / 1000).toFixed(1)} KB vs ${(theirBytes / 1000).toFixed(1)} KB.`;
+const description = `Compare ChartKit vs ${library.name} ${library.version}: ${page.counts.win} ahead, ${page.counts.tie} same, ${page.counts.loss} behind, ${page.counts.unknown} unknown. ${bundlePart} SSR and feature ledger.`;
+const seoTitle = `ChartKit vs ${library.name} — Features, SSR & Bundle Size`;
 ---
 
-<Base title={`ChartKit vs ${library.name}`} description={description} tone="light">
+<Base title={`ChartKit vs ${library.name}`} seoTitle={seoTitle} description={description} tone="light">
   <div class="ck ck-wrap" data-pair data-source={library.id} data-sample={sample?.source ?? ""}>
     <section class="ck-hero">
       <div class="cmp-copy">
@@ -91,7 +96,10 @@ const description = `ChartKit vs ${library.name}. ${page.counts.win} ahead, ${pa
         <div class="cmp-cta">
           {
             hasConverter ? (
-              <a class="ck-btn" href="#convert">Convert from {library.name}</a>
+              <>
+                <a class="ck-btn" href="#convert">Convert from {library.name}</a>
+                <a class="ck-link" href={`/docs/migrate/${library.id}`}>Migration guide →</a>
+              </>
             ) : (
               <a class="ck-btn" href={`/playground#${encodeURIComponent(JSON.stringify(nine))}`}>Open in Playground</a>
             )

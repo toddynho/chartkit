@@ -6,13 +6,36 @@ import type { TeachModule } from "../data/teach/types";
 
 interface Props {
   module: TeachModule;
+  seoTitle?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
-const { module } = Astro.props;
+function chartSeoTitle(title: string): string {
+  return /chart$/i.test(title.trim())
+    ? `${title} (SVG & JSON Spec) · ChartKit`
+    : `${title} Chart (SVG & JSON Spec) · ChartKit`;
+}
+
+function trimDescription(text: string, max = 158): string {
+  const clean = text.replace(/`/g, "").replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const head = clean.slice(0, max);
+  const sentenceEnd = Math.max(head.lastIndexOf(". "), head.lastIndexOf("! "), head.lastIndexOf("? "));
+  if (sentenceEnd >= 80) return head.slice(0, sentenceEnd + 1);
+  const cut = clean.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  const trimmed = (space > 80 ? cut.slice(0, space) : cut).replace(/[,;:\s-]+$/, "");
+  return `${trimmed}…`;
+}
+
+const { module, seoTitle, image, imageAlt } = Astro.props;
 const href = `/docs/charts/${module.type}`;
+const metaTitle = seoTitle ?? chartSeoTitle(module.title);
+const metaDescription = trimDescription(module.description);
 ---
 
-<Docs title={module.title} description={module.description} href={href}>
+<Docs title={module.title} seoTitle={metaTitle} description={metaDescription} href={href} image={image} imageAlt={imageAlt}>
   <slot />
   <ChartDemo slot="rail" type={module.type} />
 </Docs>

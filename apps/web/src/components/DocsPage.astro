@@ -7,14 +7,17 @@ import { articleSpec } from "../data/docs-catalog";
 interface Props {
   title: string;
   description: string;
+  seoTitle?: string;
   href: string;
   lede?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
-const { title, description, href, lede } = Astro.props;
+const { title, description, seoTitle, href, lede, image, imageAlt } = Astro.props;
 ---
 
-<Docs title={title} description={description} href={href} lede={lede}>
+<Docs title={title} seoTitle={seoTitle} description={description} href={href} lede={lede} image={image} imageAlt={imageAlt}>
   <slot />
   <PageNav href={href} />
   <ResponseRail slot="rail" spec={articleSpec} />

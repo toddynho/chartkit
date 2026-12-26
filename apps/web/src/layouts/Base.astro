@@ -15,6 +15,14 @@ import { SITE, canonicalPath } from "../data/site";
 interface Props {
   title: string;
   description: string;
+  /** Overrides the full <title>, og:title, and twitter:title. */
+  seoTitle?: string;
+  /** Emit <meta name="robots" content="noindex, follow" />. */
+  noindex?: boolean;
+  /** Omit <link rel="canonical"> and og:url (e.g. 404 page). */
+  omitCanonical?: boolean;
+  /** Optional JSON-LD structured data object or array of objects. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Keep the page light even when the system prefers dark mode. */
   tone?: "light";
   /** Dashboards index uses one legal row instead of the column footer. */
@@ -24,11 +32,17 @@ interface Props {
   imageAlt?: string;
 }
 
-const { title, description, tone, footer, image, imageAlt } = Astro.props;
+const { title, description, seoTitle, noindex = false, omitCanonical = false, jsonLd, tone, footer, image, imageAlt } = Astro.props;
 const path = canonicalPath(Astro.url.pathname);
 const docsPage = path === "/docs" || path.startsWith("/docs/");
-const documentTitle = path === "/" ? `${SITE.name} — ${title}` : `${title} · ${SITE.name}`;
+const defaultTitle = title.includes(SITE.name)
+  ? title
+  : path === "/"
+    ? `${SITE.name} — ${title}`
+    : `${title} · ${SITE.name}`;
+const documentTitle = seoTitle ?? defaultTitle;
 const canonical = new URL(path, Astro.site ?? SITE.url).href;
+const safeJsonLd = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : null;
 ---
 
 <!doctype html>
@@ -38,7 +52,8 @@ const canonical = new URL(path, Astro.site ?? SITE.url).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {!omitCanonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/brand/favicon-light.svg" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/brand/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/png" href="/brand/favicon-light.png" sizes="64x64" media="(prefers-color-scheme: light)" />
@@ -49,10 +64,11 @@ const canonical = new URL(path, Astro.site ?? SITE.url).href;
     <meta name="theme-color" content={tone === "light" ? "#f8f8fa" : "#1d1d1f"} media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content={documentTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!omitCanonical && <meta property="og:url" content={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <SocialMeta title={documentTitle} description={description} image={image} imageAlt={imageAlt} />
+    {safeJsonLd && <script is:inline type="application/ld+json" set:html={safeJsonLd} />}
     <script is:inline>
       (function () {
         var allowed = { react: 1, vue: 1, svelte: 1, astro: 1, solid: 1, qwik: 1, angular: 1, vanilla: 1, element: 1 };

@@ -4,10 +4,13 @@ import Base from "./Base.astro";
 import DocsNav from "../components/DocsNav.astro";
 import Prose from "../components/Prose.astro";
 import { crumbsFor } from "../data/docs-catalog";
+import { SITE, canonicalPath } from "../data/site";
 
 interface Props {
   title: string;
   description: string;
+  /** Overrides the full <title>, og:title, and twitter:title while keeping h1 as `title`. */
+  seoTitle?: string;
   lede?: string;
   href: string;
   /** Chart-type index: breadcrumb, then the gallery grid. */
@@ -17,11 +20,41 @@ interface Props {
   imageAlt?: string;
 }
 
-const { title, description, lede, href, browse = false, image, imageAlt } = Astro.props;
+const { title, description, seoTitle, lede, href, browse = false, image, imageAlt } = Astro.props;
 const crumbs = crumbsFor(href);
+const siteOrigin = Astro.site ?? SITE.url;
+const canonical = new URL(canonicalPath(href), siteOrigin).href;
+const breadcrumbItems = crumbs
+  .filter((crumb) => crumb.href)
+  .map((crumb, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: crumb.label,
+    item: new URL(crumb.href, siteOrigin).href,
+  }));
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumbItems,
+    },
+    {
+      "@type": "TechArticle",
+      headline: title,
+      description,
+      url: canonical,
+      publisher: {
+        "@type": "Organization",
+        name: SITE.name,
+        url: SITE.url,
+      },
+    },
+  ],
+};
 ---
 
-<Base tone="light" title={title} description={description} image={image} imageAlt={imageAlt}>
+<Base tone="light" title={title} seoTitle={seoTitle} description={description} image={image} imageAlt={imageAlt} jsonLd={jsonLd}>
   <script slot="head" is:inline>
     try {
       var stored = localStorage.getItem("ck-docs-rail-width");

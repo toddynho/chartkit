@@ -11,10 +11,44 @@ import HowItWorks from "../components/HowItWorks.astro";
 import { SITE } from "../data/site";
 
 const title = "Charts an agent can write and a server can render";
+const seoTitle = "ChartKit — Server-Rendered SVG Charts for AI Agents & JS";
 const lede = "One JSON spec, validated and repaired locally, drawn as SVG in any framework or none.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: SITE.name,
+      url: SITE.url,
+      description: lede,
+    },
+    {
+      "@type": "Organization",
+      name: SITE.name,
+      url: SITE.url,
+      sameAs: [SITE.github, "https://x.com/toddo"],
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: SITE.name,
+      url: SITE.url,
+      description: lede,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Cross-platform",
+      softwareVersion: SITE.version,
+      license: "https://opensource.org/licenses/MIT",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      codeRepository: SITE.github,
+    },
+  ],
+};
 ---
 
-<Base tone="light" title={title} description={lede || SITE.description}>
+<Base tone="light" title={title} seoTitle={seoTitle} description={lede || SITE.description} jsonLd={jsonLd}>
   <div class="v2">
     <HomeHero />
   </div>

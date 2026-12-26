@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="Page not found" description="That URL is not on chartkit.dev.">
+<Base title="Page not found" description="That URL is not on chartkit.dev." noindex={true} omitCanonical={true}>
   <div class="wrap missing">
     <p class="kicker">404</p>
     <h1>That page is not here.</h1>

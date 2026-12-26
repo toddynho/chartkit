@@ -116,6 +116,27 @@ const geoCopy: Record<string, { title: string; lede: string }> = {
 const geo = geoCopy[chart.type];
 const title = geo?.title ?? chart.title;
 const lede = geo?.lede ?? chart.lede;
+
+function chartSeoTitle(name: string): string {
+  return /chart$/i.test(name.trim())
+    ? `${name} (SVG & JSON Spec) · ChartKit`
+    : `${name} Chart (SVG & JSON Spec) · ChartKit`;
+}
+
+function trimDescription(text: string, max = 158): string {
+  const clean = text.replace(/`/g, "").replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const head = clean.slice(0, max);
+  const sentenceEnd = Math.max(head.lastIndexOf(". "), head.lastIndexOf("! "), head.lastIndexOf("? "));
+  if (sentenceEnd >= 80) return head.slice(0, sentenceEnd + 1);
+  const cut = clean.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  const trimmed = (space > 80 ? cut.slice(0, space) : cut).replace(/[,;:\s-]+$/, "");
+  return `${trimmed}…`;
+}
+
+const fallbackSeoTitle = chartSeoTitle(title);
+const fallbackDescription = trimDescription(lede);
 ---
 
 {
@@ -164,7 +185,7 @@ const lede = geo?.lede ?? chart.lede;
       {module.type === "strip" ? <StripGuide /> : null}
     </TeachChart>
   ) : (
-    <Docs title={title} description={lede} lede={lede} href={href}>
+    <Docs title={title} seoTitle={fallbackSeoTitle} description={fallbackDescription} lede={lede} href={href}>
       <ChartDoc chart={chart} />
       {geo ? null : <ResponseRail slot="rail" spec={spec} chips={chipsForChart(chart.type)} />}
     </Docs>

@@ -55,7 +55,7 @@ if (!teaser) throw new Error("convert samples missing");
 const description = `ChartKit against ${count} libraries. Median per library: ${show(ahead)} features ahead, ${show(same)} the same, ${show(behind)} behind, ${show(unknown)} unknown.`;
 ---
 
-<Base title="Compare" description={description} tone="light">
+<Base title="Compare" seoTitle={`ChartKit vs ${count} JavaScript Chart Libraries`} description={description} tone="light">
   <div class="ck ck-wrap">
     <section class="ck-hero">
       <div class="cmp-copy">
